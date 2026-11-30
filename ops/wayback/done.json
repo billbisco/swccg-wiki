@@ -218426,6 +218426,13 @@
   "status": "pending",
   "tries": 1
  },
+ "https://swccg.com/wiki/index.php?oldid=326581&action=raw": {
+  "capture": "",
+  "job_id": "spn2-5b7160c16c100687a452919192076deb4520c10c",
+  "last": "2026-11-30T20:38:06Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://swccg.com/wiki/index.php?oldid=326582&action=raw": {
   "capture": "https://web.archive.org/web/20261129203657/https://swccg.com/wiki/index.php?oldid=326582&action=raw",
   "job_id": "spn2-a5f783a7c3d266d633ad1f2eee6bd5867bfba172",
@@ -220063,6 +220070,13 @@
    "method": "sha256",
    "sha256": "2ec4c7937b6e9c58f3c9be4261ab0b55e507552657738e90bad6adf4fb1050d3"
   }
+ },
+ "https://swccg.com/wiki/index.php?oldid=327059&action=raw": {
+  "capture": "",
+  "job_id": "spn2-4b1f8fbe71d1f5ac8edae6f69ae9e1c457942743",
+  "last": "2026-11-30T20:39:07Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://swccg.com/wiki/index.php?oldid=327064&action=raw": {
   "capture": "https://web.archive.org/web/20261129195756/https://swccg.com/wiki/index.php?oldid=327064&action=raw",
@@ -226442,6 +226456,13 @@
    "sha256": "12a1aafbb6d8f2e4b4e9c3ee07ca34e1ee636ded1b4906f538c5fcc7a1da4e2e"
   }
  },
+ "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28Unlimited%29&oldid=306817&action=raw": {
+  "capture": "",
+  "job_id": "spn2-1a8405ea3457edaf197259e0a0a66bc07f743083",
+  "last": "2026-11-30T20:38:37Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29&oldid=306818&action=raw": {
   "capture": "https://web.archive.org/web/20261129214756/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29&oldid=306818&action=raw",
   "job_id": "spn2-9628aa9b3483600a36700d2529fe04568b1db260",
@@ -232505,11 +232526,19 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/15416/": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261025222803/https://www.stephenskilton.com/decktech_archives/15416/",
   "error": "HTTP Error 401: UNAUTHORIZED",
-  "last": "2026-11-14T01:29:33Z",
-  "status": "failed",
-  "tries": 6
+  "last": "2026-11-30T20:38:04Z",
+  "status": "verified",
+  "tries": 6,
+  "verify": {
+   "at": "2026-11-30T20:38:04Z",
+   "bytes": 18463,
+   "capture_id": "https://web.archive.org/web/20261025222803id_/https://www.stephenskilton.com/decktech_archives/15416/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d5c223e0c1baa7bdf3942d4f2ddf0d2d8a72a16b6c03abf8a77b73a0aed37cc1"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/15417/": {
   "capture": "https://web.archive.org/web/20261023072608/https://www.stephenskilton.com/decktech_archives/15417/",
