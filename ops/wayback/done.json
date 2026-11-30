@@ -94421,17 +94421,16 @@
  },
  "https://swccg.com/snapshots/forum/p1202007.html": {
   "capture": "https://web.archive.org/web/20261122224900/https://swccg.com/snapshots/forum/p1202007.html",
+  "dead_capture": "https://web.archive.org/web/20261122224900/https://swccg.com/snapshots/forum/p1202007.html",
   "job_id": "spn2-a65536a888a180b02f2ae4322085cde53660b068",
-  "last": "2026-11-22T23:07:32Z",
-  "status": "verified",
-  "tries": 1,
+  "last": "2026-11-30T00:07:27Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-11-22T23:07:32Z",
-   "bytes": 1853996,
-   "capture_id": "https://web.archive.org/web/20261122224900id_/https://swccg.com/snapshots/forum/p1202007.html",
-   "index": "cdx",
-   "method": "sha256",
-   "sha256": "2d769568f2e952fccd8c5afef2c0d609f2c8a4e61ad6d45f3025c9c75e7d9a71"
+   "at": "2026-11-30T00:37:27Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/forum/p1202945.html": {
@@ -210136,11 +210135,19 @@
   "tries": 1
  },
  "https://swccg.com/wiki/index.php?oldid=326398&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261130000957/https://swccg.com/wiki/index.php?oldid=326398&action=raw",
   "job_id": "spn2-9e95aca8c8de9cbf4d0498492c2b3f341a7ddf8b",
-  "last": "2026-11-30T00:09:56Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-11-30T00:29:24Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-11-30T00:29:24Z",
+   "bytes": 48,
+   "capture_id": "https://web.archive.org/web/20261130000957id_/https://swccg.com/wiki/index.php?oldid=326398&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2b509f75acffd3f6e3f9dd348cae01093c5f785e8bc8b21d34d549acb431ca6d"
+  }
  },
  "https://swccg.com/wiki/index.php?oldid=326400&action=raw": {
   "capture": "https://web.archive.org/web/20261129181122/https://swccg.com/wiki/index.php?oldid=326400&action=raw",
@@ -210155,6 +210162,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "1453c870decdba5966faa9330daa74a343d20ba8da8cbe33615b450a80c5560c"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=326402&action=raw": {
+  "capture": "https://web.archive.org/web/20261130003419/https://swccg.com/wiki/index.php?oldid=326402&action=raw",
+  "job_id": "spn2-b54e5d358f83244a92381516d003681b52e7e220",
+  "last": "2026-11-30T00:36:59Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-11-30T00:36:59Z",
+   "bytes": 1855,
+   "capture_id": "https://web.archive.org/web/20261130003419id_/https://swccg.com/wiki/index.php?oldid=326402&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2d70e768fda9f28f5f4dabcb1cf7da07ce19eede4d972a3812e7396b010aaac0"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326411&action=raw": {
@@ -210689,6 +210711,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "252ee7554207ccff7678ab9c1af1e2e5a780d83c66149d659cf43d6bf8305d22"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=326671&action=raw": {
+  "capture": "https://web.archive.org/web/20261130003154/https://swccg.com/wiki/index.php?oldid=326671&action=raw",
+  "job_id": "spn2-9c6992862d112aa3ca4c534c133eefe851a1d199",
+  "last": "2026-11-30T00:36:53Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-11-30T00:36:53Z",
+   "bytes": 2020,
+   "capture_id": "https://web.archive.org/web/20261130003154id_/https://swccg.com/wiki/index.php?oldid=326671&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2d063f62ae2dec56d2d8d2230da6705985113971c63681908754e01755c023c4"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326676&action=raw": {
@@ -212429,6 +212466,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "1319f84b361d6d0c383b4fd8ac50b9ea2a9259a067facff30e8906e27b05cb7c"
+  }
+ },
+ "https://swccg.com/wiki/index.php?title=File%3A2023+World+Championship+innovative+deckbuilding+medal+1.jpg&oldid=334171&action=raw": {
+  "capture": "https://web.archive.org/web/20261130002928/https://swccg.com/wiki/index.php?title=File%3A2023+World+Championship+innovative+deckbuilding+medal+1.jpg&oldid=334171&action=raw",
+  "job_id": "spn2-a265ea00e3d7d4cd2f412b6fc7d6cd2e05a9a2bf",
+  "last": "2026-11-30T00:36:46Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-11-30T00:36:46Z",
+   "bytes": 674,
+   "capture_id": "https://web.archive.org/web/20261130002928id_/https://swccg.com/wiki/index.php?title=File%3A2023+World+Championship+innovative+deckbuilding+medal+1.jpg&oldid=334171&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2c7adf491ea33295fdaeb36f5b1e5abc9f3b0b32236940f2215fc3e2b2df2b95"
   }
  },
  "https://swccg.com/wiki/index.php?title=SWCCG+Wiki%3AStyle+guide&oldid=336327&action=raw": {
