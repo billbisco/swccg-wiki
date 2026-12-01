@@ -749,3 +749,23 @@ class BlockquoteSkipsBannedWords(unittest.TestCase):
         flags = L.lint("Fact.<ref><blockquote>[https://example.com/a Title]</blockquote></ref>\n"
                        "<blockquote>See https://example.com/b for more.</blockquote>")[0]
         self.assertEqual(kinds(flags).count("ARCHIVE"), 2)
+
+
+class BlankPhotographer(unittest.TestCase):
+    def test_blank_line_flagged_on_a_file_page(self):
+        text = "== Summary ==\nA group.\n* '''Photographer:'''\n[[Category:Photographs]]\n"
+        flags = L.lint(text, title="File:Example group.jpg")[0]
+        self.assertIn("PHOTO", kinds(flags))
+
+    def test_named_photographer_passes(self):
+        text = "== Summary ==\nA group.\n* '''Photographer:''' Hayes Hunter\n"
+        flags = L.lint(text, title="File:Example group.jpg")[0]
+        self.assertNotIn("PHOTO", kinds(flags))
+
+    def test_omitted_field_passes(self):
+        flags = L.lint("== Summary ==\nA group.\n", title="File:Example group.jpg")[0]
+        self.assertNotIn("PHOTO", kinds(flags))
+
+    def test_article_pages_are_not_checked(self):
+        flags = L.lint("* '''Photographer:'''\n", title="2024 Eclipse Major")[0]
+        self.assertNotIn("PHOTO", kinds(flags))
