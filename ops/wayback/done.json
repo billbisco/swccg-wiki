@@ -50404,14 +50404,17 @@
  "http://www.decktech.net/starwarsccg/deck/4237": {
   "capture": "https://web.archive.org/web/20261018194032/https://www.decktech.net/starwarsccg/deck/4237/",
   "job_id": "spn2-010b438a2286705ebfb07d3dddcbca1a94f9396d",
-  "last": "2026-10-18T19:46:08Z",
-  "status": "unverified",
+  "last": "2026-12-01T12:38:07Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-30T01:03:20Z",
+   "at": "2026-12-01T12:16:23Z",
+   "bytes": 16961,
    "capture_id": "https://web.archive.org/web/20261018194032id_/https://www.decktech.net/starwarsccg/deck/4237/",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "8b178fddb623703ac4aae1a68d94afb08ae690fe8c04a4ad93213f54a1627ac3"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/4246": {
@@ -205407,6 +205410,17 @@
    "sha256": "2809cd7eee2f05480aa7e38e702209d20189619ec7044e8d0b80c597bcc0f9df"
   }
  },
+ "https://swccg.com/wiki/images/7/76/V0-L-generalsolo-2018-07-09.gif": {
+  "capture": "https://web.archive.org/web/20261201123838/https://swccg.com/wiki/images/7/76/V0-L-generalsolo-2018-07-09.gif",
+  "job_id": "spn2-060c2c44de26919cff8036660bc50e5363b80f9d",
+  "last": "2026-12-01T12:46:41Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T12:46:41Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/wiki/images/7/76/Virtual_Block_7.3_official_copy_2011.pdf": {
   "capture": "https://web.archive.org/web/20261130202648/https://swccg.com/wiki/images/7/76/Virtual_Block_7.3_official_copy_2011.pdf",
   "job_id": "spn2-d06b5a402c97f68c254e7d772030f9cb454c45d4",
@@ -214890,11 +214904,15 @@
   }
  },
  "https://swccg.com/wiki/images/c/cc/V0-D-aratechcorporation.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261201122047/https://swccg.com/wiki/images/c/cc/V0-D-aratechcorporation.gif",
   "job_id": "spn2-f3eeb0023ca8acf5451a2c7b6f0ef4865bdabc0c",
-  "last": "2026-12-01T12:20:46Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-01T12:38:34Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T12:38:34Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/wiki/images/c/cc/V4-D-jakku_ai.gif": {
   "capture": "https://web.archive.org/web/20261201023049/https://swccg.com/wiki/images/c/cc/V4-D-jakku_ai.gif",
@@ -215899,6 +215917,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-11-30T23:20:21Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/wiki/images/d/d5/Icon-set-Theed-Palace-AI.png": {
+  "capture": "https://web.archive.org/web/20261201124240/https://swccg.com/wiki/images/d/d5/Icon-set-Theed-Palace-AI.png",
+  "job_id": "spn2-284a4abcdc3a4d44fbd017c21523cf83c275a75d",
+  "last": "2026-12-01T12:46:53Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T12:46:53Z",
    "defer": "cdx-batch"
   }
  },
@@ -221199,12 +221228,15 @@
   "capture": "https://web.archive.org/web/20261201100045/https://swccg.com/wiki/index.php?oldid=326397&action=raw",
   "job_id": "spn2-63cd59a8b97a95de3c58f5a3b111e6eb4cb30451",
   "last": "2026-12-01T10:20:36Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-01T10:20:36Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-01T12:47:07Z",
+   "bytes": 2124,
+   "capture_id": "https://web.archive.org/web/20261201100045id_/https://swccg.com/wiki/index.php?oldid=326397&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3e67ba9f2cf0037cebce1f76d66d18fca1574a5c33d030441177c2dc163f6a24"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326398&action=raw": {
@@ -224890,6 +224922,21 @@
    "title": "File:Reflections-Foil-D-Presence-Of-The-Force-PSA-photo-140931665-original.jpg"
   }
  },
+ "https://wiki.swccg.com/images/1/14/V21-L-ajedisfury-2026-03-07-change-crop-after.png": {
+  "capture": "https://web.archive.org/web/20261201124040/https://swccg.com/wiki/images/1/14/V21-L-ajedisfury-2026-03-07-change-crop-after.png",
+  "job_id": "spn2-07bc5453d82ae300d1117ab1040cad65f3c5777f",
+  "last": "2026-12-01T12:46:50Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T12:46:50Z",
+   "bytes": 288553,
+   "capture_id": "https://web.archive.org/web/20261201124040id_/https://swccg.com/wiki/images/1/14/V21-L-ajedisfury-2026-03-07-change-crop-after.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "406a16e0a6332df1c3740d3b5605507a6a795f72db0f3edeae2dd3a10a472b45"
+  }
+ },
  "https://wiki.swccg.com/images/1/16/V0-D-blasterrack-2018-07-08.gif": {
   "capture": "https://web.archive.org/web/20261201022937/https://swccg.com/wiki/images/1/16/V0-D-blasterrack-2018-07-08.gif",
   "job_id": "spn2-42d2514dcc8a01fcf5ff6ded7563cd898e457bc4",
@@ -225610,6 +225657,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "120473e5b31562e5868651f519ab0a62997080ffe9997dbfea6487062caf5b00"
+  }
+ },
+ "https://wiki.swccg.com/images/3/3e/VS1a-20020305-6-Sai_torr_Kal_Fas.png": {
+  "capture": "https://web.archive.org/web/20261201124442/https://swccg.com/wiki/images/3/3e/VS1a-20020305-6-Sai_torr_Kal_Fas.png",
+  "job_id": "spn2-06b80be2d88d6257c5b77ce0336747760f6bd58b",
+  "last": "2026-12-01T12:47:01Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T12:47:01Z",
+   "bytes": 31334,
+   "capture_id": "https://web.archive.org/web/20261201124442id_/https://swccg.com/wiki/images/3/3e/VS1a-20020305-6-Sai_torr_Kal_Fas.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "40742376c4e0feb1e619ca661d25f28f12ecb3bc6b3e619fb25c10af77a50385"
   }
  },
  "https://wiki.swccg.com/images/4/41/Japanese-Premiere-1301-310o-SWCA.jpg": {
