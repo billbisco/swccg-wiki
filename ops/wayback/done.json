@@ -2246,15 +2246,18 @@
  },
  "http://forfeitzero.comicgenesis.com/comics/20050504.gif": {
   "capture": "https://web.archive.org/web/20261101214525/http://forfeitzero.comicgenesis.com/comics/20050504.gif",
-  "last": "2026-11-02T20:40:00Z",
+  "last": "2026-12-01T20:10:14Z",
   "note": "existing capture found via CDX (route A)",
-  "status": "unverified",
+  "status": "verified",
   "tries": 0,
   "verify": {
-   "at": "2026-11-03T00:22:25Z",
+   "at": "2026-12-01T19:46:12Z",
+   "bytes": 35979,
    "capture_id": "https://web.archive.org/web/20261101214525id_/http://forfeitzero.comicgenesis.com/comics/20050504.gif",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "5c3fcf9b46305edd694e931120254f140f9016cd1c04fbd87d98f2ac1d9e296e"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20050505.gif": {
@@ -200019,6 +200022,17 @@
    "sha1_b32": "MUEEWFTMVG532TLKTPNFWEKTE5IEEWIJ"
   }
  },
+ "https://swccg.com/wiki/images/4/46/Hoth-L-evacuationcontrol-decipher-archive.gif": {
+  "capture": "https://web.archive.org/web/20261201201035/https://swccg.com/wiki/images/4/46/Hoth-L-evacuationcontrol-decipher-archive.gif",
+  "job_id": "spn2-6d579ecb3bc935209c6310caf6ed38d6b5803fdd",
+  "last": "2026-12-01T20:18:50Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T20:18:50Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/wiki/images/4/47/2019_Northglenn_Jawa_Cup_local_tournament.jpg": {
   "capture": "https://web.archive.org/web/20261130170121/https://swccg.com/wiki/images/4/47/2019_Northglenn_Jawa_Cup_local_tournament.jpg",
   "job_id": "spn2-eb8a1ae62e86212468cbf8bc7e8977aa120152dd",
@@ -205709,6 +205723,17 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "7Y4R24YAOQRJASQJ4R4ET4J5XPMWVKCX"
+  }
+ },
+ "https://swccg.com/wiki/images/7/72/Holotable-OVS10-Vader-s-Anger-v17.gif": {
+  "capture": "https://web.archive.org/web/20261201201444/https://swccg.com/wiki/images/7/72/Holotable-OVS10-Vader-s-Anger-v17.gif",
+  "job_id": "spn2-b9a47620b4436e2b6cc0b2e39647cd1ea506f020",
+  "last": "2026-12-01T20:19:01Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T20:19:01Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/wiki/images/7/72/V0-L-jedilevitation.gif": {
@@ -215059,11 +215084,15 @@
   }
  },
  "https://swccg.com/wiki/images/c/c4/V0-L-masterquigon.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261201195250/https://swccg.com/wiki/images/c/c4/V0-L-masterquigon.gif",
   "job_id": "spn2-cfaec259cd42175cdaef1df90abdddcf8920cb3e",
-  "last": "2026-12-01T19:52:49Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-01T20:10:31Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T20:10:31Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/wiki/images/c/c4/V1-L-escapepod-2018-07-08-hires.webp": {
   "capture": "https://web.archive.org/web/20261201115759/https://swccg.com/wiki/images/c/c4/V1-L-escapepod-2018-07-08-hires.webp",
@@ -224623,12 +224652,15 @@
   "capture": "https://web.archive.org/web/20261201045437/https://swccg.com/wiki/index.php?oldid=326911&action=raw",
   "job_id": "spn2-04310b031d4e440455c74bbcdf2f705f29d9e885",
   "last": "2026-12-01T05:33:29Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-01T05:33:29Z",
-   "defer": "manpc",
-   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-01T20:19:14Z",
+   "bytes": 1903,
+   "capture_id": "https://web.archive.org/web/20261201045437id_/https://swccg.com/wiki/index.php?oldid=326911&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "38a90c962108f8cb910a0d4e7b3f1b632ce9664fe41e9c3afd84a50f8178ccb3"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326914&action=raw": {
@@ -226987,6 +227019,21 @@
    "sha256": "03598806cf74a5799a941edd5840d4a93c0dc2c835ab70186b11093c44ef6217"
   }
  },
+ "https://wiki.swccg.com/images/2/22/V1-D-imperialenforcement-2022-E1mark.png": {
+  "capture": "https://web.archive.org/web/20261201201239/https://swccg.com/wiki/images/2/22/V1-D-imperialenforcement-2022-E1mark.png",
+  "job_id": "spn2-c7e1c390eabeae38dee246c0744be0de11786e4a",
+  "last": "2026-12-01T20:18:58Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T20:18:58Z",
+   "bytes": 292005,
+   "capture_id": "https://web.archive.org/web/20261201201239id_/https://swccg.com/wiki/images/2/22/V1-D-imperialenforcement-2022-E1mark.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "476eaf31b3d1e5293298c928239c800aefd88f0e85545e5e873afeedf8332381"
+  }
+ },
  "https://wiki.swccg.com/images/2/24/Premiere-L-lukeskywalker-errata-hires.webp": {
   "capture": "https://web.archive.org/web/20261128021359/https://swccg.com/wiki/images/2/24/Premiere-L-lukeskywalker-errata-hires.webp",
   "job_id": "spn2-ee3960ab7c932e944171c8e65a7dc3121b71a713",
@@ -227874,9 +227921,17 @@
  },
  "https://wiki.swccg.com/images/5/54/DS2-D-darthvaderslightsaber-hires.webp": {
   "capture": "https://web.archive.org/web/20261201195153/https://swccg.com/wiki/images/5/54/DS2-D-darthvaderslightsaber-hires.webp",
-  "last": "2026-12-01T19:54:27Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-01T20:10:26Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T20:10:30Z",
+   "bytes": 1107334,
+   "capture_id": "https://web.archive.org/web/20261201195153id_/https://swccg.com/wiki/images/5/54/DS2-D-darthvaderslightsaber-hires.webp",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "47183f57256f2403f82833f01ed949a53f69e495497934241a1dbf66c42af6c8"
+  }
  },
  "https://wiki.swccg.com/images/5/57/ANH-L-hetnkik-errata-hires.webp": {
   "capture": "https://web.archive.org/web/20261129150109/https://swccg.com/wiki/images/5/57/ANH-L-hetnkik-errata-hires.webp",
@@ -229401,6 +229456,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "04531538ec4c489484ef613f3dca1611534b0cde8962837cba4322f2e5c74173"
+  }
+ },
+ "https://wiki.swccg.com/images/9/9e/Premiere-L-hansheavyblasterpistol.gif": {
+  "capture": "https://web.archive.org/web/20261201201648/https://swccg.com/wiki/images/9/9e/Premiere-L-hansheavyblasterpistol.gif",
+  "job_id": "spn2-73618dd61108da7b70db6c3618983836fb462b84",
+  "last": "2026-12-01T20:19:09Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-01T20:19:09Z",
+   "bytes": 437277,
+   "capture_id": "https://web.archive.org/web/20261201201648id_/https://swccg.com/wiki/images/9/9e/Premiere-L-hansheavyblasterpistol.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "477e3e30deb2710352673e91af21ec44c697dfa50e7ef1556cc31af1222cc69d"
   }
  },
  "https://wiki.swccg.com/images/9/9f/OVS1-06-Sai_torr_Kal_Fas-remaster.webp": {
