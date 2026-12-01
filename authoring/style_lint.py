@@ -610,6 +610,17 @@ def mask_foreign_comments(text):
         start = i + 1
     return "\n".join(lines)
 
+def photographer_flags(text, title):
+    """A blank Photographer line is not allowed. Omit the field when unknown."""
+    if not title or not norm_title(title).startswith("file:"):
+        return []
+    flags = []
+    for line in text.splitlines():
+        if line.strip() == "* '''Photographer:'''":
+            flags.append("PHOTO  blank Photographer line; omit the field when the photographer is unknown")
+    return flags
+
+
 def lint(text, title=None, cats=None):
     flags = []
     for h in own_headings(text):
@@ -641,6 +652,7 @@ def lint(text, title=None, cats=None):
             ctx = " ".join(scan[max(0, m.start()-50):m.end()+50].split())
             flags.append(f"BANNED   '{wd.strip()}': …{ctx}…")
     flags += service_flags(text, title)
+    flags += photographer_flags(text, title)
     if not archive_exempt(title): flags += archive_flags(text, talk=talk)
     flags += email_flags(text)
     flags += ref_flags(text)
