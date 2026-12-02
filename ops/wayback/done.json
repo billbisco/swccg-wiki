@@ -69956,12 +69956,14 @@
   "capture": "https://web.archive.org/web/20261202030044/https://github.com/swccgpc/holotable/commit/93e59a42098f52c6d3403ca2f31dc1f76d273f59",
   "job_id": "spn2-7dd9ca75d0a72306c340c473acd9d81429e28243",
   "last": "2026-12-02T03:20:42Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-02T03:20:42Z",
-   "defer": "manpc",
-   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-02T05:07:46Z",
+   "capture_id": "https://web.archive.org/web/20261202030044id_/https://github.com/swccgpc/holotable/commit/93e59a42098f52c6d3403ca2f31dc1f76d273f59",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://github.com/swccgpc/holotable/commit/9d2c01ed1603f793dc8a0569c99d4b544378da9b": {
@@ -77552,12 +77554,15 @@
   "capture": "https://web.archive.org/web/20261202015922/https://raw.githubusercontent.com/billbisco/swccg-wiki/ebc9263e303ae33382e5ff49e641908363791ec3/authoring/pilots/611/review-gap/drafts/6f9f36033a2af11fbdf1.wiki",
   "job_id": "spn2-3e160e8e401aa963ab7ef0b5ef8a5807e78790c6",
   "last": "2026-12-02T02:04:44Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-02T02:04:44Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-02T05:07:54Z",
+   "bytes": 3467,
+   "capture_id": "https://web.archive.org/web/20261202015922id_/https://raw.githubusercontent.com/billbisco/swccg-wiki/ebc9263e303ae33382e5ff49e641908363791ec3/authoring/pilots/611/review-gap/drafts/6f9f36033a2af11fbdf1.wiki",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4d3d8ea475555c9791be4140d62fc1834982e983d2c6e6e1c70fdcc256d752ff"
   }
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/ebc9263e303ae33382e5ff49e641908363791ec3/authoring/pilots/611/review-gap/drafts/75e503ee2872773e2ad7.wiki": {
@@ -206956,6 +206961,17 @@
    "sha256": "fa30a2e8233ffa93e9403b4e67b53b7ef859631c03b0e0676e98e80c1fd1ecbb"
   }
  },
+ "https://swccg.com/wiki/images/7/74/Holotable-OVS3-Rodian-v17.gif": {
+  "capture": "https://web.archive.org/web/20261202050508/https://swccg.com/wiki/images/7/74/Holotable-OVS3-Rodian-v17.gif",
+  "job_id": "spn2-9a51700c2de1ec1c20e926d15543c5a4816fa628",
+  "last": "2026-12-02T05:07:39Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-02T05:07:39Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/wiki/images/7/74/Holotable-OVS8-Careful-Planning-v17.gif": {
   "capture": "https://web.archive.org/web/20261128074534/https://swccg.com/wiki/images/7/74/Holotable-OVS8-Careful-Planning-v17.gif",
   "job_id": "spn2-cf3bf086850c59cb817269b762a09073e8a4fa3e",
@@ -229167,12 +229183,15 @@
   "capture": "https://web.archive.org/web/20261202010441/https://swccg.com/wiki/images/3/30/OVS5-40-IG_88-original-slip-2003-06-11.png",
   "job_id": "spn2-8d406208f6ea9962465c1c6d7f3ae238fee4646c",
   "last": "2026-12-02T01:07:11Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-02T01:07:11Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-02T05:08:01Z",
+   "bytes": 44634,
+   "capture_id": "https://web.archive.org/web/20261202010441id_/https://swccg.com/wiki/images/3/30/OVS5-40-IG_88-original-slip-2003-06-11.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4b003598d6a3d322e3aad6e62ab5054c2ddcb97bba4f26825801c7028ae157bb"
   }
  },
  "https://wiki.swccg.com/images/3/31/Premiere-L-fusiongeneratorsupplytank-decipher-archive.gif": {
