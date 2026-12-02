@@ -185928,11 +185928,16 @@
   }
  },
  "https://swccg.com/wiki/Barry_Alperstein": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-25T18:21:01Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261202210621/https://swccg.com/wiki/Barry_Alperstein",
+  "job_id": "spn2-ffe348fa06c1e21e9b1baa035da5d4b210efe5e3",
+  "last": "2026-12-02T21:10:22Z",
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-02T21:10:22Z",
+   "defer": "manpc",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  }
  },
  "https://swccg.com/wiki/Bastian_Winkelhaus": {
   "capture": "",
@@ -188366,11 +188371,19 @@
   }
  },
  "https://swccg.com/wiki/File:2025_World_Championship_Daniel_Amor_table_4_October.jpg": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-25T18:08:31Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261202210509/https://swccg.com/wiki/File:2025_World_Championship_Daniel_Amor_table_4_October.jpg",
+  "job_id": "spn2-9cc610c3843164a32894174e805b332a47718493",
+  "last": "2026-12-02T21:10:18Z",
+  "status": "verified",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-02T21:10:18Z",
+   "bytes": 28533,
+   "capture_id": "https://web.archive.org/web/20261202210509id_/https://swccg.com/wiki/File:2025_World_Championship_Daniel_Amor_table_4_October.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "73984124572916545453c4570cb8647837fbff3f83a6e931883c8be04973f751"
+  }
  },
  "https://swccg.com/wiki/File:2025_World_Championship_Final_Confrontation_5_October_1604.jpg": {
   "capture": "https://web.archive.org/web/20261126005921/https://swccg.com/wiki/File:2025_World_Championship_Final_Confrontation_5_October_1604.jpg",
@@ -188752,11 +188765,19 @@
   }
  },
  "https://swccg.com/wiki/File:2025_World_Championship_Paul_Coggins_and_Matt_Thornton_4_October_evening.jpg": {
-  "capture": "",
-  "error": "<urlopen error [Errno 104] Connection reset by peer>",
-  "last": "2026-11-25T22:10:09Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261201145206/https://swccg.com/wiki/File:2025_World_Championship_Paul_Coggins_and_Matt_Thornton_4_October_evening.jpg",
+  "last": "2026-12-02T21:08:38Z",
+  "note": "already archived within 30d",
+  "status": "verified",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-02T21:08:40Z",
+   "bytes": 30125,
+   "capture_id": "https://web.archive.org/web/20261201145206id_/https://swccg.com/wiki/File:2025_World_Championship_Paul_Coggins_and_Matt_Thornton_4_October_evening.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6375ff731544c5525a97e6dbefebaf73b66bdad000c3ca2c19da94d2390eed26"
+  }
  },
  "https://swccg.com/wiki/File:2025_World_Championship_Players_Committee_deck_box_5_October_1236.jpg": {
   "capture": "https://web.archive.org/web/20261126002816/https://swccg.com/wiki/File:2025_World_Championship_Players_Committee_deck_box_5_October_1236.jpg",
@@ -190343,11 +190364,19 @@
   }
  },
  "https://swccg.com/wiki/File:2025_World_Championship_player_flat_cap_4_October.jpg": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-25T15:41:42Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261202210250/https://swccg.com/wiki/File:2025_World_Championship_player_flat_cap_4_October.jpg",
+  "job_id": "spn2-bf979fdff6d938c847f22c7a873e27b4ccb512f9",
+  "last": "2026-12-02T21:10:00Z",
+  "status": "verified",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-02T21:10:00Z",
+   "bytes": 28283,
+   "capture_id": "https://web.archive.org/web/20261202210250id_/https://swccg.com/wiki/File:2025_World_Championship_player_flat_cap_4_October.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "80fc4d1f8cb3386029a008267f13e04f0142f9b8d99c5297061b83d2f29b134d"
+  }
  },
  "https://swccg.com/wiki/File:2025_World_Championship_player_in_New_Allies_tee.jpg": {
   "capture": "https://web.archive.org/web/20261126131133/https://swccg.com/wiki/File:2025_World_Championship_player_in_New_Allies_tee.jpg",
@@ -192075,10 +192104,10 @@
  },
  "https://swccg.com/wiki/Mike_French": {
   "capture": "",
-  "error": "<urlopen error [Errno 104] Connection reset by peer>",
-  "last": "2026-11-25T22:03:42Z",
-  "status": "retry",
-  "tries": 1
+  "job_id": "spn2-ceca1449c72b773284362f8e96ff2e166acc51a5",
+  "last": "2026-12-02T21:07:27Z",
+  "status": "pending",
+  "tries": 2
  },
  "https://swccg.com/wiki/Mike_Kessling": {
   "capture": "https://web.archive.org/web/20261125195338/https://swccg.com/wiki/Mike_Kessling",
@@ -192215,11 +192244,19 @@
   }
  },
  "https://swccg.com/wiki/Phil_Aasen": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-25T14:47:19Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261202210143/https://swccg.com/wiki/Phil_Aasen",
+  "job_id": "spn2-72dddf322f726bd8ce84ade8037ed0959fd9a83f",
+  "last": "2026-12-02T21:09:53Z",
+  "status": "verified",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-02T21:09:53Z",
+   "bytes": 185617,
+   "capture_id": "https://web.archive.org/web/20261202210143id_/https://swccg.com/wiki/Phil_Aasen",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "361f125f83c42ad5741c764766b48e81a558947769b57ac783111017f25e8e00"
+  }
  },
  "https://swccg.com/wiki/Quirin_F\u00fcrgut": {
   "capture": "https://web.archive.org/web/20261125145519/https://swccg.com/wiki/Quirin_F%C3%BCrgut",
@@ -192344,11 +192381,19 @@
   }
  },
  "https://swccg.com/wiki/Spencer_Gosiaco": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-25T16:32:53Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261202210457/https://swccg.com/wiki/Spencer_Gosiaco",
+  "job_id": "spn2-b744b57132331f7162ee5524b7c60a07310f72f5",
+  "last": "2026-12-02T21:10:09Z",
+  "status": "verified",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-02T21:10:09Z",
+   "bytes": 47997,
+   "capture_id": "https://web.archive.org/web/20261202210457id_/https://swccg.com/wiki/Spencer_Gosiaco",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "65e1f8f84ce5c20757db97d9b3db8e2ff04c659c1d1647f1a4af6808e1d481c7"
+  }
  },
  "https://swccg.com/wiki/Steve_Harpster": {
   "capture": "https://web.archive.org/web/20261125121636/https://swccg.com/wiki/Steve_Harpster",
