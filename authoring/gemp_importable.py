@@ -40,6 +40,12 @@ FORMATS_JSON = (
     / "swccgFormats.json"
 )
 
+# A swccg-gemp clone named by GEMP_FORK (gemp_map's target clone) has the current blueprint JSON (#1486).
+_FORK = Path(__import__("os").environ.get("GEMP_FORK", "/home/claude/billbisco/swccg-gemp"))
+if not CARD_DB.exists() and (_FORK / CARD_DB.relative_to(GEMP_ROOT)).exists():
+    CARD_DB = _FORK / CARD_DB.relative_to(GEMP_ROOT)
+if not FORMATS_JSON.exists() and (_FORK / FORMATS_JSON.relative_to(GEMP_ROOT)).exists():
+    FORMATS_JSON = _FORK / FORMATS_JSON.relative_to(GEMP_ROOT)
 # Cloud / repo-only runs: fall back to snapshots in authoring/gemp-data/.
 if not CARD_DB.exists():
     CARD_DB = ROOT / "gemp-data" / "card_blueprint_database.json"
@@ -294,6 +300,16 @@ def parse_wiki_cards(text: str) -> list[tuple[int, str, str | None]]:
         if title:
             rows.append((qty, title, side_hint))
     return rows
+
+
+def split_rows(text: str) -> tuple[list[tuple[int, str, str | None]], list[tuple[int, str, str | None]]]:
+    """(deck rows, outside rows) of a deck page (gemp_outside.split_decklist); a bare card list is all deck."""
+    import gemp_outside as go
+
+    if not re.search(r"^== *Decklist", text, re.M):
+        return parse_wiki_cards(text), []
+    parts = go.split_decklist(text)
+    return ([(r.qty, r.title, r.hint) for r in parts.deck], [(r.qty, r.title, r.hint) for r in parts.outside])
 
 
 def set_num(card_id: str) -> int:
@@ -610,6 +626,7 @@ TITLE_ALIAS = {
     "Nar Shaddaa Wind Chimes": "Nar Shaddaa Wind Chimes",
     "Owen Lars & Beru lars": "Owen Lars & Beru Lars",
     "Artoo & Threepio": "Artoo & Threepio",
+    "Hit & Run": "Hit And Run",
 }
 
 # Scomp gempId for printed cards this worktree JSON still omits (GEMP 5_23 Frozen Assets).
@@ -1008,39 +1025,40 @@ def xml_for(
     rows: list[tuple[int, str, str | None]],
     side: str,
     format_key: str,
+    outside_rows: list[tuple[int, str, str | None]] | None = None,
 ) -> tuple[str, list[str]]:
+    """Deck rows -> `<card>`; outside rows (Defensive Shields, cards under the Starting Effect, Hidden Base systems,
+    ...) -> `<cardOutsideDeck>` with the shield's own blueprint, never the same-title Effect (#1486)."""
+    import gemp_outside as go
+
     allowed = load_format_sets().get(format_key)
     cards: list[dict] = []
+    outside: list[dict] = []
     notes: list[str] = []
     for qty, title, hint in rows:
         use_side = hint or side
         try:
             card = lookup(title, use_side, allowed)
         except KeyError:
-            if is_virtual_title(title):
-                notes.append(f"omits {title}: not in GEMP")
-                continue
-            raise
+            card = go.shield_lookup(title, use_side)  # a Defensive Shield played in the 60 (#1415 decision C)
+            if card is None:
+                if is_virtual_title(title):
+                    notes.append(f"omits {title}: not in GEMP")
+                    continue
+                raise
         if is_virtual_title(title) and set_num(card.get("cardId") or "0") < 200:
             notes.append(f"omits {title}: not in GEMP")
             continue
         if allowed and set_num(card["cardId"]) not in allowed:
             notes.append(f"OUT-OF-POOL {title} -> {card['cardId']}")
-        for _ in range(qty):
-            cards.append(card)
-    lines = [
-        '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
-        "<deck>",
-    ]
-    for card in cards:
-        hid = "true" if is_horizontal(card) else "false"
-        lines.append(
-            f'    <card blueprintId="{escape(card["cardId"])}" '
-            f'horizontal="{hid}" title="{escape(card["title"], {chr(34): "&quot;"})}"/>'
-        )
-    lines.append("</deck>")
-    lines.append("")
-    return "\n".join(lines), notes
+        cards.extend([card] * qty)
+    for qty, title, hint in outside_rows or []:
+        card = go.resolve_outside(title, hint or side, "shield")
+        if card is None:
+            notes.append(f"omits {title}: not in GEMP")
+            continue
+        outside.extend([card] * qty)
+    return go.xml_lines(cards, outside), notes
 
 
 def wiki_download_line(filename: str) -> str:
@@ -1057,8 +1075,8 @@ def from_wiki_page(path: Path, format_key: str | None = None, event_token: str =
     info = parse_info(text)
     side = info.get("Side", "Light")
     fmt = format_key or info.get("Format") or "premiere_anh"
-    rows = parse_wiki_cards(text)
-    xml, notes = xml_for(rows, side, fmt if fmt in load_format_sets() else info.get("Format", fmt))
+    rows, outside = split_rows(text)
+    xml, notes = xml_for(rows, side, fmt if fmt in load_format_sets() else info.get("Format", fmt), outside)
     year = None
     m = re.search(r"(\d{4})", info.get("Event", path.name))
     if m:
@@ -1130,8 +1148,8 @@ def main() -> int:
         text = args.from_text.read_text(encoding="utf-8")
         side = args.side or "Light"
         fmt = args.format or "premiere_anh"
-        rows = parse_wiki_cards(text)
-        xml, notes = xml_for(rows, side, fmt)
+        rows, outside = split_rows(text)
+        xml, notes = xml_for(rows, side, fmt, outside)
         name = safe_deck_filename(args.name or args.from_text.stem)
         dest = args.out / (name + ".txt")
         dest.write_text(xml, encoding="utf-8", newline="\n")

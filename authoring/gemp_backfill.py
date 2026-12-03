@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Backfill GEMP Importable deck downloads for deck pages that are already live (2026-10-10).
 
-Reads each live page, takes the cards from its '== Decklist ==' section only (never Defensive
-Shields or the quoted post), builds the GEMP .txt, and writes the page with a download line.
+Reads each live page, takes the deck part of its '== Decklist ==' section as `<card>` and its Defensive Shields /
+outside-the-deck cards as `<cardOutsideDeck>` (gemp_outside.py, #1486; never the quoted post), builds the GEMP .txt,
+and writes the page with a download line.
 Original-era (V) slips (no GEMP blueprint) are omitted and named on the page, as for new decks.
 
     python3 gemp_backfill.py build TITLES.json OUTDIR      # -> OUTDIR/{pages/*.wiki, gemp/*.txt, apply.tsv}
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import gemp_importable as gi  # noqa: E402
+import gemp_outside as go  # noqa: E402
 
 API = "https://wiki.swccg.com/api.php"
 UA = {"User-Agent": "swccg-wiki-dest/1.0 (GEMP backfill)"}
@@ -102,13 +104,9 @@ def resolve(title: str, side: str, fmt: str) -> dict:
     raise KeyError(title)
 
 
-def xml_from(cards: list[tuple[int, dict]]) -> str:
-    from xml.sax.saxutils import escape
-    lines = ['<?xml version="1.0" encoding="UTF-8" standalone="no"?>', "<deck>"]
-    for q, c in cards:
-        hid = "true" if gi.is_horizontal(c) else "false"
-        lines += [f'    <card blueprintId="{escape(c["cardId"])}" horizontal="{hid}" title="{escape(c["title"])}"/>'] * q
-    return "\n".join(lines + ["</deck>", ""])
+def xml_from(cards: list[tuple[int, dict]], outside: list[tuple[int, dict]] | None = None) -> str:
+    import gemp_outside as go
+    return go.xml_lines([c for q, c in cards for _ in range(q)], [c for q, c in (outside or []) for _ in range(q)])
 
 
 def build(titles_json: Path, outdir: Path) -> None:
@@ -129,8 +127,15 @@ def build(titles_json: Path, outdir: Path) -> None:
             continue
         side = field(text, "Side") or "Light"
         fmt = field(text, "Format")
-        rows = gi.parse_wiki_cards(decklist_section(text))
-        keep, omitted, bad = [], [], []
+        parts = go.split_decklist(text)
+        rows = [(r.qty, r.title, r.hint) for r in parts.deck]
+        keep, omitted, bad, out = [], [], [], []
+        for r in parts.outside:
+            c = go.resolve_outside(r.title, r.hint or side, r.group)
+            if c:
+                out.append((r.qty, c))
+            else:
+                omitted.append(r.title)
         for q, t, hint in rows:
             if "(Virtual Set" in t or t.endswith("(V)") or "(V) (" in t:
                 omitted.append(t.split(" (Virtual Set")[0])
@@ -144,7 +149,7 @@ def build(titles_json: Path, outdir: Path) -> None:
         if not keep:
             report.append(f"EMPTY {title}")
             continue
-        xml, notes = xml_from(keep), []
+        xml, notes = xml_from(keep, out), []
         year = (re.search(r"(\d{4})", field(text, "Published") or "") or [None, None])[1]
         player = field(text, "Player") or title.split()[0]
         base = gi.safe_deck_filename(gi.deck_name(fmt, arch_of(field(text, "Starting Card")), player, side, year, "DeckTech"))
