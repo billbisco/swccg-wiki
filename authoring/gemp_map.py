@@ -125,6 +125,31 @@ def java_ids() -> dict[str, set[str]]:
     return _JAVA
 
 
+_ALIASES: dict[str, str] | None = None
+
+
+def aliases() -> dict[str, str]:
+    """swccg-gemp `blueprintMapping.txt`: alias id -> the id whose card class implements it (e.g. the Legacy
+    Virtual Shields id 1200_17 -> PC's 601_33). An alias is a real swccg-gemp blueprint (#1486)."""
+    global _ALIASES
+    if _ALIASES is None:
+        _ALIASES = {}
+        p = FORK / "src" / "gemp-swccg-cards" / "src" / "main" / "resources" / "blueprintMapping.txt"
+        if p.exists():
+            for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                line = line.strip()
+                if not line or line.startswith("#") or "," not in line:
+                    continue
+                a, b = [x.strip() for x in line.split(",", 1)]
+                if a and b and not a.endswith("_BACK"):
+                    _ALIASES[a] = b
+    return _ALIASES
+
+
+def alias_target(card_id: str) -> str | None:
+    return aliases().get(card_id)
+
+
 def status_of(card_id: str) -> str:
     """Bill 2026-10-17: the target GEMP is billbisco/swccg-gemp; PC GEMP compatibility is secondary.
     'both' = swccg-gemp and PC GEMP have the card class; 'swccg-gemp' = only ours (PC hasn't coded it);
@@ -133,6 +158,8 @@ def status_of(card_id: str) -> str:
     if not j["fork"] and not j["upstream"]:
         return "both" if any(c["cardId"] == card_id for c in gi.load_cards()) else "missing"
     f, u = card_id in j["fork"], card_id in j["upstream"]
+    if not f and j["fork"] and alias_target(card_id) in j["fork"]:
+        f = True  # #1486: a blueprintMapping alias swccg-gemp loads through another card class
     return "both" if f and u else "swccg-gemp" if f else "pc-only" if u else "missing"
 
 
@@ -141,8 +168,15 @@ def in_target(card_id: str) -> bool:
     return status_of(card_id) in ("both", "swccg-gemp")
 
 
+def _fold_accents(t: str) -> str:
+    """Padmé -> Padme, Ric Olié -> Ric Olie: the GEMP blueprint titles are plain ASCII (#1486)."""
+    import unicodedata
+
+    return "".join(ch for ch in unicodedata.normalize("NFKD", t) if not unicodedata.combining(ch))
+
+
 def _norm(t: str) -> str:
-    t = fold_quotes(t.replace("•", ""))  # #1382: ’ ‘ = ', “ ” = " (was missing ‘)
+    t = _fold_accents(fold_quotes(t.replace("•", "")))  # #1382: ’ ‘ = ', “ ” = " (was missing ‘)
     return re.sub(r"\s+", " ", t).strip().casefold()
 
 

@@ -4,10 +4,12 @@
 python3 gemp_build.py <decks-canon.json> <final_dir> <event_token_map.json or ''>
 Writes <final_dir>/gemp/<file>.txt, patches <final_dir>/pages/*.wiki (Deck info line), and
 <final_dir>/gemp-report.txt (omitted cards per deck). Cards GEMP has no blueprint for are left out and named.
+Shields (d["shields"]) go in <cardOutsideDeck> with their Defensive Shield blueprint (#1486), not in the 60.
 """
 import json, re, sys, pathlib
-sys.path.insert(0, "/home/claude/swccg-wiki/authoring")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import gemp_importable as gi
+import gemp_outside as go
 
 gi.CARD_DB = pathlib.Path("/home/claude/swccg-gemp/src/gemp-swccg-cards/src/main/resources/card_blueprint_database.json")
 gi.FORMATS_JSON = pathlib.Path("/home/claude/swccg-gemp/src/gemp-swccg-server/src/main/resources/swccgFormats.json")
@@ -35,7 +37,15 @@ if os.environ.get("GEMP_TAKEN"):  # filenames already used by other batches on t
 for d in decks:
     side = "DARK" if d["side"] == "DS" else "LIGHT"
     keep, omitted = [], []
-    for q, name, v in d["cards"] + d.get("shields", []):
+    out_cards = []  # #1486: shields go to <cardOutsideDeck> with their own blueprint, never into the 60
+    for q, name, v in d.get("shields", []):
+        title = f"{name} (V)" if v and not name.endswith("(V)") else name
+        c = go.resolve_outside(title, side, "shield")
+        if c:
+            out_cards += [c] * q
+        else:
+            omitted.append(name)
+    for q, name, v in d["cards"]:
         title = f"{name} (V)" if v and not name.endswith("(V)") else name
         hint = None
         if title.endswith(" (Dark)") or " (Dark) (" in title:
@@ -67,6 +77,10 @@ for d in decks:
         report.append(f"SKIP {d['title']}: main-deck cards not in GEMP {main_missing}"); continue
     try:
         xml, notes = gi.xml_for(keep, side, "all")
+        if out_cards:
+            xml = xml.replace("</deck>\n", "".join(
+                f'    <cardOutsideDeck blueprintId="{gi.escape(c["cardId"])}" horizontal="false" '
+                f'title="{gi.escape(c["title"], {chr(34): "&quot;"})}"/>\n' for c in out_cards) + "</deck>\n")
     except KeyError as e:
         report.append(f"NOGEMP {d['title']}: {e}"); continue
     year = d["event"][:4]
