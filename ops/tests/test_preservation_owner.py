@@ -403,6 +403,47 @@ class OwnerTests(unittest.TestCase):
         self.assertEqual(1, results.count("stale"))
         self.assertEqual(1, records(self.registry)[0]["request"]["generation"])
 
+    def test_ticket_policy_lets_owner_stage_awaiting_stage_snapshot(self):
+        # #410/#386 deadlock: a registered, ticketed, backed-up snapshot waits
+        # for the owner's stage, which needs approval, which needed ready.
+        import preservation_policy as policy
+        request, registered = self.add(ready=False, snapshot=True)
+        oid = registered["object_id"]
+        self.assertEqual("awaiting_stage", registered["state"])
+        self.allowed = set()
+        self.assertEqual(0, self.adapter().prepare(time.monotonic() + 300)["prepared"])
+        self.assertFalse(self.worker.snapshot_file(request["source"]["url"]).exists())
+        window = policy.apply(self.registry, set(), seconds_left=3600, now=1000.0)["window"]
+        self.assertEqual({oid}, window)
+        self.allowed = set(window)
+        restored = []
+        def restore(subject, storage, *, restore_to):
+            restored.append(subject)
+            restore_to.write_bytes(self.payload)
+        result = self.adapter(readback=restore).prepare(time.monotonic() + 300)
+        self.assertEqual(1, result["prepared"])
+        self.assertEqual([source_backup_subject(request["source"])], restored)
+        self.assertEqual(self.payload, self.worker.snapshot_file(request["source"]["url"]).read_bytes())
+        row = export_records(self.registry)["objects"][0]
+        self.assertEqual((1, "queued"), (row["generation"], row["state"]))
+        self.assertEqual(request["source"]["url"] + "\n", (self.repo / self.worker.QUEUE).read_text())
+        # Approved once, still in the window after the owner advanced it to ready.
+        again = policy.apply(self.registry, set(), seconds_left=3600, now=1000.0 + policy.SCAN_INTERVAL_S)
+        self.assertEqual(0, again["new"])
+        self.assertEqual({oid}, again["window"])
+
+    def test_ticket_policy_approval_never_stages_wrong_backup_bytes(self):
+        import preservation_policy as policy
+        request, _ = self.add(ready=False, snapshot=True)
+        self.allowed = set(policy.apply(self.registry, set(), seconds_left=3600, now=1000.0)["window"])
+        def restore(subject, storage, *, restore_to):
+            restore_to.write_bytes(b"different bytes from the registered snapshot")
+        result = self.adapter(readback=restore).prepare(time.monotonic() + 300)
+        self.assertEqual(0, result["prepared"])
+        self.assertFalse(self.worker.snapshot_file(request["source"]["url"]).exists())
+        self.assertEqual([], self.commits)
+        self.assertEqual("needs_attention", load_event(self.registry, request["source"])["state"])
+
     def test_owner_approval_does_not_derive_from_all_registered_objects(self):
         self.add()
         self.assertEqual(set(), load_allowed_objects(self.registry))
