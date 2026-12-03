@@ -114,13 +114,19 @@
         rail.swccgImageController.destroy();
       }
       if (!card) return;
-      var portraits = Array.from(rail.querySelectorAll(':scope > .card-portrait'));
+      // work#443 R7: never apply a mapping to a page printed in another language.
+      var printed = rail.parentNode && rail.parentNode.querySelector('.card-body [lang]');
+      if (printed && card.language && printed.getAttribute('lang') !== card.language) return;
+      // Trimmed remasters render in .card-remaster-window rather than .card-portrait.
+      var portraits = Array.from(rail.querySelectorAll(':scope > .card-portrait, :scope > .card-remaster-window'));
       var byFile = {};
       portraits.forEach(function (p) { byFile[fileName(p)] = p; });
       var panels = eligible(card).map(function (r) {
         return { rendition: r, panel: byFile[r.file.replace(/_/g, ' ')] };
       }).filter(function (p) { return p.panel && p.panel.querySelector('img'); });
-      if (!panels.length) return; // Preserve native missing-image output.
+      // Act only when both renditions of the pair are on the page; otherwise the
+      // native article layout (single image, missing-image output) is left as is.
+      if (panels.length < 2) return;
       rail.dataset.cardImagesReady = 'true'; rail.classList.add('swccg-card-images');
       var stage = node('div', 'swccg-card-image-stage');
       var controls = node('div', 'swccg-card-image-choices');
@@ -154,13 +160,15 @@
         if (image.complete && !image.naturalWidth) broken.add(p.rendition.file);
       });
       var slip = card.slip && byFile[card.slip.replace(/_/g, ' ')];
-      portraits.forEach(function (p) {
-        if (p !== slip && !panels.some(function (entry) { return entry.panel === p; })) p.hidden = true;
-      });
-      // Put controls after the full-card stage AND its publisher slip, before Info.
+      // Only the paired renditions share the stage. Every other image on the page
+      // (publisher slips, later slips, errata sheets) stays visible in its order:
+      // a stale or wrong manifest entry must never hide page content.
       rail.insertBefore(stage, rail.firstChild);
       if (slip) stage.after(slip);
-      (slip || stage).after(controls);
+      // Controls follow the complete image group and precede Info.
+      var note = marker.closest('.card-image-note');
+      var anchor = note && note.parentNode === rail ? note : rail.querySelector(':scope > table');
+      if (anchor) rail.insertBefore(controls, anchor); else (slip || stage).after(controls);
       marker.hidden = true;
       rail.swccgImageController = { key: key, destroy: function () {
         listeners.forEach(function (remove) { remove(); });
