@@ -101,8 +101,8 @@ def emit_typed(
     n_main = sum(q for q, *_ in cards)
     if n_main != 60:
         print(f"WARN {player} {side} main={n_main} (want 60)")
-    groups = mpc.group_cards(cards + shields + add, by_title)
-    body = mpc.render_groups(groups, side)
+    groups = mpc.group_cards(cards + shields, by_title)
+    body = mpc.render_groups(groups, side, add=add)
     n_obj, is_v, prefer_sh, label = mpc.starting_from_groups(groups, side)
     start_link = w14.wikilink(n_obj, side, is_v, prefer_sh=prefer_sh)
     title = f"2014 Alderaan Regionals {player} {'LS' if side == 'Light' else 'DS'} {label}"

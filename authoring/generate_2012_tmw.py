@@ -116,11 +116,11 @@ def emit_xerox(mod, side: str, by_title) -> tuple[str, str, str, str]:
     n_main = sum(q for q, *_ in cards)
     if n_main != 60:
         print(f"WARN {player} {side} main={n_main} (want 60)")
-    groups = mpc.group_cards(cards + shields + add, by_title)
+    groups = mpc.group_cards(cards + shields, by_title)
     unknown = [n for h, rows in groups if h == "Unknown" for _q, n, *_ in rows]
     if unknown:
         print(f"WARN {player} {side} Unknown types:", unknown)
-    body = mpc.render_groups(groups, side)
+    body = mpc.render_groups(groups, side, add=add)
     n_obj, is_v, prefer_sh, label = mpc.starting_from_groups(groups, side)
     forced = getattr(mod, "LS_START" if side == "Light" else "DS_START", "") or ""
     if forced:
