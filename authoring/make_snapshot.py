@@ -13,6 +13,10 @@
 - visible provenance banner: live URL + capture time
 Asset fetch order (auto): direct HTTP (with optional cookies/UA from FlareSolverr),
 then the Wayback Machine raw capture (id_) of the exact URL, then without its query string.
+Image slots (img / input[type=image] src) only take a response whose content type is image/* AND
+whose leading bytes are a known image format; anything else (an HTML error or Wayback page, a 429
+body) is rejected and the next source is tried. If none gives an image, the original URL is kept and
+the asset is logged as MISSING. CSS url() assets never take an HTML page either.
 
 FlareSolverr session: each run uses its own session (default snap-<pid>-<UTC timestamp>, or
 --fs-session NAME) and destroys it when the run ends, even on errors, so parallel runs never share
@@ -88,39 +92,102 @@ class Fetcher:
             pass
         return None
 
-    def get(self, url):
-        if url in self.cache:
-            return self.cache[url]
-        got, how = None, None
+    def get(self, url, accept=None):
+        """Fetch url -> (body, content_type) or None. accept(body, ctype) -> bool vets each source's
+        response; a rejected response counts as a failed fetch and the next source is tried."""
+        key = (url, accept)
+        if key in self.cache:
+            return self.cache[key]
+        got, how, rejected = None, None, []
+        def _get(u, src):
+            r = self._get(u)
+            if r and accept and not accept(*r):
+                rejected.append(f"{src}: {r[1].split(';')[0].strip() or 'no content type'}, {len(r[0])} bytes")
+                return None
+            return r
         if self.mode in ('direct', 'auto'):
-            got, how = self._get(url), 'direct'
+            got, how = _get(url, 'direct'), 'direct'
             if not got and self.fs and url.split('?')[0].endswith('.css'):
                 got, how = self._fs_css(url), 'flaresolverr'
         if not got and 'font-awesome' in url and url.split('?')[0].endswith('font-awesome.min.css'):
             # phpBB 3.x bundles Font Awesome 4.7; use the identical public copy if the site's is unreachable
-            got = self._get('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')
+            got = _get('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css', 'cdnjs')
             if got:
                 how = 'cdnjs FA 4.7.0'; url_base = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/'
                 self.rebase[url] = url_base
         m = re.search(r'/fontawesome/5\.15\.4/webfonts/([^/?#]+)', url)
         if not got and m:  # Font Awesome 5.15.4 ships with Beaver Builder; use the identical public copy
-            got = self._get('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/' + m.group(1))
+            got = _get('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/' + m.group(1), 'cdnjs')
             how = 'cdnjs FA 5.15.4'
         if not got and self.mode in ('wayback', 'auto'):
             for cand in (url, url.split('?')[0]):
-                got = self._get('https://web.archive.org/web/2026id_/' + cand)
+                got = _get('https://web.archive.org/web/2026id_/' + cand, 'wayback' + ('' if cand == url else ' (no query)'))
                 if got:
                     how = 'wayback' + ('' if cand == url else ' (no query)')
                     break
-        self.log.append(f"{'OK ' + how if got else 'MISSING'}  {url}")
-        self.cache[url] = got
+        line = f"{'OK ' + how if got else 'MISSING'}  {url}"
+        if rejected and not got:
+            line += '  (rejected: ' + '; '.join(rejected) + ')'
+        self.log.append(line)
+        self.cache[key] = got
         return got
 
-def data_uri(fetch, url):
-    got = fetch.get(url)
+# Leading bytes of the raster formats browsers show in <img>; SVG is checked as text below.
+IMAGE_MAGIC = (
+    (b'\x89PNG\r\n\x1a\n', 'image/png'), (b'\xff\xd8\xff', 'image/jpeg'),
+    (b'GIF87a', 'image/gif'), (b'GIF89a', 'image/gif'), (b'BM', 'image/bmp'),
+    (b'\x00\x00\x01\x00', 'image/x-icon'), (b'\x00\x00\x02\x00', 'image/x-icon'),
+    (b'II*\x00', 'image/tiff'), (b'MM\x00*', 'image/tiff'),
+)
+SVG_RE = re.compile(rb'^\s*(<\?xml[^>]*>\s*)?(<!--.*?-->\s*|<!DOCTYPE\s+svg[^>]*>\s*)*<svg[\s>]', re.S | re.I)
+HTML_RE = re.compile(rb'^\s*(<\?xml[^>]*>\s*)?(<!--.*?-->\s*)*<(!DOCTYPE\s+html|html|head|body|meta|title)[\s>]', re.S | re.I)
+
+def sniff_image(body):
+    """The image type body's leading bytes show, or None if it is not a recognised image."""
+    head = body[:32]
+    for magic, t in IMAGE_MAGIC:
+        if head.startswith(magic):
+            return t
+    if head[:4] == b'RIFF' and head[8:12] == b'WEBP':
+        return 'image/webp'
+    if head[4:8] == b'ftyp' and head[8:12] in (b'avif', b'avis'):
+        return 'image/avif'
+    if SVG_RE.match(body.lstrip(b'\xef\xbb\xbf')[:4096]):
+        return 'image/svg+xml'
+    return None
+
+def is_image(body, ctype):
+    """Image-slot gate: the declared content type is image/* AND the bytes are an image."""
+    return (ctype.split(';')[0].strip().lower().startswith('image/') and bool(body)
+            and sniff_image(body) is not None)
+
+def is_not_html(body, ctype):
+    """CSS url() gate (fonts, backgrounds): never embed an HTML page."""
+    t = ctype.split(';')[0].strip().lower()
+    return bool(body) and t not in ('text/html', 'application/xhtml+xml') and not HTML_RE.match(body.lstrip(b'\xef\xbb\xbf')[:4096])
+
+FONT_MAGIC = (b'wOFF', b'wOF2', b'\x00\x01\x00\x00', b'OTTO', b'true', b'typ1')
+
+def is_font(body, ctype):
+    """Font gate for .woff/.woff2/.ttf/.otf/.eot url()s: the bytes must be a font (EOT: 'LP' at 34)."""
+    return body[:4] in FONT_MAGIC or body[34:36] == b'LP'
+
+FONT_EXT = re.compile(r'\.(woff2?|ttf|eot|otf)(\?|#|$)', re.I)
+IMAGE_EXT = re.compile(r'\.(png|jpe?g|gif|webp|avif|bmp|ico|svg|tiff?)(\?|#|$)', re.I)
+
+def data_uri(fetch, url, image=False):
+    """url -> data: URI, or url unchanged (and logged MISSING) if no acceptable body was fetched.
+    image=True (an image slot): only image/* bodies whose bytes are an image are accepted."""
+    if url.startswith('data:'):
+        return url
+    if not image and IMAGE_EXT.search(url):
+        image = True  # a CSS background image is an image slot too
+    got = fetch.get(url, is_image if image else is_font if FONT_EXT.search(url) else is_not_html)
     if not got:
         return url
     body, ctype = got
+    if image:
+        return f'data:{sniff_image(body)};base64,' + base64.b64encode(body).decode()
     ctype = (ctype.split(';')[0].strip() or mimetypes.guess_type(url.split('?')[0])[0]
              or 'application/octet-stream')
     if ctype in ('text/html', 'text/plain') and re.search(r'\.(woff2?|ttf|eot|otf)(\?|$)', url):
@@ -135,7 +202,7 @@ def inline_css(fetch, css, base, depth=0):
         if depth > 3:
             return ''
         u = urllib.parse.urljoin(base, m.group(1))
-        got = fetch.get(u)
+        got = fetch.get(u, is_not_html)
         return inline_css(fetch, got[0].decode('utf-8', 'replace'), u, depth + 1) if got else ''
     css = IMPORT_RE.sub(imp, css)
     def rep(m):
@@ -182,7 +249,7 @@ def build(a, fetch):
         if 'stylesheet' not in rel:
             l.decompose(); continue
         href = urllib.parse.urljoin(a.url, l.get('href', ''))
-        got = fetch.get(href)
+        got = fetch.get(href, is_not_html)
         st = soup.new_tag('style')
         if l.get('media'):
             st['media'] = l['media']
@@ -198,7 +265,7 @@ def build(a, fetch):
             continue
         src = im.get('data-src') or im.get('src')
         if src:
-            im['src'] = data_uri(fetch, urllib.parse.urljoin(a.url, src))
+            im['src'] = data_uri(fetch, urllib.parse.urljoin(a.url, src), image=True)
         for k in ('srcset', 'data-src', 'data-srcset', 'loading', 'sizes'):
             im.attrs.pop(k, None)
     for s in soup.find_all('source'):
