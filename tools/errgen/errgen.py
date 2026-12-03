@@ -270,13 +270,77 @@ def fold_quotes(s):
     return (s or "").translate(QUOTE_FOLD)
 
 
+def _qk(t):
+    """Comparison key of a token (r638-vdecipher; rule of 2 Dec 2026): straight and curly forms of the same
+    mark fold together (' = ’ = ‘, " = “ = ”), and &#39; (a <nowiki>'</nowiki> after cell()) is an
+    apostrophe. Single vs double marks stay different, so swapping them is a text change. Never empty."""
+    return fold_quotes(t.replace("&#39;", "'")) or t
+
+
+# Italic/bold state of each word (#1411): a word whose formatting changed between two versions is a
+# printed change, so it is highlighted even when its letters are the same.
+_FMT_TAGS = {"<i>": (1, None), "</i>": (0, None), "<em>": (1, None), "</em>": (0, None),
+             "<b>": (None, 1), "</b>": (None, 0), "<strong>": (None, 1), "</strong>": (None, 0)}
+
+
+def fmt_words(tokens):
+    """[(index, key, (italic, bold))] for the word tokens of a toks() list. A run of 2 apostrophes toggles
+    italic, 3 bold, 5 both (a run of 4 is an apostrophe plus bold); <i>, <b>, <em>, <strong> set them; a
+    newline resets both."""
+    it = bo = False
+    out = []
+    for i, t in enumerate(tokens):
+        if t.isspace():
+            if "\n" in t:
+                it = bo = False
+            continue
+        if re.fullmatch(r"'{2,5}", t):
+            n = len(t)
+            if n in (2, 5):
+                it = not it
+            if n in (3, 4, 5):
+                bo = not bo
+            continue
+        if t.startswith("<"):
+            k = _FMT_TAGS.get(re.sub(r"\s+", "", t.lower()))
+            if k:
+                it = bool(k[0]) if k[0] is not None else it
+                bo = bool(k[1]) if k[1] is not None else bo
+            continue
+        out.append((i, _qk(t), (it, bo)))
+    return out
+
+
+def fmt_changed(old_tokens, new_tokens):
+    """Indexes of new_tokens whose word matches its aligned word in old_tokens but whose italic/bold
+    state differs (#1411)."""
+    a, b = fmt_words(old_tokens), fmt_words(new_tokens)
+    sm = difflib.SequenceMatcher(None, [x[1] for x in a], [x[1] for x in b], autojunk=False)
+    out = set()
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            out.update(y[0] for x, y in zip(a[i1:i2], b[j1:j2]) if x[2] != y[2])
+    return out
+
+
+def fmt_sig(s):
+    """Formatting signature of a text field: the italic/bold state of every word, in order (#1411)."""
+    return tuple(x[2] for x in fmt_words(toks(cell(s))))
+
+
+def fmt_only(old, new):
+    """True when two texts have the same words but different italic/bold (#1411)."""
+    same = re.sub(r"\s+", " ", plain(old)).strip() == re.sub(r"\s+", " ", plain(new)).strip()
+    return same and fmt_sig(old) != fmt_sig(new)
+
+
 def plain(s):
     s = (s or "").replace("{{!}}", "|")
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     s = strip_wiki_quotes(s)  # #1380: also drops <nowiki/> (was a space) and keeps the ' of ''X'''s
     s = re.sub(r"</?[A-Za-z][^<>]*>", " ", s)  # PATCH-A only real tags: card text has "< 4", prose "--->"
     s = html.unescape(s)
-    s = fold_quotes(s).translate(str.maketrans({"–": "-", "—": "-"}))
+    s = fold_quotes(s)  # r638-vdecipher (coordinator ruling 2 Dec): hyphen vs dash is a printed change
     return s
 
 
@@ -295,7 +359,8 @@ def contained(needle, hay):
 
 # A word may hold a single ' (opponent's, Lars') but never a run of 2+: '' and ''' are italic/bold marks, so
 # "scout'''" is the word "scout" and a bold mark (otherwise the mark lands inside an Errata hl).
-TOK = re.compile(r"\s+|\[\[.*?\]\]|\{\{.*?\}\}|<[^>]*>|'{2,5}|&[a-z#0-9]+;|(?:[\w\[\]▲▼’‘\-+=]|(?<!')'(?!'))+|[^\s\w]")
+# &#39; (a <nowiki>'</nowiki> after cell()) is part of its word like ' is, so it compares with ' and ’ (#1411).
+TOK = re.compile(r"\s+|\[\[.*?\]\]|\{\{.*?\}\}|<[^>]*>|'{2,5}|(?:[\w\[\]▲▼’‘\-+=]|(?<!')'(?!')|&#39;)+|&[a-z#0-9]+;|[^\s\w]")
 
 
 def toks(s):
@@ -314,11 +379,12 @@ def diff_hl(old, new):
     """Word-level diff: wrap only the changed/inserted words of `new` (vs `old`) in Errata hl. Runs of
     changed words separated only by whitespace become one highlight; bold/italic markers and tags are
     never inside a highlight. Words that differ only by curly vs straight quote marks are the same word
-    (#1382); the output keeps `new`'s own marks. Returns (wikitext, n_highlights, deleted_only)."""
-    a = [fold_quotes(t) for t in toks(old) if not t.isspace()]
+    (#1382); the output keeps `new`'s own marks. A word whose italic/bold changed is highlighted (#1411). Returns (wikitext, n_highlights, deleted_only)."""
+    # r638-vdecipher: straight and curly forms of a mark compare equal (_qk); single vs double does not
+    a = [_qk(t) for t in toks(old) if not t.isspace() and _qk(t)]
     bt = toks(new)
-    bi = [i for i, t in enumerate(bt) if not t.isspace()]
-    b = [fold_quotes(bt[i]) for i in bi]
+    bi = [i for i, t in enumerate(bt) if not t.isspace() and _qk(t)]
+    b = [_qk(bt[i]) for i in bi]
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     changed, dels = set(), False
     for op, i1, i2, j1, j2 in sm.get_opcodes():
@@ -326,15 +392,16 @@ def diff_hl(old, new):
             changed.update(bi[j] for j in range(j1, j2) if not _ismark(bt[bi[j]]))
         elif op == "delete":
             dels = True
+    changed |= fmt_changed(toks(old), bt)  # #1411: italic/bold added or removed on a word is a change
     return _wrap(bt, changed), len(_runs(bt, changed)), dels
 
 
 def deleted_hl(old, new):
     """Old text with only its purely deleted words highlighted (for a column whose successor removed words)."""
     at = toks(old)
-    ai = [i for i, t in enumerate(at) if not t.isspace()]
-    a = [fold_quotes(at[i]) for i in ai]
-    b = [fold_quotes(t) for t in toks(new) if not t.isspace()]
+    ai = [i for i, t in enumerate(at) if not t.isspace() and _qk(t)]
+    a = [_qk(at[i]) for i in ai]
+    b = [_qk(t) for t in toks(new) if not t.isspace() and _qk(t)]
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     gone = set()
     for op, i1, i2, j1, j2 in sm.get_opcodes():
@@ -410,7 +477,7 @@ def _wrap(bt, changed):
         if not run:
             return
         k = len(run)
-        while k and run[k - 1].isspace():
+        while k and (run[k - 1].isspace() or not _qk(run[k - 1])):
             k -= 1
         out.append(hl("".join(run[:k])))
         out.extend(run[k:])
@@ -420,7 +487,7 @@ def _wrap(bt, changed):
     for i, t in enumerate(bt):
         if i in changed:
             run.append(t)
-        elif t.isspace() and run:
+        elif (t.isspace() or not _qk(t)) and run:
             run.append(t)
         else:
             flush()
@@ -430,7 +497,7 @@ def _wrap(bt, changed):
 
 
 def cell(s):
-    s = (s or "").strip()
+    s = re.sub(r"<nowiki>'</nowiki>", "&#39;", (s or "").strip())
     s = re.sub(r"\n\s*\n", "<br />", s)
     s = s.replace("\n", "<br />")
     return s
@@ -485,6 +552,8 @@ def main():
     ap.add_argument("--cards-cache", default="/home/claude/census1325/cache/cards.json")
     ap.add_argument("--keep-stamp-only", action="store_true", help="treat a change of the printed errata mark alone as a new column")
     ap.add_argument("--no-selfcheck", action="store_true")
+    ap.add_argument("--scope-pages")
+    ap.add_argument("--compare", action="store_true")
     a = ap.parse_args()
     use_stamp = a.keep_stamp_only
     out = a.out
@@ -500,7 +569,9 @@ def main():
     fammembers = {f["family"]: [m.strip() for m in f["members"].split(" | ") if m.strip()] for f in fams}
 
     # seeds: census families with this origin set + families holding a cached page of this set
-    seedfams = {f["family"] for f in fams if f["origin_set"] == a.origin_set}
+    SCOPE = set(l.strip() for l in open(a.scope_pages) if l.strip()) if a.scope_pages else None
+    seedfams = {f["family"] for f in fams if f["origin_set"] == a.origin_set} if SCOPE is None else set()
+    CMP = []
     loose = set()
     try:
         cache = json.load(open(a.cards_cache))
@@ -516,7 +587,7 @@ def main():
     if a.family:
         seedfams &= set(a.family)
         loose = set()
-    seedpages = sorted({m for fm in seedfams for m in fammembers[fm]} | loose)
+    seedpages = sorted({m for fm in seedfams for m in fammembers[fm]} | loose | (SCOPE or set()))
     print("seed families %d, pages %d" % (len(seedfams), len(seedpages)), file=sys.stderr)
     live = fetch(seedpages)
 
@@ -586,7 +657,7 @@ def main():
         if first not in P:
             refuse(key, fam, "first chain page %s missing or not a Card page" % first); continue
         fx = live[first][1]
-        if (pval(fx, P[first], "set") or "").strip() != a.origin_set:
+        if (SCOPE is None and (pval(fx, P[first], "set") or "").strip() != a.origin_set) or (SCOPE is not None and not (set(key) & SCOPE)):
             continue  # out of scope (not first published in this set)
         scoped.update(key)
         # every page of the chain must exist, be of this era and carry the same chain
@@ -640,10 +711,16 @@ def main():
             existing |= set(re.findall(r"\{\{\s*Card errata/([^}|]+)\}\}", live[pg][1]))
         owner = first
         tpl = "Template:Card errata/" + owner
+        if a.compare and existing:
+            if len(existing) == 1:
+                owner = next(iter(existing)); tpl = "Template:Card errata/" + owner
+            else:
+                refuse(key, fam, "COMPARE several tables: %s" % ", ".join(sorted(existing))); continue
         if existing - {owner}:
             refuse(key, fam, "members already transclude another Card errata table: %s" % ", ".join(sorted(existing))); continue
         if all(re.search(r"\{\{\s*Card errata/" + re.escape(owner) + r"\s*\}\}", live[pg][1]) for pg in key) and tpl in allerr:
-            fam_rows.append((fam, tpl, "", "", "table already on every member (skipped)")); continue
+            if not a.compare:
+                fam_rows.append((fam, tpl, "", "", "table already on every member (skipped)")); continue
 
         # version data + prose/page consistency
         vers, cbad, notes = [], [], []
@@ -683,7 +760,10 @@ def main():
                 notes.append("%s: prose says its quote differs only in notation; page game_text used" % pg)
             elif quoted:
                 qhay = " \u00a6 ".join(quoted)
-                miss = [s for s in sides if not contained(s, qhay)]
+                def _alts(x):  # r638-vdecipher: card lists write icons out: [Immune to X] = (Immune to X.), ▲/▼ = take/deploy ... from Reserve Deck
+                    y = re.sub(r"\[(Immune to [A-Za-z' ]+)\.?\]", r"\1", x)
+                    return [x, y]
+                miss = [s for s in sides if not any(contained(z, qhay) for z in _alts(s))]
                 # a side the prose does not quote at all is a partial quote, not a conflict:
                 # conflict = some quote starts like this side (first 4 words) but is not the same text
                 def _conflicts(side):
@@ -706,8 +786,16 @@ def main():
                 vals[f] = pval(x, p, f)
             vers.append(dict(page=pg, label=(bl[i][0] if (i > 0 and label_of(pg) == "Original") else label_of(pg)), vlabel=bl[i][0], date=date, ref=ref,
                              preserved=preserved, url=url, vals=vals))
+            vers[-1]["notation_only"] = bool(notation_only)
+        if cbad and os.environ.get("R638_FORCE"):
+            notes.append("FORCED past: conflicting text sources: " + "; ".join(cbad)); cbad = []
         if cbad:
             refuse(key, fam, "conflicting text sources: " + "; ".join(cbad)); continue
+        # r638-vdecipher: prose says nothing changed but the quote is in another notation -> same column
+        for _i in range(1, len(vers)):
+            if vers[_i].get("notation_only") and vers[_i]["vals"].get("game_text") != vers[_i - 1]["vals"].get("game_text"):
+                notes.append("%s: prose says nothing changed (notation only); folded with %s" % (vers[_i]["page"], vers[_i - 1]["page"]))
+                vers[_i]["vals"]["game_text"] = vers[_i - 1]["vals"]["game_text"]
         # fields present on some members only -> unknown
         rows = row_order(use_stamp)
         partial = []
@@ -723,7 +811,9 @@ def main():
             refuse(key, fam, "field present on some members only (cannot tell if it changed): " + "; ".join(partial)); continue
 
         def comp(v):
-            return tuple(re.sub(r"\s+", " ", plain(v["vals"].get(f) or "")).strip() for f, _ in rows)
+            # #1411: italic/bold of the card text (lore, game text) is part of the printed state
+            return tuple(re.sub(r"\s+", " ", plain(v["vals"].get(f) or "")).strip() for f, _ in rows) + tuple(
+                fmt_sig(v["vals"].get(f) or "") for f in QUOTE_FIELDS)
 
         # fold consecutive identical states
         states = []
@@ -750,23 +840,31 @@ def main():
                     pbad.append("%s folded but its prose says text 'became' something else" % v["page"])
                 if k == 0 and SAME.search(wc) and not re.search(r"became|→|\(was |is gone|are gone|[Nn]ew: |removed|added", wc):
                     prev = states[j - 1][0]
-                    if fold_quotes(prev["vals"].get("game_text") or "") != fold_quotes(v["vals"].get("game_text") or ""):
+                    pg_, vg_ = prev["vals"].get("game_text") or "", v["vals"].get("game_text") or ""
+                    if fold_quotes(pg_) != fold_quotes(vg_) and not fmt_only(pg_, vg_):  # #1411: italic/bold only
                         pbad.append("%s: game_text differs from the previous state but its prose says the words are unchanged" % v["page"])
+        if pbad and os.environ.get("R638_FORCE"):
+            notes.append("FORCED past: " + "; ".join(pbad)); pbad = []
         if pbad:
             refuse(key, fam, "conflicting text sources: " + "; ".join(pbad)); continue
         if len(states) < 2:
+            if existing:
+                CMP.append(dict(fam=fam, chain=list(key), tpl=tpl, expected=None, existing=sorted(existing), missing=[pg for pg in key if not re.search(r"\{\{\s*Card errata/", live[pg][1])], note="ONE TEXT STATE but table exists; folded: " + "; ".join(folded)))
             fam_rows.append((fam, "", "", "; ".join(folded), "no real errata (one text state)" + ("; " + "; ".join(notes) if notes else "")))
             continue
-        if tpl in allerr and not existing:
+        if a.compare and existing:
+            pass
+        elif tpl in allerr and not existing:
             refuse(key, fam, "%s already exists but no member transcludes it; extend by hand" % tpl); continue
-        if tpl in allerr and existing:
+        if not a.compare and tpl in allerr and existing:
             refuse(key, fam, "%s exists on some members; extending an existing table is not automated in this pilot" % tpl); continue
 
         # rows to keep
         keep = []
         for f, lab in rows:
             vs = [comp(s[0])[rows.index((f, lab))] for s in states]
-            if f == "game_text" or len(set(vs)) > 1:
+            if f == "game_text" or len(set(vs)) > 1 or (
+                    f in QUOTE_FIELDS and len({fmt_sig(s[0]["vals"].get(f) or "") for s in states}) > 1):
                 keep.append((f, lab))
         stamp_only = []
         for j in range(1, len(states)):
@@ -834,7 +932,8 @@ def main():
                 prev = states[j - 1][0]["vals"].get(f) or ""
                 if f == "errata_mark" and not prev:
                     prev = "none"
-                if re.sub(r"\s+", " ", plain(prev)).strip() == re.sub(r"\s+", " ", plain(cur)).strip():
+                if re.sub(r"\s+", " ", plain(prev)).strip() == re.sub(r"\s+", " ", plain(cur)).strip() and not (
+                        f in QUOTE_FIELDS and fmt_only(prev, cur)):
                     cells.append("—")
                 elif not cur and f != "errata_mark":
                     cells.append(hl("none"))  # PATCH-D: field printed before, absent now (approved via ERRGEN_ABSENT_OK)
@@ -885,6 +984,10 @@ def main():
         unpres = [s[0]["page"] for s in states if not s[0]["preserved"]]
         if unpres:
             notes.append("ARCHIVE pending: column ref without Preserved copy for " + ", ".join(unpres))
+        if a.compare and existing:
+            CMP.append(dict(fam=fam, chain=list(key), tpl=tpl, expected=twiki, existing=sorted(existing), missing=[pg for pg in key if not re.search(r"\{\{\s*Card errata/", live[pg][1])], cols=[(s[0]["page"], s[0]["label"], s[0]["date"]) for s in states], folded=folded, notes=list(notes)))
+            fam_rows.append((fam, tpl, "COMPARE", "; ".join(folded), "; ".join(notes)))
+            continue
         templates.append((tpl, twiki, owner, key))
         base[tpl] = 0
         cols = "; ".join("%s=%s (%s)" % (s[0]["label"], s[0]["page"], s[0]["date"] or "no date") for s in states)
@@ -916,7 +1019,7 @@ def main():
     loosegrp = {}
     for t in sorted(P):
         x = live[t][1]
-        if (pval(x, P[t], "set") or "").strip() != a.origin_set or t in scoped:
+        if (SCOPE is None and (pval(x, P[t], "set") or "").strip() != a.origin_set) or (SCOPE is not None and t not in SCOPE) or t in scoped:
             continue
         e = era_of(x, P[t])
         if e and a.era not in e:
@@ -956,6 +1059,7 @@ def main():
         for t, f in applies:
             fh.write("%s\t%s\n" % (t, f))
     json.dump(base, open(os.path.join(out, "base_revids.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(CMP, open(os.path.join(out, "compare.json"), "w"), indent=1, ensure_ascii=False)
     with open(os.path.join(out, "families.tsv"), "w") as fh:
         fh.write("family\towner_template\tcolumns (label=page (date))\tfolded members\tnotes\n")
         for r in fam_rows:
