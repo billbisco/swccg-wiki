@@ -172,7 +172,8 @@ def build(text: str, ids: dict[str, str] | None = None) -> tuple[str | None, lis
         if not card or not gemp_map.in_target(card["cardId"]):
             omitted.append(t)
             continue
-        card = {**card, "title": gemp_map.db_title(card["cardId"]) or card["title"]}
+        card = {**card, "title": gemp_map.db_title(card["cardId"])
+                or gemp_map.db_title(gemp_map.alias_target(card["cardId"]) or "") or card["title"]}
         (cards if r.group == "deck" else outside).extend([card] * r.qty)
     omitted = list(dict.fromkeys(omitted))
     if wrong:

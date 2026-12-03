@@ -79,7 +79,7 @@ def _row(line: str) -> tuple[int, str, str | None, str] | None:
             return None
         qty, dest = int(m.group(1)), m.group(2).strip()
     dest = dest.split("  #")[0].strip()
-    if not dest or dest.lower().startswith(("file:", "category:", "media:")):
+    if not re.search(r"[A-Za-z0-9]", dest) or dest.lower().startswith(("file:", "category:", "media:")):
         return None
     hint = None
     if dest.endswith(" (Dark)"):
