@@ -1,0 +1,249 @@
+"""Tests for the decklist "Outside the deck" format (work#1487): decklist_outside, decklist_outside_migrate,
+decklist_lint. Run: python3 -m unittest discover -s authoring/tests"""
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import decklist_outside as do  # noqa: E402
+import decklist_outside_migrate as mg  # noqa: E402
+from decklist_card_index import CardIndex  # noqa: E402
+from decklist_lint import lint_decklist  # noqa: E402
+
+IDX = CardIndex({"cards": {
+    "Resistance (Defensive Shield)": {"type": "Defensive Shield", "side": "Dark", "printed": "Resistance",
+                                      "image": "Ref3-D-resistance.gif", "set": "Reflections III"},
+    "Battle Plan (Reflections III)": {"type": "Defensive Shield", "side": "Light", "printed": "Battle Plan",
+                                      "image": "Ref3-L-battleplan.gif", "set": "Reflections III"},
+    "Battle Plan (V) (Virtual Set: Defensive Shields)": {"type": "Defensive Shield", "side": "Light",
+                                                         "printed": "Battle Plan (V)", "image": "x.gif", "set": "x"},
+    "Do, Or Do Not (Reflections III)": {"type": "Defensive Shield", "side": "Light", "printed": "Do, Or Do Not",
+                                        "image": "Ref3-L-doordonot.gif", "set": "Reflections III"},
+    "Firepower (V)": {"type": "Defensive Shield", "side": "Dark", "printed": "Firepower (V)", "image": "f.gif"},
+    "Battle Plan": {"type": "Effect"},
+    "Do Or Do Not": {"type": "Effect"},
+    "There'll Be Hell To Pay": {"type": "Effect"},
+    "Something Special Planned For Them (V)": {"type": "Effect"},
+    "Jabba's Prize": {"type": "Character"},
+    "Kessel": {"type": "Location"},
+    "Endor (Light)": {"type": "Location"},
+    "Great Warrior": {"type": "Jedi Test"},
+    "Imperial Pilot": {"type": "Character"},
+    "The Mythrol / •The Mythrol": {"type": "Character"},
+}, "redirects": {}})
+
+
+def deck(cards, n=None):
+    """Card lines totalling n (default: pad to 60 with Filler lines)."""
+    lines = list(cards)
+    have = sum(c.qty for l in lines if (c := mg.parse_card(0, l)))
+    if n is None:
+        n = 60
+    if n - have > 0:
+        lines.append(f"* {n - have}x [[Filler]]")
+    return lines
+
+
+def table_page(left, right, tail="\n== Scan ==\n\n<ref>Page 85 of [[:File:X.pdf]].</ref>\n\n[[Category:Decklists]]\n[[Category:2009]]"):
+    return ("== Deck info ==\n* '''Side:''' [[Dark]]\n\n== Decklist ==\n\n{| class=\"wikitable\" style=\"width:100%;\"\n|-\n"
+            "| style=\"width:50%; vertical-align:top;\" |\n" + "\n".join(left) +
+            "\n| style=\"width:50%; vertical-align:top;\" |\n" + "\n".join(right) + "\n|}\n" + tail + "\n")
+
+
+SCAN = {"shields": [{"n": 1, "card": "Something Special Planned For Them", "v": True},
+                    {"n": 2, "card": "Resistance", "v": False},
+                    {"n": 3, "card": "There'll Be Hell To Pay", "v": False},
+                    {"n": 4, "card": "There'll Be Hell To Pay", "v": False}],
+        "lines": [{"n": 1, "card": "Knowledge And Defense", "v": True}]}
+
+
+def tom_like():
+    left = ["'''Effect'''", "* [[Knowledge And Defense (V)]]", "* [[Something Special Planned For Them (V)]]",
+            "* 2x [[There'll Be Hell To Pay]]", "", "'''Interrupt'''"] + deck(["* [[Knowledge And Defense (V)]]"], 59)[1:]
+    right = ["'''Location'''", "* [[Kessel (Dark)|Kessel]]", "", "'''Defensive Shield'''",
+             "* {{CardLink|Resistance (Defensive Shield)|Ref3-D-resistance.gif|label=Resistance}}",
+             "* {{CardLink|Firepower (V)|f.gif}}"]
+    return table_page(left, right)
+
+
+class TestClassify(unittest.TestCase):
+    def ctx(self, date, names, source="sheet"):
+        return do.DeckContext(date, "Dark", names, source)
+
+    def test_shield_always_under_se(self):
+        p = do.classify("Resistance", "Defensive Shield", True, self.ctx("2020-01-01", []), do.GROUP_SHIELDS)
+        self.assertEqual((p.where, p.note), ("under_se", ""))
+
+    def test_any_card_era_puts_nonshield_under_se_with_note(self):
+        p = do.classify("There'll Be Hell To Pay", "Effect", False,
+                        self.ctx("2009-05-01", ["Knowledge And Defense (V)"]), do.GROUP_SHIELDS)
+        self.assertEqual(p.where, "under_se")
+        self.assertEqual(p.note, "listed in the sheet's Defensive Shields box")
+
+    def test_shields_only_se_makes_nonshield_unclear(self):
+        p = do.classify("Evader", "Interrupt", False, self.ctx("2006-05-01", ["Drop! (V)"]), do.GROUP_SHIELDS)
+        self.assertEqual((p.where, p.sublabel), ("other", ""))
+        self.assertTrue(p.flags and p.flags[0].startswith("unclear"))
+
+    def test_jabbas_prize_jedi_tests_systems(self):
+        c = self.ctx("2013-05-01", ["Anger, Fear, Aggression (V)", "Strong Is Vader", "Hidden Base"])
+        self.assertEqual(do.classify("Jabba's Prize", "Character", False, c, do.GROUP_SHIELDS).sublabel, "Jabba's Prize (V)")
+        self.assertEqual(do.classify("Great Warrior", "Jedi Test", False, c, do.GROUP_SHIELDS).sublabel,
+                         "Jedi Tests (Strong Is Vader)")
+        self.assertEqual(do.classify("Kessel", "Location", False, c, do.GROUP_SHIELDS).sublabel, "Hidden Base systems")
+
+    def test_modern_era_rules(self):
+        c = self.ctx("2026-06-01", ["Knowledge And Defense (V)"], "gemp")
+        self.assertEqual(do.classify("The Mythrol", "Character", False, c, do.GROUP_SHIELDS).where, "under_se")
+        p = do.classify("Dreadnaught-Class Heavy Cruiser", "Starship", False, c, do.GROUP_OUTSIDE)
+        self.assertEqual(p.sublabel, "Dreadnaught-Class Heavy Cruiser (outside the game)")
+        self.assertEqual(p.note, "")
+        self.assertEqual(do.classify("Luke Skywalker, The Emperor's Prize", "Character", False,
+                                     self.ctx("2020-01-01", []), do.GROUP_OUTSIDE).where, "other")
+
+    def test_se_written_without_v(self):
+        self.assertEqual(self.ctx("2008-08-01", ["Anger, Fear, Aggression"]).se_mode, "any")
+        self.assertIsNone(self.ctx("2000-08-01", ["Fear Is My Ally"]).se_mode)
+        self.assertEqual(self.ctx("2017-01-01", ["Fear Is My Ally"]).se_mode, "shields")
+
+    def test_group_kinds(self):
+        for h, k in [("Defensive Shield", do.GROUP_SHIELDS), ("Defensive shield", do.GROUP_SHIELDS),
+                     ("Outside deck (Defensive Shields)", do.GROUP_SHIELDS), ("Additional cards", do.GROUP_ADDITIONAL),
+                     ("Outside deck (characters)", do.GROUP_OUTSIDE), ("Hidden Fortress", do.GROUP_FORTRESS),
+                     ("Effect", None), ("Reserve Deck", None)]:
+            self.assertEqual(do.group_kind(h), k, h)
+
+
+class TestMigrate(unittest.TestCase):
+    def run_m(self, text, title="2009 Match Play Championship Day 1 X DS Y", scan=None, iso="2009-05-02"):
+        return mg.migrate(text, title, IDX, scan=scan, scan_iso=iso)
+
+    def test_table_block_and_case4_with_scan(self):
+        r = self.run_m(tom_like(), scan=SCAN)
+        self.assertEqual((r.deck_before, r.deck_after), (63, 60))
+        self.assertIn("=== Outside the deck ===\n" + do.OUTSIDE_INTRO + "\n\n" + do.UNDER_SE_LABEL, r.text)
+        self.assertNotIn("'''Defensive Shield'''", r.text)
+        block = r.text.split("=== Outside the deck ===")[1]
+        # scan box order: SSPFT (1), Resistance (2), Hell To Pay (3-4), then unmatched Firepower (V)
+        order = [l for l in block.split("\n") if l.startswith("*")]
+        self.assertIn("Something Special", order[0])
+        self.assertIn("Resistance", order[1])
+        self.assertIn("2x [[There'll Be Hell To Pay]] ''(listed in the sheet's Defensive Shields box)''", order[2])
+        self.assertTrue(r.text.index("|}") < r.text.index("=== Outside the deck ==="))
+        self.assertTrue(r.text.endswith("[[Category:2009]]\n"))
+
+    def test_case4_without_scan_is_flagged_not_moved(self):
+        r = self.run_m(tom_like(), scan={}, iso="2009-05-02")
+        self.assertTrue(any(f.startswith("needs scan check") for f in r.flags))
+        self.assertIn("* 2x [[There'll Be Hell To Pay]]\n", r.text.split("|}")[0])
+
+    def test_idempotent_and_deterministic(self):
+        r1 = self.run_m(tom_like(), scan=SCAN)
+        r2 = self.run_m(r1.text, scan=SCAN)
+        self.assertEqual(r1.text, r2.text)
+        self.assertFalse(r2.changed)
+        self.assertEqual(self.run_m(tom_like(), scan=SCAN).text, r1.text)
+
+    def test_untouched_lines_are_byte_identical(self):
+        src = tom_like()
+        r = self.run_m(src, scan=SCAN)
+        kept = [l for l in src.split("\n") if l not in r.text.split("\n")]
+        self.assertTrue(all("Defensive Shield'''" in l or "Hell To Pay" in l or "Something Special" in l
+                            for l in kept), kept)
+
+    def test_relink_same_name_nonshield(self):
+        left = deck(["'''Effect'''", "* [[Anger, Fear, Aggression (V)]]"])
+        right = ["'''Defensive Shield'''", "* [[Battle Plan]]", "* {{CardLink|Do Or Do Not|Dagobah-L-doordonot.gif}}",
+                 "* [[Battle Plan (V)]]"]
+        r = mg.migrate(table_page(left, right).replace("[[Dark]]", "[[Light]]"), "2013 X LS Y", IDX, scan={}, scan_iso="2013-05-01")
+        self.assertIn("* [[Battle Plan (Reflections III)|Battle Plan]]\n", r.text)
+        self.assertIn("* {{CardLink|Do, Or Do Not (Reflections III)|Ref3-L-doordonot.gif|label=Do, Or Do Not}}\n", r.text)
+        self.assertIn("* [[Battle Plan (V)]]\n", r.text)          # (V): version depends on era, never relinked
+
+    def test_decktech_section(self):
+        src = ("== Decklist ==\n\n{| class=\"wikitable\"\n|-\n| x |\n" + "\n".join(deck(["'''Effect'''", "* 1x [[Fear Is My Ally]]"]))
+               + "\n|}\n\n== Defensive Shields ==\n\nThese cards were posted as Defensive Shields outside the 60. They do not count toward the 60.\n\n"
+               "* 1x {{CardLink|Resistance (Defensive Shield)|Ref3-D-resistance.gif|label=Resistance}}\n\nTen shields, as posted.\n\n"
+               "== Original post ==\n\nDeckTech text\n")
+        r = mg.migrate(src, "Someone DS", IDX, scan={}, scan_iso="2002-03-01")
+        self.assertNotIn("== Defensive Shields ==", r.text)
+        self.assertNotIn("These cards were posted", r.text)
+        self.assertIn("'''Under the Starting Effect'''\n* 1x {{CardLink|Resistance", r.text)
+        self.assertIn("\n\nTen shields, as posted.\n\n== Original post ==", r.text)
+
+    def test_numbered_sheet_with_additional_and_jabbas_prize(self):
+        reserve = ["=== Reserve Deck ===", "# [[Anger, Fear, Aggression (V)]]"] + ["# [[Filler]]"] * 59
+        src = ("== Decklist ==\n\n" + "\n".join(reserve) + "\n\n=== Defensive Shields ===\n# [[Battle Plan]]\n"
+               "# [[Jabba's Prize|Jabba's Prize (V)]]\n\n=== Additional cards ===\n# [[Do Or Do Not]]\n\n== Scan ==\n\n"
+               "<ref>Page 3 of [[:File:Y.pdf]].</ref>\n")
+        r = mg.migrate(src, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01")
+        self.assertIn("# [[Do, Or Do Not (Reflections III)|Do, Or Do Not]] ''(listed in the sheet's Additional cards box)''", r.text)
+        self.assertIn("* '''Jabba's Prize (V)'''\n*# [[Jabba's Prize|Jabba's Prize (V)]] ''(listed in the sheet's Defensive Shields box)''", r.text)
+        self.assertIn("\n\n== Scan ==", r.text)
+        self.assertEqual(mg.migrate(r.text, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01").text, r.text)
+
+    def test_gemp_outside_groups(self):
+        left = deck(["'''Effect'''", "* 1x [[Knowledge And Defense (V)]]"])
+        right = ["'''Outside deck (starships)'''", "* 1x [[Dreadnaught-Class Heavy Cruiser]]", "",
+                 "'''Outside deck (characters)'''", "* 1x [[Imperial Pilot]]", "* 1x [[Jabba's Prize]]"]
+        r = mg.migrate(table_page(left, right, tail="\n== See also ==\n"), "2026 Worlds X DS Y", IDX, scan={}, scan_iso="2026-08-01")
+        self.assertIn("* '''Dreadnaught-Class Heavy Cruiser (outside the game)'''\n** 1x [[Dreadnaught-Class Heavy Cruiser]]", r.text)
+        self.assertNotIn("listed in the sheet", r.text)
+
+    def test_shields_in_the_60_left_alone(self):
+        left = deck(["'''Effect'''", "* 1x [[Something]]"], 55)
+        right = ["'''Defensive Shield'''", "* 5x [[Resistance (Defensive Shield)|Resistance]]"]
+        r = mg.migrate(table_page(left, right), "2021 Sealed X DS", IDX, scan={}, scan_iso="2021-01-01")
+        self.assertFalse(r.changed)
+        self.assertTrue(any("shields may be in the 60" in f for f in r.flags))
+
+    def test_no_outside_cards_no_change(self):
+        src = table_page(deck(["'''Effect'''", "* [[Something]]"]), ["'''Location'''", "* [[Kessel]]"])
+        self.assertFalse(mg.migrate(src, "1996 X LS", IDX, scan={}, scan_iso="1996-08-01").changed)
+
+    def test_empty_column_is_recut(self):
+        left = deck(["'''Character'''", "* [[A]]", "", "'''Effect'''", "* [[Fear Is My Ally]]"])
+        right = ["'''Defensive Shield'''", "* [[Resistance (Defensive Shield)|Resistance]]"]
+        r = mg.migrate(table_page(left, right), "2002 X DS", IDX, scan={}, scan_iso="2002-05-01")
+        cells = r.text.split('| style="width:50%; vertical-align:top;" |')
+        self.assertTrue(all("'''" in c for c in cells[1:]))
+
+    def test_all_shields_hook(self):
+        do.set_shield_pool_provider(lambda side, fmt, date: ["[[Resistance (Defensive Shield)|Resistance]]"])
+        try:
+            left = deck(["'''Effect'''", "* 1x [[Knowledge And Defense (V)]]"])
+            r = mg.migrate(table_page(left, ["'''Defensive Shields'''", "* all shields"]), "2018 X DS", IDX,
+                           scan={}, scan_iso="2018-05-01")
+            self.assertIn("* [[Resistance (Defensive Shield)|Resistance]]", r.text)
+        finally:
+            do.set_shield_pool_provider(None)
+
+
+class TestLint(unittest.TestCase):
+    def test_lint_warnings(self):
+        w = lint_decklist(tom_like())
+        self.assertTrue(any(x.startswith("DECK-COUNT  Deck part totals 63") for x in w))
+        self.assertTrue(any(x.startswith("UNDER-SE-IN-DECK") for x in w))
+        self.assertTrue(any(x.startswith("LEGACY-OUTSIDE") for x in w))
+        new = mg.migrate(tom_like(), "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02").text
+        self.assertEqual(lint_decklist(new), [])
+
+    def test_outside_only_in_deck(self):
+        src = table_page(deck(["'''Character'''", "* [[Jabba's Prize]]"]), ["'''Location'''", "* [[Kessel]]"])
+        self.assertTrue(any(x.startswith("OUTSIDE-IN-DECK") for x in lint_decklist(src)))
+
+
+class TestRender(unittest.TestCase):
+    def test_exact_block(self):
+        lines = do.render_outside_block([
+            do.OutsideEntry("* 1x [[Resistance (Defensive Shield)|Resistance]]", "under_se"),
+            do.OutsideEntry("* 1x [[Kessel]]", "other", "Hidden Base systems"),
+        ])
+        self.assertEqual("\n".join(lines), "=== Outside the deck ===\n''Cards outside the deck do not count toward the 60-card deck.''\n\n"
+                         "'''Under the Starting Effect'''\n* 1x [[Resistance (Defensive Shield)|Resistance]]\n\n"
+                         "'''Other cards outside the deck'''\n* '''Hidden Base systems'''\n** 1x [[Kessel]]")
+
+
+if __name__ == "__main__":
+    unittest.main()

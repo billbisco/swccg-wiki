@@ -459,7 +459,40 @@ def group_cards(cards: list[tuple[int, str, bool, bool]], by_title: dict):
     return groups
 
 
-def render_groups(groups, side: str) -> str:
+EVENT_DATE = "2014-07-01"   # callers for other events set mpc.EVENT_DATE (ISO date; drives decklist_outside eras)
+
+
+def render_outside(groups, side: str, add=None, date: str | None = None, source: str = "sheet") -> tuple[list, str]:
+    """Split the sheet's Defensive Shields box (rows with prefer_sh) and Additional cards box (`add`) out of the
+    deck groups and render them as === Outside the deck === (work#1487). A shield written on lines 1-60
+    (prefer_sh False) stays in the deck under Defensive Shield (decision C). Returns (deck groups, block)."""
+    import decklist_outside as DO
+    deck, outside = [], []
+    for heading, cards in groups:
+        keep = [c for c in cards if not c[3]]
+        outside += [(c, DO.GROUP_SHIELDS) for c in cards if c[3]]
+        if keep:
+            deck.append((heading, keep))
+    outside += [(c, DO.GROUP_ADDITIONAL) for c in add or []]
+    if not outside:
+        return deck, ""
+    names = [n for _h, cs in deck for _q, n, v, _p in cs]
+    ctx = DO.DeckContext(date or EVENT_DATE, side, names, source)
+    entries = []
+    for (qty, name, is_v, prefer_sh), src in outside:
+        ty = card_heading(name, False, {}, is_v)
+        shield = ty == "Defensive Shield" or (ty == "Unknown" and src == DO.GROUP_SHIELDS)
+        pl = DO.classify(name + (" (V)" if is_v and "(V)" not in name else ""), ty, shield, ctx, src)
+        link = w14.wikilink(name, side, is_v, prefer_sh=shield)
+        line = DO.with_note(f"* {qty}x {link}" if qty > 1 else f"* {link}", pl.note)
+        entries.append(DO.OutsideEntry(line, pl.where, pl.sublabel))
+        if pl.flags:
+            print(f"WARN outside {name}: {pl.flags}")
+    return deck, "\n".join(DO.render_outside_block(entries)) + "\n"
+
+
+def render_groups(groups, side: str, add=None, date: str | None = None, source: str = "sheet") -> str:
+    groups, outside_block = render_outside(groups, side, add, date, source)
     blocks = []
     for heading, cards in groups:
         bits = [f"'''{heading}'''"]
@@ -478,7 +511,7 @@ def render_groups(groups, side: str) -> str:
         '| style="width:50%; vertical-align:top;" |\n'
         f"{right}\n"
         "|}\n"
-    )
+    ) + (("\n" + outside_block) if outside_block else "")
 
 
 def starting_from_groups(groups, side: str) -> tuple[str, bool, bool, str]:
@@ -568,11 +601,11 @@ def emit_xerox(mod, side: str, by_title) -> tuple[str, str, str, str]:
     n_main = sum(q for q, *_ in cards)
     if n_main != 60:
         print(f"WARN {player} {side} main={n_main} (want 60)")
-    groups = group_cards(cards + shields + add, by_title)
+    groups = group_cards(cards + shields, by_title)
     unknown = [n for h, rows in groups if h == "Unknown" for _q, n, *_ in rows]
     if unknown:
         print(f"WARN {player} {side} Unknown types:", unknown)
-    body = render_groups(groups, side)
+    body = render_groups(groups, side, add=add)
     n_obj, is_v, prefer_sh, label = starting_from_groups(groups, side)
     forced = getattr(mod, "LS_START" if side == "Light" else "DS_START", "") or ""
     if forced:

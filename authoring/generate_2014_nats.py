@@ -103,8 +103,8 @@ def emit_typed(
         scan = mod.DS_SCAN
         page = mod.DS_PAGE
         is_v_start = True if "Hunt Down" in start_name else False
-    groups = mpc.group_cards(cards + shields + add, by_title)
-    body = mpc.render_groups(groups, side)
+    groups = mpc.group_cards(cards + shields, by_title)
+    body = mpc.render_groups(groups, side, add=add)
     n_obj, is_v, prefer_sh, label = mpc.starting_from_groups(groups, side)
     forced = start_name or ""
     if forced:

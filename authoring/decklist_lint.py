@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Decklist checks for the "Outside the deck" format (swccg-guild/work#1487). Warnings, not errors.
+
+  decklist_lint.py PAGE.wiki [--title T]     # local draft
+  decklist_lint.py --title "Page title"       # live page (read-only API)
+  decklist_lint.py --batch pages.json         # {title: {"text": ...}} -> one line per warning
+Exit 0 unless --strict and a warning was raised. style_lint.py prints these as non-blocking WARN lines.
+
+Warnings:
+  DECK-COUNT        the Deck part (every card line outside "Outside the deck") does not total 60
+  OUTSIDE-IN-DECK   a card that never counts toward the deck (Jabba's Prize (V), The Mythrol, Luke Skywalker,
+                    The Emperor's Prize) is in the Deck part
+  UNDER-SE-IN-DECK  under-effect cards (There'll Be Hell To Pay, ...) in the Deck part make it exactly 60 + them:
+                    check the scan's Defensive Shields box
+  LEGACY-OUTSIDE    an old outside group (Defensive Shield type block, == Defensive Shields ==, Outside deck (...),
+                    Additional cards, Hidden Fortress): run decklist_outside_migrate.py
+  BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label
+Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import decklist_outside as do  # noqa: E402
+from decklist_outside_migrate import parse_page, deck_lines  # noqa: E402
+
+LIMITED_RX = re.compile(r"(?i)sealed|draft|limited|booster")
+
+
+def page_format(text: str) -> str:
+    m = re.search(r"'''Format:'''\s*(.*)", text)
+    return m.group(1) if m else ""
+
+
+def lint_decklist(text: str, title: str = "") -> list[str]:
+    pg = parse_page(text)
+    if pg.rs < 0:
+        return []
+    out = []
+    deck = deck_lines(pg)
+    n = sum(c.qty for c in deck)
+    if deck and n != 60 and not LIMITED_RX.search(page_format(text)):
+        out.append(f"DECK-COUNT  Deck part totals {n}, not 60")
+    for c in deck:
+        if do._in(do.base_title(c.visible), do.OUTSIDE_ONLY) or do._in(c.visible, do.OUTSIDE_ONLY):
+            out.append(f"OUTSIDE-IN-DECK  {c.visible} never counts toward the deck; list it under Outside the deck")
+    cands = [c for c in deck if do._in(c.visible, do.UNDER_SE_CANDIDATES)]
+    if cands and n - sum(c.qty for c in cands) == 60:
+        out.append("UNDER-SE-IN-DECK  " + "; ".join(f"{c.qty}x {c.visible}" for c in cands)
+                   + f" would leave exactly 60: check the scan's Defensive Shields box")
+    for g in pg.groups:
+        if g.kind:
+            where = "section" if g.level2 else "group"
+            out.append(f"LEGACY-OUTSIDE  '{g.header}' {where}: move it to === Outside the deck === "
+                       "(decklist_outside_migrate.py)")
+    if pg.block:
+        s, e = pg.block
+        if s + 1 > e or pg.lines[s + 1] != do.OUTSIDE_INTRO:
+            out.append("BLOCK-FORMAT  the line after === Outside the deck === must be " + do.OUTSIDE_INTRO)
+        for k in range(s + 1, e + 1):
+            m = re.fullmatch(r"'''(.+)'''", pg.lines[k])
+            if m and pg.lines[k] not in (do.UNDER_SE_LABEL, do.OTHER_LABEL):
+                out.append(f"BLOCK-FORMAT  unknown sub-group '{m.group(1)}' (use Under the Starting Effect / "
+                           "Other cards outside the deck)")
+    return out
+
+
+def _fetch(title: str) -> str:
+    import wiki_api_fetch as waf
+    waf.API = "https://swccg.com/wiki/api.php"
+    return waf.fetch_raw(title)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("page", nargs="?")
+    ap.add_argument("--title")
+    ap.add_argument("--batch")
+    ap.add_argument("--strict", action="store_true")
+    a = ap.parse_args(argv)
+    warned = 0
+    if a.batch:
+        pages = json.loads(Path(a.batch).read_text(encoding="utf-8"))
+        for t in sorted(pages):
+            txt = pages[t]["text"] if isinstance(pages[t], dict) else pages[t]
+            for w in lint_decklist(txt, t):
+                print(f"{t}\t{w}")
+                warned += 1
+    else:
+        txt = Path(a.page).read_text(encoding="utf-8") if a.page else _fetch(a.title)
+        for w in lint_decklist(txt, a.title or ""):
+            print("WARN     DECKLIST " + w)
+            warned += 1
+        print(f"{warned} decklist warning(s)")
+    return 1 if (a.strict and warned) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -802,6 +802,12 @@ def main():
     for f in flags: print(f)
     info = quote_info(text, title)  # information only: not a flag, no effect on the exit code
     for f in info: print(f)
+    if re.search(r"\[\[Category:Decklists\]\]|^== Decklist ==", text, re.M):
+        try:   # decklist "Outside the deck" checks (work#1487): warnings only, never counted as flags
+            from decklist_lint import lint_decklist
+            for w in lint_decklist(text, title or ""): print("WARN     DECKLIST " + w)
+        except Exception as e:  # noqa: BLE001 - the decklist check is advisory
+            print(f"WARN     DECKLIST check skipped: {e}")
     if prev is not None:
         pn = lint(prev, title, cats)[1]; print(f"WORDS    body {n} (previous {pn}, {n-pn:+d})")
     else: print(f"WORDS    body {n}")
