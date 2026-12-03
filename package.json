@@ -1,7 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "test:card-images": "node --test tests/card-images.test.cjs"
+    "test:card-images": "node --test tests/card-images.test.cjs",
+    "test:card-images-php": "php tests/test_card_image_activation.php"
   },
   "devDependencies": {
     "jsdom": "26.1.0"
