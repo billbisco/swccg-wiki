@@ -81,7 +81,7 @@ test('image failure hides the pair and falls back, retaining preference',async()
  const f=await fixture({guest:'remastered'});const im=f.doc.querySelector('img[src="/images/remaster.webp"]');im.dispatchEvent(new f.w.Event('error'));assert.equal(selected(f),'/images/original.gif');assert.equal(f.doc.querySelector('.swccg-card-image-choices').hidden,true);assert.equal(f.guestValue(),'remastered');im.dispatchEvent(new f.w.Event('load'));assert.equal(selected(f),'/images/remaster.webp');assert.equal(f.doc.querySelector('.swccg-card-image-choices').hidden,false);f.close();
 });
 test('single rendition has no visible pair and unknown markers retain native fallback',async()=>{
- const f=await fixture({definition:{...card,renditions:[card.renditions[1]]}});assert.equal(selected(f),'/images/remaster.webp');assert.equal(f.doc.querySelector('.swccg-card-image-choices').hidden,true);f.close();const n=await fixture({definition:{...card,renditions:[]}});assert.equal(n.doc.querySelectorAll('.swccg-card-image-choices').length,0);assert.equal(n.doc.querySelectorAll('.card-portrait').length,3);n.close();
+ const f=await fixture({definition:{...card,renditions:[card.renditions[1]]}});assert.equal(f.doc.querySelectorAll('.swccg-card-image-choices,.swccg-card-image-stage').length,0);assert.equal(f.doc.querySelectorAll('.card-portrait:not([hidden])').length,3);f.close();const n=await fixture({definition:{...card,renditions:[]}});assert.equal(n.doc.querySelectorAll('.swccg-card-image-choices').length,0);assert.equal(n.doc.querySelectorAll('.card-portrait').length,3);n.close();
 });
 test('interface localization is independent of English image language',async()=>{
  const f=await fixture({words:{...messages,original:'オリジナル',remastered:'リマスター'}});assert.ok(button(f,'オリジナル'));button(f,'リマスター').click();assert.equal(selected(f),'/images/remaster.webp');f.close();
@@ -92,7 +92,7 @@ test('phone viewport adjustment is limited to allowlisted pilot script activatio
  const dom=new JSDOM('<meta name="viewport" content="width=1120">');Object.defineProperty(dom.window.screen,'width',{value:390});dom.window.mw={config:{get:()=>undefined}};viewer.start(dom.window);assert.equal(dom.window.document.querySelector('meta').content,'width=1120');dom.window.close();
 });
 test('replacing selected card/language recomputes availability without duplicate controls',async()=>{
- const f=await fixture();f.cfg.swccgCardImagePilot.cards.example={...card,language:'ja',renditions:[{...card.renditions[1],language:'ja'}]};await f.w.swccgCardImages.initialize();assert.equal(selected(f),'/images/remaster.webp');assert.equal(f.doc.querySelector('.swccg-card-image-choices').hidden,true);assert.equal(f.doc.querySelectorAll('.swccg-card-image-stage').length,1);f.close();
+ const f=await fixture();f.cfg.swccgCardImagePilot.cards.example={...card,language:'ja',renditions:[{...card.renditions[1],language:'ja'}]};await f.w.swccgCardImages.initialize();assert.equal(f.doc.querySelectorAll('.swccg-card-image-choices,.swccg-card-image-stage').length,0);assert.equal(f.doc.querySelectorAll('.card-rail > .card-portrait:not([hidden])').length,3);f.cfg.swccgCardImagePilot.cards.example=card;await f.w.swccgCardImages.initialize();assert.equal(f.doc.querySelectorAll('.swccg-card-image-choices').length,1);assert.equal(f.doc.querySelectorAll('.swccg-card-image-stage').length,1);f.close();
 });
 
 test('card pages never receive saved-default controls, even with an unrelated target',async()=>{
@@ -106,4 +106,40 @@ test('dedicated settings page contains one default form and no card selector',as
 
 test('a settings page without its native target does not prepend a form to article content',async()=>{
  const f=await fixture();f.cfg.swccgCardImagePilot.settingsPage=true;await f.w.swccgCardImages.initialize();assert.equal(f.doc.querySelectorAll('form').length,0);f.close();
+});
+
+// work#443 follow-up (Dec 2026): stale/wrong manifest entries must never hide page images.
+async function page(html,definition,opts={}){
+ const dom=new JSDOM(`<div class="mw-parser-output">${html}</div>`,{url:'https://wiki.swccg.com/wiki/Example'});const w=dom.window;
+ for(const img of w.document.querySelectorAll('img')){Object.defineProperty(img,'complete',{value:true});Object.defineProperty(img,'naturalWidth',{value:350});}
+ const cfg={wgUserName:null,swccgCardImagePilot:{cards:{example:definition},messages,settingsPage:false}};
+ Object.defineProperty(w,'localStorage',{value:{getItem(){return opts.guest||'original';},setItem(){}}});
+ w.mw={config:{get:k=>cfg[k]},loader:{using:async()=>{}},hook:()=>({add(){}})};viewer.start(w);await w.swccgCardImages.initialize();return {w,doc:w.document};
+}
+const note='<div class="card-image-note"><span class="swccg-card-image-marker" data-card-image-key="example"></span></div><table class="card-infobox"><caption>Info</caption></table>';
+function visible(f){return [...f.doc.querySelectorAll('.card-rail img')].filter(i=>!i.closest('[hidden]')).map(i=>i.getAttribute('src'));}
+test('a later slip or errata sheet stays visible, before the buttons',async()=>{
+ const f=await page(`<div class="card-rail">${portrait('original.gif')}${portrait('remaster.webp')}${portrait('slip.png')}${portrait('slip-2008.png')}${note}</div>`,card);
+ assert.deepEqual(visible(f),['/images/original.gif','/images/slip.png','/images/slip-2008.png']);
+ const controls=f.doc.querySelector('.swccg-card-image-choices');assert.equal(controls.previousElementSibling.querySelector('img').getAttribute('src'),'/images/slip-2008.png');assert.equal(controls.hidden,false);f.w.close();
+});
+test('a manifest slip naming another card does not hide the page slip',async()=>{
+ const f=await page(`<div class="card-rail">${portrait('original.gif')}${portrait('remaster.webp')}${portrait('right-slip.png')}${note}</div>`,{...card,slip:'other-card-slip.png'});
+ assert.deepEqual(visible(f),['/images/original.gif','/images/right-slip.png']);const c=f.doc.querySelector('.swccg-card-image-choices');assert.ok(c.compareDocumentPosition(f.doc.querySelector('img[src="/images/right-slip.png"]'))&2);assert.ok(c.compareDocumentPosition(f.doc.querySelector('table'))&4);f.w.close();
+});
+test('a manifest remaster naming another card leaves the page remaster visible and shows no pair',async()=>{
+ const wrong={...card,renditions:[card.renditions[0],{...card.renditions[1],file:'light-side-remaster.webp'}]};
+ const f=await page(`<div class="card-rail">${portrait('original.gif')}${portrait('remaster.webp')}${portrait('slip.png')}${note}</div>`,wrong);
+ assert.deepEqual(visible(f),['/images/original.gif','/images/remaster.webp','/images/slip.png']);assert.equal(f.doc.querySelectorAll('.swccg-card-image-choices').length,0);f.w.close();
+});
+test('printed page language different from the mapping language leaves the page untouched',async()=>{
+ const f=await page(`<div class="card-rail">${portrait('original.gif')}${portrait('remaster.webp')}${note}</div><div class="card-body"><div lang="de">Text</div></div>`,card);
+ assert.equal(f.doc.querySelectorAll('.swccg-card-image-choices').length,0);assert.equal(visible(f).length,2);f.w.close();
+ const g=await page(`<div class="card-rail">${portrait('original.gif')}${portrait('remaster.webp')}${note}</div><div class="card-body"><div lang="en">Text</div></div>`,card);
+ assert.equal(g.doc.querySelectorAll('.swccg-card-image-choices button').length,2);g.w.close();
+});
+test('a trimmed remaster window is recognised as the remastered rendition',async()=>{
+ const trimmed='<div class="card-remaster-window"><div><a href="/wiki/File:remaster.webp"><img src="/images/remaster.webp"></a></div></div>';
+ const f=await page(`<div class="card-rail">${portrait('original.gif')}${trimmed}${portrait('slip.png')}${note}</div>`,card,{guest:'remastered'});
+ assert.deepEqual(visible(f),['/images/remaster.webp','/images/slip.png']);assert.equal(f.doc.querySelector('.swccg-card-image-choices').hidden,false);f.w.close();
 });
