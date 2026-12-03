@@ -25,6 +25,9 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wiki_lint import lint, live  # #1484: refuse pages with reused ref names or duplicate template args
+
 API = "https://swccg.com/wiki/api.php"
 UA = "swccg-wiki-dest/1.0 (Holocron Claude; https://github.com/billbisco/swccg-wiki)"
 
@@ -153,6 +156,7 @@ def main() -> int:
     # since.txt (ISO UTC, written when the pages were built) turns on the edit-conflict guard
     since = (base / "since.txt").read_text().strip() if (base / "since.txt").exists() else ""
     bad = 0
+    done: list[str] = []
     for f in a.files:
         r = w.upload(f, a.summary)
         bad += r.startswith("ERROR")
@@ -168,9 +172,21 @@ def main() -> int:
                 bad += 1
                 print(f"PAGE {title}: CONFLICT edited by {rv['user']} at {rv['timestamp']} after the build; rebuild", flush=True)
                 continue
-        r = w.edit(title, (base / rel).read_text(encoding="utf-8"), a.summary)
+        text = (base / rel).read_text(encoding="utf-8")
+        problems = lint(text)
+        if problems:  # #1484: these render a Cite error or drop a value; fix the builder, don't save
+            bad += 1
+            print(f"PAGE {title}: REFUSED {'; '.join(problems)}", flush=True)
+            continue
+        r = w.edit(title, text, a.summary)
         bad += r.startswith("ERROR")
         print(f"PAGE {title}: {r}", flush=True)
+        if not r.startswith("ERROR"):
+            done.append(title)
+    # #1484/#1468: after the run, ask the wiki whether any saved page now shows a Cite error or duplicate argument
+    for t, p in live(done).items():
+        bad += 1
+        print(f"POSTCHECK {t}: {'; '.join(p)}", flush=True)
     print("DONE errors", bad)
     return 1 if bad else 0
 
