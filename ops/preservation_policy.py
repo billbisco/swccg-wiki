@@ -8,6 +8,17 @@ source proof and readiness), it carries a work ticket number in
 carry the 14 Nov 2026 hold. Held, not-ready and ticketless objects stay out;
 ticketless ready objects are flagged.
 
+An ``awaiting_stage`` object is approved on the same terms when only the
+owner's own staging step is missing: its backup and source-backup receipts and
+its source representation already validate (``object_state`` checks those
+before readiness), its checked source evidence is present, and its
+representation is one the owner stages itself in ``OwnerAdapter._stage``
+(checked snapshot: restore from the independent backup and compare the exact
+bytes; original / GitHub git object: fresh public check). Before this, nothing
+could ever approve such an object, and the owner stages only approved objects,
+so it stayed ``awaiting_stage`` forever. Native mirrors keep their separate
+maintenance allowance and are not covered.
+
 Approvals are recorded append-only in ``registry/policy-approvals.jsonl``
 (first record per object wins). ``approved-objects.json`` is not rewritten: it
 keeps its 5,000-ID / 1 MiB guard for operator approvals. Each run the owner gets
@@ -29,14 +40,15 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from preservation_contracts import registration_job_id, registration_object_id
+from preservation_contracts import is_sha256, registration_job_id, registration_object_id
 from preservation_registry import atomic_json, object_state
 from preservation_owner_receipts import load_event
 from preservation_suppression import suppressed_source, suppressed_url
 
 POLICY = "ticket-auto-approval-v1"
 POLICY_REASON = ("Bill 2026-11-25 (swccg-guild/work#1359 Q1): auto-approve every registered "
-                 "item that is ready, has a backup receipt and a work ticket number.")
+                 "item that is ready (or awaiting only the owner's own stage), has a backup "
+                 "receipt and a work ticket number.")
 HOLD_MARK = "Bill all-agent Archive.org hold 2026-11-14"
 LOG_NAME = "policy-approvals.jsonl"
 STATE_NAME = "policy-state.json"
@@ -47,6 +59,9 @@ MIN_SCAN_SECONDS_LEFT = 540     # never spend the end of a run scanning
 _ISSUE = re.compile(r"^https://github\.com/swccg-guild/work/issues/(\d{1,6})/?$")
 _NUMBER = re.compile(r"^#?(\d{1,6})$")
 _OID = re.compile(r"^[0-9a-f]{64}$")
+# Representations whose missing stage the existing owner performs and checks
+# itself (OwnerAdapter._stage); see the module docstring.
+OWNER_STAGED = frozenset({"checked_self_contained_snapshot", "original", "checked_github_git_object"})
 
 
 def ticket_number(value) -> int | None:
@@ -104,7 +119,7 @@ def decide(registry: Path, object_id: str, request: dict) -> tuple[str, int | No
     reason = str((request.get("readiness") or {}).get("reason") or "")
     if HOLD_MARK in reason:
         return "held", None
-    if state != "ready":
+    if state != "ready" and not (state == "awaiting_stage" and owner_stageable(source)):
         return "not-ready", None
     try:
         if suppressed_source(registry, source) or suppressed_url(registry, source["url"]):
@@ -113,8 +128,21 @@ def decide(registry: Path, object_id: str, request: dict) -> tuple[str, int | No
         return "invalid", None
     ticket = ticket_number((request.get("approval_scope") or {}).get("ticket"))
     if ticket is None:
-        return "no-ticket", None
+        # Only ready objects go on the flagged no-ticket list (status page).
+        return ("no-ticket" if state == "ready" else "stage-no-ticket"), None
     return "approve", ticket
+
+
+def owner_stageable(source: dict) -> bool:
+    """An awaiting_stage source that only lacks the owner's own staging step.
+
+    object_state() has already validated both backup receipts and the source
+    representation before it reports awaiting_stage; the checked evidence it
+    checks only for ready objects is required here too.
+    """
+    evidence = source.get("checked_evidence")
+    return (source.get("representation", "original") in OWNER_STAGED and isinstance(evidence, dict) and
+            bool(evidence.get("path")) and is_sha256(evidence.get("sha256")))
 
 
 def load_log(registry: Path) -> dict[str, dict]:
@@ -177,6 +205,7 @@ def scan(registry: Path, explicit: set[str], approved: dict[str, dict], *, at: s
                 source = request["source"]
                 new.append({"schema_version": 1, "kind": "auto-approval", "policy": POLICY,
                             "object_id": oid, "job_id": registration_job_id(source), "ticket": ticket,
+                            "state": object_state(request),
                             "at": at, "source": {"url": source["url"], "sha256": source["sha256"],
                                                  "bytes": source["bytes"]}})
             elif verdict == "no-ticket":
