@@ -9,7 +9,10 @@
 }(typeof window === 'undefined' ? globalThis : window, function () {
   'use strict';
   var OPTION = 'swccg-card-images';
-  function preference(value) { return value === 'remastered' ? value : 'original'; }
+  // An unset or invalid value falls back to the server default (Original unless configured).
+  function preference(value, fallback) {
+    return value === 'remastered' || value === 'original' ? value : fallback === 'remastered' ? fallback : 'original';
+  }
   function eligible(card) {
     return (card.renditions || []).filter(function (r) {
       return ['original', 'remastered'].includes(r.kind) && r.state === card.state &&
@@ -24,20 +27,63 @@
     return { selected: selected, pair: !!(original && remaster && original.file !== remaster.file &&
       !(original.sha256 && original.sha256 === remaster.sha256)) };
   }
+  /* work#443 R1/AC7: shared consumers (set-table thumbnails, CardLink hovers). */
+  // File name from a MediaWiki upload URL: /images/a/ab/Name or /images/thumb/a/ab/Name/200px-Name.
+  function uploadName(url) {
+    var match = /\/images\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/?#\s]+)/.exec(url || '');
+    if (!match) return '';
+    try { return decodeURIComponent(match[1]).replace(/ /g, '_'); } catch (error) { return ''; }
+  }
+  function baseLanguage(value) { return String(value || '').toLowerCase().split('-')[0]; }
+  // Thumbnail URL of a rendition at a CSS width, as MediaWiki makes it: never wider than the file.
+  // /images/a/ab/Name -> /images/thumb/a/ab/Name/200px-Name; this wiki serves WebP thumbnails as PNG.
+  function sizedUrl(r, width) {
+    if (!(r.width && width < r.width)) return r.url;
+    var match = /^(.*\/images\/)([0-9a-f]\/[0-9a-f]{2}\/)([^\/]+)$/.exec(r.url);
+    if (!match) return r.url;
+    return match[1] + 'thumb/' + match[2] + match[3] + '/' + width + 'px-' + match[3] + (/\.webp$/i.test(match[3]) ? '.png' : '');
+  }
+  // Index lookup entries ({kind,url,thumb,width,height}) by file name.
+  function thumbIndex(thumbs) {
+    var index = {};
+    Object.keys(thumbs || {}).forEach(function (key) {
+      var entry = thumbs[key];
+      var renditions = (entry.renditions || []).map(function (r) {
+        return { kind: r[0], url: r[1], width: r[2], height: r[3] };
+      });
+      if (renditions.length !== 2 || renditions[0].kind === renditions[1].kind) return;
+      renditions.forEach(function (r) {
+        index[uploadName(r.url)] = { language: entry.language, current: r,
+          other: renditions[0] === r ? renditions[1] : renditions[0] };
+      });
+    });
+    return index;
+  }
+  // The rendition to show for an image of a paired card, or null to leave it as rendered.
+  function resolveThumb(found, preferred, contentLanguage) {
+    if (!found || found.current.kind === preferred || found.other.kind !== preferred) return null;
+    // R7: never put a mapping of one card language into content printed in another.
+    if (contentLanguage && found.language && baseLanguage(contentLanguage) !== baseLanguage(found.language)) return null;
+    return found.other;
+  }
   function start(win) {
     if (win.swccgCardImages) { win.swccgCardImages.initialize(); return; }
     var doc = win.document;
     var config = win.mw && win.mw.config.get('swccgCardImagePilot');
     if (!config) return;
+    // Thumbnail-only pages (set tables, CardLink hovers) carry no labels and no article viewer.
+    var viewerPage = !!config.messages;
+    var fallback = preference(config.defaultPreference);
+    var thumbFiles = thumbIndex(config.thumbs);
     // Vector legacy uses a fixed 1120px viewport. Fit only these allowlisted
     // review pages to phones; keep the site's skin/configuration untouched.
     var viewport = doc.querySelector('meta[name="viewport"]');
-    if (viewport && win.screen.width > 0 && win.screen.width <= 720) {
+    if (viewerPage && viewport && win.screen.width > 0 && win.screen.width <= 720) {
       viewport.content = 'width=device-width, initial-scale=1';
     }
     var words = config.messages;
     var controllers = [];
-    var saved = 'original';
+    var saved = fallback;
     var preferenceReady;
     var loggedIn = !!win.mw.config.get('wgUserName');
     var api;
@@ -56,7 +102,7 @@
     }
     function readPreference() {
       if (!loggedIn) {
-        try { saved = preference(win.localStorage.getItem(OPTION)); } catch (error) { saved = 'original'; }
+        try { saved = preference(win.localStorage.getItem(OPTION), fallback); } catch (error) { saved = fallback; }
         return Promise.resolve(saved);
       }
       // Never put an account value into public HTML/config or guest localStorage.
@@ -64,12 +110,12 @@
         api = new win.mw.Api();
         return api.get({ action: 'query', meta: 'userinfo', uiprop: 'options', assert: 'user' });
       }).then(function (response) {
-        saved = preference(response.query.userinfo.options[OPTION]);
+        saved = preference(response.query.userinfo.options[OPTION], fallback);
         return saved;
-      }).catch(function () { saved = 'original'; return saved; });
+      }).catch(function () { saved = fallback; return saved; });
     }
     function savePreference(value) {
-      value = preference(value);
+      value = preference(value, fallback);
       if (loggedIn) {
         if (!api) return Promise.reject(new Error('Account preference service unavailable'));
         return Promise.resolve().then(function () {
@@ -191,11 +237,62 @@
       }
       controllers.push({ render: render }); render();
     }
+    // Content language of an element: the nearest lang inside the article content
+    // (the parser output carries the page language), never the interface's <html lang>.
+    function contentLanguage(el) {
+      var holder = el.closest('[lang]');
+      return holder && holder !== doc.documentElement ? holder.getAttribute('lang') : '';
+    }
+    function swapThumb(img) {
+      if (img.dataset.swccgRendition || img.closest('.card-rail')) return;
+      var target = resolveThumb(thumbFiles[uploadName(img.getAttribute('src'))], saved, contentLanguage(img));
+      if (!target) return;
+      var width = parseInt(img.getAttribute('width'), 10);
+      if (!(width > 0)) return;
+      var before = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset'), height: img.getAttribute('height') };
+      var src = sizedUrl(target, width);
+      var set = [];
+      [1.5, 2].forEach(function (factor) {
+        var url = sizedUrl(target, Math.round(width * factor));
+        if (url !== src && !set.some(function (s) { return s.indexOf(url + ' ') === 0; })) set.push(url + ' ' + factor + 'x');
+      });
+      img.dataset.swccgRendition = target.kind;
+      // R6: if the preferred file fails, put the rendered thumbnail back.
+      img.addEventListener('error', function restore() {
+        img.removeEventListener('error', restore);
+        if (before.srcset === null) img.removeAttribute('srcset'); else img.setAttribute('srcset', before.srcset);
+        if (before.height === null) img.removeAttribute('height'); else img.setAttribute('height', before.height);
+        img.setAttribute('src', before.src);
+        img.dataset.swccgRendition = 'fallback';
+      });
+      // Set srcset before src: browsers ignore a src change while an old srcset applies.
+      if (set.length) img.setAttribute('srcset', set.join(', ')); else img.removeAttribute('srcset');
+      if (target.width && target.height) img.setAttribute('height', String(Math.round(width * target.height / target.width)));
+      else img.removeAttribute('height');
+      img.setAttribute('src', src);
+    }
+    function swapCardLink(link) {
+      if (link.dataset.swccgRendition) return;
+      var target = resolveThumb(thumbFiles[uploadName(link.getAttribute('data-card-image'))], saved, contentLanguage(link));
+      if (!target) return;
+      link.dataset.swccgRendition = target.kind;
+      // Common.js reads data-card-image on each hover, so the popup follows the preference.
+      link.setAttribute('data-card-image', target.url);
+    }
+    function consumers() {
+      if (!config.thumbs) return;
+      var content = doc.querySelectorAll('.mw-parser-output');
+      Array.prototype.forEach.call(content, function (root) {
+        root.querySelectorAll('table img[src]').forEach(swapThumb);
+        root.querySelectorAll('span.swccg-card-link[data-card-image]').forEach(swapCardLink);
+      });
+    }
     function initialize() {
       if (!preferenceReady) preferenceReady = readPreference();
       return preferenceReady.then(function () {
         settings();
         doc.querySelectorAll('.swccg-card-image-marker').forEach(attach);
+        consumers();
       });
     }
     win.swccgCardImages = { initialize: initialize };
@@ -203,5 +300,6 @@
     else initialize();
     if (win.mw.hook) win.mw.hook('wikipage.content').add(initialize);
   }
-  return { preference: preference, eligible: eligible, choose: choose, start: start };
+  return { preference: preference, eligible: eligible, choose: choose, start: start,
+    uploadName: uploadName, sizedUrl: sizedUrl, thumbIndex: thumbIndex, resolveThumb: resolveThumb };
 }));
