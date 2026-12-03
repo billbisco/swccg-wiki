@@ -13,8 +13,11 @@ Built 2026-10-15 (Claude). For stubs whose only source is the Players Committee'
    verified decks keep the grouped list (phase 4); others get the sheet's numbered list (phases 1–3) where UNSURE lines
    print as written, unlinked; Scan section (`File:<Event> <Stage> <Player> <DS|LS>.png`, page ref to the PDF);
    Sources = PDF original URL + Wayback.
-5. `make_scans.py final/scans.tsv <pdf dir> final/media` — 130 dpi grayscale, multi-page stacked, upside-down scans
-   turned (logo-corner darkness, else tesseract OSD).
+5. `make_scans.py final/scans.tsv <pdf dir> final/media` — 130 dpi grayscale, multi-page stacked. A page is turned only
+   when OCR reads clearly more words at 180/90/270 than as rendered; it logs ROTATE / UNSURE lines to stderr. Look at
+   every ROTATE and UNSURE page before upload. (Until 2026-12-03 it trusted tesseract OSD, which turned upright
+   handwritten sheets upside down: swccg-guild/work#1414. `../pc-pdf-old/scans.py` and `../pc-pdf-0709/scans.py` reuse
+   this `upright()`.)
 6. `../pc-posts/gemp_build.py` on verified decks only, with `GEMP_TAKEN`.
 
 ## 2026-10-25 — second pass: numbered lists → grouped lists (all 123 done)

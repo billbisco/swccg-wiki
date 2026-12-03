@@ -6,21 +6,35 @@ from PIL import Image, ImageStat
 
 
 def upright(im, path):
-    """Form sheets: the STAR WARS logo block is top-left; if the dark block is bottom-right the scan is upside down.
-    Typed lists (no logo): tesseract orientation detection."""
-    w, h = im.size
-    tl = 255 - ImageStat.Stat(im.crop((int(.04*w), int(.03*h), int(.27*w), int(.17*h)))).mean[0]
-    br = 255 - ImageStat.Stat(im.crop((int(.73*w), int(.83*h), int(.96*w), int(.97*h)))).mean[0]
-    if br > 50 and br > 2 * tl:
-        return im.rotate(180)
-    if tl > 50 and tl > 2 * br:
-        return im
-    try:
-        o = subprocess.run(["tesseract", str(path), "-", "--psm", "0"], capture_output=True, text=True, timeout=60).stdout
-        if "Rotate: 180" in o and float((__import__("re").search(r"Orientation confidence: ([\d.]+)", o) or [0, "0"])[1]) > 3:
-            return im.rotate(180)
-    except Exception:
-        pass
+    """Return the page upright. pdftoppm already applies the PDF's /Rotate, so the render is kept unless OCR reads
+    clearly more words with the page turned. Fixed 2026-12-03 (swccg-guild/work#1414): the old version trusted
+    tesseract OSD (--psm 0) at confidence > 3 and a logo-corner darkness test; OSD said "Rotate: 180" (conf 5.9) on
+    upright handwritten PC deck sheets, so upright pages were uploaded upside down (e.g. 2009 MPC Day 1 p85).
+    Rule now: count confidently read words (tesseract --psm 11, conf >= 60, 3+ letters or a line number "12.")
+    at 0 and 180 degrees, and at 90/270 when both are low. Turn only when another angle reads at least twice as many
+    words and 10 more. Anything else stays as rendered and is logged as UNSURE for an eye check."""
+    import os, re, subprocess, sys, tempfile
+    def words(img):
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "o.png"); img.save(p)
+            out = subprocess.run(["tesseract", p, "-", "--psm", "11", "tsv"], capture_output=True, text=True, timeout=120).stdout
+        n = 0
+        for line in out.splitlines()[1:]:
+            f = line.split("\t")
+            if len(f) == 12 and f[11].strip() and float(f[10]) >= 60:
+                t = f[11].strip(".,:;!?'\"()")
+                if re.fullmatch(r"[A-Za-z][a-z]{2,}|[A-Z]{3,}", t) or re.fullmatch(r"\d{1,2}[.,]", f[11]): n += 1
+        return n
+    s = {0: words(im)}
+    s[180] = words(im.rotate(180))
+    if max(s.values()) < 15:
+        s[90] = words(im.rotate(-90, expand=True)); s[270] = words(im.rotate(-270, expand=True))
+    best = max(s, key=s.get)
+    if best != 0 and s[best] >= 2 * s[0] + 10:
+        print(f"ROTATE {best} {path} scores={s}", file=sys.stderr)
+        return im.rotate(-best, expand=True)
+    if best != 0 or s[0] < 15:
+        print(f"UNSURE {path} scores={s} (kept as rendered; look at it)", file=sys.stderr)
     return im
 tsv, pdfdir, outd = sys.argv[1:4]
 Path(outd).mkdir(parents=True, exist_ok=True)
