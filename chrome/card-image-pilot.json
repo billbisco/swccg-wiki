@@ -138,11 +138,14 @@
     "Debris Zone (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Image Of The Dark Lord (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Imperial Domination (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
+    "One-Arm (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Probe Droid (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Probe Telemetry (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Security Precautions (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Sergeant Major Bursk (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
+    "Stalker (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Stop Motion (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
+    "Wampa (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Tauntaun Handler (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Breached Defenses (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
     "Captain Lennox (V) (Virtual Set 4: Battle Of Hoth) (Remastered 2006)": true,
@@ -431,6 +434,7 @@
     "Luke's Hunting Rifle (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
     "Melas (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
     "Owen Lars (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
+    "Rebel Cell - Hidden Landing Site (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
     "Rebel Cell - Monitoring Station (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
     "Rebel Cell - Perimeter (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
     "Rebel Cell - Situation Room (V) (Virtual Set 15: Galactic Frontier) (Original)": true,
@@ -4346,6 +4350,32 @@
         }
       ]
     },
+    "ovs4-one-arm": {
+      "label": "One-Arm",
+      "state": "1104_42:PC-E1",
+      "language": "en",
+      "slip": "VS4O-42-One-Arm.png",
+      "renditions": [
+        {
+          "kind": "original",
+          "state": "1104_42:PC-E1",
+          "language": "en",
+          "file": "Holotable-OVS4-One-Arm-v17.gif",
+          "sha256": "4373953459f4c057fb454400b5c983aa02989aa155b57ea3a716cf37ab948625",
+          "width": 350,
+          "height": 490
+        },
+        {
+          "kind": "remastered",
+          "state": "1104_42:PC-E1",
+          "language": "en",
+          "file": "OVS4-42-One_Arm-remaster.webp",
+          "sha256": "2eaa827971487195f0466c97b4ff7df1710838779dedea6170f889f525b67a87",
+          "width": 745,
+          "height": 1039
+        }
+      ]
+    },
     "ovs4-probe-droid": {
       "label": "Probe Droid",
       "state": "1104_43:PC-E1",
@@ -4476,6 +4506,32 @@
         }
       ]
     },
+    "ovs4-stalker": {
+      "label": "Stalker",
+      "state": "1104_48:PC-E1",
+      "language": "en",
+      "slip": "VS4O-48-Stalker.png",
+      "renditions": [
+        {
+          "kind": "original",
+          "state": "1104_48:PC-E1",
+          "language": "en",
+          "file": "Holotable-OVS4-Stalker-v17.gif",
+          "sha256": "9c8a16ecc0843a668dce11c47b73c6d9f2b3e117ad5ba4d6e59bc38527d48707",
+          "width": 350,
+          "height": 490
+        },
+        {
+          "kind": "remastered",
+          "state": "1104_48:PC-E1",
+          "language": "en",
+          "file": "OVS4-48-Stalker-remaster.webp",
+          "sha256": "44b9a8150c686b632c767621051f8e0bdd3593cd1b1c05ef63c59afd31756c39",
+          "width": 745,
+          "height": 1039
+        }
+      ]
+    },
     "ovs4-stop-motion": {
       "label": "Stop Motion",
       "state": "1104_49:PC-E1",
@@ -4497,6 +4553,32 @@
           "language": "en",
           "file": "OVS4-49-Stop_Motion-remaster.webp",
           "sha256": "4fbd2992e1581c20d3d3d68a8c68377d9050d86111529b1023acbfea002bfed2",
+          "width": 745,
+          "height": 1039
+        }
+      ]
+    },
+    "ovs4-wampa": {
+      "label": "Wampa",
+      "state": "1104_50:PC-E1",
+      "language": "en",
+      "slip": "VS4O-50-Wampa.png",
+      "renditions": [
+        {
+          "kind": "original",
+          "state": "1104_50:PC-E1",
+          "language": "en",
+          "file": "Holotable-OVS4-Wampa-v17.gif",
+          "sha256": "ae9712d2002d9f0380ab02d85dd4ac0fb317e8ee332716b4125f606529419a21",
+          "width": 350,
+          "height": 490
+        },
+        {
+          "kind": "remastered",
+          "state": "1104_50:PC-E1",
+          "language": "en",
+          "file": "OVS4-50-Wampa-remaster.webp",
+          "sha256": "9ee4942d093782433a4fd9cc9eaf57bb643e0a1f8f74416ad1764d1c10bf8575",
           "width": 745,
           "height": 1039
         }
@@ -11464,7 +11546,7 @@
           "state": "1111_23",
           "language": "en",
           "file": "OVS11-23-He_Is_Not_Ready-remaster.webp",
-          "sha256": "2be88781a046c4a5132ce27aa4e5ecc176a8a591b7bcc2d0ae0bf171877324aa",
+          "sha256": "c33def75b4ffb7a354909c164a28a50e185da8f71587bc86c977be99bc00d715",
           "width": 745,
           "height": 1039
         }
@@ -14096,6 +14178,32 @@
         }
       ]
     },
+    "ovs15-rebel-cell-hidden-landing-site": {
+      "label": "Rebel Cell - Hidden Landing Site",
+      "state": "1115_22",
+      "language": "en",
+      "slip": "VS15O-22-Rebel_Cell_-_Hidden_Landing_Site.png",
+      "renditions": [
+        {
+          "kind": "original",
+          "state": "1115_22",
+          "language": "en",
+          "file": "Holotable-OVS15-Rebel-Cell-Hidden-Landing-Site-v17.gif",
+          "sha256": "80b61df46e851e829f960706afc96439ac4cc253d0ac71ca3c5fa2b5872ace3b",
+          "width": 490,
+          "height": 350
+        },
+        {
+          "kind": "remastered",
+          "state": "1115_22",
+          "language": "en",
+          "file": "OVS15-22-Rebel_Cell_Hidden_Landing_Site-remaster.webp",
+          "sha256": "c9373ef273dfb6d784ccac047677f20fc333531c552c2a6107c4e2633ff5e021",
+          "width": 1039,
+          "height": 745
+        }
+      ]
+    },
     "ovs15-rebel-cell-monitoring-station": {
       "label": "Rebel Cell - Monitoring Station",
       "state": "1115_23",
@@ -15754,7 +15862,7 @@
           "state": "1116_37",
           "language": "en",
           "file": "OVS16-37-Simple_Tricks_And_Nonsense-remaster.webp",
-          "sha256": "6af39d3cf7c685daf7baf2ac751b4690767c33b3012794d7cd0683f3cd818b9f",
+          "sha256": "b0d79355ae34240d647c7e5dacbfa63412806763e6e092ed70be7dc71affd84d",
           "width": 745,
           "height": 1039
         }
@@ -16560,7 +16668,7 @@
           "state": "1116_65",
           "language": "en",
           "file": "OVS16-65-Thrawn_s_Pet-remaster.webp",
-          "sha256": "f0eb2a490f7ee457243295b467cb60321a0a3a757bd335969a4fd3a84d46b4bb",
+          "sha256": "4d30c1f48580cc6a5c4168853b5eb49e8771c06210f828df37154ed2e37c4361",
           "width": 745,
           "height": 1039
         }
