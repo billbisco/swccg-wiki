@@ -11,7 +11,9 @@ wiki title to a swccg-gemp blueprint id, writes NAME.txt, and compares it to the
 Output dir: NAME.txt files that differ from the wiki, pages/*.wiki for pages whose GEMP line changes, a TSV for
 wiki_api_apply (pages), and report.tsv (one row per page: title, file, status, omitted, changed ids).
 Rules:
-  * Cards outside the 60 (`== Defensive Shields ==`, "outside the 60" sections) are left out.
+  * The deck part goes in `<card>`; Defensive Shields and every other card outside the deck (in-table Defensive
+    Shield block, `== Defensive Shields ==`, #1415 `=== Outside the deck ===`) go in `<cardOutsideDeck>` with the
+    shield's own blueprint, from the card article's gemp_id when it has one (gemp_outside.py, #1486).
   * In a "Premiere - Original VS*" deck a "(V)" title is an Original Virtual slip: left out (swccg-gemp has not coded the
     Original Virtual cards yet; mapping it would land on a PC "(V)" or printed card).
   * Only ids swccg-gemp has go in the file; the rest are named in the GEMP line "(omits …: not in GEMP)".
@@ -34,6 +36,7 @@ from pathlib import Path
 
 import gemp_importable as gi
 import gemp_map
+import gemp_outside as go
 
 API = "https://wiki.swccg.com/api.php"
 GEMP_LINE = re.compile(r"^\* '''GEMP Importable deck:''' \[\[Media:([^|\]]+?)\s*\|Download\]\].*$", re.M)
@@ -98,7 +101,8 @@ def decklist_rows(text: str) -> list[tuple[int, str]]:
 
 
 def side_of(text: str) -> str | None:
-    m = re.search(r"^\* '''Side:''' \[\[(Light|Dark)\]\]", text, re.M)
+    # "[[Light]]", "[[Dark Side|Dark]]" (tournament dests) or plain "Dark"
+    m = re.search(r"^\* '''Side:'''\s*(?:\[\[)?(?:(?:Light|Dark) Side\|)?(Light|Dark)\b", text, re.M)
     return m.group(1) if m else None
 
 
@@ -107,39 +111,75 @@ def format_of(text: str) -> str:
     return m.group(1) if m else ""
 
 
-def build(text: str) -> tuple[str | None, list[str], list[str]]:
+def article_ids(titles: list[str]) -> dict[str, str]:
+    """Wiki card article -> its infobox `|gemp_id=` (redirects followed). Used for outside-the-deck cards (#1486)."""
+    out: dict[str, str] = {}
+    titles = sorted(set(titles))
+    for i in range(0, len(titles), 50):
+        b = titles[i:i + 50]
+        r = api(action="query", titles="|".join(b), prop="revisions", rvprop="content", rvslots="main", redirects=1)
+        q = r["query"]
+        norm = {x["from"]: x["to"] for x in q.get("normalized", [])}
+        red = {x["from"]: x["to"] for x in q.get("redirects", [])}
+        pages = {p["title"]: p for p in q["pages"]}
+        for t in b:
+            n = norm.get(t, t)
+            n = red.get(n, n)
+            x = ((pages.get(n) or {}).get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", "")
+            m = re.search(r"^\|\s*gemp_id\s*=\s*([0-9]+_[0-9A-Za-z_]+)", x, re.M)
+            if m:
+                out[t] = m.group(1)
+    return out
+
+
+def card_titles(text: str) -> list[str]:
+    parts = go.split_decklist(text)
+    return [r.title + (" (Dark)" if r.hint else "") for r in parts.deck + parts.outside]
+
+
+def build(text: str, ids: dict[str, str] | None = None) -> tuple[str | None, list[str], list[str]]:
+    """Deck part -> `<card>`; shields and other outside-the-deck cards -> `<cardOutsideDeck>` (#1486)."""
     side, fmt = side_of(text), format_of(text)
     if not side:
         return None, [], ["no Side"]
     original_vs = "Original VS" in fmt
-    cards, omitted, wrong = [], [], []
-    for q, t in decklist_rows(text):
-        t = t.replace("•", "").strip()
-        if (original_vs and re.search(r"\(V\)", t)) or "(Virtual Set" in t:
+    parts = go.split_decklist(text)
+    cards, outside, omitted, wrong = [], [], [], []
+    for r in parts.deck + parts.outside:
+        t = r.title.replace("•", "").strip()
+        key = r.title + (" (Dark)" if r.hint else "")
+        card = go.article_card(key, side, ids)  # the card article's own |gemp_id= (swccg-card-identity)
+        if not card and "(Virtual Set" in t:
+            card = go.ovs_lookup(t, side)  # Virtual Original slips: GEMP sets 1100-1117
+        if card:
+            pass
+        elif (original_vs and re.search(r"\(V\)", t)) or "(Virtual Set" in t:
             omitted.append(t)
             continue
-        card, _ = gemp_map.resolve(t, side)
-        if not card and t.endswith(" (Dark)"):
-            card, _ = gemp_map.resolve(t[:-7], side)
-        if not card and gemp_map.resolve(t, "Light" if side == "Dark" else "Dark")[0]:
+        elif r.group == "deck":
+            card = go.resolve_deck_card(key, side, ids, r.label)
+            if not card and r.hint:
+                card = go.resolve_deck_card(t, side, ids, r.label)
+        else:
+            card = go.resolve_outside(key, side, r.group, ids)
+            if not card and r.hint:
+                card = go.resolve_outside(t, side, r.group, ids)
+        if card and r.group == "deck" and not go.article_card(key, side, ids):
+            card = go.prefer_image_printing(card, r.image, t)
+        if not card and go.resolve_title(t, "Light" if side == "Dark" else "Dark"):
             wrong.append(t)  # a card of the other side, as posted: GEMP cannot hold it in this deck
             continue
         if not card or not gemp_map.in_target(card["cardId"]):
             omitted.append(t)
             continue
-        cards += [card] * q
+        card = {**card, "title": gemp_map.db_title(card["cardId"]) or card["title"]}
+        (cards if r.group == "deck" else outside).extend([card] * r.qty)
     omitted = list(dict.fromkeys(omitted))
     if wrong:
         omitted.append(("wrong", list(dict.fromkeys(wrong)), side))
     if not cards:
         return None, omitted, ["no importable cards"]
-    lines = ['<?xml version="1.0" encoding="UTF-8" standalone="no"?>', "<deck>"]
-    for c in cards:
-        hz = "true" if (c.get("cardSubtype") or "").upper() == "SITE" else "false"
-        title = gemp_map.db_title(c["cardId"]) or c["title"]
-        lines.append(f'    <card blueprintId="{gi.escape(c["cardId"])}" horizontal="{hz}" '
-                     f'title="{gi.escape(title, {chr(34): "&quot;"})}"/>')
-    return "\n".join(lines + ["</deck>", ""]), omitted, []
+    return go.xml_lines(cards, outside), omitted, []
 
 
 def main() -> int:
@@ -160,21 +200,22 @@ def main() -> int:
     have = {t: GEMP_LINE.search(x) for t, x in texts.items()}
     names = [m.group(1).strip() for m in have.values() if m]
     shas = file_sha1(names)
+    ids = article_ids([o for x in texts.values() for o in card_titles(x)])
     rep, tsv = [], []
     for t, x in sorted(texts.items()):
         m = have[t]
         if not m:
             continue
         fn = m.group(1).strip()
-        xml, omitted, err = build(x)
+        xml, omitted, err = build(x, ids)
         if err:
             rep.append([t, fn, "skip: " + "; ".join(err), ", ".join(o for o in omitted if isinstance(o, str))])
             continue
         data = xml.encode("utf-8")
         file_changed = hashlib.sha1(data).hexdigest() != shas.get(fn)
         if file_changed and shas.get(fn):  # same cards in another order or title spelling is not worth a re-upload
-            file_changed = Counter(re.findall(r'blueprintId="([^"]+)"', live_file(fn))) != Counter(
-                re.findall(r'blueprintId="([^"]+)"', xml))
+            file_changed = Counter(re.findall(r'<(card|cardOutsideDeck) blueprintId="([^"]+)"', live_file(fn))) != Counter(
+                re.findall(r'<(card|cardOutsideDeck) blueprintId="([^"]+)"', xml))
         if file_changed:
             (out / "files" / fn).write_bytes(data)
         line = m.group(0)[: m.group(0).index("|Download]]") + len("|Download]]")]  # keep the page's own link text
