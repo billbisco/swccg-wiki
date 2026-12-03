@@ -143,3 +143,87 @@ test('a trimmed remaster window is recognised as the remastered rendition',async
  const f=await page(`<div class="card-rail">${portrait('original.gif')}${trimmed}${portrait('slip.png')}${note}</div>`,card,{guest:'remastered'});
  assert.deepEqual(visible(f),['/images/remaster.webp','/images/slip.png']);assert.equal(f.doc.querySelector('.swccg-card-image-choices').hidden,false);f.w.close();
 });
+
+/* work#443 R1/AC7: set-table thumbnails and CardLink hovers follow the saved default. */
+const T='/wiki/images';
+const thumbs={boshek:{language:'en',renditions:[
+ ['original',`${T}/1/1d/Holotable-OVS1-BoShek-v17.gif`,350,490],
+ ['remastered',`${T}/0/09/OVS1-01-BoShek-remaster.webp`,745,1039]]}};
+const remThumb=w=>`${T}/thumb/0/09/OVS1-01-BoShek-remaster.webp/${w}px-OVS1-01-BoShek-remaster.webp.png`;
+const remImg=(w,h)=>`<img src="${remThumb(w)}" width="${w}" height="${h}" class="mw-file-element" srcset="${remThumb(w*1.5)} 1.5x, ${remThumb(w*2)} 2x">`;
+const setTable=`<table class="wikitable"><tr><td><img src="${T}/thumb/a/ab/VS1O-01-Bo_Shek.png/320px-VS1O-01-Bo_Shek.png" width="320" height="100"></td><td><a href="/wiki/BoShek"><img id="t200" ${remImg(200,279).slice(5)}</a></td><td><img id="t120" ${remImg(120,167).slice(5)}</td></tr></table>`;
+const cardLink=`<span class="swccg-card-link" id="cl" data-card-image="https://swccg.com${T}/0/09/OVS1-01-BoShek-remaster.webp"><a href="/wiki/BoShek">BoShek (V)</a></span>`;
+async function consumerFixture({guest=null,account,defaultPreference,body=setTable+cardLink,lang='en',htmlLang='en',thumbMap=thumbs,messages:words}={}){
+ const dom=new JSDOM(`<!doctype html><html lang="${htmlLang}"><head><meta name="viewport" content="width=1120"></head><body><div class="mw-parser-output" lang="${lang}">${body}</div><p id="outside">${remImg(200,279)}</p></body></html>`,{url:'https://swccg.com/wiki/Virtual_Set_1:_Legacy'});const w=dom.window;
+ Object.defineProperty(w.screen,'width',{value:390});
+ const cfg={wgUserName:account?'TestBot':null,swccgCardImagePilot:{cards:{},thumbs:thumbMap,...(defaultPreference?{defaultPreference}:{}),...(words?{messages:words,settingsPage:false}:{})}};
+ Object.defineProperty(w,'localStorage',{value:{getItem(){return guest;},setItem(){throw Error('no writes expected');}}});
+ w.mw={config:{get:k=>cfg[k]},loader:{using:()=>Promise.resolve()},Api:function(){this.get=async()=>({query:{userinfo:{options:{'swccg-card-images':account}}}});},hook:()=>({add(){}})};
+ const before=dom.serialize();viewer.start(w);await w.swccgCardImages.initialize();
+ return {w,doc:w.document,before,dom,close:()=>dom.window.close()};
+}
+test('helpers: file names from upload URLs, MediaWiki sizing without upscaling, resolver rules',()=>{
+ assert.equal(viewer.uploadName(remThumb(200)),'OVS1-01-BoShek-remaster.webp');
+ assert.equal(viewer.uploadName('https://swccg.com/wiki/images/1/1d/Han%27s_Pistol.gif'),"Han's_Pistol.gif");
+ assert.equal(viewer.uploadName('/wiki/images/VS1-Legacy-pack.png'),'');
+ const idx=viewer.thumbIndex(thumbs);const o=idx['OVS1-01-BoShek-remaster.webp'].other;
+ assert.equal(viewer.sizedUrl(o,200),`${T}/thumb/1/1d/Holotable-OVS1-BoShek-v17.gif/200px-Holotable-OVS1-BoShek-v17.gif`);
+ assert.equal(viewer.sizedUrl(o,400),`${T}/1/1d/Holotable-OVS1-BoShek-v17.gif`,'never asks for a thumbnail wider than the file');
+ assert.equal(viewer.sizedUrl({...o,width:0},120),o.url,'unknown size uses the full file');
+ assert.equal(viewer.sizedUrl(idx['Holotable-OVS1-BoShek-v17.gif'].other,200),remThumb(200),'WebP thumbnails get the PNG name this wiki serves');
+ assert.equal(viewer.sizedUrl({kind:'original',url:`${T}/1/1d/Han%27s_Pistol.gif`,width:350},120),`${T}/thumb/1/1d/Han%27s_Pistol.gif/120px-Han%27s_Pistol.gif`,'encoded names are kept as encoded');
+ const found=idx['OVS1-01-BoShek-remaster.webp'];
+ assert.equal(viewer.resolveThumb(found,'original','en').kind,'original');
+ assert.equal(viewer.resolveThumb(found,'remastered','en'),null,'already the preferred rendition');
+ assert.equal(viewer.resolveThumb(found,'original','fr'),null,'other content language');
+ assert.equal(viewer.resolveThumb(found,'original','en-GB').kind,'original','regional subtag of the same language');
+ assert.equal(viewer.resolveThumb(undefined,'original','en'),null);
+ assert.deepEqual(Object.keys(viewer.thumbIndex({x:{language:'en',renditions:[thumbs.boshek.renditions[0]]}})),[],'a single rendition is never a pair');
+ assert.equal(viewer.preference(null,'remastered'),'remastered');assert.equal(viewer.preference('original','remastered'),'original');assert.equal(viewer.preference('bad'),'original');
+});
+test('set-table thumbnail follows the server default (Original) when nothing is saved, at the same size',async()=>{
+ const f=await consumerFixture();const img=f.doc.getElementById('t200');
+ assert.equal(img.getAttribute('src'),`${T}/thumb/1/1d/Holotable-OVS1-BoShek-v17.gif/200px-Holotable-OVS1-BoShek-v17.gif`);
+ assert.equal(img.getAttribute('srcset'),`${T}/thumb/1/1d/Holotable-OVS1-BoShek-v17.gif/300px-Holotable-OVS1-BoShek-v17.gif 1.5x, ${T}/1/1d/Holotable-OVS1-BoShek-v17.gif 2x`);
+ assert.equal(img.getAttribute('width'),'200');assert.equal(img.getAttribute('height'),'280');
+ assert.equal(img.closest('a').getAttribute('href'),'/wiki/BoShek','link to the card article is kept');
+ assert.equal(f.doc.getElementById('t120').getAttribute('src'),`${T}/thumb/1/1d/Holotable-OVS1-BoShek-v17.gif/120px-Holotable-OVS1-BoShek-v17.gif`);
+ assert.equal(f.doc.getElementById('cl').getAttribute('data-card-image'),`${T}/1/1d/Holotable-OVS1-BoShek-v17.gif`,'CardLink hover shows the Original');
+ assert.ok(f.doc.querySelector('img[src*="VS1O-01-Bo_Shek.png"]'),'slips are not renditions and stay');
+ assert.equal(f.doc.querySelector('#outside img').getAttribute('src'),remThumb(200),'images outside article content are untouched');
+ assert.equal(f.doc.querySelector('meta[name="viewport"]').content,'width=1120','thumbnail-only pages keep the site viewport');
+ assert.equal(f.doc.querySelectorAll('.swccg-card-image-choices, form').length,0,'no buttons beside thumbnails');
+ f.close();
+});
+test('saved Remastered leaves a remaster thumbnail byte-identical; saved Original on a remastered-default site swaps',async()=>{
+ const f=await consumerFixture({guest:'remastered'});assert.equal(f.dom.serialize(),f.before,'nothing changes when the page already shows the saved rendition');f.close();
+ const g=await consumerFixture({defaultPreference:'remastered'});assert.equal(g.dom.serialize(),g.before,'server default Remastered, nothing saved');g.close();
+ const h=await consumerFixture({defaultPreference:'remastered',guest:'original'});assert.match(h.doc.getElementById('t200').getAttribute('src'),/Holotable/);h.close();
+});
+test('account preference applies to thumbnails and hovers; invalid saved value uses the server default',async()=>{
+ const f=await consumerFixture({account:'remastered',guest:'original'});assert.equal(f.doc.getElementById('t200').getAttribute('src'),remThumb(200));f.close();
+ const g=await consumerFixture({guest:'corrupt',defaultPreference:'remastered'});assert.equal(g.dom.serialize(),g.before);g.close();
+});
+test('original thumbnail on the page swaps to the remaster for a Remastered reader',async()=>{
+ const og=`<table class="wikitable card-thumbs"><tr><td><a href="/wiki/BoShek"><img id="o" src="${T}/thumb/1/1d/Holotable-OVS1-BoShek-v17.gif/120px-Holotable-OVS1-BoShek-v17.gif" width="120" height="168"></a></td></tr></table>`;
+ const f=await consumerFixture({guest:'remastered',body:og});const img=f.doc.getElementById('o');
+ assert.equal(img.getAttribute('src'),remThumb(120));assert.equal(img.getAttribute('srcset'),`${remThumb(180)} 1.5x, ${remThumb(240)} 2x`);assert.equal(img.getAttribute('height'),'167');f.close();
+});
+test('content printed in another language is left as rendered, whatever the interface language',async()=>{
+ const f=await consumerFixture({lang:'fr'});assert.equal(f.dom.serialize(),f.before);f.close();
+ const g=await consumerFixture({lang:'en',htmlLang:'fr'});assert.match(g.doc.getElementById('t200').getAttribute('src'),/Holotable/,'French interface, English card images');g.close();
+ const h=await consumerFixture({body:`<div lang="de">${setTable}</div>`});assert.equal(h.doc.getElementById('t200').getAttribute('src'),remThumb(200),'a German block inside an English page');h.close();
+});
+test('a failed preferred thumbnail falls back to the rendered one; repeated initialization is idempotent',async()=>{
+ const f=await consumerFixture();const img=f.doc.getElementById('t200');
+ img.dispatchEvent(new f.w.Event('error'));assert.equal(img.getAttribute('src'),remThumb(200));assert.equal(img.getAttribute('height'),'279');assert.match(img.getAttribute('srcset'),/400px-OVS1/);
+ await f.w.swccgCardImages.initialize();viewer.start(f.w);await f.w.swccgCardImages.initialize();assert.equal(img.getAttribute('src'),remThumb(200),'no retry loop after fallback');
+ const cl=f.doc.getElementById('cl').getAttribute('data-card-image');await f.w.swccgCardImages.initialize();assert.equal(f.doc.getElementById('cl').getAttribute('data-card-image'),cl);f.close();
+});
+test('article image rails, unknown files and non-table images are never touched by the thumbnail pass',async()=>{
+ const body=`<div class="card-rail"><table><tr><td>${remImg(200,279)}</td></tr></table></div><p>${remImg(200,279)}</p><table><tr><td><img src="${T}/thumb/c/cd/Other.png/200px-Other.png" width="200" height="280"></td></tr></table>`;
+ const f=await consumerFixture({body});assert.equal(f.dom.serialize(),f.before);f.close();
+});
+test('a viewer page with thumbnails swaps its table thumbnails and keeps the article viewer',async()=>{
+ const f=await consumerFixture({messages,body:setTable});assert.match(f.doc.getElementById('t200').getAttribute('src'),/Holotable/);f.close();
+});
