@@ -139,9 +139,23 @@ is changed by those tests.
 object is approved by policy when its latest observation is `ready` (valid
 backup receipts, source proof and readiness), `approval_scope.ticket` is a work
 ticket number (`123`, `"#123"` or a swccg-guild/work issue URL), and it is not
-suppressed and not stamped with the 14 Nov 2026 hold. Held, not-ready and
-`awaiting_stage` objects stay out; ready objects without a ticket are flagged in
+suppressed and not stamped with the 14 Nov 2026 hold. Held and not-ready objects
+stay out; ready objects without a ticket are flagged in
 `registry/policy-unapproved.json`.
+
+An `awaiting_stage` object is approved on the same ticket terms when the only
+missing step is the owner's own stage: its backup receipts and source
+representation validate, its checked evidence is present, and its
+representation is a checked snapshot, an original or a GitHub git object
+(`OWNER_STAGED`). The owner then stages it exactly as before (`_stage`:
+independent backup restore and exact byte check for a snapshot, fresh public
+check for an original or GitHub object) and promotes it only after
+`_check_public` passes. Without this, no path approved such an object and the
+owner stages only approved objects, so it stayed `awaiting_stage` forever.
+Native mirrors are not covered (they keep their maintenance allowance).
+Ticketless `awaiting_stage` objects are counted as `stage-no-ticket` and are not
+added to the ready no-ticket flag list. Each approval record carries the
+`state` it was approved in.
 
 Approvals are appended to `registry/policy-approvals.jsonl` (first record per
 object wins; hourly registry scan). `approved-objects.json` is not rewritten and
