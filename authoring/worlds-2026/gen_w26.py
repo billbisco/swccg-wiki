@@ -10,6 +10,9 @@ sys.path.insert(0, "/home/claude/sw2/authoring/pc-pdf-scans")
 sys.path.insert(0, "/home/claude/sw2/authoring/pc-posts")
 import resolve_wiki as R
 import parse_posts as P
+sys.path.insert(0, str(HERE.parent))
+import decklist_outside as DO   # "Outside the deck" format (work#1487)
+EVENT_DATE = "2026-10-23"
 
 RAW = HERE / "raw"
 OUT = HERE / "out"; (OUT / "pages").mkdir(parents=True, exist_ok=True); (OUT / "gemp").mkdir(exist_ok=True)
@@ -164,7 +167,7 @@ CAT = {"CHARACTER": "Character", "DEVICE": "Device", "EFFECT": "Effect", "EPIC_E
        "WEAPON": "Weapon", "INTERRUPT": "Interrupt", "DEFENSIVE_SHIELD": "Defensive Shield", "ADMIRALS_ORDER": "Admiral's Order",
        "CREATURE": "Creature"}
 LEFT = ["Character", "Device", "Effect", "Epic Event", "Location", "Objective", "Jedi Test", "Podracer", "Creature"]
-RIGHT = ["Starship", "Vehicle", "Weapon", "Interrupt", "Admiral's Order", "Defensive Shield"]
+RIGHT = ["Starship", "Vehicle", "Weapon", "Interrupt", "Admiral's Order", "Defensive Shield"]   # Defensive Shield: only a shield in the 60 (decision C)
 _text = {}
 def page_text(t):
     if t not in _text:
@@ -183,14 +186,20 @@ for (player, t8, side), (f, fname, arch) in sorted(files.items()):
     cards = [(re.sub(r"[*^]+$", "", c), html.unescape(t), tag) for tag, c, t in
              re.findall(r'<(card|cardOutsideDeck) blueprintId="([^"]+)"[^>]*title="([^"]*)"', xml)]
     groups = collections.defaultdict(collections.Counter); info = {}; unres = []
+    outside = collections.Counter(); outside_type = {}
     obj = epic = None; ints = []; locs = []
     for cid, t, tag in cards:
         i = wiki_for(cid, t, side)
         row = DB.get(cid, {})
-        cat = "Defensive Shield" if tag == "cardOutsideDeck" else CAT.get(row.get("cardCategory", ""), None) or (i["type"] if i else "Not identified")
+        cat = CAT.get(row.get("cardCategory", ""), None) or (i["type"] if i else "Not identified")
         if cat == "Admiral's Order" or (cat or "").lower().startswith("admiral"): cat = "Admiral's Order"
         key = i["title"] if i else "TEXT:" + t
-        groups[cat][key] += 1; info[key] = (i, t)
+        info[key] = (i, t)
+        if tag == "cardOutsideDeck":            # outside the 60: rendered in === Outside the deck === (work#1487)
+            outside[key] += 1; outside_type[key] = cat
+            if not i: unres.append(t)
+            continue
+        groups[cat][key] += 1
         if not i: unres.append(t)
         if tag != "card": continue
         gt = (row.get("gameText") or "")
@@ -200,7 +209,19 @@ for (player, t8, side), (f, fname, arch) in sorted(files.items()):
         elif cat == "Epic Event" and not epic and ("only at start of game" in gt.lower() or "deploy on table" in gt.lower()): epic = (i, t)
         elif cat == "Interrupt" and "STARTING" in gt and key not in [k for k, _ in ints]: ints.append((key, (i, t)))
         if cat == "Location": locs.append((cid, t, i))
-    n_main = sum(n for c, g in groups.items() if c != "Defensive Shield" for n in g.values())
+    n_main = sum(n for g in groups.values() for n in g.values())
+    def lab(key):
+        i, t = info[key]
+        return label_of(i, t) if i else key[5:]
+    ctx = DO.DeckContext(EVENT_DATE, "Dark" if side == "DS" else "Light", [lab(k) for g in groups.values() for k in g], "gemp")
+    entries = []
+    for key, n in sorted(outside.items(), key=lambda kv: lab(kv[0]).lower()):
+        i, t = info[key]
+        ty = outside_type[key]
+        pl = DO.classify(lab(key), ty, ty == "Defensive Shield", ctx, DO.GROUP_OUTSIDE)
+        entries.append(DO.OutsideEntry(f"* {n}x " + (link(i, t) if i else t), pl.where, pl.sublabel))
+        if pl.flags: rep.append(f"OUTSIDE {deck_title(player, t8, side, arch)}: {pl.flags}")
+    outside_block = ("\n" + "\n".join(DO.render_outside_block(entries)) + "\n") if entries else ""
     def col(heads):
         o = []
         for h in heads:
@@ -248,7 +269,7 @@ for (player, t8, side), (f, fname, arch) in sorted(files.items()):
     if n_main != 60:
         rep.append(f"GEMP-COUNT {title}: {n_main}")
     if unres: rep.append(f"UNRESOLVED {title}: {unres}")
-    built[(player, t8, side)] = dict(title=title, hub_label=hub_label, start=start_line, ints=int_line, left=left, right=right,
+    built[(player, t8, side)] = dict(title=title, hub_label=hub_label, start=start_line, ints=int_line, left=left, right=right, outside=outside_block,
                                      gfile=gfile, src=f, post=post, n=n_main)
 
 # Emmett Armstrong DS: the GEMP file lacks 2x The Ebb Of Battle (not coded in GEMP); the post lists them.
@@ -296,7 +317,7 @@ for k, b in built.items():
 {b['right']}
 
 |}}
-
+{b['outside']}
 == See also ==
 * [[{EVENT}]]
 * [[List of SWCCG tournaments]]

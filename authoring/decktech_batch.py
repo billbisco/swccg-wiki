@@ -495,8 +495,16 @@ def deck_page(d: dict) -> str:
         info.append(f"* '''Strategy:''' {d['description']}")
     shields = ""
     if d.get("shields"):
-        sh = "\n".join(f"* {q}x {shield_link(n, d['side']) or wc(n)}" for q, n, _ in rows_of(d, "shields"))
-        shields = f"\n== Defensive Shields ==\n\nThese cards were posted as Defensive Shields outside the 60. They do not count toward the 60.\n\n{sh}\n"
+        # work#1487: cards posted outside the 60 go to === Outside the deck === inside the Decklist section
+        import decklist_outside as DO
+        ctx = DO.DeckContext(d.get("date") or "9999-12-31", d["side"], [n for _q, n, _t in rows_of(d)], "post")
+        entries = []
+        for q, n, t in rows_of(d, "shields"):
+            sl = shield_link(n, d["side"])
+            is_shield = bool(sl) or (t or "").replace("_", " ").lower() == "defensive shield"
+            pl = DO.classify(n, (t or "").replace("_", " ").title() or None, is_shield, ctx, DO.GROUP_SHIELDS)
+            entries.append(DO.OutsideEntry(DO.with_note(f"* {q}x {sl or wc(n)}", pl.note), pl.where, pl.sublabel))
+        shields = "\n" + "\n".join(DO.render_outside_block(entries)) + "\n"
     fmt = d.get("format") or ""
     shield_era = fmt.startswith(("Premiere - Reflections III", "Premiere - Theed", "Premiere - Original"))
     # Bill 2026-10-24: no shields note at all where Defensive Shields didn't exist or weren't legal
