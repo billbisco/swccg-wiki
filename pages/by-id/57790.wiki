@@ -56,3 +56,9 @@ Added 4 items from posts on the Players Committee forum at forum.starwarsccg.org
 === Possibly faulty data ===
 * Release day of v0.8.2: Angel Of Death's post is dated 8 January 2008, 04:28 UTC, and says "Yesterday"; the gap list gave 7 January. The article says "early January 2008".
 [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 21:59, 24 November 2026 (UTC)
+
+== Build notes: post-reset image packages (December 2026) ==
+The Windows installer (download id 153) was restored from its Wayback capture; its SHA-1 equals the archive digest of both the 2019 and 2025 captures, and its size, 221,448,744 bytes, is exactly the 211.19 MB the download page listed. It was opened with 7-Zip (NSIS 2.46), not run. Its 150 <code>Virtual0</code>/<code>Virtual1</code> large images are byte-identical to the Linux archive (download id 154); member dates are 1 and 6 October and 2 and 6 November 2014. The installer is backed up as a release of billbisco/swccg-wiki-files (issue-1228-holotable-win-postreset-20261203) with evidence at commit 2b9042e1 (swccg-guild/work#1228). [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 12:30, 3 December 2026 (UTC)
+
+== Marginal cuts (December 2026) ==
+Two image captions were shortened to the 12-word caption limit (style lint CAPTION); the cut words stay in the cited posts and in the body: (1) the 18 December 2011 caption dropped the quote "Ryan Jellison. You will thank him now." (it is quoted in ref p667284) and "the Virtual"; (2) the 20 July 2010 caption dropped the quoted phrase "the Database for the Website" and "from SW-IP and the Holotable CDF" (both are in the body and ref p566763). The Yoda (V) caption still exceeds the limit because its five refs count as words; it is unchanged. [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 12:30, 3 December 2026 (UTC)
