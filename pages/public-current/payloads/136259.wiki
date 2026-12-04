@@ -1,10 +1,13 @@
 <includeonly>{{#switch:{{{1|}}}
-|photos = 1654
+|photos = 1658
 |decks=64
 |players=3,348
 |players-all=3,658
 |worlds=4
-|updated = 30 November 2026
+|scans=125
+|sheets=6
+|documents=20
+|updated = 3 December 2026
 |#default=?
 }}</includeonly><noinclude>
 == Purpose ==
@@ -22,9 +25,15 @@ Holds the open-case counts that come from lists rather than categories, so [[Hel
 |-
 | <code>worlds</code> || {{Archive open cases|worlds}} || [[:Category:World Championships]] pages still waiting for a photograph: [[2003 World Championship|2003]], [[2004 World Championship|2004]], [[2005 World Championship|2005]], [[2006 World Championship|2006]]
 |-
+| <code>scans</code> || {{Archive open cases|scans}} || Rows marked Needed on [[Missing card scans]]
+|-
+| <code>sheets</code> || {{Archive open cases|sheets}} || Rows in [[Missing card scans#Lost Virtual set sheets|Lost Virtual set sheets]] (the same sheets as [[Mysteries#Lost original slip sheets|Lost original slip sheets]] on Mysteries)
+|-
+| <code>documents</code> || {{Archive open cases|documents}} || Entries in [[Mysteries#Score sheets, decks and listings that were not preserved|Score sheets, decks and listings that were not preserved]]
+|-
 | <code>updated</code> || {{Archive open cases|updated}} || Date of the last recount
 |}
 
-When you remove rows from one of those lists, or add a photograph to a player page, update the number here and the <code>updated</code> date.
+When you remove rows from one of those lists, mark a scan row filled, or add a photograph to a player page, update the number here and the <code>updated</code> date.
 
 [[Category:Templates]]</noinclude>

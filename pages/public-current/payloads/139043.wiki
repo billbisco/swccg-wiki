@@ -1,0 +1,8 @@
+<includeonly><div class="template-documentation" style="margin-top:1em;padding:0.5em 1em;border:1px solid #a2a9b1;background:#f8f9fa;">'''Template documentation'''{{#ifexist:{{FULLPAGENAME}}/doc|<nowiki />
+{{{{FULLPAGENAME}}/doc}}|<nowiki />
+This template has no separate documentation page yet. Its usage is described on the pages that use it.}}</div></includeonly><noinclude>
+== Usage ==
+Put <code><nowiki>{{Documentation}}</nowiki></code> inside <code><nowiki><noinclude></nowiki></code> on a template page. It shows the template's <code>/doc</code> subpage when one exists.
+
+[[Category:Templates]]
+</noinclude>
