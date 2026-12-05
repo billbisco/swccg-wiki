@@ -245,5 +245,80 @@ class TestRender(unittest.TestCase):
                          "'''Other cards outside the deck'''\n* '''Hidden Base systems'''\n** 1x [[Kessel]]")
 
 
+COLS = do.COLUMNS_OPEN
+
+
+class TestCompact(unittest.TestCase):
+    """#1493 (Bill 5 Dec 2026): compact multi-column layout."""
+
+    def test_render_compact_groups(self):
+        lines = do.render_outside_block([
+            do.OutsideEntry("* 1x [[Resistance (Defensive Shield)|Resistance]]", "under_se"),
+            do.OutsideEntry("* 2x [[Battle Plan (Reflections III)|Battle Plan]]", "under_se"),
+            do.OutsideEntry("* 1x [[Sense]]", "other"),
+            do.OutsideEntry("* 1x [[Lift Tube (Dark)|Lift Tube]]", "other", "Lift Tube (outside the game)"),
+        ], layout="compact")
+        self.assertEqual("\n".join(lines),
+                         "=== Outside the deck (not part of the 60) ===\n"
+                         f"'''Under the Starting Effect''' (3)\n{COLS}\n"
+                         "* 1x [[Resistance (Defensive Shield)|Resistance]]\n* 2x [[Battle Plan (Reflections III)|Battle Plan]]\n"
+                         f"</div>\n\n'''Other''' (1)\n{COLS}\n* 1x [[Sense]]\n</div>\n\n"
+                         "'''Lift Tube (outside the game)''': [[Lift Tube (Dark)|Lift Tube]]")
+
+    def test_single_group_one_heading_and_deck_duplicates(self):
+        es = [do.OutsideEntry(f"* 1x [[{n}]]", "other", "Hidden Base systems") for n in ("Kessel", "Endor (Light)")]
+        lines = do.render_outside_block(es, deck_names=["Kessel", "Endor (Light)", "X-wing"], layout="compact")
+        self.assertEqual(lines, ["=== Outside the deck (not part of the 60) ===",
+                                 "'''Hidden Base systems''' (extra copies of 2 cards in the deck): [[Kessel]], [[Endor (Light)]]"])
+        only_other = do.render_outside_block([do.OutsideEntry("* [[Sense]]", "other")], layout="compact")
+        self.assertEqual(only_other, ["=== Outside the deck (not part of the 60) ===", COLS, "* [[Sense]]", "</div>"])
+
+    def test_parse_roundtrip_both_layouts(self):
+        es = [do.OutsideEntry("* 1x {{CardLink|Wipe Them Out, All Of Them (Defensive Shield)|w.gif|label=Wipe Them Out, All Of Them}}", "under_se"),
+              do.OutsideEntry("# [[Jabba's Prize]] ''(listed in the sheet's Defensive Shields box)''", "other", "Jabba's Prize (V)"),
+              do.OutsideEntry("* 2x [[Kessel]]", "other", "Hidden Base systems")]
+        for lay in ("classic", "compact"):
+            block = do.render_outside_block(es, ["Some prose."], layout=lay)
+            back, prose = do.parse_outside_block(block[1:])
+            self.assertEqual([(e.where, e.sublabel) for e in back], [(e.where, e.sublabel) for e in es], lay)
+            self.assertEqual([do.entry_key(e.line) for e in back], [do.entry_key(e.line) for e in es], lay)
+            self.assertEqual([do.entry_qty(e.line) for e in back], [1, 1, 2], lay)
+            self.assertEqual(prose, ["Some prose."])
+            self.assertEqual(do.render_outside_block(back, prose, layout="compact"),
+                             do.render_outside_block(es, ["Some prose."], layout="compact"))
+
+    def test_migrate_classic_page_to_compact_and_idempotent(self):
+        classic = mg.migrate(tom_like(), "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02").text
+        r = mg.migrate(classic, "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02", layout="compact")
+        self.assertTrue(r.changed)
+        self.assertIn("=== Outside the deck (not part of the 60) ===\n'''Under the Starting Effect''' (5)\n" + COLS, r.text)
+        self.assertNotIn(do.OUTSIDE_INTRO, r.text)
+        self.assertEqual((r.deck_before, r.deck_after), (60, 60))
+        self.assertEqual(lint_decklist(r.text), [])
+        again = mg.migrate(r.text, "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02", layout="compact")
+        self.assertFalse(again.changed)
+        # default (no layout given) keeps each block's layout: compact stays compact, classic stays classic
+        self.assertFalse(mg.migrate(r.text, "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02").changed)
+        self.assertFalse(mg.migrate(classic, "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02").changed)
+
+    def test_migrate_numbered_sheet_compact(self):
+        reserve = ["=== Reserve Deck ===", "# [[Anger, Fear, Aggression (V)]]", "# [[Kessel]]"] + ["# [[Filler]]"] * 58
+        src = ("== Decklist ==\n\n" + "\n".join(reserve) + "\n\n=== Defensive Shields ===\n# [[Battle Plan]]\n"
+               "# [[Jabba's Prize|Jabba's Prize (V)]]\n\n== Scan ==\n\n<ref>Page 3 of [[:File:Y.pdf]].</ref>\n")
+        r = mg.migrate(src, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01", layout="compact")
+        self.assertIn(f"'''Under the Starting Effect''' (1)\n{COLS}\n# [[Battle Plan (Reflections III)|Battle Plan]]\n</div>", r.text)
+        self.assertIn("\n\n'''Jabba's Prize (V)''': [[Jabba's Prize|Jabba's Prize (V)]] ''(listed in the sheet's "
+                      "Defensive Shields box)''\n\n== Scan ==", r.text)
+        self.assertEqual(lint_decklist(r.text), [])
+
+    def test_lint_compact_shape(self):
+        page = table_page(deck(["'''Effect'''", "* [[Knowledge And Defense (V)]]"]), ["'''Location'''", "* [[Kessel]]"],
+                          tail="\n=== Outside the deck (not part of the 60) ===\n" + do.OUTSIDE_INTRO +
+                          "\n'''Under the Starting Effect'''\n* [[Resistance (Defensive Shield)|Resistance]]\n\n== Scan ==\n")
+        w = lint_decklist(page)
+        self.assertTrue(any("drop the intro line" in x for x in w), w)
+        self.assertTrue(any("outside a column div" in x for x in w), w)
+
+
 if __name__ == "__main__":
     unittest.main()

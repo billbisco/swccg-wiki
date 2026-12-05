@@ -27,6 +27,8 @@ Usage:
   decklist_outside_migrate.py --batch samples.json --outdir DIR      # {title: {"text": ...}} -> diffs + report
 Options: --index decklist-card-index.json, --online (resolve unknown link targets through the API),
          --shield-table T.tsv (#1489 dated shield-legality table, for "all shields" sheets).
+         --layout compact (#1493): re-render existing Outside the deck blocks in the compact multi-column layout
+         (default: each block keeps its layout; new blocks use decklist_outside.LAYOUT).
 """
 from __future__ import annotations
 
@@ -142,7 +144,7 @@ def parse_page(text: str) -> Page:
             if depth == 0 and pg.table and pg.table[1] < 0:
                 pg.table = (pg.table[0], i)
         hm = HEADING_RX.match(l)
-        if hm and do.norm(hm.group(2)) == do.norm("Outside the deck"):
+        if hm and do.OUTSIDE_HEADING_RX.match(l):
             j = i + 1
             while j < pg.re_ and not LEVEL3UP_RX.match(lines[j]):
                 j += 1
@@ -337,32 +339,15 @@ class Result:
 
 
 def _parse_block(pg: Page) -> tuple[list[do.OutsideEntry], list[str]]:
-    """Existing Outside the deck block -> entries + prose (for merging new cards in)."""
-    entries, prose = [], []
+    """Existing Outside the deck block (classic or compact layout) -> entries + prose."""
     s, e = pg.block
-    where, sub = "", ""
-    for k in range(s + 1, e + 1):
-        l = pg.lines[k]
-        if l == do.OUTSIDE_INTRO or not l.strip():
-            continue
-        if l == do.UNDER_SE_LABEL:
-            where, sub = "under_se", ""
-        elif l == do.OTHER_LABEL:
-            where, sub = "other", ""
-        elif where == "other" and re.fullmatch(r"\* '''(.+)'''", l):
-            sub = re.fullmatch(r"\* '''(.+)'''", l).group(1)
-        elif CARD_RX.match(l) and where:
-            line = l
-            if sub and l.startswith("*"):
-                line = l[1:].lstrip() if l[1:2] == " " else l[1:]
-            entries.append(do.OutsideEntry(line, where, sub))
-        else:
-            prose.append(l)
-    return entries, prose
+    return do.parse_outside_block(pg.lines[s + 1: e + 1])
 
 
 def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan: dict | None = None,
-            scan_iso: str | None = None) -> Result:
+            scan_iso: str | None = None, layout: str | None = None) -> Result:
+    """layout: "classic" | "compact" | None. None keeps an existing block's layout (new blocks: do.LAYOUT);
+    a layout given explicitly re-renders an existing block in it (#1493 compact rollout)."""
     pg = parse_page(text)
     res = Result(text, False)
     if pg.rs < 0:
@@ -394,7 +379,7 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
         outside = [g for g in outside if g.kind != do.GROUP_SHIELDS]
 
     delete: set[int] = set()
-    replace: dict[int, str] = {}
+    replace: dict[int, str] = {}     # (kept for line-level edits; the block itself is re-rendered)
     new_entries: list[do.OutsideEntry] = []
     prose: list[str] = []
     for g in outside:
@@ -466,20 +451,30 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
 
     # existing block
     existing: list[do.OutsideEntry] = []
+    cur_layout = do.block_layout(lines[pg.block[0]]) if pg.block else None
+    target = layout or cur_layout or do.LAYOUT
+    deck_names = [c.dest or c.visible for c in deck_lines(pg, delete)]
+    rerender = False
     if pg.block:
-        if new_entries:
-            existing, oldprose = _parse_block(pg)
+        existing, oldprose = _parse_block(pg)
+        relinked = False
+        for e in existing:
+            cl = parse_card(0, e.line)
+            if cl and cl.link:
+                nl, _ = relink(cl, side, finder, res.changes)
+                relinked |= nl != e.line
+                e.line = nl
+        cur = lines[pg.block[0]: pg.block[1] + 1]
+        want = do.render_outside_block(existing + new_entries, oldprose + prose, deck_names, target)
+        # same layout, nothing new: leave the block's bytes alone unless a link was fixed
+        rerender = want != cur and (bool(new_entries) or relinked or target != cur_layout)
+        if rerender:
             prose = oldprose + prose
             delete.update(range(pg.block[0], pg.block[1] + 1))
-        else:
-            for k in range(pg.block[0] + 1, pg.block[1] + 1):
-                cl = parse_card(k, lines[k])
-                if cl and cl.link:
-                    nl, _ = relink(cl, side, finder, res.changes)
-                    if nl != lines[k]:
-                        replace[k] = nl
+            if target != cur_layout:
+                res.changes.append(f"Outside the deck block: {cur_layout} -> {target} layout")
 
-    if not new_entries and not replace:
+    if not new_entries and not rerender:
         res.deck_after = deck_n
         return res
 
@@ -504,17 +499,17 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
                 p -= 1
     delete |= extra
 
-    if pg.table and pg.table[1] >= 0:
-        anchor = pg.table[1] + 1
-    elif pg.block and new_entries:
+    if pg.block:
         anchor = pg.block[0]
+    elif pg.table and pg.table[1] >= 0:
+        anchor = pg.table[1] + 1
     elif runs:
         anchor = runs[0][0]
     else:
         anchor = pg.re_
         while anchor - 1 > pg.rs and not lines[anchor - 1].strip():
             anchor -= 1
-    block = do.render_outside_block(existing + new_entries, prose) if new_entries else None
+    block = do.render_outside_block(existing + new_entries, prose, deck_names, target)
 
     out: list[str] = []
     for i, l in enumerate(lines):
@@ -632,6 +627,8 @@ def main(argv=None) -> int:
     ap.add_argument("--index", default=str(HERE / "decklist-card-index.json"))
     ap.add_argument("--online", action="store_true")
     ap.add_argument("--shield-table")
+    ap.add_argument("--layout", choices=["classic", "compact"],
+                    help="re-render existing Outside the deck blocks in this layout (#1493); default keeps each block's")
     a = ap.parse_args(argv)
     idx = CardIndex.load(Path(a.index))
     if a.shield_table:
@@ -643,7 +640,7 @@ def main(argv=None) -> int:
         report = {}
         for t in sorted(pages):
             txt = pages[t]["text"] if isinstance(pages[t], dict) else pages[t]
-            r = migrate(txt, t, idx, online=a.online)
+            r = migrate(txt, t, idx, online=a.online, layout=a.layout)
             safe = re.sub(r"[^A-Za-z0-9._-]+", "_", t)[:150]
             if r.changed:
                 (od / f"{safe}.diff").write_text(unified(txt, r.text, t), encoding="utf-8")
@@ -655,7 +652,7 @@ def main(argv=None) -> int:
         print(json.dumps({"pages": len(report), "changed": sum(v["changed"] for v in report.values())}))
         return 0
     txt = Path(a.page).read_text(encoding="utf-8")
-    r = migrate(txt, a.title or Path(a.page).stem, idx, online=a.online)
+    r = migrate(txt, a.title or Path(a.page).stem, idx, online=a.online, layout=a.layout)
     idx.save()
     if a.out:
         Path(a.out).write_text(r.text, encoding="utf-8")

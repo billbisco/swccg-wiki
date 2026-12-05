@@ -9,6 +9,10 @@ swccg-guild/work#1487 (sub-issue of #1415). Bill approved the format on 3 Dec 20
   '''Under the Starting Effect''' (whatever the era's Starting Effect text allowed underneath) and
   '''Other cards outside the deck''' (one bold sub-label per mechanism: Hidden Base systems, Jedi Tests
   (Strong Is Vader), Jabba's Prize (V), Dreadnaught-Class Heavy Cruiser (outside the game) ...).
+* Compact layout (#1493, Bill 5 Dec 2026; pilot, not yet the default): heading
+  `=== Outside the deck (not part of the 60) ===` (no intro line); '''Under the Starting Effect''' (n) and
+  '''Other''' (n) list groups each wrapped in a column div (COLUMNS_OPEN); each sub-labelled group on one line,
+  '''Hidden Base systems''' (extra copies of 5 cards in the deck): card, card. Other is unlabelled when alone.
 * Source fidelity: a card whose sheet box differs from where it went keeps an inline note such as
   ''(listed in the sheet's Defensive Shields box)''. Unclear cards keep the sheet's placement (outside the
   deck) and get a Talk note; never guess.
@@ -27,10 +31,27 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Callable, Iterable
 
-OUTSIDE_HEADING = "=== Outside the deck ==="
+# Classic layout (3 Dec 2026, #1487): heading, italic intro line, Under the Starting Effect and
+# Other cards outside the deck labels, `* '''Sub-label'''` / `** card` nesting.
+OUTSIDE_HEADING_CLASSIC = "=== Outside the deck ==="
 OUTSIDE_INTRO = "''Cards outside the deck do not count toward the 60-card deck.''"
 UNDER_SE_LABEL = "'''Under the Starting Effect'''"
-OTHER_LABEL = "'''Other cards outside the deck'''"
+OTHER_LABEL_CLASSIC = "'''Other cards outside the deck'''"
+
+# Compact layout (Bill 5 Dec 2026, #1493): the intro is folded into the heading; list groups flow into columns;
+# a sub-labelled group (Hidden Base systems, Jabba's Prize (V), Lift Tube (outside the game) ...) is one line;
+# "Other" is labelled only when another group is there too. Pilot first: LAYOUT stays "classic" for generators
+# and the migration until Bill approves the rollout (then flip LAYOUT to "compact").
+OUTSIDE_TITLE_COMPACT = "Outside the deck (not part of the 60)"
+OUTSIDE_HEADING_COMPACT = f"=== {OUTSIDE_TITLE_COMPACT} ==="
+OTHER_LABEL_COMPACT = "'''Other'''"
+COLUMNS_OPEN = '<div class="decklist-outside" style="column-width:20em; column-gap:2em;">'
+COLUMNS_CLOSE = "</div>"
+LAYOUT = "classic"                  # "classic" | "compact"
+
+# Back-compatible names (classic layout).
+OUTSIDE_HEADING = OUTSIDE_HEADING_CLASSIC
+OTHER_LABEL = OTHER_LABEL_CLASSIC
 
 R3_DATE = "2001-10-31"
 VS8_DATE = "2004-11-24"
@@ -241,15 +262,66 @@ def with_note(line: str, note: str) -> str:
     return f"{line.rstrip()} ''({note})''"
 
 
-def render_outside_block(entries: list[OutsideEntry], prose: list[str] | None = None) -> list[str]:
-    """Lines (no trailing newline) of the Outside the deck block, in entry order within each sub-group."""
+_QTY_RX = re.compile(r"^([*#:]+)\s*(?:(\d+)\s*[x×]\s+)?(.*)$")
+_LINK_RX = re.compile(r"\{\{CardLink\|([^|}]+)|\[\[([^\]|]+)")
+
+
+def entry_qty(line: str) -> int:
+    m = _QTY_RX.match(line)
+    return int(m.group(2)) if m and m.group(2) else 1
+
+
+def entry_key(line: str) -> str:
+    """Compare key of an entry's card: its link target (CardLink or wikilink), else its text."""
+    m = _LINK_RX.search(line)
+    if m:
+        return norm((m.group(1) or m.group(2)).strip())
+    q = _QTY_RX.match(line)
+    return norm(re.sub(r"''\([^()]*\)''\s*$", "", q.group(3) if q else line))
+
+
+def inline_item(line: str) -> str:
+    """'* 1x {{CardLink|X|x.gif}}' -> '{{CardLink|X|x.gif}}'; '** 2x [[Y]]' -> '2x [[Y]]'."""
+    m = _QTY_RX.match(line)
+    if not m:
+        return line.strip()
+    q = int(m.group(2)) if m.group(2) else 1
+    return (f"{q}x " if q > 1 else "") + m.group(3).strip()
+
+
+def split_items(s: str) -> list[str]:
+    """Split an inline group's items on ', ' outside {{ }} and [[ ]] (card labels have commas)."""
+    out, cur, depth, i = [], "", 0, 0
+    while i < len(s):
+        two = s[i:i + 2]
+        if two in ("{{", "[["):
+            depth += 1
+            cur += two
+            i += 2
+        elif two in ("}}", "]]"):
+            depth = max(0, depth - 1)
+            cur += two
+            i += 2
+        elif two == ", " and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+            i += 2
+        else:
+            cur += s[i]
+            i += 1
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def _render_classic(entries: list[OutsideEntry], prose: list[str] | None) -> list[str]:
     under = [e for e in entries if e.where == "under_se"]
     other = [e for e in entries if e.where == "other"]
-    out = [OUTSIDE_HEADING, OUTSIDE_INTRO]
+    out = [OUTSIDE_HEADING_CLASSIC, OUTSIDE_INTRO]
     if under:
         out += ["", UNDER_SE_LABEL] + [e.line for e in under]
     if other:
-        out += ["", OTHER_LABEL]
+        out += ["", OTHER_LABEL_CLASSIC]
         out += [e.line for e in other if not e.sublabel]
         labels = list(dict.fromkeys(e.sublabel for e in other if e.sublabel))
         for lab in labels:
@@ -261,6 +333,103 @@ def render_outside_block(entries: list[OutsideEntry], prose: list[str] | None = 
     for p in prose or []:
         out += ["", p]
     return out
+
+
+def _render_compact(entries: list[OutsideEntry], prose: list[str] | None,
+                    deck_names: Iterable[str] | None) -> list[str]:
+    under = [e for e in entries if e.where == "under_se"]
+    other = [e for e in entries if e.where == "other" and not e.sublabel]
+    labels = list(dict.fromkeys(e.sublabel for e in entries if e.where == "other" and e.sublabel))
+    deck_keys = {norm(n) for n in deck_names or []}
+    groups: list[list[str]] = []
+
+    def listed(label: str | None, es: list[OutsideEntry]) -> list[str]:
+        head = [f"{label} ({sum(entry_qty(e.line) for e in es)})"] if label else []
+        return head + [COLUMNS_OPEN] + [e.line for e in es] + [COLUMNS_CLOSE]
+
+    if under:
+        groups.append(listed(UNDER_SE_LABEL, under))
+    if other:
+        groups.append(listed(OTHER_LABEL_COMPACT if (under or labels) else None, other))
+    for lab in labels:
+        es = [e for e in entries if e.where == "other" and e.sublabel == lab]
+        note = ""
+        if deck_keys and all(entry_key(e.line) in deck_keys for e in es):
+            n = sum(entry_qty(e.line) for e in es)
+            note = " (an extra copy of a card in the deck)" if n == 1 else f" (extra copies of {n} cards in the deck)"
+        groups.append([f"'''{lab}'''{note}: " + ", ".join(inline_item(e.line) for e in es)])
+    out = [OUTSIDE_HEADING_COMPACT]
+    for n, g in enumerate(groups):
+        out += ([] if n == 0 else [""]) + g
+    for p in prose or []:
+        out += ["", p]
+    return out
+
+
+def render_outside_block(entries: list[OutsideEntry], prose: list[str] | None = None,
+                         deck_names: Iterable[str] | None = None, layout: str | None = None) -> list[str]:
+    """Lines (no trailing newline) of the Outside the deck block, in entry order within each sub-group.
+    layout: "classic" or "compact" (default: module LAYOUT). deck_names: link targets of the Deck part's cards;
+    with the compact layout a sub-labelled group whose cards are all in the deck says so on its line."""
+    if (layout or LAYOUT) == "compact":
+        return _render_compact(entries, prose, deck_names)
+    return _render_classic(entries, prose)
+
+
+_LABEL_LINE_RX = re.compile(r"^'''(.+?)'''\s*(?:\(\d+\))?\s*:?\s*$")
+_OLD_SUB_RX = re.compile(r"^\* '''(.+)'''\s*$")
+_INLINE_RX = re.compile(r"^'''(.+?)'''(?:\s*\([^()]*\))?\s*:\s*(\S.*)$")
+_CARD_LINE_RX = re.compile(r"^[*#]+")
+UNDER_RX = re.compile(r"(?i)^under the starting effect\b")
+OTHER_RX = re.compile(r"(?i)^other(?: cards outside the deck)?$")
+OUTSIDE_HEADING_RX = re.compile(r"^===\s*Outside the deck\b.*?===\s*$")
+
+
+def block_layout(heading: str) -> str:
+    """'compact' when an Outside the deck heading has the compact title, else 'classic'."""
+    return "compact" if norm(heading.strip().strip("=").strip()) == norm(OUTSIDE_TITLE_COMPACT) else "classic"
+
+
+def parse_outside_block(lines: list[str]) -> tuple[list[OutsideEntry], list[str]]:
+    """Lines of an Outside the deck block after its heading (classic or compact) -> (entries, prose).
+    Entries come back as list lines ('* ...'; classic nested '** ' loses one level), so a block can be
+    re-rendered in either layout."""
+    entries: list[OutsideEntry] = []
+    prose: list[str] = []
+    where, sub = "other", ""
+    for l in lines:
+        s = l.strip()
+        if not s or l == OUTSIDE_INTRO or s.startswith("<div") or s == "</div>":
+            continue
+        m = _LABEL_LINE_RX.match(l)
+        if m:
+            lab = m.group(1).strip()
+            if UNDER_RX.match(lab):
+                where, sub = "under_se", ""
+            elif OTHER_RX.match(lab):
+                where, sub = "other", ""
+            else:
+                where, sub = "other", lab
+            continue
+        m = _OLD_SUB_RX.match(l)
+        if m:
+            where, sub = "other", m.group(1).strip()
+            continue
+        m = _INLINE_RX.match(l)
+        if m:
+            for it in split_items(m.group(2)):
+                entries.append(OutsideEntry("* " + it, "other", m.group(1).strip()))
+            where, sub = "other", ""
+            continue
+        mm = _CARD_LINE_RX.match(l)
+        if mm:
+            line = l
+            if sub and len(mm.group(0)) >= 2 and l.startswith("*"):
+                line = l[1:].lstrip() if l[1:2] == " " else l[1:]
+            entries.append(OutsideEntry(line, where, sub))
+            continue
+        prose.append(l)
+    return entries, prose
 
 
 def card_line(qty: int, link: str, marker: str = "*", note: str = "", qty_style: str = "Nx") -> str:

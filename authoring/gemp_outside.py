@@ -9,7 +9,9 @@ The old converters left shields out of the file or, worse, mapped them to the sa
 Page layouts read here (the `== Decklist ==` section and the sections that follow it):
   * in-table card-type block `'''Defensive Shield'''` / `'''Defensive Shields'''` (old layout: outside, group "shield");
   * a section `== Defensive Shields ==` (outside, group "shield");
-  * the #1415 format: a heading `=== Outside the deck ===`, then `'''Under the Starting Effect'''` (group "under") and
+  * the #1415 format (classic, and the #1493 compact layout: heading `=== Outside the deck (not part of the 60) ===`,
+    list groups wrapped in a column `<div>`, a sub-labelled group as one line `'''Label''': card, 2x card`):
+    a heading `=== Outside the deck ===`, then `'''Under the Starting Effect'''` (group "under") and
     `'''Other cards outside the deck'''` (group "other", with optional bold sub-labels). On a page that has this heading,
     a `'''Defensive Shield'''` type block above it is part of the 60 (decision C: shields may be played in the deck).
 
@@ -24,13 +26,16 @@ from functools import lru_cache
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-PLAIN_QTY_ITEM = re.compile(r"^\*\s*(\d+)\s*[x×]\s+([^\[{\n]+?)\s*$")
-BOLD_LABEL = re.compile(r"^'''([^']+?)'''\s*(?:\(\d+\))?\s*:?\s*$")
+PLAIN_QTY_ITEM = re.compile(r"^\*+#?\s*(\d+)\s*[x×]\s+([^\[{\n]+?)\s*$")
+BOLD_LABEL = re.compile(r"^'''(.+?)'''\s*(?:\(\d+\))?\s*:?\s*$")
 HEADING = re.compile(r"^(=+)\s*(.*?)\s*\1\s*$")
 SHIELD_LABEL = re.compile(r"^defensive shields?(?:\s*\(\d+\))?$", re.I)
 OUTSIDE_HEAD = re.compile(r"^outside the deck\b", re.I)
 UNDER_LABEL = re.compile(r"^under the starting effect\b", re.I)
-OTHER_LABEL = re.compile(r"^other cards outside the deck\b", re.I)
+OTHER_LABEL = re.compile(r"^other(?: cards outside the deck)?\b", re.I)
+# compact layout (#1493): a sub-labelled group on one line, e.g. '''Hidden Base systems''' (note): {{CardLink|..}}, 2x [[..]]
+INLINE_GROUP = re.compile(r"^'''(.+?)'''(?:\s*\([^()]*\))?\s*:\s*(\S.*)$")
+INLINE_ITEM = re.compile(r"(?:(\d+)\s*[x\u00d7]\s*)?(\{\{CardLink\|[^}]*\}\}|\[\[[^\]]+\]\])")
 SHIELD_SECTION = re.compile(r"^(?:defensive )?shields?(?:\s*\(\d+\))?$", re.I)
 
 
@@ -64,7 +69,7 @@ def _row(line: str) -> tuple[int, str, str | None, str] | None:
     if not s.startswith("*"):
         return None
     m = re.match(
-        r"^\*\s*(?:(\d+)\s*[x×]\s*)?(?:\{\{CardLink\|([^}|]+)(?:\|([^}|]*))?(?:\|[^}]*)?\}\}"
+        r"^\*+#?\s*(?:(\d+)\s*[x×]\s*)?(?:\{\{CardLink\|([^}|]+)(?:\|([^}|]*))?(?:\|[^}]*)?\}\}"
         r"|\[\[([^\]|]+)(?:\|[^\]]+)?\]\])",
         s,
     )
@@ -147,10 +152,8 @@ def split_decklist(text: str) -> DeckParts:
             if b:
                 lab = b.group(1).strip()
                 if mode in ("under", "other") or (out_level is not None):
-                    if UNDER_LABEL.match(lab):
-                        mode = "under"
-                    elif OTHER_LABEL.match(lab):
-                        mode = "other"
+                    # any label in the outside block other than Under the Starting Effect is an outside group
+                    mode = "under" if UNDER_LABEL.match(lab) else "other"
                     label = lab
                 elif base_mode == "deck":
                     if SHIELD_LABEL.match(lab) and not new_format:
@@ -159,6 +162,14 @@ def split_decklist(text: str) -> DeckParts:
                     else:
                         mode = "deck"
                     label = lab
+                continue
+            g = INLINE_GROUP.match(line) if mode in ("under", "other") else None
+            if g:
+                for it in INLINE_ITEM.finditer(g.group(2)):
+                    r = _row("* " + (f"{it.group(1)}x " if it.group(1) else "") + it.group(2))
+                    if r:
+                        parts.outside.append(Row(r[0], r[1], r[2], "other", g.group(1).strip(), r[3]))
+                mode, label = "other", ""
                 continue
             if line.startswith("|}") and mode == "shield" and base_mode == "deck":
                 mode, label = "deck", ""
