@@ -14,7 +14,8 @@ Warnings:
                     check the scan's Defensive Shields box
   LEGACY-OUTSIDE    an old outside group (Defensive Shield type block, == Defensive Shields ==, Outside deck (...),
                     Additional cards, Hidden Fortress): run decklist_outside_migrate.py
-  BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label
+  BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
+                    layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
 """
 from __future__ import annotations
@@ -62,13 +63,42 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
                        "(decklist_outside_migrate.py)")
     if pg.block:
         s, e = pg.block
-        if s + 1 > e or pg.lines[s + 1] != do.OUTSIDE_INTRO:
-            out.append("BLOCK-FORMAT  the line after === Outside the deck === must be " + do.OUTSIDE_INTRO)
-        for k in range(s + 1, e + 1):
-            m = re.fullmatch(r"'''(.+)'''", pg.lines[k])
-            if m and pg.lines[k] not in (do.UNDER_SE_LABEL, do.OTHER_LABEL):
-                out.append(f"BLOCK-FORMAT  unknown sub-group '{m.group(1)}' (use Under the Starting Effect / "
-                           "Other cards outside the deck)")
+        if do.block_layout(pg.lines[s]) == "compact":
+            out += _compact_block_warnings(pg.lines[s + 1: e + 1])
+        else:
+            if s + 1 > e or pg.lines[s + 1] != do.OUTSIDE_INTRO:
+                out.append("BLOCK-FORMAT  the line after === Outside the deck === must be " + do.OUTSIDE_INTRO)
+            for k in range(s + 1, e + 1):
+                m = re.fullmatch(r"'''(.+)'''", pg.lines[k])
+                if m and pg.lines[k] not in (do.UNDER_SE_LABEL, do.OTHER_LABEL_CLASSIC):
+                    out.append(f"BLOCK-FORMAT  unknown sub-group '{m.group(1)}' (use Under the Starting Effect / "
+                               "Other cards outside the deck)")
+    return out
+
+
+def _compact_block_warnings(body: list[str]) -> list[str]:
+    """Compact layout (#1493): no intro line (the heading says it), each list group inside a column div, group
+    labels Under the Starting Effect / Other, sub-labelled groups on one line ('''Label''': card, card)."""
+    out = []
+    if do.OUTSIDE_INTRO in body:
+        out.append("BLOCK-FORMAT  compact layout: drop the intro line (the heading says it)")
+    depth = 0
+    for l in body:
+        t = l.strip()
+        if t.startswith("<div"):
+            depth += 1
+        elif t == "</div>":
+            depth -= 1
+        elif re.match(r"^[*#]", t) and depth == 0:
+            out.append("BLOCK-FORMAT  compact layout: card list line outside a column div: " + t[:60])
+            break
+        else:
+            m = re.fullmatch(r"'''(.+?)'''\s*(?:\(\d+\))?", t)
+            if m and not (do.UNDER_RX.match(m.group(1)) or m.group(1) == "Other"):
+                out.append(f"BLOCK-FORMAT  unknown group label '{m.group(1)}' (use Under the Starting Effect / "
+                           "Other; a sub-labelled group goes on one line)")
+    if depth != 0:
+        out.append("BLOCK-FORMAT  compact layout: unbalanced <div> in the Outside the deck block")
     return out
 
 
