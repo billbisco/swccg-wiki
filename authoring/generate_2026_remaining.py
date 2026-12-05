@@ -7,6 +7,9 @@ import shutil
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decklist_outside as DO  # noqa: E402  (work#1493 column balance)
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -226,6 +229,7 @@ def render_deck(ev, player, t8, side, obj_short, counts, cards, media_name, comp
     right = col(cat_map, RIGHT)
     if extra:
         right = (right + "\n\n" + col(cat_map, extra)).strip()
+    left, right = DO.balance_columns(left, right)   # one even cut, alphabetical (decklists skill; work#1493)
     title = deck_title(ev, player, t8, side, obj_short)
     et = event_title(ev)
     stage = "Top 8" if t8 else ("Team event" if ev == "OC" else "Day 1")

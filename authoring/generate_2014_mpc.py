@@ -500,9 +500,9 @@ def render_groups(groups, side: str, add=None, date: str | None = None, source: 
             link = w14.wikilink(name, side, is_v, prefer_sh=prefer_sh)
             bits.append(f"* {qty}x {link}" if qty > 1 else f"* {link}")
         blocks.append("\n".join(bits))
-    mid = (len(blocks) + 1) // 2
-    left = "\n\n".join(blocks[:mid])
-    right = "\n\n".join(blocks[mid:])
+    import decklist_outside as DO
+    # one even cut in the source's type order (decklists skill; work#1493)
+    left, right = DO.balance_columns("\n\n".join(blocks), "", sort=False)
     return (
         '{| class="wikitable" style="width:100%;"\n'
         "|-\n"

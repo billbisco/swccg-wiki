@@ -8,6 +8,9 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decklist_outside as DO  # noqa: E402  (work#1493 column balance)
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -348,6 +351,7 @@ def render_deck(player, t8, side, obj_short, counts, cards, source_url, companio
     extra_txt = col(cat_map, extra) if extra else ""
     if extra_txt:
         right = (right + "\n\n" + extra_txt).strip()
+    left, right = DO.balance_columns(left, right)   # one even cut, alphabetical (decklists skill; work#1493)
 
     title = deck_page_title(player, t8, side, obj_short)
     companion_line = f"* [[{companion}]]" if companion else ""
