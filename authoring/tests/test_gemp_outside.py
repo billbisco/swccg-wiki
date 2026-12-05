@@ -208,3 +208,53 @@ def test_text_state_article_id_writes_bare_id():
 def test_xml_escapes_quotes():
     xml = go.xml_lines([{"cardId": "1_1", "title": 'Ardon "Vapor" Crell'}], [])
     assert "&quot;Vapor&quot;" in xml and re.search(r"<deck>\n    <card ", xml)
+
+
+COMPACT = NEW_FORMAT.split("=== Outside the deck ===")[0] + """=== Outside the deck (not part of the 60) ===
+'''Under the Starting Effect''' (3)
+<div class="decklist-outside" style="column-width:20em; column-gap:2em;">
+* {{CardLink|Wise Advice|Ref3-L-wiseadvice.gif}}
+* 2x {{CardLink|Houjix|Ref2-L-houjix.gif}}
+</div>
+
+'''Other''' (1)
+<div class="decklist-outside" style="column-width:20em; column-gap:2em;">
+* {{CardLink|Jabba's Prize|VB6-L-jabbasprizefront-pre.gif}}
+</div>
+
+'''Hidden Base systems''' (extra copies of 3 cards in the deck): {{CardLink|Kiffex|JP-L-kiffex.gif}}, 2x [[Kessel]]
+
+== Scan ==
+"""
+
+
+def test_split_compact_layout_reads_columns_and_inline_groups():
+    """#1493 compact layout: column divs, Other label, one-line sub-labelled group with qty and wikilinks."""
+    p = go.split_decklist(COMPACT)
+    assert "outside-format" in p.layout
+    assert [r.title for r in p.deck] == ["Hidden Base / Systems Will Slip Through Your Fingers", "Aim High"]
+    assert [(r.title, r.qty, r.group, r.label) for r in p.outside] == [
+        ("Wise Advice", 1, "under", "Under the Starting Effect"),
+        ("Houjix", 2, "under", "Under the Starting Effect"),
+        ("Jabba's Prize", 1, "other", "Other"),
+        ("Kiffex", 1, "other", "Hidden Base systems"),
+        ("Kessel", 2, "other", "Hidden Base systems"),
+    ]
+    assert p.outside[3].image == "JP-L-kiffex.gif"
+
+
+def test_split_compact_single_inline_group_after_heading():
+    text = COMPACT.split("=== Outside")[0] + (
+        "=== Outside the deck (not part of the 60) ===\n'''Jabba's Prize (V)''': {{CardLink|Jabba's Prize|x.gif}}\n\n== See also ==\n")
+    p = go.split_decklist(text)
+    assert [(r.title, r.group, r.label) for r in p.outside] == [("Jabba's Prize", "other", "Jabba's Prize (V)")]
+
+
+def test_split_classic_nested_sub_group_rows():
+    """Classic layout nests sub-labelled groups (`* '''Hidden Base systems'''` / `** 1x card`): those rows count too."""
+    text = COMPACT.split("=== Outside")[0] + (
+        "=== Outside the deck ===\n''Cards outside the deck do not count toward the 60-card deck.''\n\n"
+        "'''Other cards outside the deck'''\n* '''Hidden Base systems'''\n** 1x {{CardLink|Kessel|Premiere-L-kessel.gif}}\n"
+        "*# [[Jabba's Prize]] ''(listed in the sheet's Defensive Shields box)''\n\n== Scan ==\n")
+    p = go.split_decklist(text)
+    assert [(r.title, r.qty, r.group) for r in p.outside] == [("Kessel", 1, "other"), ("Jabba's Prize", 1, "other")]
