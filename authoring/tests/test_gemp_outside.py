@@ -258,3 +258,29 @@ def test_split_classic_nested_sub_group_rows():
         "*# [[Jabba's Prize]] ''(listed in the sheet's Defensive Shields box)''\n\n== Scan ==\n")
     p = go.split_decklist(text)
     assert [(r.title, r.qty, r.group) for r in p.outside] == [("Kessel", 1, "other"), ("Jabba's Prize", 1, "other")]
+
+
+def test_split_compact_v2_flex_columns_and_note_lines():
+    """#1493 v2: the Starting Effect pile in flex column divs, other outside cards on labelled note lines."""
+    text = COMPACT.split("=== Outside")[0] + """=== Outside the deck (not part of the 60) ===
+'''Under the Starting Effect''' (3)
+<div class="decklist-outside" style="display:flex; flex-wrap:wrap; column-gap:2em;">
+<div style="flex:1 1 18em;">
+* {{CardLink|Wise Advice|Ref3-L-wiseadvice.gif}}
+</div>
+<div style="flex:1 1 18em;">
+* 2x {{CardLink|Houjix|Ref2-L-houjix.gif}}
+</div>
+</div>
+
+'''Used by Hidden Base''' (one marks the Hidden Base planet; extra copies of 2 cards in the deck): {{CardLink|Kiffex|JP-L-kiffex.gif}}, [[Kessel]]
+
+'''Also in the player's list''' (no card in the deck uses them): 2x {{CardLink|Sense|Premiere-L-sense.gif}}
+
+== Scan ==
+"""
+    p = go.split_decklist(text)
+    assert [(r.title, r.qty, r.group) for r in p.outside] == [
+        ("Wise Advice", 1, "under"), ("Houjix", 2, "under"), ("Kiffex", 1, "other"), ("Kessel", 1, "other"),
+        ("Sense", 2, "other")]
+    assert p.deck_qty == 2

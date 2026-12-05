@@ -28,7 +28,9 @@ Usage:
 Options: --index decklist-card-index.json, --online (resolve unknown link targets through the API),
          --shield-table T.tsv (#1489 dated shield-legality table, for "all shields" sheets).
          --layout compact (#1493): re-render existing Outside the deck blocks in the compact multi-column layout
-         (default: each block keeps its layout; new blocks use decklist_outside.LAYOUT).
+         (default: each block keeps its layout; new blocks use decklist_outside.LAYOUT);
+         --rebalance: re-cut the deck table's columns at the most even single cut (done anyway when a run
+         removes lines from the table).
 """
 from __future__ import annotations
 
@@ -345,9 +347,11 @@ def _parse_block(pg: Page) -> tuple[list[do.OutsideEntry], list[str]]:
 
 
 def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan: dict | None = None,
-            scan_iso: str | None = None, layout: str | None = None) -> Result:
+            scan_iso: str | None = None, layout: str | None = None, rebalance: bool = False) -> Result:
     """layout: "classic" | "compact" | None. None keeps an existing block's layout (new blocks: do.LAYOUT);
-    a layout given explicitly re-renders an existing block in it (#1493 compact rollout)."""
+    a layout given explicitly re-renders an existing block in it (#1493 compact rollout).
+    The deck table is re-cut for even columns whenever this run removes lines from it (#1493: the #1488 run left
+    tables like Character | everything else), and also with rebalance=True."""
     pg = parse_page(text)
     res = Result(text, False)
     if pg.rs < 0:
@@ -466,15 +470,21 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
                 e.line = nl
         cur = lines[pg.block[0]: pg.block[1] + 1]
         want = do.render_outside_block(existing + new_entries, oldprose + prose, deck_names, target)
-        # same layout, nothing new: leave the block's bytes alone unless a link was fixed
-        rerender = want != cur and (bool(new_entries) or relinked or target != cur_layout)
+        # no layout asked and nothing new: leave the block's bytes alone unless a link was fixed
+        rerender = want != cur and (bool(new_entries) or relinked or layout is not None)
         if rerender:
             prose = oldprose + prose
             delete.update(range(pg.block[0], pg.block[1] + 1))
             if target != cur_layout:
                 res.changes.append(f"Outside the deck block: {cur_layout} -> {target} layout")
 
-    if not new_entries and not rerender:
+    table_rows = set(range(pg.table[0], pg.table[1] + 1)) if pg.table and pg.table[1] >= 0 else set()
+    if not new_entries and not rerender and not table_rows & delete:
+        if rebalance:
+            new_lines, did = do.rebalance_table(lines, pg.rs, pg.re_)
+            if did:
+                res.changes.append("table columns re-cut (even line counts)")
+                res.text, res.changed = "\n".join(new_lines), True
         res.deck_after = deck_n
         return res
 
@@ -520,7 +530,10 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
         out.append(replace.get(i, l))
     if anchor >= len(lines) and block:
         _emit_block(out, block, lines, len(lines), delete)
-    out = _rebalance_if_empty(out, res)
+    if rebalance or table_rows & delete:
+        out, did = do.rebalance_table(out)
+        if did:
+            res.changes.append("table columns re-cut (even line counts)")
     new = "\n".join(out)
     res.text = new
     res.changed = new != text
@@ -565,52 +578,6 @@ def _scan_proves(cands: list[CardLine], scan: dict) -> bool:
     return all(box.get(k, 0) >= n and main.get(k, 0) == 0 for k, n in need.items())
 
 
-def _rebalance_if_empty(out: list[str], res: Result) -> list[str]:
-    """If removing a group left one table column empty, re-cut the type blocks (decklists skill: one cut,
-    reading order kept, line counts as even as possible)."""
-    try:
-        t0 = next(i for i, l in enumerate(out) if l.startswith('{| class="wikitable" style="width:100%;"'))
-        t1 = next(i for i in range(t0, len(out)) if out[i].startswith("|}"))
-    except StopIteration:
-        return out
-    cells = [i for i in range(t0, t1) if out[i].startswith("| style=")]
-    if len(cells) != 2:
-        return out
-    left = out[cells[0] + 1: cells[1]]
-    right = out[cells[1] + 1: t1]
-    if any(l.strip() for l in left) and any(l.strip() for l in right):
-        return out
-    blocks, cur = [], []
-    for l in left + right:
-        if not l.strip():
-            if cur:
-                blocks.append(cur)
-                cur = []
-            continue
-        if BOLD_RX.match(l) and cur:
-            blocks.append(cur)
-            cur = []
-        cur.append(l)
-    if cur:
-        blocks.append(cur)
-    if len(blocks) < 2:
-        return out
-    sizes = [len(b) for b in blocks]
-    total = sum(sizes)
-    best = min(range(1, len(blocks)),
-               key=lambda k: (abs(2 * sum(sizes[:k]) - total), abs(k - len(blocks) / 2), -k))
-
-    def col(bs):
-        r = []
-        for n, b in enumerate(bs):
-            if n:
-                r.append("")
-            r += b
-        return r
-    res.changes.append("table columns re-cut (one column was empty)")
-    return out[: cells[0] + 1] + col(blocks[:best]) + [out[cells[1]]] + col(blocks[best:]) + out[t1:]
-
-
 # ------------------------------------------------------------------------------------------ CLI
 def unified(a: str, b: str, title: str) -> str:
     return "".join(difflib.unified_diff(a.splitlines(True), b.splitlines(True), f"a/{title}", f"b/{title}", n=2))
@@ -629,6 +596,8 @@ def main(argv=None) -> int:
     ap.add_argument("--shield-table")
     ap.add_argument("--layout", choices=["classic", "compact"],
                     help="re-render existing Outside the deck blocks in this layout (#1493); default keeps each block's")
+    ap.add_argument("--rebalance", action="store_true",
+                    help="re-cut the deck table's two columns at the most even single cut (#1493)")
     a = ap.parse_args(argv)
     idx = CardIndex.load(Path(a.index))
     if a.shield_table:
@@ -640,7 +609,7 @@ def main(argv=None) -> int:
         report = {}
         for t in sorted(pages):
             txt = pages[t]["text"] if isinstance(pages[t], dict) else pages[t]
-            r = migrate(txt, t, idx, online=a.online, layout=a.layout)
+            r = migrate(txt, t, idx, online=a.online, layout=a.layout, rebalance=a.rebalance)
             safe = re.sub(r"[^A-Za-z0-9._-]+", "_", t)[:150]
             if r.changed:
                 (od / f"{safe}.diff").write_text(unified(txt, r.text, t), encoding="utf-8")
@@ -652,7 +621,7 @@ def main(argv=None) -> int:
         print(json.dumps({"pages": len(report), "changed": sum(v["changed"] for v in report.values())}))
         return 0
     txt = Path(a.page).read_text(encoding="utf-8")
-    r = migrate(txt, a.title or Path(a.page).stem, idx, online=a.online, layout=a.layout)
+    r = migrate(txt, a.title or Path(a.page).stem, idx, online=a.online, layout=a.layout, rebalance=a.rebalance)
     idx.save()
     if a.out:
         Path(a.out).write_text(r.text, encoding="utf-8")

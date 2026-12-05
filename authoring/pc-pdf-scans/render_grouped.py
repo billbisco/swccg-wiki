@@ -101,8 +101,9 @@ for f in sorted(src.glob("*.json")):
     note = ""
     if "Not identified" in groups:
         note = "Lines the transcription could not identify are printed as written under '''Not identified'''.\n\n"
+    left, right = DO.balance_columns(col(LEFT), col(RIGHT))   # one even cut, alphabetical (work#1493)
     body = (note + '{| class="wikitable" style="width:100%;"\n|-\n| style="width:50%; vertical-align:top;" |\n'
-            + col(LEFT) + '\n| style="width:50%; vertical-align:top;" |\n' + col(RIGHT) + "\n|}\n" + outside_block)
+            + left + '\n| style="width:50%; vertical-align:top;" |\n' + right + "\n|}\n" + outside_block)
     txt = live(d["title"])
     if txt is None:
         report.append(f"NOPAGE {d['title']}"); continue
