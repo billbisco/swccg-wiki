@@ -246,52 +246,86 @@ class TestRender(unittest.TestCase):
 
 
 COLS = do.COLUMNS_OPEN
+COL = do.COLUMN_OPEN
 
 
 class TestCompact(unittest.TestCase):
-    """#1493 (Bill 5 Dec 2026): compact multi-column layout."""
+    """#1493 (Bill 5 Dec 2026, v2): balanced flex columns for the Starting Effect pile, labelled note lines that say
+    why every other outside card is there."""
 
-    def test_render_compact_groups(self):
+    def test_render_compact_notes(self):
         lines = do.render_outside_block([
             do.OutsideEntry("* 1x [[Resistance (Defensive Shield)|Resistance]]", "under_se"),
             do.OutsideEntry("* 2x [[Battle Plan (Reflections III)|Battle Plan]]", "under_se"),
             do.OutsideEntry("* 1x [[Sense]]", "other"),
             do.OutsideEntry("* 1x [[Lift Tube (Dark)|Lift Tube]]", "other", "Lift Tube (outside the game)"),
-        ], layout="compact")
+            do.OutsideEntry("* 1x [[Dewback]]", "other", "Dewback (outside the game)"),
+        ], deck_names=["Rite Of Passage (V)", "Darth Vader"], layout="compact")
         self.assertEqual("\n".join(lines),
                          "=== Outside the deck (not part of the 60) ===\n"
-                         f"'''Under the Starting Effect''' (3)\n{COLS}\n"
+                         f"'''Under the Starting Effect''' (3)\n{COLS}\n{COL}\n"
                          "* 1x [[Resistance (Defensive Shield)|Resistance]]\n* 2x [[Battle Plan (Reflections III)|Battle Plan]]\n"
-                         f"</div>\n\n'''Other''' (1)\n{COLS}\n* 1x [[Sense]]\n</div>\n\n"
-                         "'''Lift Tube (outside the game)''': [[Lift Tube (Dark)|Lift Tube]]")
+                         "</div>\n</div>\n\n"
+                         "'''Used by Rite Of Passage (V)''': [[Lift Tube (Dark)|Lift Tube]]\n\n"
+                         # TD-4445 is not in the deck: the Dewback is not explained by any card, so it is a plain extra
+                         "'''Also in the player's list''' (no card in the deck uses them): [[Sense]], [[Dewback]]")
 
-    def test_single_group_one_heading_and_deck_duplicates(self):
+    def test_columns_are_balanced_and_numbered_lines_become_bullets(self):
+        self.assertEqual(do.chunk_sizes(28), [10, 9, 9])
+        self.assertEqual(do.chunk_sizes(11), [4, 4, 3])
+        self.assertEqual(do.chunk_sizes(7), [4, 3])
+        self.assertEqual(do.chunk_sizes(3), [3])
+        lines = do.render_outside_block([do.OutsideEntry(f"# [[S{i}]]", "under_se") for i in range(11)], layout="compact")
+        self.assertEqual(lines.count(COL), 3)
+        self.assertFalse(any(l.startswith("#") for l in lines))
+
+    def test_hidden_base_duplicates_one_line(self):
         es = [do.OutsideEntry(f"* 1x [[{n}]]", "other", "Hidden Base systems") for n in ("Kessel", "Endor (Light)")]
-        lines = do.render_outside_block(es, deck_names=["Kessel", "Endor (Light)", "X-wing"], layout="compact")
-        self.assertEqual(lines, ["=== Outside the deck (not part of the 60) ===",
-                                 "'''Hidden Base systems''' (extra copies of 2 cards in the deck): [[Kessel]], [[Endor (Light)]]"])
-        only_other = do.render_outside_block([do.OutsideEntry("* [[Sense]]", "other")], layout="compact")
-        self.assertEqual(only_other, ["=== Outside the deck (not part of the 60) ===", COLS, "* [[Sense]]", "</div>"])
+        deck = ["Hidden Base / Systems Will Slip Through Your Fingers", "Kessel", "Endor (Light)", "X-wing"]
+        self.assertEqual(do.render_outside_block(es, deck_names=deck, layout="compact"),
+                         ["=== Outside the deck (not part of the 60) ===",
+                          "'''Used by Hidden Base''' (one marks the Hidden Base planet; extra copies of 2 cards in the "
+                          "deck): [[Kessel]], [[Endor (Light)]]"])
+
+    def test_self_outside_card(self):
+        lines = do.render_outside_block([do.OutsideEntry("# [[Jabba's Prize]] ''(listed in the sheet's Defensive "
+                                                         "Shields box)''", "other", "Jabba's Prize (V)")], layout="compact")
+        self.assertEqual(lines[1], "'''Kept out of the deck by its own text''': [[Jabba's Prize]] ''(listed in the "
+                                   "sheet's Defensive Shields box)''")
 
     def test_parse_roundtrip_both_layouts(self):
+        deck = ["Hidden Base", "Kessel"]
         es = [do.OutsideEntry("* 1x {{CardLink|Wipe Them Out, All Of Them (Defensive Shield)|w.gif|label=Wipe Them Out, All Of Them}}", "under_se"),
               do.OutsideEntry("# [[Jabba's Prize]] ''(listed in the sheet's Defensive Shields box)''", "other", "Jabba's Prize (V)"),
-              do.OutsideEntry("* 2x [[Kessel]]", "other", "Hidden Base systems")]
+              do.OutsideEntry("* 2x [[Kessel]]", "other", "Hidden Base systems"),
+              do.OutsideEntry("* [[Sense]]", "other")]
+        want = do.render_outside_block(es, ["Some prose."], deck, layout="compact")
         for lay in ("classic", "compact"):
-            block = do.render_outside_block(es, ["Some prose."], layout=lay)
+            block = do.render_outside_block(es, ["Some prose."], deck, layout=lay)
             back, prose = do.parse_outside_block(block[1:])
-            self.assertEqual([(e.where, e.sublabel) for e in back], [(e.where, e.sublabel) for e in es], lay)
-            self.assertEqual([do.entry_key(e.line) for e in back], [do.entry_key(e.line) for e in es], lay)
-            self.assertEqual([do.entry_qty(e.line) for e in back], [1, 1, 2], lay)
+            self.assertEqual(sorted((do.entry_key(e.line), do.entry_qty(e.line)) for e in back),
+                             sorted((do.entry_key(e.line), do.entry_qty(e.line)) for e in es), lay)
             self.assertEqual(prose, ["Some prose."])
-            self.assertEqual(do.render_outside_block(back, prose, layout="compact"),
-                             do.render_outside_block(es, ["Some prose."], layout="compact"))
+            self.assertEqual(do.render_outside_block(back, prose, deck, layout="compact"), want, lay)
+
+    def test_v1_pilot_block_reads_back(self):
+        v1 = ["'''Under the Starting Effect''' (1)", '<div class="decklist-outside" style="column-width:20em;">',
+              "* [[Resistance (Defensive Shield)|Resistance]]", "</div>", "", "'''Other''' (1)",
+              '<div class="decklist-outside" style="column-width:20em;">', "* 1x [[Sense]]", "</div>", "",
+              "'''Lift Tube (outside the game)''': [[Lift Tube (Dark)|Lift Tube]]"]
+        back, _ = do.parse_outside_block(v1)
+        self.assertEqual([(e.where, e.sublabel) for e in back],
+                         [("under_se", ""), ("other", ""), ("other", "Lift Tube (outside the game)")])
+        out = do.render_outside_block(back, deck_names=["Rite Of Passage (V)"], layout="compact")
+        self.assertIn("'''Used by Rite Of Passage (V)''': [[Lift Tube (Dark)|Lift Tube]]", out)
+        self.assertIn("'''Also in the player's list''' (no card in the deck uses them): [[Sense]]", out)
 
     def test_migrate_classic_page_to_compact_and_idempotent(self):
         classic = mg.migrate(tom_like(), "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02").text
         r = mg.migrate(classic, "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02", layout="compact")
         self.assertTrue(r.changed)
-        self.assertIn("=== Outside the deck (not part of the 60) ===\n'''Under the Starting Effect''' (5)\n" + COLS, r.text)
+        self.assertIn("=== Outside the deck (not part of the 60) ===\n'''Under the Starting Effect''' (5)\n"
+                      + COLS + "\n" + COL, r.text)
         self.assertNotIn(do.OUTSIDE_INTRO, r.text)
         self.assertEqual((r.deck_before, r.deck_after), (60, 60))
         self.assertEqual(lint_decklist(r.text), [])
@@ -306,9 +340,10 @@ class TestCompact(unittest.TestCase):
         src = ("== Decklist ==\n\n" + "\n".join(reserve) + "\n\n=== Defensive Shields ===\n# [[Battle Plan]]\n"
                "# [[Jabba's Prize|Jabba's Prize (V)]]\n\n== Scan ==\n\n<ref>Page 3 of [[:File:Y.pdf]].</ref>\n")
         r = mg.migrate(src, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01", layout="compact")
-        self.assertIn(f"'''Under the Starting Effect''' (1)\n{COLS}\n# [[Battle Plan (Reflections III)|Battle Plan]]\n</div>", r.text)
-        self.assertIn("\n\n'''Jabba's Prize (V)''': [[Jabba's Prize|Jabba's Prize (V)]] ''(listed in the sheet's "
-                      "Defensive Shields box)''\n\n== Scan ==", r.text)
+        self.assertIn(f"'''Under the Starting Effect''' (1)\n{COLS}\n{COL}\n* [[Battle Plan (Reflections III)|Battle Plan]]\n"
+                      "</div>\n</div>", r.text)
+        self.assertIn("\n\n'''Kept out of the deck by its own text''': [[Jabba's Prize|Jabba's Prize (V)]] ''(listed in "
+                      "the sheet's Defensive Shields box)''\n\n== Scan ==", r.text)
         self.assertEqual(lint_decklist(r.text), [])
 
     def test_lint_compact_shape(self):
@@ -318,6 +353,51 @@ class TestCompact(unittest.TestCase):
         w = lint_decklist(page)
         self.assertTrue(any("drop the intro line" in x for x in w), w)
         self.assertTrue(any("outside a column div" in x for x in w), w)
+
+
+class TestColumns(unittest.TestCase):
+    """#1493: the deck table's type blocks keep their order; one cut makes the columns as even as possible."""
+
+    def hayes_like(self):
+        left = ["'''Character'''"] + [f"* 1x [[C{i}]]" for i in range(10)]
+        right = (["'''Effect'''"] + [f"* 1x [[E{i}]]" for i in range(10)] + ["", "'''Interrupt'''"]
+                 + [f"* 1x [[I{i}]]" for i in range(12)] + ["", "'''Location'''"] + [f"* 1x [[L{i}]]" for i in range(5)]
+                 + ["", "'''Objective'''", "* 1x [[O]]", "", "'''Starship'''", "* 2x [[S]]", "", "'''Weapon'''",
+                    "* 1x [[W1]]", "* 1x [[W2]]"])
+        return table_page(left, right, tail="\n== See also ==\n")
+
+    def test_best_cut(self):
+        self.assertEqual(do.best_cut([11, 11, 13, 6, 2, 2, 3]), 2)       # 22 | 26
+        self.assertEqual(do.best_cut([5, 5]), 1)
+        self.assertEqual(do.best_cut([4, 2, 2]), 1)                       # tie 4|4: more blocks left -> k=1 is the only 4|4
+
+    def test_lint_flags_and_rebalance_fixes(self):
+        page = self.hayes_like()
+        w = lint_decklist(page)
+        self.assertTrue(any(x.startswith("COLUMN-BALANCE  deck table columns have 11 and 37 lines; one cut gives 22 and 26")
+                            for x in w), w)
+        r = mg.migrate(page, "2026 Worlds X DS Y", IDX, scan={}, scan_iso="2026-10-25", rebalance=True)
+        self.assertTrue(r.changed)
+        self.assertEqual(do.column_balance(r.text.split("\n"))["left"], 22)
+        self.assertFalse(any(x.startswith("COLUMN-BALANCE") for x in lint_decklist(r.text)))
+        cells = r.text.split('| style="width:50%; vertical-align:top;" |')
+        self.assertIn("'''Effect'''", cells[1])
+        self.assertTrue(cells[2].lstrip("\n").startswith("'''Interrupt'''"))
+        self.assertFalse(mg.migrate(r.text, "2026 Worlds X DS Y", IDX, scan={}, scan_iso="2026-10-25", rebalance=True).changed)
+        # same cards, same order
+        strip = lambda t: [l for l in t.split("\n") if l.startswith(("*", "'''"))]
+        self.assertEqual(strip(page), strip(r.text))
+
+    def test_unfixable_imbalance_is_not_flagged(self):
+        page = table_page(["'''Character'''"] + [f"* [[C{i}]]" for i in range(40)], ["'''Effect'''", "* [[E]]"])
+        self.assertFalse(any(x.startswith("COLUMN-BALANCE") for x in lint_decklist(page)))
+
+    def test_generator_helper_sorts_and_cuts(self):
+        left, right = do.balance_columns("'''Starship'''\n* [[S]]\n\n'''Interrupt'''\n* [[I1]]\n* [[I2]]",
+                                         "'''Character'''\n* [[C1]]\n* [[C2]]\n* [[C3]]\n\n'''Effect'''\n* [[E]]")
+        # sizes 4, 2, 3, 2 in alphabetical order: 6 | 5 is the most even cut
+        self.assertEqual(left, "'''Character'''\n* [[C1]]\n* [[C2]]\n* [[C3]]\n\n'''Effect'''\n* [[E]]")
+        self.assertEqual(right, "'''Interrupt'''\n* [[I1]]\n* [[I2]]\n\n'''Starship'''\n* [[S]]")
 
 
 if __name__ == "__main__":

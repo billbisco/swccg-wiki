@@ -14,6 +14,8 @@ Warnings:
                     check the scan's Defensive Shields box
   LEGACY-OUTSIDE    an old outside group (Defensive Shield type block, == Defensive Shields ==, Outside deck (...),
                     Additional cards, Hidden Fortress): run decklist_outside_migrate.py
+  COLUMN-BALANCE    the deck table's two columns are uneven: another single cut of the type blocks is more even, and
+                    the columns differ by more than 25% of the longer one or by more than the biggest type block
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
@@ -56,6 +58,10 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
     if cands and n - sum(c.qty for c in cands) == 60:
         out.append("UNDER-SE-IN-DECK  " + "; ".join(f"{c.qty}x {c.visible}" for c in cands)
                    + f" would leave exactly 60: check the scan's Defensive Shields box")
+    cb = do.column_balance(pg.lines, pg.rs, pg.re_)
+    if cb and cb["unbalanced"]:
+        out.append(f"COLUMN-BALANCE  deck table columns have {cb['left']} and {cb['right']} lines; one cut gives "
+                   f"{cb['best_left']} and {cb['best_right']} (decklist_outside_migrate.py --rebalance)")
     for g in pg.groups:
         if g.kind:
             where = "section" if g.level2 else "group"

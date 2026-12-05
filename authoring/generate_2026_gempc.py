@@ -7,6 +7,9 @@ import re
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decklist_outside as DO  # noqa: E402  (work#1493 column balance)
 
 ROOT = Path(__file__).resolve().parent
 PAGES = ROOT / "pages"
@@ -278,6 +281,7 @@ def render_deck(player, side, obj_short, counts, media_name, t8, companion):
     extra_txt = col(extra) if extra else ""
     if extra_txt:
         right = (right + "\n\n" + extra_txt).strip()
+    left, right = DO.balance_columns(left, right)   # one even cut, alphabetical (decklists skill; work#1493)
 
     event_link = f"[[{EVENT_TITLE}]]"
     prefix = "2026 GEMPC Top 8" if t8 else "2026 GEMPC"

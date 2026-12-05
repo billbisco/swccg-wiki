@@ -9,10 +9,13 @@ swccg-guild/work#1487 (sub-issue of #1415). Bill approved the format on 3 Dec 20
   '''Under the Starting Effect''' (whatever the era's Starting Effect text allowed underneath) and
   '''Other cards outside the deck''' (one bold sub-label per mechanism: Hidden Base systems, Jedi Tests
   (Strong Is Vader), Jabba's Prize (V), Dreadnaught-Class Heavy Cruiser (outside the game) ...).
-* Compact layout (#1493, Bill 5 Dec 2026; pilot, not yet the default): heading
-  `=== Outside the deck (not part of the 60) ===` (no intro line); '''Under the Starting Effect''' (n) and
-  '''Other''' (n) list groups each wrapped in a column div (COLUMNS_OPEN); each sub-labelled group on one line,
-  '''Hidden Base systems''' (extra copies of 5 cards in the deck): card, card. Other is unlabelled when alone.
+* Compact layout (#1493, Bill 5 Dec 2026, v2; pilot, not yet the default): heading
+  `=== Outside the deck (not part of the 60) ===` (no intro line); '''Under the Starting Effect''' (n) split into
+  balanced flex columns (COLUMNS_OPEN / COLUMN_OPEN); every other group is one note line that says why the cards
+  are there: '''Used by Hidden Base''' (one marks the Hidden Base planet; extra copies of 5 cards in the deck): ...,
+  '''Used by Rite Of Passage (V)''': Lift Tube, '''Kept out of the deck by its own text''': Jabba's Prize,
+  '''Also in the player's list''' (no card in the deck uses them): ... The deck table is cut into two even columns
+  (balance_columns / rebalance_table; lint COLUMN-BALANCE).
 * Source fidelity: a card whose sheet box differs from where it went keeps an inline note such as
   ''(listed in the sheet's Defensive Shields box)''. Unclear cards keep the sheet's placement (outside the
   deck) and get a Talk note; never guess.
@@ -38,16 +41,44 @@ OUTSIDE_INTRO = "''Cards outside the deck do not count toward the 60-card deck.'
 UNDER_SE_LABEL = "'''Under the Starting Effect'''"
 OTHER_LABEL_CLASSIC = "'''Other cards outside the deck'''"
 
-# Compact layout (Bill 5 Dec 2026, #1493): the intro is folded into the heading; list groups flow into columns;
-# a sub-labelled group (Hidden Base systems, Jabba's Prize (V), Lift Tube (outside the game) ...) is one line;
-# "Other" is labelled only when another group is there too. Pilot first: LAYOUT stays "classic" for generators
-# and the migration until Bill approves the rollout (then flip LAYOUT to "compact").
+# Compact layout (Bill 5 Dec 2026, #1493; v2 after his pilot review the same day): the intro is folded into the
+# heading; the Under the Starting Effect list is split into balanced side-by-side columns (flex boxes, so every column
+# starts level and a phone stacks them); every other outside group is one labelled note line that says why the cards
+# are there, from card text: "Used by Hidden Base", "Used by Rite Of Passage (V)", "Kept out of the deck by its own
+# text", and last "Also in the player's list (no card in the deck uses them)". Pilot first: LAYOUT stays "classic"
+# for generators and the migration until Bill approves the rollout (then flip LAYOUT to "compact").
 OUTSIDE_TITLE_COMPACT = "Outside the deck (not part of the 60)"
 OUTSIDE_HEADING_COMPACT = f"=== {OUTSIDE_TITLE_COMPACT} ==="
-OTHER_LABEL_COMPACT = "'''Other'''"
-COLUMNS_OPEN = '<div class="decklist-outside" style="column-width:20em; column-gap:2em;">'
+OTHER_LABEL_COMPACT = "'''Other'''"         # read only (v1 pilot pages); v2 writes ALSO_LABEL lines instead
+COLUMNS_OPEN = '<div class="decklist-outside" style="display:flex; flex-wrap:wrap; column-gap:2em;">'
+COLUMN_OPEN = '<div style="flex:1 1 18em;">'
 COLUMNS_CLOSE = "</div>"
 LAYOUT = "classic"                  # "classic" | "compact"
+
+# Why a non-shield card sits outside the deck: the card whose text uses it there (gemp-out-of-game.md table,
+# checked against the swccg-gemp card classes). Keys are the classify() sub-labels.
+SUBLABEL_USER = {
+    "Hidden Base systems": ("Hidden Base", "one marks the Hidden Base planet"),
+    "Hidden Fortress systems": ("Hidden Fortress", ""),
+    "More Systems Will Rally To Our Cause": ("More Systems Will Rally To Our Cause", ""),
+    "Jedi Tests (Strong Is Vader)": ("Strong Is Vader", ""),
+    "Jedi Tests (Patience!)": ("Patience!", ""),
+}
+# "<card> (outside the game)" sub-labels: the card whose text brings it in "from outside your deck".
+OUTSIDE_GAME_USER = {
+    "Dreadnaught-Class Heavy Cruiser": "Not Within Sight Or Reach",
+    "Lift Tube": "Rite Of Passage (V)",
+    "Corellian Corvette": "Balanced Attack & Darklighter Spin",
+    "Imperial Pilot": "Warrant Officer Bachenkall",
+    "Dewback": "TD-4445",
+    "Anakin Skywalker": "His Destiny",
+    "The Falcon, Junkyard Garbage": "My Parents Were Strong",
+}
+SELF_OUTSIDE_SUBLABELS = ("Jabba's Prize (V)", "Luke Skywalker, The Emperor's Prize")
+USED_BY = "Used by "
+SELF_LABEL = "Kept out of the deck by its own text"
+ALSO_LABEL = "Also in the player's list"
+ALSO_REASON = "no card in the deck uses them"
 
 # Back-compatible names (classic layout).
 OUTSIDE_HEADING = OUTSIDE_HEADING_CLASSIC
@@ -254,6 +285,7 @@ class OutsideEntry:
     line: str                       # the card line as it will be written (list marker included)
     where: str                      # "under_se" | "other"
     sublabel: str = ""
+    reason: str = ""                # compact note line read back from a page: its reason text
 
 
 def with_note(line: str, note: str) -> str:
@@ -335,29 +367,74 @@ def _render_classic(entries: list[OutsideEntry], prose: list[str] | None) -> lis
     return out
 
 
+def chunk_sizes(n: int) -> list[int]:
+    """Balanced column sizes for a list of n lines: 1 column up to 4, 2 up to 10, else 3."""
+    k = 1 if n <= 4 else 2 if n <= 10 else 3
+    return [n // k + (1 if i < n % k else 0) for i in range(k)]
+
+
+def _columns(lines: list[str]) -> list[str]:
+    """A list split into balanced flex columns. Numbered lines become bullets (each column would restart at 1);
+    the order is kept."""
+    lines = [re.sub(r"^#+", "*", l) if l.startswith("#") else l for l in lines]
+    out = [COLUMNS_OPEN]
+    i = 0
+    for size in chunk_sizes(len(lines)):
+        out += [COLUMN_OPEN] + lines[i:i + size] + [COLUMNS_CLOSE]
+        i += size
+    return out + [COLUMNS_CLOSE]
+
+
+def _deck_has(deck_names: Iterable[str] | None, card: str) -> bool:
+    keys = set()
+    for n in deck_names or []:
+        keys |= {norm(n), norm(base_title(n))}
+    return norm(card) in keys or norm(base_title(card)) in keys
+
+
+def note_group(sublabel: str, deck_names: Iterable[str] | None, reason: str = "") -> tuple[str, str]:
+    """(label, reason) of the note line for an outside group (compact layout). sublabel is classify()'s sub-label,
+    "" for cards with no known use, or a label read back from a compact page (kept with its reason)."""
+    if sublabel in SUBLABEL_USER:
+        user, why = SUBLABEL_USER[sublabel]
+        if _deck_has(deck_names, user):
+            return USED_BY + user, why
+        return ALSO_LABEL, ALSO_REASON
+    m = re.fullmatch(r"(.+) \(outside the game\)", sublabel)
+    if m:
+        user = OUTSIDE_GAME_USER.get(m.group(1))
+        if user and _deck_has(deck_names, user):
+            return USED_BY + user, ""
+        return ALSO_LABEL, ALSO_REASON
+    if sublabel in SELF_OUTSIDE_SUBLABELS:
+        return SELF_LABEL, ""
+    if not sublabel or OTHER_RX.match(sublabel):
+        return ALSO_LABEL, ALSO_REASON
+    return sublabel, reason
+
+
 def _render_compact(entries: list[OutsideEntry], prose: list[str] | None,
                     deck_names: Iterable[str] | None) -> list[str]:
     under = [e for e in entries if e.where == "under_se"]
-    other = [e for e in entries if e.where == "other" and not e.sublabel]
-    labels = list(dict.fromkeys(e.sublabel for e in entries if e.where == "other" and e.sublabel))
     deck_keys = {norm(n) for n in deck_names or []}
+    notes: dict[str, tuple[str, list[OutsideEntry]]] = {}
+    for e in entries:
+        if e.where != "other":
+            continue
+        label, why = note_group(e.sublabel, deck_names, e.reason)
+        notes.setdefault(label, (why, []))[1].append(e)
+    order = sorted(notes, key=lambda l: (l == ALSO_LABEL, l == SELF_LABEL, 0))
     groups: list[list[str]] = []
-
-    def listed(label: str | None, es: list[OutsideEntry]) -> list[str]:
-        head = [f"{label} ({sum(entry_qty(e.line) for e in es)})"] if label else []
-        return head + [COLUMNS_OPEN] + [e.line for e in es] + [COLUMNS_CLOSE]
-
     if under:
-        groups.append(listed(UNDER_SE_LABEL, under))
-    if other:
-        groups.append(listed(OTHER_LABEL_COMPACT if (under or labels) else None, other))
-    for lab in labels:
-        es = [e for e in entries if e.where == "other" and e.sublabel == lab]
-        note = ""
+        groups.append([f"{UNDER_SE_LABEL} ({sum(entry_qty(e.line) for e in under)})"] + _columns([e.line for e in under]))
+    for label in order:
+        why, es = notes[label]
+        bits = [why] if why else []
         if deck_keys and all(entry_key(e.line) in deck_keys for e in es):
             n = sum(entry_qty(e.line) for e in es)
-            note = " (an extra copy of a card in the deck)" if n == 1 else f" (extra copies of {n} cards in the deck)"
-        groups.append([f"'''{lab}'''{note}: " + ", ".join(inline_item(e.line) for e in es)])
+            bits.append("an extra copy of a card in the deck" if n == 1 else f"extra copies of {n} cards in the deck")
+        paren = f" ({'; '.join(bits)})" if bits else ""
+        groups.append([f"'''{label}'''{paren}: " + ", ".join(inline_item(e.line) for e in es)])
     out = [OUTSIDE_HEADING_COMPACT]
     for n, g in enumerate(groups):
         out += ([] if n == 0 else [""]) + g
@@ -378,7 +455,8 @@ def render_outside_block(entries: list[OutsideEntry], prose: list[str] | None = 
 
 _LABEL_LINE_RX = re.compile(r"^'''(.+?)'''\s*(?:\(\d+\))?\s*:?\s*$")
 _OLD_SUB_RX = re.compile(r"^\* '''(.+)'''\s*$")
-_INLINE_RX = re.compile(r"^'''(.+?)'''(?:\s*\([^()]*\))?\s*:\s*(\S.*)$")
+_INLINE_RX = re.compile(r"^'''(.+?)'''(?:\s*\((.*?)\))?\s*:\s*(\S.*)$")
+_DUP_RX = re.compile(r"(?:;\s*)?(?:an extra copy of a card|extra copies of \d+ cards) in the deck")
 _CARD_LINE_RX = re.compile(r"^[*#]+")
 UNDER_RX = re.compile(r"(?i)^under the starting effect\b")
 OTHER_RX = re.compile(r"(?i)^other(?: cards outside the deck)?$")
@@ -417,8 +495,9 @@ def parse_outside_block(lines: list[str]) -> tuple[list[OutsideEntry], list[str]
             continue
         m = _INLINE_RX.match(l)
         if m:
-            for it in split_items(m.group(2)):
-                entries.append(OutsideEntry("* " + it, "other", m.group(1).strip()))
+            why = _DUP_RX.sub("", m.group(2) or "").strip("; ").strip()
+            for it in split_items(m.group(3)):
+                entries.append(OutsideEntry("* " + it, "other", m.group(1).strip(), why))
             where, sub = "other", ""
             continue
         mm = _CARD_LINE_RX.match(l)
@@ -472,3 +551,134 @@ def shield_pool(side: str, fmt: str, date: str) -> list[str] | None:
 
 
 ALL_SHIELDS_RX = re.compile(r"(?i)\ball (the |my |legal )?(defensive )?shields\b|\ball thems?\b")
+
+
+# ------------------------------------------------------------------------------- deck table columns (#1493)
+# Decklists skill, Bill 2026-09-24 (and 5 Dec 2026, #1493): the card-type blocks keep their order and one cut
+# splits them into the two table columns so the line counts (header + card lines) are as even as possible.
+TABLE_START_RX = re.compile(r'^\{\|\s*class="wikitable"')
+CELL_RX = re.compile(r'^\|\s*style="[^"]*width:\s*50%[^"]*"\s*\|\s*$')
+TYPE_HEADER_RX = re.compile(r"^'''(?!')(.+?)'''\s*$")
+
+
+def type_blocks(lines: list[str]) -> list[list[str]]:
+    """Split column lines into type blocks: each starts at a '''Type''' line and keeps the lines after it (blank
+    lines included) up to the next header. Lines before the first header stay with the first block."""
+    blocks: list[list[str]] = []
+    for l in lines:
+        if TYPE_HEADER_RX.match(l) or not blocks:
+            blocks.append([l])
+        else:
+            blocks[-1].append(l)
+    return blocks
+
+
+def block_size(b: list[str]) -> int:
+    return sum(1 for l in b if l.strip())
+
+
+def best_cut(sizes: list[int]) -> int:
+    """Blocks on the left (1..n-1) for the most even split; ties: more blocks on the left."""
+    if len(sizes) < 2:
+        return len(sizes)
+    total = sum(sizes)
+    return min(range(1, len(sizes)), key=lambda k: (abs(2 * sum(sizes[:k]) - total), -k))
+
+
+def type_sort_key(block: list[str]) -> str:
+    m = TYPE_HEADER_RX.match(block[0]) if block else None
+    return re.sub(r"^[^A-Za-z0-9]+", "", (m.group(1) if m else block[0] if block else "")).casefold()
+
+
+def balance_columns(left: str, right: str, sort: bool = True) -> tuple[str, str]:
+    """Generators: re-cut two column texts. sort=True puts the type blocks in alphabetical order first (skill rule);
+    blocks are joined with one blank line."""
+    blocks = [b for b in type_blocks(left.split("\n")) + type_blocks(right.split("\n")) if block_size(b)]
+    if sort:
+        blocks.sort(key=type_sort_key)
+    k = best_cut([block_size(b) for b in blocks])
+
+    def join(bs: list[list[str]]) -> str:
+        return "\n\n".join("\n".join(x for x in b if x.strip()) for b in bs)
+    return join(blocks[:k]), join(blocks[k:])
+
+
+@dataclass
+class TableColumns:
+    start: int                      # first line of the left cell content
+    mid: int                        # the second cell's `| style=...` line
+    end: int                        # the table's `|}` line
+    blocks: list[list[str]]
+    cut: int                        # blocks in the left column now
+
+    @property
+    def sizes(self) -> list[int]:
+        return [block_size(b) for b in self.blocks]
+
+    def split(self, k: int) -> tuple[int, int]:
+        s = self.sizes
+        return sum(s[:k]), sum(s[k:])
+
+
+def find_table_columns(lines: list[str], start: int = 0, stop: int | None = None) -> TableColumns | None:
+    """The first two-column (50%/50%) wikitable in lines[start:stop], or None."""
+    stop = len(lines) if stop is None else stop
+    for i in range(start, stop):
+        if not TABLE_START_RX.match(lines[i]):
+            continue
+        cells, end = [], None
+        for j in range(i + 1, stop):
+            if lines[j].startswith("{|"):
+                break                       # nested table: not a deck table
+            if CELL_RX.match(lines[j]):
+                cells.append(j)
+            elif lines[j].startswith("|}"):
+                end = j
+                break
+            elif lines[j].startswith("|-") and cells:
+                break                       # a second row: not the deck layout
+        if end is None or len(cells) != 2:
+            continue
+        left, right = lines[cells[0] + 1: cells[1]], lines[cells[1] + 1: end]
+        lb, rb = type_blocks(left), type_blocks(right)
+        return TableColumns(cells[0] + 1, cells[1], end, lb + rb, len(lb))
+    return None
+
+
+def column_balance(lines: list[str], start: int = 0, stop: int | None = None) -> dict | None:
+    """{left, right, best_left, best_right, max_block, unbalanced} for the deck table, or None.
+    unbalanced: another single cut is more even AND the columns differ by more than 25% of the longer one or by
+    more than the biggest type block (lint COLUMN-BALANCE)."""
+    t = find_table_columns(lines, start, stop)
+    if not t or len(t.blocks) < 2:
+        return None
+    l, r = t.split(t.cut)
+    bl, br = t.split(best_cut(t.sizes))
+    diff, best = abs(l - r), abs(bl - br)
+    big = max(t.sizes)
+    return {"left": l, "right": r, "best_left": bl, "best_right": br, "max_block": big,
+            "unbalanced": diff > best and (diff > 0.25 * max(l, r) or diff > big)}
+
+
+def rebalance_table(lines: list[str], start: int = 0, stop: int | None = None) -> tuple[list[str], bool]:
+    """Re-cut the deck table at the best single cut, keeping the page's block order and its own blank-line style."""
+    t = find_table_columns(lines, start, stop)
+    if not t or len(t.blocks) < 2:
+        return lines, False
+    k = best_cut(t.sizes)
+    if k == t.cut or t.split(k) == t.split(t.cut):
+        return lines, False
+    spaced = any(not b[-1].strip() for b in t.blocks[:-1] if b)
+
+    def col(bs: list[list[str]]) -> list[str]:
+        out: list[str] = []
+        for n, b in enumerate(bs):
+            b = list(b)
+            while b and not b[-1].strip():
+                b.pop()
+            if n and spaced and out and out[-1].strip():
+                out.append("")
+            out += b
+        return out
+    new = lines[: t.start] + col(t.blocks[:k]) + [lines[t.mid]] + col(t.blocks[k:]) + lines[t.end:]
+    return new, True

@@ -221,7 +221,8 @@ for (player, t8, side), (f, fname, arch) in sorted(files.items()):
         pl = DO.classify(lab(key), ty, ty == "Defensive Shield", ctx, DO.GROUP_OUTSIDE)
         entries.append(DO.OutsideEntry(f"* {n}x " + (link(i, t) if i else t), pl.where, pl.sublabel))
         if pl.flags: rep.append(f"OUTSIDE {deck_title(player, t8, side, arch)}: {pl.flags}")
-    outside_block = ("\n" + "\n".join(DO.render_outside_block(entries)) + "\n") if entries else ""
+    deck_names = [info[k][0]["title"] if info[k][0] else lab(k) for g in groups.values() for k in g]
+    outside_block = ("\n" + "\n".join(DO.render_outside_block(entries, deck_names=deck_names)) + "\n") if entries else ""
     def col(heads):
         o = []
         for h in heads:
@@ -235,6 +236,7 @@ for (player, t8, side), (f, fname, arch) in sorted(files.items()):
     extra = [h for h in groups if h not in LEFT + RIGHT]
     left, right = col(LEFT), col(RIGHT)
     if extra: right = (right + "\n\n" + col(extra)).strip()
+    left, right = DO.balance_columns(left, right)   # one even cut, alphabetical (decklists skill; work#1493)
     # starting card
     start_bits = []
     ltww = any(k.startswith("Let The Wookiee Win") and "(V)" in k for k, _ in ints)
