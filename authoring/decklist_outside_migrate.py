@@ -277,6 +277,36 @@ def page_source(text: str) -> str:
     return "gemp"
 
 
+# Bill 2026-12-05 (swccg-guild/work#1492): from 16 Nov 2016 the PC decklist form has no Defensive Shields box, so on
+# a PC web list or a forum list a shield-titled card listed with the deck is the main-deck Effect ("if a card is in the
+# maindeck it's the Effect version as opposed to the Defensive shield version"). GEMP exports keep their placement:
+# there <cardOutsideDeck> is real. PC sheet scans keep the sheet's boxes.
+GEMP_SOURCE_RX = re.compile(r"(?i)\bGEMP (deck )?files?\b|\bGEMP (deck )?(export|share|replay)|replayId=|cardOutsideDeck"
+                            r"|\.zip\b|This deck is the file")
+SHIELD_TYPE_BLOCK_RX = re.compile(r"(?i)^def(ensive)?\.? shields?$")
+
+
+def sources_text(text: str) -> str:
+    """The page's Sources section plus any Deck info Source line."""
+    m = re.search(r"^==\s*Sources?\s*==\s*$(.*?)(?=^==[^=]|\Z)", text, re.M | re.S)
+    out = m.group(1) if m else ""
+    return out + "\n" + "\n".join(l for l in text.split("\n") if l.startswith("* '''Source:'''"))
+
+
+def shields_are_effects(text: str, date: str, source: str | None = None) -> bool:
+    """True when shield-titled cards listed with the deck are main-deck Effects (post-16-Nov-2016 non-GEMP list)."""
+    if not date or date < do.UNLIMITED_DATE:
+        return False
+    if (source or page_source(text)) == "sheet":
+        return False
+    return not GEMP_SOURCE_RX.search(sources_text(text))
+
+
+def is_shield_type_block(g: "Group") -> bool:
+    """An in-table Defensive Shield(s) type block (not an "Outside deck (...)" group or a level-2 section)."""
+    return g.kind == do.GROUP_SHIELDS and not g.level2 and bool(SHIELD_TYPE_BLOCK_RX.match(g.header.strip("' ").strip()))
+
+
 # ------------------------------------------------------------------------------------------ relinking
 class ShieldFinder:
     def __init__(self, index: CardIndex):
@@ -381,6 +411,15 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
     if outside and deck_n != 60 and deck_n + shield_in_table == 60 and not pg.block:
         res.flags.append(f"shields may be in the 60: deck part {deck_n} + shield block {shield_in_table} = 60; left as is")
         outside = [g for g in outside if g.kind != do.GROUP_SHIELDS]
+    # Bill 5 Dec 2026 (work#1492): on a post-16-Nov-2016 PC web or forum list the shield-titled cards are main-deck
+    # Effects. Never move them out of the deck (and so never relink them to the Defensive Shield page).
+    if shields_are_effects(text, date, source):
+        kept = [g for g in outside if is_shield_type_block(g)]
+        if kept:
+            res.flags.append("post-2016 non-GEMP list: " + ", ".join(f"'{g.header}'" for g in kept) + " cards are "
+                             "main-deck Effects (Bill 5 Dec, work#1492); left in the deck: merge into Effect and link "
+                             "the Effect versions")
+            outside = [g for g in outside if not is_shield_type_block(g)]
 
     delete: set[int] = set()
     replace: dict[int, str] = {}     # (kept for line-level edits; the block itself is re-rendered)

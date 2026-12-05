@@ -14,6 +14,11 @@ Warnings:
                     check the scan's Defensive Shields box
   LEGACY-OUTSIDE    an old outside group (Defensive Shield type block, == Defensive Shields ==, Outside deck (...),
                     Additional cards, Hidden Fortress): run decklist_outside_migrate.py
+  SHIELD-AS-EFFECT  a Defensive Shield type block on a post-16-Nov-2016 PC web or forum list (not a GEMP export):
+                    the cards are main-deck Effects (Bill 5 Dec 2026, work#1492); merge them into Effect and link the
+                    Effect versions. They count toward the Deck part and are never moved out
+  SHIELD-LINK       on such a list, a Deck card links a Defensive Shield page, or a shield sits Under the Starting
+                    Effect: check the source (the PC form has had no shields box since 16 Nov 2016)
   COLUMN-BALANCE    the deck table's two columns are uneven: another single cut of the type blocks is more even, and
                     the columns differ by more than 25% of the longer one or by more than the biggest type block
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
@@ -32,7 +37,28 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import decklist_outside as do  # noqa: E402
-from decklist_outside_migrate import parse_page, deck_lines  # noqa: E402
+from decklist_outside_migrate import parse_page, parse_card, deck_lines, page_date, shields_are_effects, \
+    is_shield_type_block  # noqa: E402
+
+_INDEX = None
+
+
+def _index():
+    """decklist-card-index.json (card types and shield pages), or None when it is not there."""
+    global _INDEX
+    if _INDEX is None:
+        try:
+            from decklist_card_index import CardIndex
+            _INDEX = CardIndex.load()
+        except Exception:  # noqa: BLE001
+            _INDEX = False
+    return _INDEX or None
+
+
+def set_index(index) -> None:
+    """Use this CardIndex for the SHIELD-LINK checks (tests, batch runs)."""
+    global _INDEX
+    _INDEX = index
 
 LIMITED_RX = re.compile(r"(?i)sealed|draft|limited|booster")
 
@@ -48,6 +74,9 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
         return []
     out = []
     deck = deck_lines(pg)
+    as_effects = shields_are_effects(text, page_date(text, title, "")[0]) if title else False
+    eff_groups = [g for g in pg.groups if as_effects and is_shield_type_block(g)]
+    deck += [c for g in eff_groups for c in (parse_card(k, pg.lines[k]) for k in g.cards) if c]
     n = sum(c.qty for c in deck)
     if deck and n != 60 and not LIMITED_RX.search(page_format(text)):
         out.append(f"DECK-COUNT  Deck part totals {n}, not 60")
@@ -62,7 +91,25 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
     if cb and cb["unbalanced"]:
         out.append(f"COLUMN-BALANCE  deck table columns have {cb['left']} and {cb['right']} lines; one cut gives "
                    f"{cb['best_left']} and {cb['best_right']} (decklist_outside_migrate.py --rebalance)")
+    for g in eff_groups:
+        out.append(f"SHIELD-AS-EFFECT  '{g.header}' group on a post-2016 non-GEMP list: these are main-deck Effects; "
+                   "merge them into Effect and link the Effect versions (work#1492)")
+    idx = _index() if as_effects else None
+    if idx:
+        for c in deck:
+            if c.dest and idx.is_shield(c.dest):
+                out.append(f"SHIELD-LINK  {c.visible} links the Defensive Shield page {c.dest}; a card in the deck "
+                           "is the Effect version (work#1492)")
+        if pg.block:
+            shields = [c for k in range(pg.block[0] + 1, pg.block[1] + 1)
+                       if (c := parse_card(k, pg.lines[k])) and c.dest and idx.is_shield(c.dest)]
+            # more than a few shields outside is an "all shields" list (decision B): the source put them there
+            if len(shields) <= 3:
+                out += [f"SHIELD-LINK  {c.visible} is outside the deck on a post-2016 non-GEMP list: check the source "
+                        "(no shields box since 16 Nov 2016)" for c in shields]
     for g in pg.groups:
+        if g in eff_groups:
+            continue
         if g.kind:
             where = "section" if g.level2 else "group"
             out.append(f"LEGACY-OUTSIDE  '{g.header}' {where}: move it to === Outside the deck === "

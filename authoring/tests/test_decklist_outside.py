@@ -402,3 +402,75 @@ class TestColumns(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# Bill 2026-12-05 (work#1492): post-16-Nov-2016 PC web / forum lists have no shields box; a shield-titled card listed
+# with the deck is the main-deck Effect. GEMP exports keep <cardOutsideDeck>.
+IDX_1492 = CardIndex({"cards": {
+    "Crossfire": {"type": "Effect"},
+    "Crossfire (Defensive Shield)": {"type": "Defensive Shield", "side": "Dark", "printed": "Crossfire",
+                                     "image": "Ref3-D-crossfire.jpg", "set": "Reflections III"},
+    "Wipe Them Out, All Of Them": {"type": "Effect"},
+    "Wipe Them Out, All Of Them (Defensive Shield)": {"type": "Defensive Shield", "side": "Dark",
+                                                      "printed": "Wipe Them Out, All Of Them",
+                                                      "image": "Ref3-D-wtoaot.jpg", "set": "Reflections III"},
+}, "redirects": {}})
+PC_SOURCES = ("\n== Sources ==\n* [https://www.starwarsccg.org/2020-worlds-day-1-x-ds-sc/ 2020 Worlds Day 1 X DS SC], "
+              "starwarsccg.org. PC decklist.\n\n[[Category:Decklists]]\n[[Category:2020]]")
+GEMP_SOURCES = ("\n== Sources ==\n* [https://forum.starwarsccg.org/viewtopic.php?t=1 Decklist Files], "
+                "forum.starwarsccg.org (GEMP file: 26Worlds X DS.txt).\n\n[[Category:Decklists]]\n[[Category:2026]]")
+
+
+def shield_block_page(sources, extra_left=()):
+    """Deck part 59 + one Crossfire in a Defensive Shield block; a junk deck-title line (extra_left) makes it 60."""
+    left = deck(["'''Character'''", "* [[Chokk]]", *extra_left], 60 if extra_left else 59)
+    right = ["'''Defensive Shield'''", "* [[Crossfire]]"]
+    return table_page(left, right, tail=sources)
+
+
+class TestShieldsAreEffects1492(unittest.TestCase):
+    def test_pc_list_after_nov_2016_is_effect(self):
+        text = shield_block_page(PC_SOURCES)
+        self.assertTrue(mg.shields_are_effects(text, "2020-07-01"))
+        self.assertFalse(mg.shields_are_effects(text, "2016-07-01"))       # before the errata: shields box era
+        self.assertFalse(mg.shields_are_effects(shield_block_page(GEMP_SOURCES), "2026-07-01"))
+        sheet = shield_block_page(PC_SOURCES).replace("== Sources ==", "== Scan ==\n\n== Sources ==")
+        self.assertFalse(mg.shields_are_effects(sheet, "2018-07-01"))      # PC sheet scans keep their boxes
+
+    def test_migrate_keeps_post_2016_pc_shields_in_deck(self):
+        # the Kingery case: a deck-title "card" made the Deck part 60, so the 60-guard did not fire
+        text = shield_block_page(PC_SOURCES, ["", "'''Unknown'''", "* 1x [[X Y - Worlds Day 1 - DS Shadow Collective]]"])
+        r = mg.migrate(text, "2020 Worlds X DS Shadow Collective", IDX_1492, scan={}, scan_iso="")
+        self.assertNotIn("=== Outside the deck ===", r.text)
+        self.assertNotIn("Crossfire (Defensive Shield)", r.text)
+        self.assertIn("'''Defensive Shield'''\n* [[Crossfire]]", r.text)
+        self.assertTrue(any("main-deck Effects" in f for f in r.flags))
+
+    def test_migrate_still_moves_gemp_export_shields(self):
+        text = shield_block_page(GEMP_SOURCES, ["", "'''Unknown'''", "* 1x [[Junk]]"])
+        r = mg.migrate(text, "2026 Worlds X DS Y", IDX_1492, scan={}, scan_iso="")
+        self.assertIn("=== Outside the deck ===", r.text)
+        self.assertIn("Crossfire (Defensive Shield)", r.text.split("=== Outside the deck ===")[1])
+
+    def test_migrate_moves_pre_2016_shield_block(self):
+        text = shield_block_page(PC_SOURCES.replace("2020", "2014"), ["", "'''Unknown'''", "* 1x [[Junk]]"])
+        r = mg.migrate(text, "2014 Worlds X DS Y", IDX_1492, scan={}, scan_iso="")
+        self.assertIn("=== Outside the deck ===", r.text)
+
+    def test_lint_shield_as_effect_and_count(self):
+        import decklist_lint
+        decklist_lint.set_index(IDX_1492)
+        try:
+            w = lint_decklist(shield_block_page(PC_SOURCES), "2020 Worlds X DS Y")
+            self.assertTrue(any(x.startswith("SHIELD-AS-EFFECT") for x in w), w)
+            self.assertFalse(any(x.startswith("LEGACY-OUTSIDE") for x in w), w)
+            self.assertFalse(any(x.startswith("DECK-COUNT") for x in w), w)      # 59 + the Effect = 60
+            linked = shield_block_page(PC_SOURCES).replace("'''Defensive Shield'''\n* [[Crossfire]]",
+                                                           "'''Effect'''\n* [[Crossfire (Defensive Shield)|Crossfire]]")
+            w2 = lint_decklist(linked, "2020 Worlds X DS Y")
+            self.assertTrue(any(x.startswith("SHIELD-LINK") for x in w2), w2)
+            gemp = lint_decklist(shield_block_page(GEMP_SOURCES), "2026 Worlds X DS Y")
+            self.assertTrue(any(x.startswith("LEGACY-OUTSIDE") for x in gemp), gemp)
+            self.assertFalse(any(x.startswith("SHIELD-") for x in gemp), gemp)
+        finally:
+            decklist_lint.set_index(None)
