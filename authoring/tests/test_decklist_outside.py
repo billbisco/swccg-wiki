@@ -75,11 +75,11 @@ class TestClassify(unittest.TestCase):
         p = do.classify("Resistance", "Defensive Shield", True, self.ctx("2020-01-01", []), do.GROUP_SHIELDS)
         self.assertEqual((p.where, p.note), ("under_se", ""))
 
-    def test_any_card_era_puts_nonshield_under_se_with_note(self):
+    def test_any_card_era_puts_nonshield_under_se_without_note(self):
+        # Bill 6 Dec 2026: no "listed in the sheet's Defensive Shields box" notes
         p = do.classify("There'll Be Hell To Pay", "Effect", False,
                         self.ctx("2009-05-01", ["Knowledge And Defense (V)"]), do.GROUP_SHIELDS)
-        self.assertEqual(p.where, "under_se")
-        self.assertEqual(p.note, "listed in the sheet's Defensive Shields box")
+        self.assertEqual((p.where, p.note), ("under_se", ""))
 
     def test_shields_only_se_makes_nonshield_unclear(self):
         p = do.classify("Evader", "Interrupt", False, self.ctx("2006-05-01", ["Drop! (V)"]), do.GROUP_SHIELDS)
@@ -129,7 +129,7 @@ class TestMigrate(unittest.TestCase):
         order = [l for l in block.split("\n") if l.startswith("*")]
         self.assertIn("Something Special", order[0])
         self.assertIn("Resistance", order[1])
-        self.assertIn("2x [[There'll Be Hell To Pay]] ''(listed in the sheet's Defensive Shields box)''", order[2])
+        self.assertEqual("* 2x [[There'll Be Hell To Pay]]", order[2])
         self.assertTrue(r.text.index("|}") < r.text.index("=== Outside the deck ==="))
         self.assertTrue(r.text.endswith("[[Category:2009]]\n"))
 
@@ -178,8 +178,9 @@ class TestMigrate(unittest.TestCase):
                "# [[Jabba's Prize|Jabba's Prize (V)]]\n\n=== Additional cards ===\n# [[Do Or Do Not]]\n\n== Scan ==\n\n"
                "<ref>Page 3 of [[:File:Y.pdf]].</ref>\n")
         r = mg.migrate(src, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01")
-        self.assertIn("# [[Do, Or Do Not (Reflections III)|Do, Or Do Not]] ''(listed in the sheet's Additional cards box)''", r.text)
-        self.assertIn("* '''Jabba's Prize (V)'''\n*# [[Jabba's Prize|Jabba's Prize (V)]] ''(listed in the sheet's Defensive Shields box)''", r.text)
+        self.assertIn("# [[Do, Or Do Not (Reflections III)|Do, Or Do Not]]\n", r.text)
+        self.assertIn("* '''Jabba's Prize (V)'''\n*# [[Jabba's Prize|Jabba's Prize (V)]]\n", r.text)
+        self.assertNotIn("box)''", r.text)
         self.assertIn("\n\n== Scan ==", r.text)
         self.assertEqual(mg.migrate(r.text, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01").text, r.text)
 
@@ -249,6 +250,9 @@ COLS = do.COLUMNS_OPEN
 COL = do.COLUMN_OPEN
 
 
+N = "''(listed in the sheet's Defensive Shields box)''"
+
+
 class TestCompact(unittest.TestCase):
     """#1493 (Bill 5 Dec 2026, v2): balanced flex columns for the Starting Effect pile, labelled note lines that say
     why every other outside card is there."""
@@ -266,9 +270,11 @@ class TestCompact(unittest.TestCase):
                          f"'''Under the Starting Effect''' (3)\n{COLS}\n{COL}\n"
                          "* 1x [[Resistance (Defensive Shield)|Resistance]]\n* 2x [[Battle Plan (Reflections III)|Battle Plan]]\n"
                          "</div>\n</div>\n\n"
-                         "'''Used by Rite Of Passage (V)''': [[Lift Tube (Dark)|Lift Tube]]\n\n"
+                         f"'''Used by Rite Of Passage (V)''' (1)\n{COLS}\n{COL}\n* 1x [[Lift Tube (Dark)|Lift Tube]]\n"
+                         "</div>\n</div>\n\n"
                          # TD-4445 is not in the deck: the Dewback is not explained by any card, so it is a plain extra
-                         "'''Also in the player's list''' (no card in the deck uses them): [[Sense]], [[Dewback]]")
+                         f"'''Also in the player's list''' (2) ''(no card in the deck uses them)''\n{COLS}\n{COL}\n"
+                         "* 1x [[Sense]]\n* 1x [[Dewback]]\n</div>\n</div>")
 
     def test_columns_are_balanced_and_numbered_lines_become_bullets(self):
         self.assertEqual(do.chunk_sizes(28), [10, 9, 9])
@@ -284,19 +290,22 @@ class TestCompact(unittest.TestCase):
         deck = ["Hidden Base / Systems Will Slip Through Your Fingers", "Kessel", "Endor (Light)", "X-wing"]
         self.assertEqual(do.render_outside_block(es, deck_names=deck, layout="compact"),
                          ["=== Outside the deck (not part of the 60) ===",
-                          "'''Used by Hidden Base''' (one marks the Hidden Base planet; extra copies of 2 cards in the "
-                          "deck): [[Kessel]], [[Endor (Light)]]"])
+                          "'''Used by Hidden Base''' (2) ''(one marks the Hidden Base planet; extra copies of 2 cards "
+                          "in the deck)''", COLS, COL, "* 1x [[Kessel]]", "* 1x [[Endor (Light)]]", "</div>", "</div>"])
 
     def test_self_outside_card(self):
         lines = do.render_outside_block([do.OutsideEntry("# [[Jabba's Prize]] ''(listed in the sheet's Defensive "
                                                          "Shields box)''", "other", "Jabba's Prize (V)")], layout="compact")
-        self.assertEqual(lines[1], "'''Kept out of the deck by its own text''': [[Jabba's Prize]] ''(listed in the "
-                                   "sheet's Defensive Shields box)''")
+        # the old source note is dropped when the line is read back (Bill 6 Dec 2026)
+        back, _ = do.parse_outside_block(["'''Other'''", "# [[Jabba's Prize]] " + N])
+        self.assertEqual(back[0].line, "# [[Jabba's Prize]]")
+        self.assertEqual(lines[1:], ["'''Kept out of the deck by its own text''' (1)", COLS, COL,
+                                     "* [[Jabba's Prize]]", "</div>", "</div>"])
 
     def test_parse_roundtrip_both_layouts(self):
         deck = ["Hidden Base", "Kessel"]
         es = [do.OutsideEntry("* 1x {{CardLink|Wipe Them Out, All Of Them (Defensive Shield)|w.gif|label=Wipe Them Out, All Of Them}}", "under_se"),
-              do.OutsideEntry("# [[Jabba's Prize]] ''(listed in the sheet's Defensive Shields box)''", "other", "Jabba's Prize (V)"),
+              do.OutsideEntry("# [[Jabba's Prize]]", "other", "Jabba's Prize (V)"),
               do.OutsideEntry("* 2x [[Kessel]]", "other", "Hidden Base systems"),
               do.OutsideEntry("* [[Sense]]", "other")]
         want = do.render_outside_block(es, ["Some prose."], deck, layout="compact")
@@ -317,8 +326,9 @@ class TestCompact(unittest.TestCase):
         self.assertEqual([(e.where, e.sublabel) for e in back],
                          [("under_se", ""), ("other", ""), ("other", "Lift Tube (outside the game)")])
         out = do.render_outside_block(back, deck_names=["Rite Of Passage (V)"], layout="compact")
-        self.assertIn("'''Used by Rite Of Passage (V)''': [[Lift Tube (Dark)|Lift Tube]]", out)
-        self.assertIn("'''Also in the player's list''' (no card in the deck uses them): [[Sense]]", out)
+        self.assertIn("'''Used by Rite Of Passage (V)''' (1)", out)
+        self.assertIn("* [[Lift Tube (Dark)|Lift Tube]]", out)
+        self.assertIn("'''Also in the player's list''' (1) ''(no card in the deck uses them)''", out)
 
     def test_migrate_classic_page_to_compact_and_idempotent(self):
         classic = mg.migrate(tom_like(), "2009 X DS", IDX, scan=SCAN, scan_iso="2009-05-02").text
@@ -342,8 +352,8 @@ class TestCompact(unittest.TestCase):
         r = mg.migrate(src, "2013 Worlds A LS B", IDX, scan={}, scan_iso="2013-08-01", layout="compact")
         self.assertIn(f"'''Under the Starting Effect''' (1)\n{COLS}\n{COL}\n* [[Battle Plan (Reflections III)|Battle Plan]]\n"
                       "</div>\n</div>", r.text)
-        self.assertIn("\n\n'''Kept out of the deck by its own text''': [[Jabba's Prize|Jabba's Prize (V)]] ''(listed in "
-                      "the sheet's Defensive Shields box)''\n\n== Scan ==", r.text)
+        self.assertIn(f"\n\n'''Kept out of the deck by its own text''' (1)\n{COLS}\n{COL}\n"
+                      "* [[Jabba's Prize|Jabba's Prize (V)]]\n</div>\n</div>\n\n== Scan ==", r.text)
         self.assertEqual(lint_decklist(r.text), [])
 
     def test_lint_compact_shape(self):

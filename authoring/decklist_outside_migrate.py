@@ -473,7 +473,7 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
                     res.flags += [f"{f} [{c.visible}]" for f in pl.flags]
                     res.talk.append(f"{c.visible}: the scan lists it in the Defensive Shields box, but the Starting "
                                     f"Effect in force took shields only; kept outside the deck as on the sheet.")
-                note = "listed in the sheet's Defensive Shields box"
+                note = ""  # Bill 6 Dec 2026: no "listed in the sheet's ... box" notes
                 new_entries.append(do.OutsideEntry(do.with_note(c.text, note), pl.where, pl.sublabel))
                 res.changes.append(f"case 4 (scan-proven) -> {pl.where}: {c.qty}x {c.visible}")
         else:

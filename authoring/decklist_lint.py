@@ -146,10 +146,15 @@ def _compact_block_warnings(body: list[str]) -> list[str]:
             out.append("BLOCK-FORMAT  compact layout: card list line outside a column div: " + t[:60])
             break
         else:
-            m = re.fullmatch(r"'''(.+?)'''\s*(?:\(\d+\))?", t)
-            if m and not (do.UNDER_RX.match(m.group(1)) or m.group(1) == "Other"):
-                out.append(f"BLOCK-FORMAT  unknown group label '{m.group(1)}' (use Under the Starting Effect / "
-                           "Other; a sub-labelled group goes on one line)")
+            # v3 (Bill 6 Dec 2026): every group is a labelled column block; the labels say why the cards are there
+            m = re.fullmatch(r"'''(.+?)'''\s*(?:\(\d+\))?\s*(?:''\(.*?\)'')?", t)
+            lab = m.group(1) if m else ""
+            if m and not (do.UNDER_RX.match(lab) or lab in ("Other", do.SELF_LABEL, do.ALSO_LABEL)
+                          or lab.startswith(do.USED_BY)):
+                out.append(f"BLOCK-FORMAT  unknown group label '{lab}' (use Under the Starting Effect / Used by <card>"
+                           f" / {do.SELF_LABEL} / {do.ALSO_LABEL})")
+        if re.search(r"''\((?:listed in the sheet's [^()]* box|posted with the [^()]*)\)''", t):
+            out.append("BLOCK-FORMAT  source note on a card line (Bill 6 Dec 2026: drop it): " + t[:60])
     if depth != 0:
         out.append("BLOCK-FORMAT  compact layout: unbalanced <div> in the Outside the deck block")
     return out

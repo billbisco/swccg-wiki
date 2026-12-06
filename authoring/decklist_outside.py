@@ -43,15 +43,18 @@ OTHER_LABEL_CLASSIC = "'''Other cards outside the deck'''"
 
 # Compact layout (Bill 5 Dec 2026, #1493; v2 after his pilot review the same day): the intro is folded into the
 # heading; the Under the Starting Effect list is split into balanced side-by-side columns (flex boxes, so every column
-# starts level and a phone stacks them); every other outside group is one labelled note line that says why the cards
-# are there, from card text: "Used by Hidden Base", "Used by Rite Of Passage (V)", "Kept out of the deck by its own
-# text", and last "Also in the player's list (no card in the deck uses them)". Pilot first: LAYOUT stays "classic"
-# for generators and the migration until Bill approves the rollout (then flip LAYOUT to "compact").
+# starts level and a phone stacks them); every other outside group gets a label that says why the cards are there,
+# from card text: "Used by Hidden Base", "Used by Rite Of Passage (V)", "Kept out of the deck by its own text", and
+# last "Also in the player's list (no card in the deck uses them)". v3 (Bill 6 Dec): those groups are column blocks
+# like the Starting Effect list, not inline lines, and all groups share one column grid so their columns line up
+# down the page (a 2-box group fills the first 2 of the shields' 3 columns). No "listed in the sheet's ... box"
+# notes. Pilot first: LAYOUT stays "classic" for generators and the migration until Bill approves the rollout.
 OUTSIDE_TITLE_COMPACT = "Outside the deck (not part of the 60)"
 OUTSIDE_HEADING_COMPACT = f"=== {OUTSIDE_TITLE_COMPACT} ==="
 OTHER_LABEL_COMPACT = "'''Other'''"         # read only (v1 pilot pages); v2 writes ALSO_LABEL lines instead
-COLUMNS_OPEN = '<div class="decklist-outside" style="display:flex; flex-wrap:wrap; column-gap:2em;">'
-COLUMN_OPEN = '<div style="flex:1 1 18em;">'
+COLUMNS_OPEN = ('<div class="decklist-outside" style="display:grid; '
+                'grid-template-columns:repeat(auto-fill, minmax(18em, 1fr)); column-gap:2em;">')
+COLUMN_OPEN = "<div>"               # read back: any <div ...> line (v2 pilot pages used flex boxes)
 COLUMNS_CLOSE = "</div>"
 LAYOUT = "classic"                  # "classic" | "compact"
 
@@ -59,7 +62,7 @@ LAYOUT = "classic"                  # "classic" | "compact"
 # checked against the swccg-gemp card classes). Keys are the classify() sub-labels.
 SUBLABEL_USER = {
     "Hidden Base systems": ("Hidden Base", "one marks the Hidden Base planet"),
-    "Hidden Fortress systems": ("Hidden Fortress", ""),
+    "Hidden Fortress systems": ("Hidden Fortress", "face down under it"),
     "More Systems Will Rally To Our Cause": ("More Systems Will Rally To Our Cause", ""),
     "Jedi Tests (Strong Is Vader)": ("Strong Is Vader", ""),
     "Jedi Tests (Patience!)": ("Patience!", ""),
@@ -212,8 +215,10 @@ class Placement:
 
 
 def source_note(src_group: str, is_shield: bool, source: str, placement_where: str) -> str:
-    """Inline note when the sheet's box differs from where the card went (ticket: source fidelity)."""
-    if source == "gemp":
+    """Inline note when the sheet's box differs from where the card went. Bill 6 Dec 2026: such notes ("listed in
+    the sheet's Defensive Shields box") are not value added, so none is written."""
+    return ""
+    if source == "gemp":  # pre-6-Dec behaviour, kept for reference
         return ""
     box = {GROUP_SHIELDS: "Defensive Shields", GROUP_ADDITIONAL: "Additional cards"}.get(src_group)
     if not box:
@@ -376,6 +381,7 @@ def chunk_sizes(n: int) -> list[int]:
 def _columns(lines: list[str]) -> list[str]:
     """A list split into balanced flex columns. Numbered lines become bullets (each column would restart at 1);
     the order is kept."""
+    lines = [_SOURCE_NOTE_RX.sub("", l) for l in lines]
     lines = [re.sub(r"^#+", "*", l) if l.startswith("#") else l for l in lines]
     out = [COLUMNS_OPEN]
     i = 0
@@ -433,8 +439,9 @@ def _render_compact(entries: list[OutsideEntry], prose: list[str] | None,
         if deck_keys and all(entry_key(e.line) in deck_keys for e in es):
             n = sum(entry_qty(e.line) for e in es)
             bits.append("an extra copy of a card in the deck" if n == 1 else f"extra copies of {n} cards in the deck")
-        paren = f" ({'; '.join(bits)})" if bits else ""
-        groups.append([f"'''{label}'''{paren}: " + ", ".join(inline_item(e.line) for e in es)])
+        paren = f" ''({'; '.join(bits)})''" if bits else ""
+        n = sum(entry_qty(e.line) for e in es)
+        groups.append([f"'''{label}''' ({n}){paren}"] + _columns([e.line for e in es]))
     out = [OUTSIDE_HEADING_COMPACT]
     for n, g in enumerate(groups):
         out += ([] if n == 0 else [""]) + g
@@ -453,7 +460,9 @@ def render_outside_block(entries: list[OutsideEntry], prose: list[str] | None = 
     return _render_classic(entries, prose)
 
 
-_LABEL_LINE_RX = re.compile(r"^'''(.+?)'''\s*(?:\(\d+\))?\s*:?\s*$")
+_LABEL_LINE_RX = re.compile(r"^'''(.+?)'''\s*(?:\(\d+\))?\s*(?:''\((.*?)\)'')?\s*:?\s*$")
+# Source notes written before Bill's 6 Dec 2026 ruling; stripped when a block is read back.
+_SOURCE_NOTE_RX = re.compile(r"\s*''\((?:listed in the sheet's [^()]* box|posted with the [^()]*)\)''")
 _OLD_SUB_RX = re.compile(r"^\* '''(.+)'''\s*$")
 _INLINE_RX = re.compile(r"^'''(.+?)'''(?:\s*\((.*?)\))?\s*:\s*(\S.*)$")
 _DUP_RX = re.compile(r"(?:;\s*)?(?:an extra copy of a card|extra copies of \d+ cards) in the deck")
@@ -474,8 +483,9 @@ def parse_outside_block(lines: list[str]) -> tuple[list[OutsideEntry], list[str]
     re-rendered in either layout."""
     entries: list[OutsideEntry] = []
     prose: list[str] = []
-    where, sub = "other", ""
+    where, sub, why = "other", "", ""
     for l in lines:
+        l = _SOURCE_NOTE_RX.sub("", l)
         s = l.strip()
         if not s or l == OUTSIDE_INTRO or s.startswith("<div") or s == "</div>":
             continue
@@ -488,6 +498,7 @@ def parse_outside_block(lines: list[str]) -> tuple[list[OutsideEntry], list[str]
                 where, sub = "other", ""
             else:
                 where, sub = "other", lab
+            why = _DUP_RX.sub("", m.group(2) or "").strip("; ").strip()
             continue
         m = _OLD_SUB_RX.match(l)
         if m:
@@ -505,7 +516,7 @@ def parse_outside_block(lines: list[str]) -> tuple[list[OutsideEntry], list[str]
             line = l
             if sub and len(mm.group(0)) >= 2 and l.startswith("*"):
                 line = l[1:].lstrip() if l[1:2] == " " else l[1:]
-            entries.append(OutsideEntry(line, where, sub))
+            entries.append(OutsideEntry(line, where, sub, why if sub else ""))
             continue
         prose.append(l)
     return entries, prose
