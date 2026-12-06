@@ -436,7 +436,8 @@ def _render_compact(entries: list[OutsideEntry], prose: list[str] | None,
     for label in order:
         why, es = notes[label]
         bits = [why] if why else []
-        if deck_keys and all(entry_key(e.line) in deck_keys for e in es):
+        verbatim = any(e.reason for e in es)     # read back from a v3 block: keep the page's own reason
+        if not verbatim and deck_keys and all(entry_key(e.line) in deck_keys for e in es):
             n = sum(entry_qty(e.line) for e in es)
             bits.append("an extra copy of a card in the deck" if n == 1 else f"extra copies of {n} cards in the deck")
         paren = f" ''({'; '.join(bits)})''" if bits else ""
@@ -498,7 +499,9 @@ def parse_outside_block(lines: list[str]) -> tuple[list[OutsideEntry], list[str]
                 where, sub = "other", ""
             else:
                 where, sub = "other", lab
-            why = _DUP_RX.sub("", m.group(2) or "").strip("; ").strip()
+            # v3 block label read back: its reason is kept word for word (an editor may have corrected it, e.g.
+            # Barry Alperstein 2009, Bill 6 Dec: the Hidden Fortress systems are also in the 60)
+            why = (m.group(2) or "").strip()
             continue
         m = _OLD_SUB_RX.match(l)
         if m:

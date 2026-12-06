@@ -68,6 +68,15 @@ def page_format(text: str) -> str:
     return m.group(1) if m else ""
 
 
+# A shown card name must not carry a page-title qualifier (a redirect title kept as link text, e.g. "Endor (location)",
+# "Tatooine (Coruscant)", "Crossfire (Reflections III)"). "(V)" and the card's own name are fine.
+LABEL_RX = re.compile(r"\{\{CardLink\|([^|}]+)\|[^|}]*\|label=([^}]+)\}\}|\[\[([^\]|#]+)\|([^\]]+)\]\]")
+LABEL_QUALIFIER_RX = re.compile(
+    r" \((?:location|site|system|Light|Dark|Premiere|Special Edition|Coruscant|Theed Palace|Tatooine|Death Star II|"
+    r"Reflections (?:II|III)|Remastered 2006|Original|Revised|Unlimited|(?:PC )?Errata(?: \d+)?|Virtual (?:Set|Block) [^)]*|"
+    r"Defensive Shield|Virtual Shields|Premium|Limited)\)")
+
+
 def lint_decklist(text: str, title: str = "") -> list[str]:
     pg = parse_page(text)
     if pg.rs < 0:
@@ -87,6 +96,11 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
     if cands and n - sum(c.qty for c in cands) == 60:
         out.append("UNDER-SE-IN-DECK  " + "; ".join(f"{c.qty}x {c.visible}" for c in cands)
                    + f" would leave exactly 60: check the scan's Defensive Shields box")
+    for m in LABEL_RX.finditer(text):
+        lab = (m.group(2) or m.group(4) or "").strip()
+        if LABEL_QUALIFIER_RX.search(lab):
+            out.append(f"LABEL-QUALIFIER  shown name '{lab}' carries a page-title qualifier; show the card name "
+                       "(Bill 6 Dec 2026: 'Endor (location)')")
     cb = do.column_balance(pg.lines, pg.rs, pg.re_)
     if cb and cb["unbalanced"]:
         out.append(f"COLUMN-BALANCE  deck table columns have {cb['left']} and {cb['right']} lines; one cut gives "
