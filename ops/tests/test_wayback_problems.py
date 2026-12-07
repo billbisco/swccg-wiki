@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import wayback_problems as P  # noqa: E402
 import wayback_worker as W  # noqa: E402
 
@@ -38,6 +39,20 @@ class Settle(unittest.TestCase):
         self.assertEqual("failed", done[gh]["settled"]["was"])
         self.assertEqual("<urlopen error [Errno 111] Connection refused>", done[gh]["error"])  # history kept
         self.assertIn(gh, changed)
+
+    def test_waiting_rows_settle_only_on_a_verified_covering_url(self):
+        gh = "https://stevetotheizz0.github.io/decktech_archives/5/"
+        sk = "https://www.stephenskilton.com/decktech_archives/5/"
+        own = "https://swccg.com/wiki/images/0/00/Has_copy.png"
+        other = "https://a.com/x"
+        done = {gh: {"status": "pending", "job_id": "spn2-1", "last": OLD}, sk: {"status": "verified"},
+                own: {"status": "ok", "capture": "https://web.archive.org/web/1/" + own, "last": OLD},
+                other: {"status": "pending", "job_id": "spn2-2", "last": OLD}}
+        n, _ = run_settle([], done, covered={"swccg-wiki-images-0/00/Has_copy.png"})
+        self.assertEqual(1, n)
+        self.assertEqual("pending", done[gh]["settled"]["was"])
+        self.assertEqual("ok", done[own]["status"])  # has a capture on its way: verify it, don't settle
+        self.assertEqual("pending", done[other]["status"])
 
     def test_alias_with_unverified_target_stays_open(self):
         gh = "https://stevetotheizz0.github.io/decktech_archives/1/"
@@ -137,6 +152,53 @@ class RetryWalk(unittest.TestCase):
         new_own = "https://swccg.com/wiki/Foo"
         new_out = "https://a.com/1"
         self.assertEqual([new_out, yt, new_own], W.order_queue([new_own, new_out, yt], done))
+
+
+class PromotionAndPolicy(unittest.TestCase):
+    """#1515: promotion walks outside sources first and leaves item-copy files out;
+    the promotion buffer ignores them; older registrations' tickets are read."""
+
+    def test_promotion_order_outside_then_own_and_item_copy_left_out(self):
+        from types import SimpleNamespace
+        from preservation_owner import OwnerAdapter
+        covered_url = "https://swccg.com/wiki/images/0/00/Has_copy.png"
+        worker = SimpleNamespace(own_wiki_url=W.own_wiki_url, item_copy_covered=W.item_copy_covered,
+                                 ia_covered_keys=lambda: {"swccg-wiki-images-0/00/Has_copy.png"})
+        adapter = OwnerAdapter.__new__(OwnerAdapter)
+        adapter.worker = worker
+        def g(url):
+            return {"entry": {"request": {"source": {"url": url}}}, "objects": []}
+        ordered = [("a", g("https://swccg.com/wiki/index.php?oldid=1&action=raw")), ("b", g(covered_url)),
+                   ("c", g("https://d1htnxwo4o0jhw.cloudfront.net/cert/1/x.jpg")),
+                   ("d", g("https://swccg.com/snapshots/pc/x.html"))]
+        self.assertEqual(["c", "d", "a"], [k for k, _ in adapter._outside_first(ordered)])
+        self.assertEqual(1, adapter.promotion_skipped_item_copy)
+
+    def test_promotion_order_without_worker_helpers_is_unchanged(self):
+        from types import SimpleNamespace
+        from preservation_owner import OwnerAdapter
+        adapter = OwnerAdapter.__new__(OwnerAdapter)
+        adapter.worker = SimpleNamespace()
+        ordered = [("a", {}), ("b", {})]
+        self.assertEqual(ordered, adapter._outside_first(ordered))
+
+    def test_buffer_ignores_item_copy_files(self):
+        import wayback_pace as pace
+        urls = ["https://swccg.com/wiki/images/0/00/Has_copy.png", "https://a.com/1", "https://b.com/1"]
+        skip = W.item_copy_covered({"swccg-wiki-images-0/00/Has_copy.png"})
+        self.assertEqual(2, pace.untried_buffer(urls, {"https://b.com/1": {"status": "new"}}, skip=skip))
+        self.assertEqual(3, pace.untried_buffer(urls, {}))
+        self.assertFalse(W.item_copy_covered(None)(urls[0]))
+
+    def test_request_ticket_reads_older_registrations(self):
+        import preservation_policy as policy
+        self.assertEqual(1310, policy.request_ticket({"approval_scope": {"ticket": "#1310"}, "owner": "x #412"}))
+        self.assertEqual(412, policy.request_ticket({"approval_scope": {"story": 381, "follow_up": 412}}))
+        self.assertEqual(381, policy.request_ticket({"approval_scope": {"story": 381}}))
+        self.assertEqual(412, policy.request_ticket({"owner": "MemoryCoreChatGPT / swccg-guild/work#412"}))
+        self.assertEqual(636, policy.request_ticket({"owner": "MemoryCoreChatGPT / Story636"}))
+        self.assertIsNone(policy.request_ticket({"approval_scope": {"publication_ticket": 386}, "owner": "server"}))
+        self.assertIsNone(policy.request_ticket({}))
 
 
 if __name__ == "__main__":
