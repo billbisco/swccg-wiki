@@ -14,11 +14,23 @@
   }
  },
  "http://blessed-souls.mine.sk/": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20210613140741/http://blessed-souls.mine.sk/",
   "error": "no job_id: The same snapshot had been made 288 hours, 2 minutes ago. You can make new capture of this URL after 720 hour",
-  "last": "2026-10-21T13:33:11Z",
-  "status": "failed",
-  "tries": 6
+  "last": "2026-12-07T22:04:01Z",
+  "status": "verified",
+  "tries": 6,
+  "verify": {
+   "at": "2026-12-07T21:38:18Z",
+   "capture_bytes": 1613,
+   "capture_title": "..:: DAWN ::..",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 404",
+    "state": "gone"
+   }
+  }
  },
  "http://creativecommons.org/licenses/by-sa/3.0/": {
   "capture": "https://web.archive.org/web/20261019102646/https://creativecommons.org/licenses/by-sa/3.0/",
@@ -74,28 +86,42 @@
   "verify_tries": 3
  },
  "http://decipher.com/deciphercon/2000/photos/pictures/20001006115141.jpg": {
-  "capture": "https://web.archive.org/web/20020617073702/http://decipher.com:80/deciphercon/2000/photos/pictures/20001006115141.jpg",
-  "last": "2026-10-22T17:11:42Z",
+  "capture": "https://web.archive.org/web/20020404020907/http://decipher.com:80/deciphercon/2000/photos/pictures/20001006115141.jpg",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2026-10-26T18:08:05Z",
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:38:58Z",
+   "capture_bytes": 20587,
+   "capture_title": "",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "unreachable (SSLCertVerificationError)",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
  "http://decipher.com/deciphercon/2000/photos/pictures/20001006133217.jpg": {
-  "capture": "https://web.archive.org/web/20020614152851/http://decipher.com:80/deciphercon/2000/photos/pictures/20001006133217.jpg",
-  "last": "2026-10-22T17:46:17Z",
+  "capture": "https://web.archive.org/web/20020404021401/http://decipher.com:80/deciphercon/2000/photos/pictures/20001006133217.jpg",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 3,
   "verify": {
-   "at": "2026-10-29T00:01:25Z",
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:40:24Z",
+   "capture_bytes": 20400,
+   "capture_title": "",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "unreachable (SSLCertVerificationError)",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
@@ -139,15 +165,22 @@
   "verify_tries": 3
  },
  "http://decipher.com/deciphercon/2000/photos/pictures/20001007181759.jpg": {
-  "capture": "https://web.archive.org/web/20060713155158/http://decipher.com:80/deciphercon/2000/photos/pictures/20001007181759.jpg",
-  "last": "2026-10-22T14:33:26Z",
+  "capture": "https://web.archive.org/web/20060712221134/http://decipher.com:80/deciphercon/2000/photos/pictures/20001007181759.jpg",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T15:49:23Z",
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:41:28Z",
+   "capture_bytes": 29529,
+   "capture_title": "",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "unreachable (SSLCertVerificationError)",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
@@ -165,28 +198,42 @@
   "verify_tries": 3
  },
  "http://decipher.com/deciphercon/2000/photos/pictures/20001008134358.jpg": {
-  "capture": "https://web.archive.org/web/20050117025134/http://www2.decipher.com:80/deciphercon/2000/photos/pictures/20001008134358.jpg",
-  "last": "2026-10-22T14:34:04Z",
+  "capture": "https://web.archive.org/web/20030303203824/http://decipher.com:80/deciphercon/2000/photos/pictures/20001008134358.jpg",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T15:49:10Z",
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:42:05Z",
+   "capture_bytes": 47354,
+   "capture_title": "",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "unreachable (SSLCertVerificationError)",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
  "http://decipher.com/deciphercon/2000/photos/pictures/20001008162121.jpg": {
-  "capture": "https://web.archive.org/web/20020330051044/http://decipher.com:80/deciphercon/2000/photos/pictures/20001008162121.jpg",
-  "last": "2026-10-22T14:34:17Z",
+  "capture": "https://web.archive.org/web/20011223193403/http://decipher.com:80/deciphercon/2000/photos/pictures/20001008162121.jpg",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T15:49:04Z",
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:42:27Z",
+   "capture_bytes": 70927,
+   "capture_title": "",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "unreachable (SSLCertVerificationError)",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
@@ -223,7 +270,15 @@
   "capture": "https://web.archive.org/web/20261102141240/http://forfeitzero.comicgenesis.com/20030525esp.html",
   "job_id": "spn2-5ae35b85274d80584c053cbff6270be9edd869b9",
   "last": "2026-11-02T20:22:35Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T20:22:35Z",
@@ -372,7 +427,15 @@
   "capture": "https://web.archive.org/web/20261101214006/http://forfeitzero.comicgenesis.com/comics/20030528.gif",
   "job_id": "spn2-fcb0b3f97570066cc44a0d2b2e4491cfa9e13b9e",
   "last": "2026-11-01T21:42:15Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:42:15Z",
@@ -385,7 +448,15 @@
   "capture": "https://web.archive.org/web/20261101213943/http://forfeitzero.comicgenesis.com/comics/20030529.gif",
   "job_id": "spn2-9b6faa9a26b003c993a336c0ded59622a60edca0",
   "last": "2026-11-01T21:42:11Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:52Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:42:11Z",
@@ -637,7 +708,15 @@
   "capture": "https://web.archive.org/web/20261101214912/http://forfeitzero.comicgenesis.com/comics/20030829.gif",
   "job_id": "spn2-0f0304c297a29d3d237637cab25d1bc0221d80dd",
   "last": "2026-11-01T21:56:42Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:53Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:56:42Z",
@@ -665,7 +744,15 @@
   "capture": "https://web.archive.org/web/20261101214922/http://forfeitzero.comicgenesis.com/comics/20030903.gif",
   "job_id": "spn2-b93c5066c7cf705ce706fa491fd8f0c99ef2c8e1",
   "last": "2026-11-01T21:56:37Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:53Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:56:37Z",
@@ -678,7 +765,15 @@
   "capture": "https://web.archive.org/web/20261101215015/http://forfeitzero.comicgenesis.com/comics/20030905.gif",
   "job_id": "spn2-6b6e0d42935b432a55a4aedab1f39e786da90380",
   "last": "2026-11-01T21:56:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:54Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:56:33Z",
@@ -691,7 +786,15 @@
   "capture": "https://web.archive.org/web/20261101215015/http://forfeitzero.comicgenesis.com/comics/20030908.gif",
   "job_id": "spn2-388b41b25c76a9234b699f6fc74eedfe51154f33",
   "last": "2026-11-01T21:56:29Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:54Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:56:29Z",
@@ -704,7 +807,15 @@
   "capture": "https://web.archive.org/web/20261101215026/http://forfeitzero.comicgenesis.com/comics/20030910.gif",
   "job_id": "spn2-3baf9c02909fb2b0ee1cfaf0511f73accb2292c9",
   "last": "2026-11-01T21:56:26Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:55Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:56:26Z",
@@ -717,7 +828,15 @@
   "capture": "https://web.archive.org/web/20261101215037/http://forfeitzero.comicgenesis.com/comics/20030912.gif",
   "job_id": "spn2-6dc7435aa74817871ff6e172ff0a2e81958c8007",
   "last": "2026-11-01T21:54:20Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:55Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:55:12Z",
@@ -745,7 +864,15 @@
   "capture": "https://web.archive.org/web/20261101215118/http://forfeitzero.comicgenesis.com/comics/20030917.gif",
   "job_id": "spn2-554f852fe8c8214e8fd651be1838cc1382076e9c",
   "last": "2026-11-01T21:54:17Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:56Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:54:17Z",
@@ -758,7 +885,15 @@
   "capture": "https://web.archive.org/web/20261101215140/http://forfeitzero.comicgenesis.com/comics/20030919.gif",
   "job_id": "spn2-a9d2fc4be5568928b67496e6d68b34edea121631",
   "last": "2026-11-01T21:54:07Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:57Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:54:07Z",
@@ -771,7 +906,15 @@
   "capture": "https://web.archive.org/web/20261101215748/http://forfeitzero.comicgenesis.com/comics/20030922.gif",
   "job_id": "spn2-c9c6ea3f15699f4931f0372c23bf2b57633b7b46",
   "last": "2026-11-02T08:49:15Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:57Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T08:49:15Z",
@@ -784,7 +927,15 @@
   "capture": "https://web.archive.org/web/20261101215223/http://forfeitzero.comicgenesis.com/comics/20030924.gif",
   "job_id": "spn2-c65a404eab6a4e21507ce8ad29042de679dc826f",
   "last": "2026-11-01T21:54:03Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:58Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T21:54:03Z",
@@ -812,7 +963,15 @@
   "capture": "https://web.archive.org/web/20261101215830/http://forfeitzero.comicgenesis.com/comics/20030929.gif",
   "job_id": "spn2-9a48c075ace7ceab3e69a5b40ee277f91307407e",
   "last": "2026-11-02T08:49:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:59Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T08:49:10Z",
@@ -840,7 +999,15 @@
   "capture": "https://web.archive.org/web/20261101215929/http://forfeitzero.comicgenesis.com/comics/20031003.gif",
   "job_id": "spn2-3e12a0474d83f5d3cbb3585194f3d93fbe7efa25",
   "last": "2026-11-02T08:49:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:42:59Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T08:49:05Z",
@@ -853,7 +1020,15 @@
   "capture": "https://web.archive.org/web/20261101215853/http://forfeitzero.comicgenesis.com/comics/20031006.gif",
   "job_id": "spn2-5ef566315f69dc8f0115c3b4a586c1cdd107c35b",
   "last": "2026-11-02T08:49:00Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:00Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T08:49:00Z",
@@ -1001,7 +1176,15 @@
   "capture": "https://web.archive.org/web/20261102022915/http://forfeitzero.comicgenesis.com/comics/20031029.gif",
   "job_id": "spn2-d2711d8a0bd47a208e825d9b8f05f990fef444a7",
   "last": "2026-11-02T02:31:03Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:00Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T02:31:03Z",
@@ -1074,7 +1257,15 @@
   "capture": "https://web.archive.org/web/20261101220435/http://forfeitzero.comicgenesis.com/comics/20031110.gif",
   "job_id": "spn2-e238dada4bf421748803d871ecc4b4ff1d21de34",
   "last": "2026-11-01T22:10:48Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:01Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:10:48Z",
@@ -1087,7 +1278,15 @@
   "capture": "https://web.archive.org/web/20261101220451/http://forfeitzero.comicgenesis.com/comics/20031112.gif",
   "job_id": "spn2-8d81730cb1f3f78260a1bd8d1d0539a6127dc60f",
   "last": "2026-11-01T22:10:44Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:01Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:10:44Z",
@@ -1100,7 +1299,15 @@
   "capture": "https://web.archive.org/web/20261101220502/http://forfeitzero.comicgenesis.com/comics/20031114.gif",
   "job_id": "spn2-a475ba79f6cf01105a92ceff23c92b03bcbe1b64",
   "last": "2026-11-01T22:10:39Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:02Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:10:39Z",
@@ -1113,7 +1320,15 @@
   "capture": "https://web.archive.org/web/20261101220528/http://forfeitzero.comicgenesis.com/comics/20031117.gif",
   "job_id": "spn2-f6bf3bd82da82799f081691bb28df9b297b64c88",
   "last": "2026-11-01T22:08:25Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:02Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:08:25Z",
@@ -1126,7 +1341,15 @@
   "capture": "https://web.archive.org/web/20261101220525/http://forfeitzero.comicgenesis.com/comics/20031119.gif",
   "job_id": "spn2-51e0f0379957223d1cab655d68480d0c379fd408",
   "last": "2026-11-01T22:08:21Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:03Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:08:21Z",
@@ -1154,7 +1377,15 @@
   "capture": "https://web.archive.org/web/20261101220606/http://forfeitzero.comicgenesis.com/comics/20031124.gif",
   "job_id": "spn2-c278cfdacc01d6f7e6568d7d8259bee2ad50a8e2",
   "last": "2026-11-01T22:08:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:04Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:08:18Z",
@@ -1167,7 +1398,15 @@
   "capture": "https://web.archive.org/web/20261101220618/http://forfeitzero.comicgenesis.com/comics/20031126.gif",
   "job_id": "spn2-742dfada0bdac1e7428f33e42cef20f7804b414a",
   "last": "2026-11-01T22:08:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:04Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:08:14Z",
@@ -1180,7 +1419,15 @@
   "capture": "https://web.archive.org/web/20261101220629/http://forfeitzero.comicgenesis.com/comics/20031128.gif",
   "job_id": "spn2-4d1868ff39bd976a632a668f270b95619aba4243",
   "last": "2026-11-01T22:08:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:05Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:08:10Z",
@@ -1193,7 +1440,15 @@
   "capture": "https://web.archive.org/web/20261101220417/http://forfeitzero.comicgenesis.com/comics/20031201.gif",
   "job_id": "spn2-3591d804ecae55618499ae88cef6f0f707014f8b",
   "last": "2026-11-01T22:10:54Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:05Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:10:54Z",
@@ -1206,7 +1461,15 @@
   "capture": "https://web.archive.org/web/20261101221154/http://forfeitzero.comicgenesis.com/comics/20031203.gif",
   "job_id": "spn2-cd70c1998bcb4da29140b8bca285c0b62efadd6a",
   "last": "2026-11-02T09:04:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:05Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:04:04Z",
@@ -1219,7 +1482,15 @@
   "capture": "https://web.archive.org/web/20261101221204/http://forfeitzero.comicgenesis.com/comics/20031205.gif",
   "job_id": "spn2-c204d758a74002cb989f633150e1a1e9cd00f4e9",
   "last": "2026-11-02T09:03:59Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:06Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:03:59Z",
@@ -1232,7 +1503,15 @@
   "capture": "https://web.archive.org/web/20261101221254/http://forfeitzero.comicgenesis.com/comics/20031208.gif",
   "job_id": "spn2-012c4b1c6d0f0e58e6e5f6f9c5ed436dc9253b5c",
   "last": "2026-11-02T09:03:47Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:07Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:03:47Z",
@@ -1245,7 +1524,15 @@
   "capture": "https://web.archive.org/web/20261101230102/http://forfeitzero.comicgenesis.com/comics/20031210.gif",
   "job_id": "spn2-21cb46b01e5d826cf20266752de12cbe98cc5f2d",
   "last": "2026-11-02T09:03:43Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:07Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:03:43Z",
@@ -1273,7 +1560,15 @@
   "capture": "https://web.archive.org/web/20261101221339/http://forfeitzero.comicgenesis.com/comics/20031214.gif",
   "job_id": "spn2-2c51ed6d6c6075f0605483b618a9a81149e8e7f9",
   "last": "2026-11-02T09:01:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:08Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:01:18Z",
@@ -1286,7 +1581,15 @@
   "capture": "https://web.archive.org/web/20261101222317/http://forfeitzero.comicgenesis.com/comics/20031217.gif",
   "job_id": "spn2-4d13e12195f2272913978ea029c6ce336bc5f9fe",
   "last": "2026-11-02T09:01:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:08Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:01:14Z",
@@ -1314,7 +1617,15 @@
   "capture": "https://web.archive.org/web/20261101221436/http://forfeitzero.comicgenesis.com/comics/20031222.gif",
   "job_id": "spn2-fc95e55d0e007ee25111948071f991ccc5feeed1",
   "last": "2026-11-02T09:01:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:09Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:01:04Z",
@@ -1387,7 +1698,15 @@
   "capture": "https://web.archive.org/web/20261101221303/http://forfeitzero.comicgenesis.com/comics/20040102.gif",
   "job_id": "spn2-1d867b02e50ae95ae631ebcd1e6495b20c6eabdb",
   "last": "2026-11-02T09:03:51Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:10Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:03:51Z",
@@ -1595,7 +1914,15 @@
   "capture": "https://web.archive.org/web/20261101221920/http://forfeitzero.comicgenesis.com/comics/20040204.gif",
   "job_id": "spn2-e9685c9acfc63d3f0c62943b01dec9891b858325",
   "last": "2026-11-01T22:22:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:10Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:22:33Z",
@@ -1608,7 +1935,15 @@
   "capture": "https://web.archive.org/web/20261101221931/http://forfeitzero.comicgenesis.com/comics/20040206.gif",
   "job_id": "spn2-5ab34650939ba69c6b9f56dc3bbd53da3edd802d",
   "last": "2026-11-01T22:22:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:11Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:22:28Z",
@@ -1621,7 +1956,15 @@
   "capture": "https://web.archive.org/web/20261101222013/http://forfeitzero.comicgenesis.com/comics/20040209.gif",
   "job_id": "spn2-8e6e51fd6a2cf8912aacbb6774d32b19717d795f",
   "last": "2026-11-01T22:22:22Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:12Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:22:22Z",
@@ -1634,7 +1977,15 @@
   "capture": "https://web.archive.org/web/20261101222024/http://forfeitzero.comicgenesis.com/comics/20040215.gif",
   "job_id": "spn2-57e1fa112118c528f30527691c04ae92fbc65951",
   "last": "2026-11-01T22:22:17Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:13Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:22:17Z",
@@ -1767,7 +2118,15 @@
   "capture": "https://web.archive.org/web/20261101212227/http://forfeitzero.comicgenesis.com/comics/20040308.gif",
   "last": "2026-11-02T20:40:00Z",
   "note": "existing capture found via CDX (route A)",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:13Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 0,
   "verify": {
    "at": "2026-11-02T23:43:18Z",
@@ -1795,7 +2154,15 @@
   "capture": "https://web.archive.org/web/20261101222704/http://forfeitzero.comicgenesis.com/comics/20040312.gif",
   "job_id": "spn2-223228835845a1e895fc4fcf256fcad5589bcc0d",
   "last": "2026-11-02T09:16:03Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:14Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:16:03Z",
@@ -1838,7 +2205,15 @@
   "capture": "https://web.archive.org/web/20261101222935/http://forfeitzero.comicgenesis.com/comics/20040322.gif",
   "job_id": "spn2-a15587035135c4f4c7c9d5001df222312ac05908",
   "last": "2026-11-01T22:36:48Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:14Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:36:48Z",
@@ -1866,7 +2241,15 @@
   "capture": "https://web.archive.org/web/20261101222829/http://forfeitzero.comicgenesis.com/comics/20040407.gif",
   "job_id": "spn2-83b463bd870da7261013d0d9931f686be7590525",
   "last": "2026-11-02T09:15:57Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:15Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:15:57Z",
@@ -1879,7 +2262,15 @@
   "capture": "https://web.archive.org/web/20261101223030/http://forfeitzero.comicgenesis.com/comics/20040419.jpg",
   "job_id": "spn2-8cfb9b2ff04b9de78a72fff626c3709559041064",
   "last": "2026-11-01T22:36:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:16Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:36:33Z",
@@ -1892,7 +2283,15 @@
   "capture": "https://web.archive.org/web/20261101223043/http://forfeitzero.comicgenesis.com/comics/20040419a.jpg",
   "job_id": "spn2-a96d4e2c68074e085804914dcbfa73721778a8cd",
   "last": "2026-11-01T22:36:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:16Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:36:28Z",
@@ -1905,7 +2304,15 @@
   "capture": "https://web.archive.org/web/20261101223018/http://forfeitzero.comicgenesis.com/comics/20040506.gif",
   "job_id": "spn2-6bc1678f4a853f6995ed8d92f79cab83c56c6a08",
   "last": "2026-11-01T22:36:41Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:17Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:36:41Z",
@@ -1918,7 +2325,15 @@
   "capture": "https://web.archive.org/web/20261102114452/http://forfeitzero.comicgenesis.com/comics/20040607.gif",
   "job_id": "spn2-0e047232e6d2ca16219b19ba61c2f57508c35dee",
   "last": "2026-11-02T11:44:59Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:17Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 5,
   "verify": {
    "at": "2026-11-02T11:46:13Z",
@@ -1931,7 +2346,15 @@
   "capture": "https://web.archive.org/web/20261101223237/http://forfeitzero.comicgenesis.com/comics/20040610.gif",
   "job_id": "spn2-2e4166cdf9b0c85b79a7c4ca3d6d6f7dc1c6c3de",
   "last": "2026-11-01T22:34:11Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:18Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:34:11Z",
@@ -1944,7 +2367,15 @@
   "capture": "https://web.archive.org/web/20261101223240/http://forfeitzero.comicgenesis.com/comics/20040615.gif",
   "job_id": "spn2-074aa276c7d1332314aea3f3bcffffe3e11c3c55",
   "last": "2026-11-01T22:34:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:19Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:34:04Z",
@@ -1957,7 +2388,15 @@
   "capture": "https://web.archive.org/web/20261101223125/http://forfeitzero.comicgenesis.com/comics/20040711.gif",
   "job_id": "spn2-2792d3f705ff45acba8f7390827bb36cb9bfe05b",
   "last": "2026-11-01T22:36:22Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:19Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:36:22Z",
@@ -1970,7 +2409,15 @@
   "capture": "https://web.archive.org/web/20261101223213/http://forfeitzero.comicgenesis.com/comics/20040712.gif",
   "job_id": "spn2-45742965961868f49bcaebd1072f3a13aadacd58",
   "last": "2026-11-01T22:33:56Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:20Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:33:56Z",
@@ -1983,7 +2430,15 @@
   "capture": "https://web.archive.org/web/20261101223224/http://forfeitzero.comicgenesis.com/comics/20040720.gif",
   "job_id": "spn2-2f99e9b1e8514590accabee9e415673ec4253308",
   "last": "2026-11-01T22:33:52Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:21Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:33:52Z",
@@ -1996,7 +2451,15 @@
   "capture": "https://web.archive.org/web/20261101223200/http://forfeitzero.comicgenesis.com/comics/20040913.gif",
   "job_id": "spn2-84c7543abb385352992b1621484c1614eafaf4b4",
   "last": "2026-11-01T22:34:00Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:22Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:34:00Z",
@@ -2114,7 +2577,15 @@
   "capture": "https://web.archive.org/web/20261101224041/http://forfeitzero.comicgenesis.com/comics/20041110.gif",
   "job_id": "spn2-2e05632b3928bfc1ddf25d04ec254d655ab7b704",
   "last": "2026-11-02T10:38:17Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:22Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-02T10:38:17Z",
@@ -2142,7 +2613,15 @@
   "capture": "https://web.archive.org/web/20261101224134/http://forfeitzero.comicgenesis.com/comics/20041205.gif",
   "job_id": "spn2-9ff963613fd1e0125d640076a586fad52dd0d3de",
   "last": "2026-11-02T09:30:34Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:23Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:30:34Z",
@@ -2170,7 +2649,15 @@
   "capture": "https://web.archive.org/web/20261101224226/http://forfeitzero.comicgenesis.com/comics/20041213.gif",
   "job_id": "spn2-ec65af803c49627cc8fafcff2f06697ed5eb9e92",
   "last": "2026-11-02T09:30:22Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:23Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:30:22Z",
@@ -2183,7 +2670,15 @@
   "capture": "https://web.archive.org/web/20261101225123/http://forfeitzero.comicgenesis.com/comics/20050105.gif",
   "job_id": "spn2-6eec61dc2df149f1192de8d430cefcf8ae397255",
   "last": "2026-11-02T09:30:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:24Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:30:28Z",
@@ -2196,7 +2691,15 @@
   "capture": "https://web.archive.org/web/20261101224239/http://forfeitzero.comicgenesis.com/comics/20050107.gif",
   "job_id": "spn2-0eb9996068925a6d07092583c24910773c2da269",
   "last": "2026-11-02T09:30:16Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:25Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:30:16Z",
@@ -2209,7 +2712,15 @@
   "capture": "https://web.archive.org/web/20261101224300/http://forfeitzero.comicgenesis.com/comics/20050129.gif",
   "job_id": "spn2-3c28aadf130af54cbf8314daf881ca7a5575d43f",
   "last": "2026-11-02T09:27:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:25Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:27:55Z",
@@ -2222,7 +2733,15 @@
   "capture": "https://web.archive.org/web/20261101224249/http://forfeitzero.comicgenesis.com/comics/20050313.gif",
   "job_id": "spn2-3cfd726aff6fc808dc9fd95997b5527d1168522f",
   "last": "2026-11-02T09:30:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:26Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:30:05Z",
@@ -2235,7 +2754,15 @@
   "capture": "https://web.archive.org/web/20261101224346/http://forfeitzero.comicgenesis.com/comics/20050410.gif",
   "job_id": "spn2-0c6064b21d30edae9b8b9541588a74dc31e96dcf",
   "last": "2026-11-02T09:27:51Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:26Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:27:51Z",
@@ -2264,7 +2791,15 @@
   "capture": "https://web.archive.org/web/20261101225134/http://forfeitzero.comicgenesis.com/comics/20050505.gif",
   "job_id": "spn2-0d8e7e957140be4000c749eaddd2e4b4435e599e",
   "last": "2026-11-02T09:27:47Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:27Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:27:47Z",
@@ -2277,7 +2812,15 @@
   "capture": "https://web.archive.org/web/20261101224405/http://forfeitzero.comicgenesis.com/comics/20050606.gif",
   "job_id": "spn2-a450ad98988aa69fe0a1b70c72b5534bf00dfc99",
   "last": "2026-11-02T09:27:43Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:28Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:27:43Z",
@@ -2290,7 +2833,15 @@
   "capture": "https://web.archive.org/web/20261101224508/http://forfeitzero.comicgenesis.com/comics/20050705.gif",
   "job_id": "spn2-03a93f879c383bd6fd4da812a3245699777cf7ad",
   "last": "2026-11-02T09:27:38Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:28Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:27:38Z",
@@ -2333,7 +2884,15 @@
   "capture": "https://web.archive.org/web/20261101225145/http://forfeitzero.comicgenesis.com/comics/20051006.gif",
   "job_id": "spn2-2dd84dc765ccadec61573d35f459cc9428c484bc",
   "last": "2026-11-02T10:48:15Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:29Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T10:48:15Z",
@@ -2346,7 +2905,15 @@
   "capture": "https://web.archive.org/web/20261103000223/http://forfeitzero.comicgenesis.com/comics/20051013.gif",
   "job_id": "spn2-e54b9610b127e71fd507df6c02a6555f0bca873c",
   "last": "2026-11-03T00:19:54Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:29Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-03T00:19:54Z",
@@ -2406,7 +2973,15 @@
   "capture": "https://web.archive.org/web/20261102140445/http://forfeitzero.comicgenesis.com/d/20030525.html",
   "job_id": "spn2-b735d92426cbd8663dcde7eb392bf8be6beb2665",
   "last": "2026-11-02T14:30:36Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:29Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T14:30:36Z",
@@ -2419,7 +2994,15 @@
   "capture": "https://web.archive.org/web/20261102140831/http://forfeitzero.comicgenesis.com/d/20030526.html",
   "job_id": "spn2-d417693a3c606f9f77b463d855aabb68aa03e289",
   "last": "2026-11-02T14:32:32Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:30Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T14:32:32Z",
@@ -2763,7 +3346,15 @@
   "capture": "https://web.archive.org/web/20261102202900/http://forfeitzero.comicgenesis.com/d/20030905.html",
   "job_id": "spn2-1850990373598b1a40f3b7f24928564780251535",
   "last": "2026-11-02T20:36:54Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:30Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T20:36:54Z",
@@ -4593,7 +5184,15 @@
   "capture": "https://web.archive.org/web/20261103000333/http://forfeitzero.comicgenesis.com/images/20030525esp.gif",
   "job_id": "spn2-90975232df5c8532b5a358871f70cd834f6c8799",
   "last": "2026-11-03T00:19:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:31Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-03T00:19:50Z",
@@ -4606,7 +5205,15 @@
   "capture": "https://web.archive.org/web/20261101221412/http://forfeitzero.comicgenesis.com/images/20030526esp.gif",
   "job_id": "spn2-74e94f67961042871eacef82553f9cd3e3b1de70",
   "last": "2026-11-02T09:01:07Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:31Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:01:07Z",
@@ -4619,7 +5226,15 @@
   "capture": "https://web.archive.org/web/20261101224615/http://forfeitzero.comicgenesis.com/images/20030527esp.gif",
   "job_id": "spn2-1ab63c008a3dd34b109a4296dfc72e0441f05c18",
   "last": "2026-11-01T22:48:21Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:32Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:48:21Z",
@@ -4632,7 +5247,15 @@
   "capture": "https://web.archive.org/web/20261101224642/http://forfeitzero.comicgenesis.com/images/20030528esp.gif",
   "job_id": "spn2-eb83fbd0214612e864e82c8b1c450b7fd5be7239",
   "last": "2026-11-01T22:48:03Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:32Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:48:03Z",
@@ -4690,7 +5313,15 @@
   "capture": "https://web.archive.org/web/20261103000035/http://forfeitzero.comicgenesis.com/images/Logo2esp.gif",
   "job_id": "spn2-f7c6dbcb8350e0d862d09ef2cc954c8a4b5262c1",
   "last": "2026-11-03T00:07:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:32Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:07:18Z",
@@ -4703,7 +5334,15 @@
   "capture": "https://web.archive.org/web/20261103000117/http://forfeitzero.comicgenesis.com/images/SWCCGPC.gif",
   "job_id": "spn2-2e63da86da1b57d96fc3ba9b4f2d72c4578efdcd",
   "last": "2026-11-03T00:07:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:33Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:07:33Z",
@@ -4716,7 +5355,15 @@
   "capture": "https://web.archive.org/web/20261102140541/http://forfeitzero.comicgenesis.com/images/avatar_ben.jpg",
   "job_id": "spn2-8a120972721d065af6b7eb8dfdb9a362cfd25c06",
   "last": "2026-11-03T00:40:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:33Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 3,
   "verify": {
    "at": "2026-11-03T00:40:55Z",
@@ -4744,7 +5391,15 @@
   "capture": "https://web.archive.org/web/20261102022633/http://forfeitzero.comicgenesis.com/images/first_day.png",
   "job_id": "spn2-1ada113c1629da80300883328b2750bc20b3439c",
   "last": "2026-11-02T02:29:31Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:34Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T02:29:31Z",
@@ -4757,7 +5412,15 @@
   "capture": "https://web.archive.org/web/20261101220442/http://forfeitzero.comicgenesis.com/images/foiled.gif",
   "job_id": "spn2-2897f337adcec8a324212bfffaf2b2256b3624d6",
   "last": "2026-11-01T22:10:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:35Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:10:58Z",
@@ -4770,7 +5433,15 @@
   "capture": "https://web.archive.org/web/20261101202623/http://forfeitzero.comicgenesis.com/images/gpn_banner.jpg",
   "job_id": "spn2-14c826cef63b324d98d111b1ccd2c5ed93ce47cd",
   "last": "2026-11-01T20:30:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:35Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:30:05Z",
@@ -4783,7 +5454,15 @@
   "capture": "https://web.archive.org/web/20261101202734/http://forfeitzero.comicgenesis.com/images/homestarbanner.gif",
   "job_id": "spn2-74a8d706fc873535cac6b699481d24261497f5c2",
   "last": "2026-11-01T20:29:48Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:36Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:29:48Z",
@@ -4811,7 +5490,15 @@
  "http://forfeitzero.comicgenesis.com/images/lunch_banner.gif": {
   "capture": "https://web.archive.org/web/20261103000116/http://forfeitzero.comicgenesis.com/images/lunch_banner.gif",
   "last": "2026-11-03T00:17:56Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:36Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:17:57Z",
@@ -4824,7 +5511,15 @@
   "capture": "https://web.archive.org/web/20261101202745/http://forfeitzero.comicgenesis.com/images/machall_banner.jpg",
   "job_id": "spn2-f9ac2f4ecf02d994d4fdbb95cbbce69fe1813a8b",
   "last": "2026-11-01T20:29:44Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:37Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:29:44Z",
@@ -4867,7 +5562,15 @@
   "capture": "https://web.archive.org/web/20261101222725/http://forfeitzero.comicgenesis.com/images/mike_cake.gif",
   "job_id": "spn2-5b146d995ee01bc87d82df0e911f8d54d44ea857",
   "last": "2026-11-02T09:15:52Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:38Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:15:52Z",
@@ -4880,7 +5583,15 @@
   "capture": "https://web.archive.org/web/20261101222819/http://forfeitzero.comicgenesis.com/images/mike_dance.gif",
   "job_id": "spn2-fbe2ec2a2a75909853a3b66dd2be0c94ffda9f84",
   "last": "2026-11-02T09:15:41Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:38Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:15:41Z",
@@ -4893,7 +5604,15 @@
   "capture": "https://web.archive.org/web/20261101223836/http://forfeitzero.comicgenesis.com/images/mike_entrance.gif",
   "job_id": "spn2-150140eb93dbed4924a7d179210cdca245272d11",
   "last": "2026-11-02T09:15:46Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:40Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T09:15:46Z",
@@ -4966,7 +5685,15 @@
   "capture": "https://web.archive.org/web/20261103004017/http://forfeitzero.comicgenesis.com/images/next_day.png",
   "job_id": "spn2-7165b46cb7b64b77ee17be0d7220645f79497f71",
   "last": "2026-11-03T00:40:59Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:40Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 3,
   "verify": {
    "at": "2026-11-03T00:40:59Z",
@@ -4979,7 +5706,15 @@
   "capture": "https://web.archive.org/web/20261101202723/http://forfeitzero.comicgenesis.com/images/pawangbanner.gif",
   "job_id": "spn2-cd3834a302df2c3a0adb0a6657303ffb2072e52a",
   "last": "2026-11-01T20:29:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:40Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:29:55Z",
@@ -4992,7 +5727,15 @@
   "capture": "https://web.archive.org/web/20261103003951/http://forfeitzero.comicgenesis.com/images/previous_day.png",
   "job_id": "spn2-1514af9894e5d62b48e81356d0ca203f1143a2df",
   "last": "2026-11-03T00:40:51Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:41Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 3,
   "verify": {
    "at": "2026-11-03T00:40:51Z",
@@ -5005,7 +5748,15 @@
   "capture": "https://web.archive.org/web/20261101202633/http://forfeitzero.comicgenesis.com/images/pvp_banner.gif",
   "job_id": "spn2-112e6fef7be2ac85a72693ede29a86873def10bb",
   "last": "2026-11-01T20:30:00Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:41Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:30:00Z",
@@ -5018,7 +5769,15 @@
   "capture": "https://web.archive.org/web/20261103000105/http://forfeitzero.comicgenesis.com/images/reallife_bannerlarge.gif",
   "job_id": "spn2-fe92db48bc09f2a85e13e4df98822264b8d316d5",
   "last": "2026-11-03T00:07:41Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:42Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:07:41Z",
@@ -5031,7 +5790,15 @@
   "capture": "https://web.archive.org/web/20261101201813/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r1_c1.gif",
   "job_id": "spn2-96b79c9e1fbee8d642a4836fb293597c38b8606b",
   "last": "2026-11-01T20:28:16Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:42Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:28:16Z",
@@ -5044,7 +5811,15 @@
   "capture": "https://web.archive.org/web/20261101201824/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r1_c3.gif",
   "job_id": "spn2-d611f2699879c808bde53f8f12950fcbce32376c",
   "last": "2026-11-01T20:28:19Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:42Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:40:10Z",
@@ -5057,7 +5832,15 @@
   "capture": "https://web.archive.org/web/20261101201839/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r1_c4.gif",
   "job_id": "spn2-b6af174caef26c3162828163611fb88b393bc96b",
   "last": "2026-11-02T07:44:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:43Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:44:14Z",
@@ -5070,7 +5853,15 @@
   "capture": "https://web.archive.org/web/20261102022622/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r2_c3.gif",
   "job_id": "spn2-7b9b573ebc78b00ea75986551f2014f05d8cd6f6",
   "last": "2026-11-02T02:29:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:43Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T02:29:28Z",
@@ -5083,7 +5874,15 @@
   "capture": "https://web.archive.org/web/20261101201933/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r3_c1.gif",
   "job_id": "spn2-a73074452ee65943021ca4160c936982328153e9",
   "last": "2026-11-02T07:44:20Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:43Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:44:20Z",
@@ -5096,7 +5895,15 @@
   "capture": "https://web.archive.org/web/20261101201938/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r3_c2.gif",
   "job_id": "spn2-33c198f221fca6d4d87556196d5622e6eafed91b",
   "last": "2026-11-02T07:44:24Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:44Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:44:24Z",
@@ -5109,7 +5916,15 @@
   "capture": "https://web.archive.org/web/20261101202038/http://forfeitzero.comicgenesis.com/images/spacers/ForfeitZero_r3_c5.gif",
   "job_id": "spn2-a3e6d842da97f5e0f84302a75266e0be3bb66505",
   "last": "2026-11-02T07:44:31Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:44Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:44:31Z",
@@ -5154,7 +5969,15 @@
   "capture": "https://web.archive.org/web/20261101203832/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r10_c1.gif",
   "job_id": "spn2-feed7c19ec57be77a7a936c572d0d1aa9b97ff01",
   "last": "2026-11-01T20:42:08Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:45Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:42:08Z",
@@ -5167,7 +5990,15 @@
   "capture": "https://web.archive.org/web/20261101203914/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r10_c11.gif",
   "job_id": "spn2-65d2bfeba28160c82a05b2c1b16ed360f9b1f8e9",
   "last": "2026-11-01T20:42:02Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:45Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:42:02Z",
@@ -5330,7 +6161,15 @@
   "capture": "https://web.archive.org/web/20261101203925/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r11_c12.gif",
   "job_id": "spn2-a5a1e3ed44484e728090f31afe1f5fc0f9f0d606",
   "last": "2026-11-01T20:41:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:45Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:41:58Z",
@@ -5343,7 +6182,15 @@
   "capture": "https://web.archive.org/web/20261101203936/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r12_c2.gif",
   "job_id": "spn2-fcc5460eae81c72fabbb2b93fc46bdcdd068cd91",
   "last": "2026-11-01T20:41:54Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:46Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:41:54Z",
@@ -5356,7 +6203,15 @@
   "capture": "https://web.archive.org/web/20261101203123/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r1_c1.gif",
   "job_id": "spn2-2e860e18a97e3d7817c3634d56dac3f9141341da",
   "last": "2026-11-02T07:49:21Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:46Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:49:21Z",
@@ -5369,7 +6224,15 @@
   "capture": "https://web.archive.org/web/20261102030256/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r1_c4.gif",
   "job_id": "spn2-31ef854a018157bbdc59a84d4224abafef2b0888",
   "last": "2026-11-02T03:03:11Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:46Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-02T03:03:11Z",
@@ -5398,7 +6261,15 @@
   "capture": "https://web.archive.org/web/20261101203221/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r2_c4.gif",
   "job_id": "spn2-d09e52b35a453dd7fd7b759f6977278aeb476c1e",
   "last": "2026-11-02T07:49:17Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:47Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:49:17Z",
@@ -5411,7 +6282,15 @@
   "capture": "https://web.archive.org/web/20261101203232/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c1.gif",
   "job_id": "spn2-45c35b534ca052e4f52070b04c898d5a6351beef",
   "last": "2026-11-02T07:49:12Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:47Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:49:12Z",
@@ -5424,7 +6303,15 @@
   "capture": "https://web.archive.org/web/20261101203325/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c12.gif",
   "job_id": "spn2-7ce0b7e3855b1cc7a2c5c4128f489c4797d44713",
   "last": "2026-11-02T07:48:59Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:47Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:48:59Z",
@@ -5572,7 +6459,15 @@
   "capture": "https://web.archive.org/web/20261101203336/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c13.gif",
   "job_id": "spn2-7966726b7310d24bbab8cd8cd5bd103f4c00c166",
   "last": "2026-11-02T07:46:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:48Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:46:10Z",
@@ -5585,7 +6480,15 @@
   "capture": "https://web.archive.org/web/20261102022726/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c3.gif",
   "job_id": "spn2-a7f96d1fa648541c5ffdae662554f5a26e664a0a",
   "last": "2026-11-02T02:29:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:48Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T02:33:14Z",
@@ -5598,7 +6501,15 @@
   "capture": "https://web.archive.org/web/20261101203314/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c9.gif",
   "job_id": "spn2-1f061f6688af48b4ecb07b79f78d05bb0bbb303b",
   "last": "2026-11-02T07:49:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:48Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:49:05Z",
@@ -5611,7 +6522,15 @@
   "capture": "https://web.archive.org/web/20261102022737/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r4_c3.gif",
   "job_id": "spn2-10ab257851c5ab6362879efeef261e45a831143a",
   "last": "2026-11-02T02:33:06Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:49Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T02:33:06Z",
@@ -5624,7 +6543,15 @@
   "capture": "https://web.archive.org/web/20261101203418/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c1.gif",
   "job_id": "spn2-13652804f1bdc1e4ec63fd38a8b716db2c9b869d",
   "last": "2026-11-02T07:46:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:49Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:46:05Z",
@@ -5637,7 +6564,15 @@
   "capture": "https://web.archive.org/web/20261101204254/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c10.gif",
   "job_id": "spn2-b8db1da1a723abd7b7ffdccfe5b04e7063e8abf6",
   "last": "2026-11-02T07:45:57Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:49Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:45:57Z",
@@ -5665,7 +6600,15 @@
   "capture": "https://web.archive.org/web/20261101203443/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c6.gif",
   "job_id": "spn2-d91d4a839809346f4f57e70414408307463a6871",
   "last": "2026-11-02T07:46:01Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:50Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:46:01Z",
@@ -5678,7 +6621,15 @@
   "capture": "https://web.archive.org/web/20261102022748/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c7.gif",
   "job_id": "spn2-70c7f620ab7646e8fb37325e7e6fd2414db70124",
   "last": "2026-11-02T02:33:02Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:50Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T02:33:02Z",
@@ -5691,7 +6642,15 @@
   "capture": "https://web.archive.org/web/20261101203708/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r6_c1.gif",
   "job_id": "spn2-278dc8e716bbe2ddc976e13d9e1020ab05d28fcc",
   "last": "2026-11-02T07:45:52Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:50Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T07:45:52Z",
@@ -5704,7 +6663,15 @@
   "capture": "https://web.archive.org/web/20261103000220/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r6_c6.gif",
   "job_id": "spn2-61c113b98794b14faf36e032afe813bc40d45f09",
   "last": "2026-11-03T00:20:08Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:20:08Z",
@@ -5717,7 +6684,15 @@
   "capture": "https://web.archive.org/web/20261103004029/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r6_c7.gif",
   "job_id": "spn2-48711077f677e7644ef3bae253c6ce10a820d7f6",
   "last": "2026-11-03T00:41:03Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:41:03Z",
@@ -5760,7 +6735,15 @@
   "capture": "https://web.archive.org/web/20261103000212/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r8_c5.gif",
   "job_id": "spn2-c0703625fd2bf0e5a02b4ee13f944f442a69c08a",
   "last": "2026-11-03T00:20:02Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-03T00:20:02Z",
@@ -5773,7 +6756,15 @@
   "capture": "https://web.archive.org/web/20261102202733/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r8_c7.gif",
   "job_id": "spn2-c6291d228263c0d959e430f81b921fc0e085aa72",
   "last": "2026-11-02T20:36:36Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:52Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-02T20:36:36Z",
@@ -5786,7 +6777,15 @@
   "capture": "https://web.archive.org/web/20261101203852/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r9_c1.gif",
   "job_id": "spn2-cefeaf3615265e45a5d41358420e279bf0fa127e",
   "last": "2026-11-01T20:42:12Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:52Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:42:12Z",
@@ -5799,7 +6798,15 @@
   "capture": "https://web.archive.org/web/20261101201836/http://forfeitzero.comicgenesis.com/images/spacers/spacer.gif",
   "job_id": "spn2-ea06f4e9218e0a86a5950b34262d3cc50861706c",
   "last": "2026-11-01T20:28:11Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:52Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T20:28:11Z",
@@ -5812,7 +6819,15 @@
   "capture": "https://web.archive.org/web/20261103000043/http://forfeitzero.comicgenesis.com/images/swccglogolg.gif",
   "job_id": "spn2-0d63506c22c9ac4765bc43cb32a0c5a31ada6f0a",
   "last": "2026-11-03T00:07:26Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:53Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-03T00:07:26Z",
@@ -5840,7 +6855,15 @@
   "capture": "https://web.archive.org/web/20261101222113/http://forfeitzero.comicgenesis.com/images/zahn_card.gif",
   "job_id": "spn2-a26b60b2c73b4238b17c044dcc9fbfc0b4f55783",
   "last": "2026-11-01T22:22:13Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:43:54Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T22:22:13Z",
@@ -6044,27 +7067,41 @@
  },
  "http://theswca.com/index.php?action=disp_item&item_id=11259": {
   "capture": "https://web.archive.org/web/20130621105841/http://theswca.com/index.php?action=disp_item&item_id=11259",
-  "last": "2026-10-22T14:35:06Z",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T15:48:58Z",
-   "error": "source HTTP 403",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:43:59Z",
+   "capture_bytes": 5518,
+   "capture_title": "Premium Oversize Card, Mara Jade - Star Wars Collectors Archive",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
  "http://theswca.com/index.php?action=disp_item&item_id=11260": {
   "capture": "https://web.archive.org/web/20220715090828/http://theswca.com/index.php?action=disp_item&item_id=11260",
-  "last": "2026-10-22T14:35:19Z",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T15:48:53Z",
-   "error": "source HTTP 403",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:44:12Z",
+   "capture_bytes": 5844,
+   "capture_title": "Premium Oversize Card, Mara Jade & Corran Horn & Talon Karrde - Star Wars Collectors Archive",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
@@ -6084,19 +7121,43 @@
   "tries": 6
  },
  "http://theswca.com/index.php?action=disp_items_by&items_by=owner_credit&id=24&page=51": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20260307185818/http://theswca.com/index.php?action=disp_items_by&items_by=owner_credit&id=24&page=51",
   "error": "error:no-request",
   "job_id": "spn2-1fb42edc71863b7b276cf1aa609fc4d4114f1409",
-  "last": "2026-11-05T13:37:00Z",
-  "status": "failed",
-  "tries": 6
+  "last": "2026-12-07T22:04:01Z",
+  "status": "verified",
+  "tries": 6,
+  "verify": {
+   "at": "2026-12-07T21:45:47Z",
+   "capture_bytes": 113177,
+   "capture_title": "Star Wars Collectors Archive",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
+  }
  },
  "http://www.angelfire.com/scifi2/thx113806107": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20210125022439/https://www.angelfire.com/scifi2/thx113806107/",
   "error": "no job_id: Cannot resolve host www.angelfire.com. If the site is online, it may be blocking access from our service.",
-  "last": "2026-10-21T08:33:08Z",
-  "status": "failed",
-  "tries": 6
+  "last": "2026-12-07T22:04:01Z",
+  "status": "verified",
+  "tries": 6,
+  "verify": {
+   "at": "2026-12-07T21:46:01Z",
+   "capture_bytes": 8751,
+   "capture_title": "My Home Page",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "host does not resolve",
+    "state": "gone"
+   }
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/10012": {
   "capture": "https://web.archive.org/web/20261018125649/https://www.decktech.net/starwarsccg/deck/10012/",
@@ -6147,7 +7208,15 @@
   "capture": "https://web.archive.org/web/20261018125622/https://www.decktech.net/starwarsccg/deck/10019/",
   "job_id": "spn2-fde4417bd8db142482039ee47866ef1068836026",
   "last": "2026-10-18T13:01:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:04Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T05:22:15Z",
@@ -8561,7 +9630,15 @@
   "capture": "https://web.archive.org/web/20261018115314/https://www.decktech.net/starwarsccg/deck/10670/",
   "job_id": "spn2-9ae31c8c98140d75a3487cbc7b69b0a01d3af1d7",
   "last": "2026-10-18T12:01:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:04Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:06:36Z",
@@ -8690,7 +9767,15 @@
   "capture": "https://web.archive.org/web/20261018113217/https://www.decktech.net/starwarsccg/deck/10723/",
   "job_id": "spn2-96dc39d473f86498e74368cf90c41e46ccf34b6c",
   "last": "2026-10-18T11:36:54Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:05Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:23:32Z",
@@ -9472,7 +10557,15 @@
   "capture": "https://web.archive.org/web/20261018111334/https://www.decktech.net/starwarsccg/deck/11034/",
   "job_id": "spn2-a4858c99be6bdb9e4e42f70810e1228407fca776",
   "last": "2026-10-18T11:20:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:05Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:34:14Z",
@@ -9690,7 +10783,15 @@
   "capture": "https://web.archive.org/web/20261018110505/https://www.decktech.net/starwarsccg/deck/11063/",
   "job_id": "spn2-ae0d1fc7c1e2cca0b26099e63f6b299cfd834d1a",
   "last": "2026-10-18T11:09:56Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:06Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:40:18Z",
@@ -9925,7 +11026,15 @@
   "capture": "https://web.archive.org/web/20261018110228/https://www.decktech.net/starwarsccg/deck/11130/",
   "job_id": "spn2-2ba56648651ab1d232ee30e02577e51868273c8b",
   "last": "2026-10-18T11:07:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:06Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:44:08Z",
@@ -10040,7 +11149,15 @@
   "capture": "https://web.archive.org/web/20261018105333/https://www.decktech.net/starwarsccg/deck/11159/",
   "job_id": "spn2-8bd7759d6193bfb68d14340807c1e940942a9e2b",
   "last": "2026-10-18T10:56:20Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:07Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:48:54Z",
@@ -10155,7 +11272,15 @@
   "capture": "https://web.archive.org/web/20261018105128/https://www.decktech.net/starwarsccg/deck/11178/",
   "job_id": "spn2-719d6507aa34eea64c7b9ea4e58beac62c853e76",
   "last": "2026-10-18T10:54:41Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:07Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:50:15Z",
@@ -10257,7 +11382,15 @@
   "capture": "https://web.archive.org/web/20261018104855/https://www.decktech.net/starwarsccg/deck/11190/",
   "job_id": "spn2-71531a26403392dfbd73ffba67842040cf42b56e",
   "last": "2026-10-18T10:54:34Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:08Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:50:28Z",
@@ -10361,7 +11494,15 @@
   "capture": "https://web.archive.org/web/20261018104658/https://www.decktech.net/starwarsccg/deck/11210/",
   "job_id": "spn2-73f8ec98d7abdb2701d2bb668abf3eef303e279a",
   "last": "2026-10-18T10:53:46Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:08Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:50:53Z",
@@ -10688,7 +11829,15 @@
   "capture": "https://web.archive.org/web/20261018103537/https://www.decktech.net/starwarsccg/deck/11327/",
   "job_id": "spn2-4552a2ae16365b7e7530e2ed9ec17c81fd1d5b6a",
   "last": "2026-10-18T10:43:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:08Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:55:00Z",
@@ -10759,7 +11908,15 @@
  "http://www.decktech.net/starwarsccg/deck/11341": {
   "capture": "https://web.archive.org/web/20261018103423/https://www.decktech.net/starwarsccg/deck/11341/",
   "last": "2026-10-18T10:56:47Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:09Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:46:37Z",
@@ -10772,7 +11929,15 @@
   "capture": "https://web.archive.org/web/20261018104547/https://www.decktech.net/starwarsccg/deck/11342/",
   "job_id": "spn2-8380a229c366d29b66a0b002b90187be07556504",
   "last": "2026-10-18T10:53:29Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:09Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:53:01Z",
@@ -10917,7 +12082,15 @@
  "http://www.decktech.net/starwarsccg/deck/11384": {
   "capture": "https://web.archive.org/web/20261018102437/https://www.decktech.net/starwarsccg/deck/11384/",
   "last": "2026-10-18T10:43:16Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:10Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:53:30Z",
@@ -11035,7 +12208,15 @@
   "capture": "https://web.archive.org/web/20261018103148/https://www.decktech.net/starwarsccg/deck/11409/",
   "job_id": "spn2-c1184a7590167cd8c8af00afa60b6a0a3b869075",
   "last": "2026-10-18T10:39:56Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:10Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T06:59:39Z",
@@ -11272,7 +12453,15 @@
   "capture": "https://web.archive.org/web/20261018101849/https://www.decktech.net/starwarsccg/deck/11462/",
   "job_id": "spn2-22bf447c516861caa4c643148edf8d90344039aa",
   "last": "2026-10-18T10:25:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:10Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:08:40Z",
@@ -11300,7 +12489,15 @@
   "capture": "https://web.archive.org/web/20261018101847/https://www.decktech.net/starwarsccg/deck/11470/",
   "job_id": "spn2-33ca7bbf44816e04788e8cd620b36707ac735555",
   "last": "2026-10-18T10:25:09Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:11Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:08:51Z",
@@ -11328,7 +12525,15 @@
   "capture": "https://web.archive.org/web/20261018101734/https://www.decktech.net/starwarsccg/deck/11476/",
   "job_id": "spn2-3ae41983bcdc77c8d581765b3ff75c09c1977635",
   "last": "2026-10-18T10:25:07Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:11Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:10:02Z",
@@ -11401,7 +12606,15 @@
   "capture": "https://web.archive.org/web/20261018101018/https://www.decktech.net/starwarsccg/deck/11488/",
   "job_id": "spn2-ab713f13e44fe68e5c9e1de7450f7e8921c3e391",
   "last": "2026-10-18T10:14:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:12Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:16:28Z",
@@ -11697,7 +12910,15 @@
   "capture": "https://web.archive.org/web/20261018100523/https://www.decktech.net/starwarsccg/deck/11558/",
   "job_id": "spn2-6ec7c6e3aadee104502cceaafd8f09cfcc429b92",
   "last": "2026-10-18T10:10:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:12Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:18:46Z",
@@ -11875,7 +13096,15 @@
   "capture": "https://web.archive.org/web/20261018095426/https://www.decktech.net/starwarsccg/deck/11608/",
   "job_id": "spn2-8398836a8e35877daac1dd710b3c88271547b8ab",
   "last": "2026-10-18T09:59:53Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:13Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:24:55Z",
@@ -12092,7 +13321,15 @@
   "capture": "https://web.archive.org/web/20261018101523/https://www.decktech.net/starwarsccg/deck/11690/",
   "job_id": "spn2-be576fbb770a47bd4eca120269f9fa127b08728f",
   "last": "2026-10-18T10:24:45Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:13Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:10:55Z",
@@ -12254,7 +13491,15 @@
   "capture": "https://web.archive.org/web/20261018094140/https://www.decktech.net/starwarsccg/deck/11736/",
   "job_id": "spn2-b8ecbdc47894f46ade3c9b4c5dafcf1aebe39b49",
   "last": "2026-10-18T09:46:09Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:13Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:35:07Z",
@@ -12489,7 +13734,15 @@
  "http://www.decktech.net/starwarsccg/deck/11821": {
   "capture": "https://web.archive.org/web/20261018093728/https://www.decktech.net/starwarsccg/deck/11821/",
   "last": "2026-10-18T10:00:17Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:14Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:22:36Z",
@@ -12546,7 +13799,15 @@
  "http://www.decktech.net/starwarsccg/deck/11851": {
   "capture": "https://web.archive.org/web/20261018093737/https://www.decktech.net/starwarsccg/deck/11851/",
   "last": "2026-10-18T10:00:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:14Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:22:31Z",
@@ -12764,7 +14025,15 @@
  "http://www.decktech.net/starwarsccg/deck/11909": {
   "capture": "https://web.archive.org/web/20261018092642/https://www.decktech.net/starwarsccg/deck/11909/",
   "last": "2026-10-18T09:46:34Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:15Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:31:10Z",
@@ -12792,7 +14061,15 @@
   "capture": "https://web.archive.org/web/20261018092730/https://www.decktech.net/starwarsccg/deck/11918/",
   "job_id": "spn2-1d5f6e684d1e86250de059dc877949d74d7828bd",
   "last": "2026-10-18T09:32:51Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:15Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T07:41:23Z",
@@ -13799,7 +15076,15 @@
   "capture": "https://web.archive.org/web/20261018085716/https://www.decktech.net/starwarsccg/deck/12203/",
   "job_id": "spn2-66c54c36c963f15e5706a9c674c1a1c867617313",
   "last": "2026-10-18T09:01:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:15Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:05:37Z",
@@ -13977,7 +15262,15 @@
   "capture": "https://web.archive.org/web/20261018084907/https://www.decktech.net/starwarsccg/deck/12260/",
   "job_id": "spn2-571c74ab9c93bafb795c6a95d83454c1beeacf6d",
   "last": "2026-10-18T08:50:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:16Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:11:51Z",
@@ -13990,7 +15283,15 @@
   "capture": "https://web.archive.org/web/20261018084900/https://www.decktech.net/starwarsccg/deck/12263/",
   "job_id": "spn2-5875ed4edc854fbfb3271e9fd608e2a94c725698",
   "last": "2026-10-18T08:51:00Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:16Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:11:46Z",
@@ -14181,7 +15482,15 @@
   "capture": "https://web.archive.org/web/20261018094825/https://www.decktech.net/starwarsccg/deck/12303/",
   "job_id": "spn2-b70743ab1a4a7a8e3d9dad590d872cb2aa9ffb8b",
   "last": "2026-10-18T09:56:35Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:17Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-10-30T07:29:24Z",
@@ -14598,7 +15907,15 @@
   "capture": "https://web.archive.org/web/20261018083054/https://www.decktech.net/starwarsccg/deck/12388/",
   "job_id": "spn2-f7e1a92898c42176335e5a3056d8934bf477ea21",
   "last": "2026-10-18T08:37:13Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:17Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:20:17Z",
@@ -15015,7 +16332,15 @@
   "capture": "https://web.archive.org/web/20261018082524/https://www.decktech.net/starwarsccg/deck/12522/",
   "job_id": "spn2-1deadb4579f153df745d5437b03c53e615c849ff",
   "last": "2026-10-18T08:33:44Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:18Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:26:17Z",
@@ -15102,7 +16427,15 @@
   "capture": "https://web.archive.org/web/20261018081659/https://www.decktech.net/starwarsccg/deck/12532/",
   "job_id": "spn2-aa1ca5cec43c8f8129e5e5dc1b7372f0a5325000",
   "last": "2026-10-18T08:20:43Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:18Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:32:28Z",
@@ -15115,7 +16448,15 @@
   "capture": "https://web.archive.org/web/20261018081659/https://www.decktech.net/starwarsccg/deck/12537/",
   "job_id": "spn2-bbe41145745ef426fe3cba6f83bd35930431e10c",
   "last": "2026-10-18T08:20:41Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:19Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:32:32Z",
@@ -15410,7 +16751,15 @@
   "capture": "https://web.archive.org/web/20261018080539/https://www.decktech.net/starwarsccg/deck/12603/",
   "job_id": "spn2-d361c6156d00cb3f79834b999ee20e3031ceb289",
   "last": "2026-10-18T08:08:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:19Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:40:18Z",
@@ -15423,7 +16772,15 @@
   "capture": "https://web.archive.org/web/20261018080509/https://www.decktech.net/starwarsccg/deck/12608/",
   "job_id": "spn2-c5394cc59a2ceabf853b3373fdb8ae100dd1445e",
   "last": "2026-10-18T08:08:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:19Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:40:08Z",
@@ -15480,7 +16837,15 @@
  "http://www.decktech.net/starwarsccg/deck/12626": {
   "capture": "https://web.archive.org/web/20261018080516/https://www.decktech.net/starwarsccg/deck/12626/",
   "last": "2026-10-18T08:23:19Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:20Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:28:31Z",
@@ -15493,7 +16858,15 @@
   "capture": "https://web.archive.org/web/20261018081220/https://www.decktech.net/starwarsccg/deck/12632/",
   "job_id": "spn2-b98cb4e668582eb20d8bea1b94bb6f019a316079",
   "last": "2026-10-18T08:19:39Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:20Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:34:43Z",
@@ -15579,7 +16952,15 @@
   "capture": "https://web.archive.org/web/20261018080622/https://www.decktech.net/starwarsccg/deck/12663/",
   "job_id": "spn2-625172d5f38a634aa3809a9c341e2d02d85957ac",
   "last": "2026-10-18T08:09:15Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:21Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:38:09Z",
@@ -16338,7 +17719,15 @@
   "capture": "https://web.archive.org/web/20261018073710/https://www.decktech.net/starwarsccg/deck/12852/",
   "job_id": "spn2-4fbe8a3d9a6d304a851a00996b94470b48adb1f4",
   "last": "2026-10-18T07:39:27Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:21Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T08:58:14Z",
@@ -17139,7 +18528,15 @@
   "capture": "https://web.archive.org/web/20261018071711/https://www.decktech.net/starwarsccg/deck/13040/",
   "job_id": "spn2-92f0c714f765dd8496043c90e075c89ae537c687",
   "last": "2026-10-18T07:24:08Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:21Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:12:11Z",
@@ -17257,7 +18654,15 @@
   "capture": "https://web.archive.org/web/20261018071530/https://www.decktech.net/starwarsccg/deck/13056/",
   "job_id": "spn2-3caf82b0110bed03d2915c669ba2eff1be31b5f3",
   "last": "2026-10-18T07:23:44Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:22Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:14:10Z",
@@ -18037,7 +19442,15 @@
  "http://www.decktech.net/starwarsccg/deck/13213": {
   "capture": "https://web.archive.org/web/20261018065345/https://www.decktech.net/starwarsccg/deck/13213/",
   "last": "2026-10-18T07:13:29Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:22Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:16:02Z",
@@ -18848,7 +20261,15 @@
  "http://www.decktech.net/starwarsccg/deck/13368": {
   "capture": "https://web.archive.org/web/20261018055712/https://www.decktech.net/starwarsccg/deck/13368/",
   "last": "2026-10-18T06:15:45Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:23Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:40:45Z",
@@ -19054,7 +20475,15 @@
   "capture": "https://web.archive.org/web/20261018060636/https://www.decktech.net/starwarsccg/deck/13433/",
   "job_id": "spn2-d12f5d32dfc5ceaca611c9860fdcf9a86faf9f6a",
   "last": "2026-10-18T06:12:49Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:23Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:46:03Z",
@@ -19097,7 +20526,15 @@
   "capture": "https://web.archive.org/web/20261018055218/https://www.decktech.net/starwarsccg/deck/13438/",
   "job_id": "spn2-92e4ba25b89e3f86dd74d5c27b639103e1d14503",
   "last": "2026-10-18T05:58:51Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:23Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:54:36Z",
@@ -19879,7 +21316,15 @@
   "capture": "https://web.archive.org/web/20261018054920/https://www.decktech.net/starwarsccg/deck/13598/",
   "job_id": "spn2-4afe23f48e4eeb6ab9a8a6d56b8023e612d2ec00",
   "last": "2026-10-18T05:58:27Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:24Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T09:58:15Z",
@@ -21104,7 +22549,15 @@
   "capture": "https://web.archive.org/web/20261018044734/https://www.decktech.net/starwarsccg/deck/13883/",
   "job_id": "spn2-ce057ed26da16b9e7365d903cc560671e2ba0296",
   "last": "2026-10-18T04:53:45Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:24Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T10:38:33Z",
@@ -21458,7 +22911,15 @@
   "capture": "https://web.archive.org/web/20261018044209/https://www.decktech.net/starwarsccg/deck/13966/",
   "job_id": "spn2-b81616864c7b6fb14d5fe8cf88c420d6d377ae04",
   "last": "2026-10-18T04:50:26Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:25Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T10:44:21Z",
@@ -21470,7 +22931,15 @@
  "http://www.decktech.net/starwarsccg/deck/13967": {
   "capture": "https://web.archive.org/web/20261018043536/https://www.decktech.net/starwarsccg/deck/13967/",
   "last": "2026-10-18T04:53:52Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:25Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T10:38:15Z",
@@ -21496,7 +22965,15 @@
  "http://www.decktech.net/starwarsccg/deck/13974": {
   "capture": "https://web.archive.org/web/20261018043505/https://www.decktech.net/starwarsccg/deck/13974/",
   "last": "2026-10-18T04:53:56Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:25Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T10:38:04Z",
@@ -21730,7 +23207,15 @@
   "capture": "https://web.archive.org/web/20261018044107/https://www.decktech.net/starwarsccg/deck/14047/",
   "job_id": "spn2-5a9e0c654923c278903320aa625410655c9b5ffa",
   "last": "2026-10-18T04:50:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:26Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T10:44:46Z",
@@ -21863,7 +23348,15 @@
   "capture": "https://web.archive.org/web/20261018042202/https://www.decktech.net/starwarsccg/deck/14067/",
   "job_id": "spn2-9e077b3311fc47465b73d660ccc2305ae3d3ff52",
   "last": "2026-10-18T04:26:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:26Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T10:58:23Z",
@@ -22353,7 +23846,15 @@
   "capture": "https://web.archive.org/web/20261018040923/https://www.decktech.net/starwarsccg/deck/14167/",
   "job_id": "spn2-d940db505486a4e85d2ca6ac0b8c0e39f80db4ef",
   "last": "2026-10-18T04:11:53Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:27Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T11:07:19Z",
@@ -22694,7 +24195,15 @@
   "capture": "https://web.archive.org/web/20261018040403/https://www.decktech.net/starwarsccg/deck/14255/",
   "job_id": "spn2-30a02aea455222e31ee6aeb7c57fd3fcaf5d0f3d",
   "last": "2026-10-18T04:10:08Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:27Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T11:09:07Z",
@@ -22707,7 +24216,15 @@
   "capture": "https://web.archive.org/web/20261027085506/https://www.decktech.net/starwarsccg/deck/14259/",
   "job_id": "spn2-d541c01962a62f5d635dc67efee2213d351a4193",
   "last": "2026-10-27T09:09:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:27Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-27T09:09:10Z",
@@ -23164,7 +24681,15 @@
   "capture": "https://web.archive.org/web/20261018040056/https://www.decktech.net/starwarsccg/deck/14343/",
   "job_id": "spn2-3ae262f870c9700dfcfc54e521b0804fd9c5277e",
   "last": "2026-10-18T04:09:08Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:28Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T11:11:16Z",
@@ -25481,7 +27006,15 @@
   "capture": "https://web.archive.org/web/20261018024105/https://www.decktech.net/starwarsccg/deck/14947/",
   "job_id": "spn2-415d1069993f13bf81aaf1558637e64d163ecab5",
   "last": "2026-10-18T02:48:18Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:28Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T11:49:08Z",
@@ -26941,7 +28474,15 @@
   "capture": "https://web.archive.org/web/20261105074153/https://www.decktech.net/starwarsccg/deck/15300/",
   "job_id": "spn2-377345c91a98fcf12da952894f201c631cdcc9fb",
   "last": "2026-11-05T07:43:44Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:29Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-11-05T07:43:44Z",
@@ -29837,7 +31378,15 @@
   "capture": "https://web.archive.org/web/20261018001505/https://www.decktech.net/starwarsccg/deck/15896/",
   "job_id": "spn2-a7c0983180871262a56a04dc7c8db2ff3078dc8d",
   "last": "2026-10-18T00:21:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:29Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T12:13:32Z",
@@ -32659,7 +34208,15 @@
   "capture": "https://web.archive.org/web/20261017225021/https://www.decktech.net/starwarsccg/deck/17026/",
   "job_id": "spn2-074b99980711f14e522716183eb7312a43f629d9",
   "last": "2026-10-17T22:53:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:30Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T12:30:23Z",
@@ -32672,7 +34229,15 @@
   "capture": "https://web.archive.org/web/20261017225010/https://www.decktech.net/starwarsccg/deck/17028/",
   "job_id": "spn2-26e199ff24dc0eb2aeeeba7dc58c60be7753e32e",
   "last": "2026-10-17T22:53:16Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:30Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T12:30:19Z",
@@ -34853,7 +36418,15 @@
   "capture": "https://web.archive.org/web/20261105054937/https://www.decktech.net/starwarsccg/deck/17903/",
   "job_id": "spn2-ed58c7777dd651691d72064a3811f2d258fa97c7",
   "last": "2026-11-05T05:51:30Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:31Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 3,
   "verify": {
    "at": "2026-11-05T05:51:30Z",
@@ -35901,7 +37474,15 @@
   "capture": "https://web.archive.org/web/20261027052445/https://www.decktech.net/starwarsccg/deck/18125/",
   "job_id": "spn2-66841b2854ce3152e577a6296d51c3422c8dd91f",
   "last": "2026-10-27T05:28:13Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:31Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-27T05:28:13Z",
@@ -35973,7 +37554,15 @@
   "capture": "https://web.archive.org/web/20261027052410/https://www.decktech.net/starwarsccg/deck/18148/",
   "job_id": "spn2-3ca676a6fa4d92055aaeb05778406e32230007f0",
   "last": "2026-10-27T05:30:22Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:32Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-27T05:30:22Z",
@@ -37424,7 +39013,15 @@
   "capture": "https://web.archive.org/web/20261027050153/https://www.decktech.net/starwarsccg/deck/18651/",
   "job_id": "spn2-e8a4843a0cf096fd998703f06c329d527c78a40d",
   "last": "2026-10-27T05:05:26Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:32Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-27T05:05:26Z",
@@ -43829,7 +45426,15 @@
   "capture": "https://web.archive.org/web/20261018214537/https://www.decktech.net/starwarsccg/deck/2107/",
   "job_id": "spn2-8597a371f5c748eb5639acf510ca068d0e7ef21a",
   "last": "2026-10-18T21:51:17Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:32Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-29T23:26:49Z",
@@ -44676,7 +46281,15 @@
  "http://www.decktech.net/starwarsccg/deck/21786": {
   "capture": "https://web.archive.org/web/20261010185341/http://www.decktech.net/starwarsccg/deck/21786/",
   "last": "2026-10-10T19:24:49Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:33Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-11-01T03:34:57Z",
@@ -45406,7 +47019,15 @@
   "capture": "https://web.archive.org/web/20261018213111/https://www.decktech.net/starwarsccg/deck/2299/",
   "job_id": "spn2-d73dfea04ed09c3bf395ddb8bdc4d336df2352ac",
   "last": "2026-10-18T21:35:43Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:33Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-29T23:48:41Z",
@@ -45490,7 +47111,15 @@
   "capture": "https://web.archive.org/web/20261018213100/https://www.decktech.net/starwarsccg/deck/2304/",
   "job_id": "spn2-1c1b6cf8a6e9942867b52c79fa0cc1cdb49383d3",
   "last": "2026-10-18T21:37:49Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:34Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-29T23:38:28Z",
@@ -47984,7 +49613,15 @@
   "capture": "https://web.archive.org/web/20261018205055/https://www.decktech.net/starwarsccg/deck/3031/",
   "job_id": "spn2-c2b5d7a6cd79acc8846ec81a1bd4c81e42bdcf67",
   "last": "2026-10-18T20:54:40Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:34Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:21:02Z",
@@ -48055,7 +49692,15 @@
  "http://www.decktech.net/starwarsccg/deck/3055": {
   "capture": "https://web.archive.org/web/20261018204955/https://www.decktech.net/starwarsccg/deck/3055/",
   "last": "2026-10-18T21:10:09Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:34Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:07:06Z",
@@ -48497,7 +50142,15 @@
   "capture": "https://web.archive.org/web/20261018203711/https://www.decktech.net/starwarsccg/deck/3280/",
   "job_id": "spn2-be0d374c0a3439199258822878f7d68ddd4f280b",
   "last": "2026-10-18T20:42:49Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:35Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:29:10Z",
@@ -48773,7 +50426,15 @@
   "capture": "https://web.archive.org/web/20261018203244/https://www.decktech.net/starwarsccg/deck/3383/",
   "job_id": "spn2-e93d6582e1c952dc5585f1fe2a8184de78c89171",
   "last": "2026-10-18T20:39:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:35Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:33:29Z",
@@ -48860,7 +50521,15 @@
   "capture": "https://web.archive.org/web/20261018202526/https://www.decktech.net/starwarsccg/deck/3413/",
   "job_id": "spn2-82da9b27af2dbcf952735eb60f299a188e1d7857",
   "last": "2026-10-18T20:26:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:36Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:37:27Z",
@@ -48873,7 +50542,15 @@
   "capture": "https://web.archive.org/web/20261018202522/https://www.decktech.net/starwarsccg/deck/3416/",
   "job_id": "spn2-0cada4526b223abd77d09a792806832b01ca939d",
   "last": "2026-10-18T20:26:47Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:36Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:37:32Z",
@@ -48989,7 +50666,15 @@
   "capture": "https://web.archive.org/web/20261018203152/https://www.decktech.net/starwarsccg/deck/3515/",
   "job_id": "spn2-d75abd7fa27c35e3e22814044d549797fc828ad3",
   "last": "2026-10-18T20:39:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:37Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:33:40Z",
@@ -49132,7 +50817,15 @@
   "capture": "https://web.archive.org/web/20261018202154/https://www.decktech.net/starwarsccg/deck/3591/",
   "job_id": "spn2-2811e4c9cf6b67c24c8684750579a4fdc9ce96df",
   "last": "2026-10-18T20:29:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:37Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:35:21Z",
@@ -49857,7 +51550,15 @@
  "http://www.decktech.net/starwarsccg/deck/3999": {
   "capture": "https://web.archive.org/web/20261018195555/https://www.decktech.net/starwarsccg/deck/3999/",
   "last": "2026-10-18T20:15:19Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:37Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:43:07Z",
@@ -49885,7 +51586,15 @@
   "capture": "https://web.archive.org/web/20261018195554/https://www.decktech.net/starwarsccg/deck/4003/",
   "job_id": "spn2-ca3188568d5ed2b79a2fc6de837b4ecfa8c91a00",
   "last": "2026-10-18T20:00:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:38Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:55:26Z",
@@ -50016,7 +51725,15 @@
   "capture": "https://web.archive.org/web/20261018200602/https://www.decktech.net/starwarsccg/deck/4037/",
   "job_id": "spn2-983ee480995d34893567efa3ca31cefc9ff916da",
   "last": "2026-10-18T20:10:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:38Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:51:12Z",
@@ -50594,7 +52311,15 @@
   "capture": "https://web.archive.org/web/20261018200507/https://www.decktech.net/starwarsccg/deck/4347/",
   "job_id": "spn2-e7d5009ae64f5d653e1b71803effe04f3d13695b",
   "last": "2026-10-18T20:10:38Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:39Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:51:31Z",
@@ -50724,7 +52449,15 @@
  "http://www.decktech.net/starwarsccg/deck/4440": {
   "capture": "https://web.archive.org/web/20261018192820/https://www.decktech.net/starwarsccg/deck/4440/",
   "last": "2026-10-18T19:46:21Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:39Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:01:23Z",
@@ -50899,7 +52632,15 @@
   "capture": "https://web.archive.org/web/20261018192550/https://www.decktech.net/starwarsccg/deck/4508/",
   "job_id": "spn2-bc8f1d889b31a6c962f56b8150d6ddd917554024",
   "last": "2026-10-18T19:30:06Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:39Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:15:07Z",
@@ -51606,7 +53347,15 @@
   "capture": "https://web.archive.org/web/20261018190335/https://www.decktech.net/starwarsccg/deck/4904/",
   "job_id": "spn2-a73a21338b42f87ebece3706b4387a87d483bbfe",
   "last": "2026-10-18T19:05:05Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:40Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:29:36Z",
@@ -51664,7 +53413,15 @@
   "capture": "https://web.archive.org/web/20261018200316/https://www.decktech.net/starwarsccg/deck/4946/",
   "job_id": "spn2-ad5a154fae4b9f17402e5ee60cec922eb4781bb2",
   "last": "2026-10-18T20:15:32Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:40Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T00:41:27Z",
@@ -51677,7 +53434,15 @@
   "capture": "https://web.archive.org/web/20261018190131/https://www.decktech.net/starwarsccg/deck/4948/",
   "job_id": "spn2-dabd15dedbc9bebadd6f74d212033baccb29b62c",
   "last": "2026-10-18T19:02:56Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:41Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:31:07Z",
@@ -51868,7 +53633,15 @@
   "capture": "https://web.archive.org/web/20261018185729/https://www.decktech.net/starwarsccg/deck/5016/",
   "job_id": "spn2-e1e0e7571903fbfe538ff57ce9c5b198ceaa45aa",
   "last": "2026-10-18T19:02:09Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:41Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:31:19Z",
@@ -52016,7 +53789,15 @@
   "capture": "https://web.archive.org/web/20261018184934/https://www.decktech.net/starwarsccg/deck/5094/",
   "job_id": "spn2-3bf2677ba60e5b80e25b4b458facbfd23a4480ed",
   "last": "2026-10-18T18:51:00Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:42Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:39:15Z",
@@ -52044,7 +53825,15 @@
   "capture": "https://web.archive.org/web/20261018185520/https://www.decktech.net/starwarsccg/deck/5098/",
   "job_id": "spn2-0cd372d33dd46b0de532ebe47ed714d8bf24d492",
   "last": "2026-10-18T19:01:49Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:42Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:33:22Z",
@@ -53348,7 +55137,15 @@
  "http://www.decktech.net/starwarsccg/deck/5876": {
   "capture": "https://web.archive.org/web/20261018180643/https://www.decktech.net/starwarsccg/deck/5876/",
   "last": "2026-10-18T18:23:32Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:42Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:55:13Z",
@@ -53465,7 +55262,15 @@
  "http://www.decktech.net/starwarsccg/deck/5925": {
   "capture": "https://web.archive.org/web/20261018180444/https://www.decktech.net/starwarsccg/deck/5925/",
   "last": "2026-10-18T18:23:34Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:43Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:55:07Z",
@@ -53522,7 +55327,15 @@
   "capture": "https://web.archive.org/web/20261018181333/https://www.decktech.net/starwarsccg/deck/5942/",
   "job_id": "spn2-3a68ac0ca3decd8ee172992a146c0876f8bf8ffe",
   "last": "2026-10-18T18:21:14Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:43Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T01:59:41Z",
@@ -53818,7 +55631,15 @@
  "http://www.decktech.net/starwarsccg/deck/6091": {
   "capture": "https://web.archive.org/web/20261018175134/https://www.decktech.net/starwarsccg/deck/6091/",
   "last": "2026-10-18T18:09:16Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:44Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:03:24Z",
@@ -53891,7 +55712,15 @@
   "capture": "https://web.archive.org/web/20261018175827/https://www.decktech.net/starwarsccg/deck/6124/",
   "job_id": "spn2-d570d27c1eb94f91de6a231bd70c2b2484a0021c",
   "last": "2026-10-18T18:05:45Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:44Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:10:59Z",
@@ -54319,7 +56148,15 @@
   "capture": "https://web.archive.org/web/20261018173620/https://www.decktech.net/starwarsccg/deck/6331/",
   "job_id": "spn2-744fc786c2752a3659958db6a30e145e45912092",
   "last": "2026-10-18T17:41:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:44Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:23:25Z",
@@ -54360,7 +56197,15 @@
   "capture": "https://web.archive.org/web/20261018173600/https://www.decktech.net/starwarsccg/deck/6354/",
   "job_id": "spn2-ffbe2d8fdcba9bfbd7bb1cb8b76cbce5bc584e3a",
   "last": "2026-10-18T17:41:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:45Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:23:13Z",
@@ -54444,7 +56289,15 @@
  "http://www.decktech.net/starwarsccg/deck/6387": {
   "capture": "https://web.archive.org/web/20261018173433/https://www.decktech.net/starwarsccg/deck/6387/",
   "last": "2026-10-18T17:55:38Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:45Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:11:31Z",
@@ -54562,7 +56415,15 @@
   "capture": "https://web.archive.org/web/20261018173235/https://www.decktech.net/starwarsccg/deck/6444/",
   "job_id": "spn2-f517e548644e06633cd5d7acc35f70e77775c031",
   "last": "2026-10-18T17:38:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:46Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:25:14Z",
@@ -54635,7 +56496,15 @@
   "capture": "https://web.archive.org/web/20261018173152/https://www.decktech.net/starwarsccg/deck/6487/",
   "job_id": "spn2-7f2b26b217b8396801c5b2c83cf9d2b8d77de2bc",
   "last": "2026-10-18T17:38:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:46Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:25:25Z",
@@ -54693,7 +56562,15 @@
   "capture": "https://web.archive.org/web/20261018172229/https://www.decktech.net/starwarsccg/deck/6511/",
   "job_id": "spn2-5f17101b6c8074ddfbe9b2c3b8e3853cb055d74f",
   "last": "2026-10-18T17:27:43Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:46Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:31:04Z",
@@ -54871,7 +56748,15 @@
   "capture": "https://web.archive.org/web/20261018182508/https://www.decktech.net/starwarsccg/deck/6602/",
   "job_id": "spn2-7c9905d3b84ea3717746beabf2a8425d1d9f285c",
   "last": "2026-10-18T18:33:48Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:47Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-10-30T01:53:40Z",
@@ -55079,7 +56964,15 @@
   "capture": "https://web.archive.org/web/20261018171116/https://www.decktech.net/starwarsccg/deck/6696/",
   "job_id": "spn2-4aa3e8216ba8b9d1b63aa5df9291c3bef3620d60",
   "last": "2026-10-18T17:13:00Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:47Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:39:15Z",
@@ -55181,7 +57074,15 @@
   "capture": "https://web.archive.org/web/20261018170945/https://www.decktech.net/starwarsccg/deck/6743/",
   "job_id": "spn2-d9c3c54ea0bf72c4357faa34309b3de6711d3340",
   "last": "2026-10-18T17:10:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:48Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:39:26Z",
@@ -55254,7 +57155,15 @@
   "capture": "https://web.archive.org/web/20261018170850/https://www.decktech.net/starwarsccg/deck/6785/",
   "job_id": "spn2-3a5cb0c315de88315e7e606946cfc10021abc077",
   "last": "2026-10-18T18:19:28Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:48Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-10-30T02:01:22Z",
@@ -55372,7 +57281,15 @@
   "capture": "https://web.archive.org/web/20261018170701/https://www.decktech.net/starwarsccg/deck/6837/",
   "job_id": "spn2-b01ec4f5a9e1fc31d8076f317cb73d90d6debf36",
   "last": "2026-10-18T18:19:23Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:48Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-10-30T02:01:36Z",
@@ -55430,7 +57347,15 @@
   "capture": "https://web.archive.org/web/20261018170515/https://www.decktech.net/starwarsccg/deck/6874/",
   "job_id": "spn2-933d956d30bd36be6eaa75bf383ceff8efafa7c8",
   "last": "2026-10-18T17:10:01Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:49Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:41:00Z",
@@ -55443,7 +57368,15 @@
   "capture": "https://web.archive.org/web/20261018170500/https://www.decktech.net/starwarsccg/deck/6878/",
   "job_id": "spn2-c473e2557963535a9c1f5fc30e63127a9f7ffd4e",
   "last": "2026-10-18T17:09:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:49Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:41:05Z",
@@ -55516,7 +57449,15 @@
   "capture": "https://web.archive.org/web/20261018171545/https://www.decktech.net/starwarsccg/deck/6905/",
   "job_id": "spn2-cf30dd7ff25d70a026710e8b8e5ee5b5295df51a",
   "last": "2026-10-18T17:23:34Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:50Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:35:13Z",
@@ -55646,7 +57587,15 @@
  "http://www.decktech.net/starwarsccg/deck/6951": {
   "capture": "https://web.archive.org/web/20261018165430/https://www.decktech.net/starwarsccg/deck/6951/",
   "last": "2026-10-18T17:13:22Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:50Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:35:48Z",
@@ -55746,7 +57695,15 @@
   "capture": "https://web.archive.org/web/20261018170213/https://www.decktech.net/starwarsccg/deck/7007/",
   "job_id": "spn2-2864248e98ffc24010ddeab2800874cabf1f5944",
   "last": "2026-10-18T17:09:44Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:50Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:41:41Z",
@@ -55801,7 +57758,15 @@
   "capture": "https://web.archive.org/web/20261018171541/https://www.decktech.net/starwarsccg/deck/7053/",
   "job_id": "spn2-775e94f53d11fc46b55ac44bcdad0c4024c9e486",
   "last": "2026-10-18T17:23:32Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:35:18Z",
@@ -56274,7 +58239,15 @@
   "capture": "https://web.archive.org/web/20261018164810/https://www.decktech.net/starwarsccg/deck/7236/",
   "job_id": "spn2-13fdd8ec21e5bf0f27cb7ae1ef4eff1f4ad37f5a",
   "last": "2026-10-18T16:55:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:51Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:51:08Z",
@@ -56479,7 +58452,15 @@
  "http://www.decktech.net/starwarsccg/deck/7301": {
   "capture": "https://web.archive.org/web/20261018163638/https://www.decktech.net/starwarsccg/deck/7301/",
   "last": "2026-10-18T16:59:20Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:52Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:43:24Z",
@@ -56565,7 +58546,15 @@
   "capture": "https://web.archive.org/web/20261018163529/https://www.decktech.net/starwarsccg/deck/7331/",
   "job_id": "spn2-c166f0764da6290418d0311691dc63abfb3a6f54",
   "last": "2026-10-18T16:42:21Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:52Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T02:59:14Z",
@@ -56829,7 +58818,15 @@
   "capture": "https://web.archive.org/web/20261018162544/https://www.decktech.net/starwarsccg/deck/7459/",
   "job_id": "spn2-8527cd6c2714cbb54ba6d5d4d5676516a325156a",
   "last": "2026-10-18T16:31:38Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:53Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:01:39Z",
@@ -56931,7 +58928,15 @@
   "capture": "https://web.archive.org/web/20261018162324/https://www.decktech.net/starwarsccg/deck/7483/",
   "job_id": "spn2-d59d449f6417fd36fbbb93fdcdebfbf4cb2a88bf",
   "last": "2026-10-18T16:29:37Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:53Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:03:42Z",
@@ -56974,7 +58979,15 @@
   "capture": "https://web.archive.org/web/20261018162231/https://www.decktech.net/starwarsccg/deck/7497/",
   "job_id": "spn2-112e447de9879d875260667f75b9cf2fea39c389",
   "last": "2026-10-18T16:28:58Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:53Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:05:07Z",
@@ -57002,7 +59015,15 @@
   "capture": "https://web.archive.org/web/20261018171540/https://www.decktech.net/starwarsccg/deck/7503/",
   "job_id": "spn2-4b27f486193b6982e36bc6d22771a78fe4ce71e6",
   "last": "2026-10-18T17:23:29Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:54Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 2,
   "verify": {
    "at": "2026-10-30T02:35:23Z",
@@ -57090,7 +59111,15 @@
   "capture": "https://web.archive.org/web/20261018161419/https://www.decktech.net/starwarsccg/deck/7544/",
   "job_id": "spn2-5dc7e0ae09270d397657311eff090dc1a2285fa6",
   "last": "2026-10-18T16:17:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:54Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:11:21Z",
@@ -57118,7 +59147,15 @@
   "capture": "https://web.archive.org/web/20261018161359/https://www.decktech.net/starwarsccg/deck/7551/",
   "job_id": "spn2-ad1989f3a8bcd976fb2d990a97ab6bdc7d714493",
   "last": "2026-10-18T16:17:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:55Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:11:08Z",
@@ -57131,7 +59168,15 @@
   "capture": "https://web.archive.org/web/20261018162113/https://www.decktech.net/starwarsccg/deck/7554/",
   "job_id": "spn2-1fb3dd4f44d9eaf60b07491d7c22079f52fce3c4",
   "last": "2026-10-18T16:28:43Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:55Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:05:39Z",
@@ -57444,7 +59489,15 @@
   "capture": "https://web.archive.org/web/20261018162006/https://www.decktech.net/starwarsccg/deck/7659/",
   "job_id": "spn2-b947a60d850e3e5e7ed4f418aebc6813e25bfa2d",
   "last": "2026-10-18T16:28:35Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:55Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:07:09Z",
@@ -57500,7 +59553,15 @@
   "capture": "https://web.archive.org/web/20261018160814/https://www.decktech.net/starwarsccg/deck/7683/",
   "job_id": "spn2-5b41567653695e24cfcacc8eb997f8d7628bd641",
   "last": "2026-10-18T16:14:03Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:56Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:15:05Z",
@@ -57590,7 +59651,15 @@
   "capture": "https://web.archive.org/web/20261018160016/https://www.decktech.net/starwarsccg/deck/7700/",
   "job_id": "spn2-8a596618c4b4febb8515c7c16aa7b2d49da43a32",
   "last": "2026-10-18T16:03:04Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:56Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:19:49Z",
@@ -57661,7 +59730,15 @@
   "capture": "https://web.archive.org/web/20261018155858/https://www.decktech.net/starwarsccg/deck/7730/",
   "job_id": "spn2-739831faa5ccf0be9359afdd8cf3925a8f8c6a19",
   "last": "2026-10-18T16:03:10Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:57Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:19:37Z",
@@ -57762,7 +59839,15 @@
   "capture": "https://web.archive.org/web/20261018155723/https://www.decktech.net/starwarsccg/deck/7763/",
   "job_id": "spn2-168b3ff41670c1d371cb04a9ef54f742e70098a4",
   "last": "2026-10-18T16:01:23Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:57Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:21:11Z",
@@ -58471,7 +60556,15 @@
  "http://www.decktech.net/starwarsccg/deck/8051": {
   "capture": "https://web.archive.org/web/20261018153223/https://www.decktech.net/starwarsccg/deck/8051/",
   "last": "2026-10-18T15:49:32Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:58Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:29:02Z",
@@ -58499,7 +60592,15 @@
   "capture": "https://web.archive.org/web/20261018153141/https://www.decktech.net/starwarsccg/deck/8108/",
   "job_id": "spn2-bdcd79d5e67e0bb0a5e5f0284779af5cd2a26d77",
   "last": "2026-10-18T15:34:48Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:58Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:41:09Z",
@@ -58511,7 +60612,15 @@
  "http://www.decktech.net/starwarsccg/deck/8113": {
   "capture": "https://web.archive.org/web/20261018153133/https://www.decktech.net/starwarsccg/deck/8113/",
   "last": "2026-10-18T15:49:36Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:58Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:28:57Z",
@@ -58877,7 +60986,15 @@
   "capture": "https://web.archive.org/web/20261018151821/https://www.decktech.net/starwarsccg/deck/8364/",
   "job_id": "spn2-88768d7d849424df2dd8643e55f12d488df0f3c5",
   "last": "2026-10-18T15:20:53Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:59Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:47:27Z",
@@ -58890,7 +61007,15 @@
   "capture": "https://web.archive.org/web/20261018151809/https://www.decktech.net/starwarsccg/deck/8379/",
   "job_id": "spn2-86cb86cc879d2354a5f7df22c86a109e20246ad9",
   "last": "2026-10-18T15:20:55Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:45:59Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:47:22Z",
@@ -59393,7 +61518,15 @@
   "capture": "https://web.archive.org/web/20261018150741/https://www.decktech.net/starwarsccg/deck/8597/",
   "job_id": "spn2-233ff47196147d85a482a3c5875cac2183a4dbdb",
   "last": "2026-10-18T15:21:15Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:00Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:45:19Z",
@@ -59421,7 +61554,15 @@
   "capture": "https://web.archive.org/web/20261018150755/https://www.decktech.net/starwarsccg/deck/8600/",
   "job_id": "spn2-7bf95ed925139a759bced34fd87de866d44cf15b",
   "last": "2026-10-18T15:21:19Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:00Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:45:08Z",
@@ -59464,7 +61605,15 @@
   "capture": "https://web.archive.org/web/20261018150655/https://www.decktech.net/starwarsccg/deck/8613/",
   "job_id": "spn2-8f5585ce64d58e185aba8100d734cc20a9ee953a",
   "last": "2026-10-18T15:21:25Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:00Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:43:42Z",
@@ -59536,7 +61685,15 @@
   "capture": "https://web.archive.org/web/20261018151129/https://www.decktech.net/starwarsccg/deck/8633/",
   "job_id": "spn2-b98d80881323363df5b0baf7061e3e77c5250e5c",
   "last": "2026-10-18T15:17:47Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:01Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:52:04Z",
@@ -59743,7 +61900,15 @@
   "capture": "https://web.archive.org/web/20261018150107/https://www.decktech.net/starwarsccg/deck/8721/",
   "job_id": "spn2-891c401de02f9f98c93245adb6535a92eb2a524b",
   "last": "2026-10-18T15:04:54Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:01Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T03:59:51Z",
@@ -59786,7 +61951,15 @@
   "capture": "https://web.archive.org/web/20261018150127/https://www.decktech.net/starwarsccg/deck/8736/",
   "job_id": "spn2-20e975dce309f1d559b8518ed6b433fea447bbc3",
   "last": "2026-10-18T15:04:11Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:02Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T04:00:02Z",
@@ -60228,7 +62401,15 @@
   "capture": "https://web.archive.org/web/20261018144602/https://www.decktech.net/starwarsccg/deck/8874/",
   "job_id": "spn2-1b47e2bf222803480be9a7747fdb3bbcef151354",
   "last": "2026-10-18T14:50:11Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:02Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T04:08:43Z",
@@ -60926,7 +63107,15 @@
   "capture": "https://web.archive.org/web/20261018141913/https://www.decktech.net/starwarsccg/deck/9112/",
   "job_id": "spn2-f28e47bd9cffdc3baad3b295a3f59a8fe6cebce4",
   "last": "2026-10-18T14:22:32Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:03Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T04:25:29Z",
@@ -60983,7 +63172,15 @@
   "capture": "https://web.archive.org/web/20261018142745/https://www.decktech.net/starwarsccg/deck/9130/",
   "job_id": "spn2-793f2430c71cebb7254257244061614a6a57456f",
   "last": "2026-10-18T14:35:50Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:03Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T04:19:27Z",
@@ -62082,7 +64279,15 @@
   "capture": "https://web.archive.org/web/20261018135909/https://www.decktech.net/starwarsccg/deck/9533/",
   "job_id": "spn2-a64e190944eb7c78c73de582eefbbcc11221547f",
   "last": "2026-10-18T14:07:33Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:03Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T04:37:42Z",
@@ -63250,7 +65455,15 @@
   "capture": "https://web.archive.org/web/20261018130730/https://www.decktech.net/starwarsccg/deck/9889/",
   "job_id": "spn2-7258c7e5532fe67ced9b572ac0edbb92c58b1a5f",
   "last": "2026-10-18T13:13:09Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:04Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T05:14:33Z",
@@ -63263,7 +65476,15 @@
   "capture": "https://web.archive.org/web/20261018130733/https://www.decktech.net/starwarsccg/deck/9909/",
   "job_id": "spn2-eee0f54ce9839a2822f74d200a6acb7404696d33",
   "last": "2026-10-18T13:13:06Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:04Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T05:14:37Z",
@@ -63306,7 +65527,15 @@
   "capture": "https://web.archive.org/web/20261018130625/https://www.decktech.net/starwarsccg/deck/9925/",
   "job_id": "spn2-9a8da83b6d3f628ece62c102f04f2bd04668940e",
   "last": "2026-10-18T13:13:02Z",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:05Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-10-30T05:14:42Z",
@@ -63582,11 +65811,23 @@
   }
  },
  "http://www.swccgpc.com/": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20191220213139/http://swccgpc.com:80/",
   "error": "no job_id: The same snapshot had been made 300 hours, 15 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-10-21T13:33:25Z",
-  "status": "failed",
-  "tries": 6
+  "last": "2026-12-07T22:04:01Z",
+  "status": "verified",
+  "tries": 6,
+  "verify": {
+   "at": "2026-12-07T21:46:05Z",
+   "capture_bytes": 13048,
+   "capture_title": "Star Wars CCG Deckbuilder \u00b7 SW:CCG DB",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
+  }
  },
  "http://www.theforce.net/ccg/flashback/article.asp": {
   "capture": "https://web.archive.org/web/20261010072858/http://www.theforce.net/ccg/flashback/article.asp",
@@ -63741,7 +65982,15 @@
   "recapture": true,
   "registered_payload_sha256": "2038df8664bf98007eee9621c13d8d27282cb079566f91806a30839c2391bc54",
   "registry_job_id": "payload:2038df8664bf98007eee9621c13d8d27282cb079566f91806a30839c2391bc54",
-  "status": "unverified",
+  "settled": {
+   "at": "2026-12-07T22:04:35Z",
+   "by": "settle-inbox",
+   "evidence": "HTTP 200 at 2026-12-07T21:46:21Z",
+   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
+   "ticket": 1518,
+   "was": "unverified"
+  },
+  "status": "settled",
   "tries": 1,
   "verify": {
    "at": "2026-12-04T14:26:58Z",
@@ -63850,27 +66099,41 @@
  },
  "https://boardgamegeek.com/boardgame/1270/star-wars-customizable-card-game": {
   "capture": "https://web.archive.org/web/20261012210452/https://boardgamegeek.com/boardgame/1270/star-wars-customizable-card-game",
-  "last": "2026-10-22T14:38:26Z",
+  "last": "2026-12-07T22:04:01Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T15:48:48Z",
-   "error": "source HTTP 403",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:46:21Z",
+   "capture_bytes": 55507,
+   "capture_title": "Star Wars Customizable Card Game | Board Game | BoardGameGeek",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
  "https://boardgamegeek.com/filepage/24812/2nd-annual-swccg-encyclopedia-of-decksdoc": {
   "capture": "https://web.archive.org/web/20261126211804/https://boardgamegeek.com/filepage/24812/2nd-annual-swccg-encyclopedia-of-decksdoc",
   "job_id": "spn2-58baa909ef85ff8d580231e43a2cafc362c436a9",
-  "last": "2026-11-26T21:39:19Z",
-  "status": "unverified",
+  "last": "2026-12-07T22:04:01Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-26T23:44:21Z",
-   "error": "source HTTP 403",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-07T21:46:35Z",
+   "capture_bytes": 12382,
+   "capture_title": "2nd Annual SWCCG Encyclopedia of Decks.doc | Star Wars Customizable Card Game",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
   },
   "verify_tries": 3
  },
@@ -63902,12 +66165,24 @@
   "tries": 6
  },
  "https://cardguide.fandom.com/wiki/Premiere_Limited_(Star_Wars_CCG)_(ES)": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20250209140754/https://cardguide.fandom.com/wiki/Premiere_Limited_(Star_Wars_CCG)_(ES)",
   "error": "error:no-request",
   "job_id": "spn2-60c486d5aff3b68b2f7765c967e73d8a5ef60ab9",
-  "last": "2026-11-05T13:37:03Z",
-  "status": "failed",
-  "tries": 6
+  "last": "2026-12-07T22:04:01Z",
+  "status": "verified",
+  "tries": 6,
+  "verify": {
+   "at": "2026-12-07T21:46:15Z",
+   "capture_bytes": 179920,
+   "capture_title": "Premiere Limited (Star Wars CCG) (ES) | CardGuide Wiki | Fandom",
+   "lane": "source-gone",
+   "method": "cdx-200-capture-check",
+   "note": "source cannot be compared (gone or refuses automated fetches); CDX lists this capture with HTTP 200 and it opens as a real page (#1518)",
+   "source": {
+    "detail": "HTTP 403",
+    "state": "blocked"
+   }
+  }
  },
  "https://cardguide.fandom.com/wiki/Star_Wars_CCG": {
   "capture": "https://web.archive.org/web/20260214102400/https://cardguide.fandom.com/wiki/Star_Wars_CCG",
@@ -229200,6 +231475,21 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "YDV7W52LPITS2EQHHPBKLPZ7RYSTJMSQ"
+  }
+ },
+ "https://swccg.com/wiki/images/9/95/Holotable-OVS5-Precision-Targeting-v17.gif": {
+  "capture": "https://web.archive.org/web/20261207220534/https://swccg.com/wiki/images/9/95/Holotable-OVS5-Precision-Targeting-v17.gif",
+  "job_id": "spn2-c959b572662bf01461fbf6ed40ebb036e4064c1d",
+  "last": "2026-12-07T22:07:37Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-07T22:07:37Z",
+   "bytes": 78105,
+   "capture_id": "https://web.archive.org/web/20261207220534id_/https://swccg.com/wiki/images/9/95/Holotable-OVS5-Precision-Targeting-v17.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "84bb62af062c6dbf9216ebfb6d05b178da74c0235b22f44778a67c503438f8da"
   }
  },
  "https://swccg.com/wiki/images/9/95/Hoth-D-mournfulroar-errata-hires.webp": {
