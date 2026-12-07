@@ -76,6 +76,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitsync import commit_and_push, reset_to_origin  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from wayback_cdx_settle import batch_checked  # noqa: E402
+from wayback_cdx_settle import local_file as batch_local_file, sha1_b32 as batch_sha1_b32  # noqa: E402,F401
 from preservation_owner import OwnerAdapter, load_allowed_objects  # noqa: E402
 import preservation_policy  # noqa: E402
 from preservation_suppression import suppressed_source, suppressed_url  # noqa: E402
@@ -883,13 +884,22 @@ def item_error(url: str, e: dict, ex: BaseException, tag: str) -> None:
         e["error"] = why
 
 
+def canary_url(url: str) -> bool:
+    """The half-open recovery canary is verified at once: the bulk CDX check
+    does not run while the circuit is half-open, so deferring it there would
+    leave the canary unresolved until it turns into probe_blocked (#1359)."""
+    control = ACTIVE_CONTROL
+    return bool(control is not None and control.state.get("mode") == "half_open"
+                and control.state.get("probe_url") == url)
+
+
 def try_verify(url: str, e: dict) -> None:
     """Verify right after a capture loads; replay misses leave it ok for lane 2.
 
     Our own files are left "ok" for the daily bulk CDX check
     (ops/wayback_cdx_settle.py), which costs one request per folder instead of
     several replay requests per file (swccg-guild/work#1340)."""
-    if batch_checked(url):
+    if batch_checked(url) and not canary_url(url):
         info = dict(e.get("verify") or {})
         info.update(at=iso(now()), defer="cdx-batch")
         e["verify"] = info
@@ -1640,6 +1650,8 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
                 promotion["seconds"] = round(time.monotonic() - started, 1)
         if scope is None:
             promotion["promoted"] = prepared.get("prepared", 0)
+            promotion["adopted"] = getattr(adapter, "prepare_adopted", 0)
+            print(f"promotion: promoted={promotion['promoted']} adopted={promotion['adopted']}", flush=True)
         done.update(prepared["ledger_updates"])
         changed.update(prepared["ledger_updates"])
         registry_recovered(control, "prepare")
@@ -2040,6 +2052,8 @@ def run(repo: Path, minutes: float, *, native_object_ids=None) -> None:
                 if adapter is not None:
                     try:
                         adapter.finish(control.registry_deadline)
+                        print(f"REGISTRY-FINISH adopted={getattr(adapter, 'finish_adopted', 0)} "
+                              f"checked={getattr(adapter, 'finish_checked', 0)}", flush=True)
                         registry_recovered(control, "finish")
                     except TRANSIENT_RUN_ERRORS as error:
                         # archive.org refused/timed out while the owner checked a

@@ -79,7 +79,12 @@ def matches_capture(w, url, capture):
     try:
         if urlsplit(capture).hostname != 'web.archive.org': return False
         _, original = w.capture_parts(capture)
-        return w.same_original(url, original)
+        if w.same_original(url, original): return True
+        # A forwarding alias (e.g. stevetotheizz0.github.io/decktech_archives/
+        # -> www.stephenskilton.com/decktech_archives/) is captured under its
+        # target; that capture is this URL's copy (#1359).
+        alias = getattr(w, 'alias_target', lambda u: None)(url)
+        return bool(alias) and w.same_original(alias, original)
     except (ValueError, TypeError):
         return False
 
