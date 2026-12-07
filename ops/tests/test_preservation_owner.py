@@ -77,6 +77,32 @@ class OwnerTests(unittest.TestCase):
         self.assertEqual([], self.calls)
         self.assertEqual([], self.commits)
 
+    def test_half_open_canary_window_promotes_one_fresh_job_only(self):
+        # #1359: an empty queue must not keep the circuit half-open for ever.
+        request, _ = self.add()
+        self.control.state.update(mode="half_open", next_attempt=0, probe_url=None)
+        adapter = self.adapter(limit=200)
+        self.assertEqual(1, adapter.prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual(1, adapter.limit)
+        self.assertEqual("queued", load_event(self.registry, request["source"])["state"])
+        self.assertEqual(request["source"]["url"] + "\n", (self.repo / self.worker.QUEUE).read_text())
+
+    def test_half_open_canary_window_skips_jobs_the_worker_already_knows(self):
+        request, _ = self.add()
+        self.control.done[request["source"]["url"]] = {"status": "retry", "tries": 1, "last": "2026-10-01T00:00:00Z"}
+        self.control.state.update(mode="half_open", next_attempt=0, probe_url=None)
+        self.worker.strict_check = lambda url: self.fail("no archive.org observation while half-open")
+        self.assertEqual(0, self.adapter().prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual([], self.commits)
+
+    def test_half_open_promotes_nothing_during_cooldown_or_with_a_canary_in_flight(self):
+        self.add()
+        for state in ({"next_attempt": time.time() + 600, "probe_url": None},
+                      {"next_attempt": 0, "probe_url": "https://example.org/canary"}):
+            self.control.state = dict(state, mode="half_open")
+            self.assertEqual(0, self.adapter().prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual([], self.commits)
+
     def test_provider_pause_during_prepare_propagates_without_more_work(self):
         request, _ = self.add()
         capture = "https://web.archive.org/web/20261114000000/" + request["source"]["url"]

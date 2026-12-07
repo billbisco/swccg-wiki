@@ -96,6 +96,7 @@ class OwnerAdapter:
         self.last_capture_observation = None
         self.last_stage_bytes = 0
         self.replay_deferred = False
+        self.canary_only = False
         self.observe_left = _env_observe_max() if observe_max is None else max(0, int(observe_max))
         self.observe_gap = float(getattr(worker, "VERIFY_GAP_S", DEFAULT_OBSERVE_GAP_S))
         self.observations_made = 0
@@ -105,6 +106,18 @@ class OwnerAdapter:
 
     def healthy(self):
         return self.control.state.get("mode") == "healthy"
+
+    def canary_window(self):
+        """Half-open, cooldown over, no canary in flight: the worker needs one
+        fresh URL to probe with. Without it, an empty queue keeps the circuit
+        half-open forever, because only a verified canary closes it and only
+        promotion refills the queue (deadlock of 5-7 Dec 2026, #1359)."""
+        state = self.control.state
+        return (state.get("mode") == "half_open" and not state.get("probe_url") and
+                not self._cooling_down())
+
+    def _may_prepare(self):
+        return self.healthy() or self.canary_window()
 
     def _cooling_down(self):
         state = self.control.state
@@ -512,8 +525,12 @@ class OwnerAdapter:
 
     def prepare(self, deadline):
         """Stage/promote only the supplied cohort; never submit or reset jobs."""
-        if not self.healthy() or not self.allowed:
+        if not self._may_prepare() or not self.allowed:
             return {"prepared": 0, "reason": "provider paused or no exact approved cohort supplied", "ledger_updates": {}}
+        if not self.healthy():
+            # Canary window: one never-submitted job only, no archive.org observation.
+            self.limit = min(self.limit, 1)
+            self.canary_only = True
         cursor_path = self.registry / "owner-prepare-cursor.json"
         cursor = json.loads(cursor_path.read_text(encoding="utf-8")).get("after", "") if cursor_path.exists() else ""
         stop_at = deadline - 60
@@ -560,7 +577,7 @@ class OwnerAdapter:
         groups = self._groups()
         ordered = [(key, value) for key, value in groups.items() if key > cursor] + [(key, value) for key, value in groups.items() if key <= cursor]
         for job, group in ordered:
-            if attempted >= self.limit or time.monotonic() > stop_at or not self.healthy():
+            if attempted >= self.limit or time.monotonic() > stop_at or not self._may_prepare():
                 break
             entry, object_ids = group["entry"], group["objects"]
             request = entry["request"]
@@ -572,6 +589,8 @@ class OwnerAdapter:
                 atomic_json(cursor_path, {"after": job})
                 self._attention(entry, object_ids, job, error)
                 continue
+            if self.canary_only and (existing or self.control.done.get(source["url"])):
+                continue  # a canary is a fresh job; leave everything else to healthy runs
             if existing and existing["state"] in {"queued", "submitted", "verified"}:
                 if existing["approved_object_ids"] != object_ids:
                     store_event(self.registry, dict(existing, approved_object_ids=object_ids))

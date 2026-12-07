@@ -883,13 +883,22 @@ def item_error(url: str, e: dict, ex: BaseException, tag: str) -> None:
         e["error"] = why
 
 
+def canary_url(url: str) -> bool:
+    """The half-open recovery canary is verified at once: the bulk CDX check
+    does not run while the circuit is half-open, so deferring it there would
+    leave the canary unresolved until it turns into probe_blocked (#1359)."""
+    control = ACTIVE_CONTROL
+    return bool(control is not None and control.state.get("mode") == "half_open"
+                and control.state.get("probe_url") == url)
+
+
 def try_verify(url: str, e: dict) -> None:
     """Verify right after a capture loads; replay misses leave it ok for lane 2.
 
     Our own files are left "ok" for the daily bulk CDX check
     (ops/wayback_cdx_settle.py), which costs one request per folder instead of
     several replay requests per file (swccg-guild/work#1340)."""
-    if batch_checked(url):
+    if batch_checked(url) and not canary_url(url):
         info = dict(e.get("verify") or {})
         info.update(at=iso(now()), defer="cdx-batch")
         e["verify"] = info
