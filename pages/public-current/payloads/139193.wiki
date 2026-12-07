@@ -1,0 +1,7 @@
+<includeonly>{{#if:{{{1|}}}|<tr><th>{{#if:{{{2|}}}|[[Persona|Personas]]|[[Persona]]}}</th><td>[[{{{1}}} (persona)|{{{1}}}]]{{#if:{{{2|}}}|<br />[[{{{2}}} (persona)|{{{2}}}]]}}{{#if:{{{3|}}}|<br />[[{{{3}}} (persona)|{{{3}}}]]}}{{#if:{{{4|}}}|<br />[[{{{4}}} (persona)|{{{4}}}]]}}{{#if:{{{5|}}}|<br />[[{{{5}}} (persona)|{{{5}}}]]}}{{#if:{{{6|}}}|<br />[[{{{6}}} (persona)|{{{6}}}]]}}</td></tr>}}</includeonly><noinclude>
+Infobox row for [[Template:Card]]: links a card page to its [[persona]] page(s). Unnamed parameters 1 to 6 are persona names (the persona page title without " (persona)"). The label reads '''Persona''' for one and '''Personas''' for several. Template:Card calls it from <code>|persona=</code> … <code>|persona6=</code> on the article or, when the article sets none, from [[Template:Card persona/data]] (swccg-guild/work#1507).
+
+Example: <code><nowiki>{{Card persona row|Boba Fett|Slave I}}</nowiki></code>
+
+[[Category:Templates]]
+</noinclude>
