@@ -265,3 +265,24 @@ class RetryAction(unittest.TestCase):
             self.assertEqual("https://web.archive.org/web/1/" + bad, done[bad]["reset"]["old_capture"])
             self.assertEqual("pending", done[pend]["status"])
             self.assertIn(bad, P.retry_walk([], done, worker=W, now_t=datetime(2026, 12, 8, tzinfo=timezone.utc)))
+
+
+class Reopen(unittest.TestCase):
+    def test_hand_settled_row_reopens_for_retry_but_auto_settled_does_not(self):
+        import json as _json
+        with tempfile.TemporaryDirectory() as d:
+            inbox = Path(d) / P.SETTLE_INBOX
+            inbox.mkdir()
+            hand = "https://www.decktech.net/starwarsccg/deck/2/"
+            auto = "https://stevetotheizz0.github.io/decktech_archives/2/"
+            done = {hand: {"status": "settled", "capture": "https://web.archive.org/web/1/" + hand, "last": OLD,
+                           "settled": {"by": "settle-inbox", "was": "unverified", "reason": "x"}},
+                    auto: {"status": "settled", "last": OLD, "settled": {"was": "pending", "reason": "alias"}}}
+            (inbox / "r.json").write_text(_json.dumps({"schema": 1, "ticket": 1518, "updates": {
+                hand: {"action": "retry", "reason": "reopen"}, auto: {"action": "retry", "reason": "reopen"}}}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(1, P.apply_settle_inbox(d, [], done, {}, now_t=NOW))
+            self.assertEqual("retry", done[hand]["status"])
+            self.assertNotIn("settled", done[hand])
+            self.assertEqual("unverified", done[hand]["reset"]["was"])
+            self.assertEqual("settled", done[auto]["status"])
