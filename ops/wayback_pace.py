@@ -300,9 +300,14 @@ def target_buffer(allowance: int, state: dict | None = None) -> int:
     return max(BUFFER_FLOOR, math.ceil(allowance * runs_per_hour(state) * BUFFER_HOURS))
 
 
-def untried_buffer(urls: list[str], done: dict) -> int:
-    """Queue URLs nobody has tried yet: no ledger entry, or status 'new'."""
-    return sum(1 for url in dict.fromkeys(urls) if url not in done or (done[url] or {}).get("status") == "new")
+def untried_buffer(urls: list[str], done: dict, skip=None) -> int:
+    """Queue URLs nobody has tried yet: no ledger entry, or status 'new'.
+
+    skip(url) -> True leaves a URL out of the count (#1515: our own files that
+    already have a verified archive.org item copy are not work that should
+    hold promotion back)."""
+    return sum(1 for url in dict.fromkeys(urls)
+               if (url not in done or (done[url] or {}).get("status") == "new") and not (skip and skip(url)))
 
 
 def promotion_cap(buffer: int, target: int, cap: int | None = None) -> int:
