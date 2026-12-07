@@ -87,6 +87,7 @@ from wayback_control import Busy, Control, Paused, atomic_json  # noqa: E402
 import failed_capture_recovery as recovery  # noqa: E402
 import wayback_reliability as reliability  # noqa: E402
 import wayback_pace as pace  # noqa: E402
+import wayback_problems as problems  # noqa: E402
 
 UA = "swccg-wiki-preservation/1.0 (https://github.com/billbisco/swccg-wiki; wayback queue)"
 QUEUE = "ops/wayback/queue.txt"
@@ -923,6 +924,8 @@ def verify_candidates(done: dict, *, limit: int = 40) -> list[dict]:
 
     Prefer manpc-deferred rows, then live swccg.com / res.starwarsccg.org saves,
     then other https captures. Dead http://decipher.com sources go last.
+    (Verification order only: res.starwarsccg.org is not ours, #1515, but its
+    captures are quick to check, so it keeps its place here.)
     """
     ours = ("swccg.com", "res.starwarsccg.org", "wiki.swccg.com")
     rows = []
@@ -1088,16 +1091,46 @@ def ia_covered_keys() -> set[str] | None:
     return set(rows) if rows is not None else None
 
 
-def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None) -> list[str]:
-    """Walk order for saves (swccg-guild/work#1340).
+# Our own wiki (pages, raw revisions, uploads). swccg.com/snapshots/ is not here:
+# a snapshot is our copy of an outside page (route C), so it is outside content.
+# res.starwarsccg.org is the Players Committee's site, not ours (#1515).
+OWN_WIKI_HOSTS = {"swccg.com", "www.swccg.com", "wiki.swccg.com"}
+# Our own GitHub repositories: GitHub and local PC clones already hold them.
+OWN_GITHUB_OWNERS = {"billbisco", "swccg-guild"}
+_GITHUB_HOSTS = {"github.com", "raw.githubusercontent.com", "api.github.com"}
 
-    1. Never-saved URLs before retries, our own files first within that.
-       #1375 D3: within each of those two groups, own files that already have
-       a verified archive.org item copy (ia_covered, ledger keys) go last,
-       after outside sources.
+
+def own_wiki_url(url: str) -> bool:
+    """True for our own content (wiki pages, revisions, uploads, our GitHub repos);
+    False for outside sources and our swccg.com snapshots of outside pages."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower()
+    if host in _GITHUB_HOSTS:
+        bits = [b for b in parts.path.split("/") if b]
+        if host == "api.github.com" and bits[:1] == ["repos"]:
+            bits = bits[1:]
+        return bool(bits) and bits[0].lower() in OWN_GITHUB_OWNERS
+    if host not in OWN_WIKI_HOSTS:
+        return False
+    return not (host in SNAPSHOT_HOSTS and parts.path.startswith("/snapshots/"))
+
+
+def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None) -> list[str]:
+    """Walk order for saves (swccg-guild/work#1340, #1375 D3, #1515).
+
+    1. Outside sources first (other sites, and our swccg.com snapshots of
+       outside pages), then our own content (wiki, our GitHub repos), then
+       anything that already has a verified archive.org item copy
+       (ia_covered, ledger keys). (#1515): back up outside
+       sites before our own wiki. Within each group, never-saved URLs come
+       before retries.
     2. Round-robin across target hosts, so one site cannot use up its
        per-host daily allowance at archive.org and stall the rest.
     3. Skip a forwarding alias when its target is queued or saved.
+    4. Hosts the worker never submits (BANNED_HOSTS) go last.
     Order within one host stays the queue.txt order.
     """
     queued = set(urls)
@@ -1110,11 +1143,10 @@ def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None)
         if target and (target in queued or target in done):
             continue
         host = (urllib.parse.urlsplit(url).hostname or "").lower()
-        own = host in ("swccg.com", "wiki.swccg.com", "res.starwarsccg.org")
-        rank = 0 if own else 1
-        if own and key_for and key_for(url) in ia_covered:
+        rank = 1 if own_wiki_url(url) else 0
+        if key_for and key_for(url) in ia_covered:
             rank = 2
-        tier = (0 if url not in done else 3) + rank
+        tier = 9 if banned(url) else rank * 2 + (0 if url not in done else 1)
         tiers.setdefault(tier, {}).setdefault(host, []).append(url)
     out = []
     for tier in sorted(tiers):
@@ -1669,6 +1701,14 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         recovery.reconcile_one(sys.modules[__name__], control, control.failed_recovery, done, changed, urls, deadline)
     if scope is None and isinstance(getattr(control,'stale_jobs',None),dict):
         reliability.reconcile_stale(sys.modules[__name__],control,control.stale_jobs,done,changed,urls,deadline)
+    ia_covered = ia_covered_keys() if scope is None else None
+    if scope is None:
+        # #1515: settle problems that are already resolved; never let this stop saves.
+        try:
+            if problems.settle(urls, done, changed, worker=sys.modules[__name__], ia_covered=ia_covered):
+                control.checkpoint(done, control.initial_done)
+        except Exception as error:  # noqa: BLE001
+            print(f"SETTLE-ERR {type(error).__name__}: {str(error)[:120]}", flush=True)
 
     # 1. confirm earlier captures (recent pending only; stop if Wayback is down)
     confirm_done = done if scope is None else {u: e for u, e in done.items() if u in scope}
@@ -1715,7 +1755,15 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     if isinstance(control,Control) and control.state.get('mode')=='half_open':
         urls=sorted(urls,key=lambda u:(u in done,not u.startswith('https://swccg.com/')))
     elif scope is None:
-        urls=order_queue(urls,done,ia_covered_keys())
+        # #1515: transient failures that left queue.txt get their retry round too.
+        try:
+            extra = problems.retry_walk(urls, done, worker=sys.modules[__name__])
+        except Exception as error:  # noqa: BLE001
+            print(f"RETRY-WALK-ERR {type(error).__name__}: {str(error)[:120]}", flush=True)
+            extra = []
+        if extra:
+            print("retry-walk", len(extra), "open rows outside queue.txt", flush=True)
+        urls=order_queue(urls + extra,done,ia_covered)
     for url in urls:
         if time.monotonic() > deadline - 90 or errors_in_row >= 5:
             break
@@ -1734,7 +1782,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         if e and e.get('status')=='pending' and is_stale:
             # An acknowledged historical job must first be reconciled, not resubmitted.
             continue
-        if e and not is_stale and (e["status"] in ("ok", "verified", "unverified", "pending", "failed")
+        if e and not is_stale and (e["status"] in ("ok", "verified", "unverified", "pending", "failed", problems.SETTLED)
                                    or now() - parse(e["last"]) < RETRY_AFTER):
             continue
         if is_stale:
@@ -1982,16 +2030,20 @@ def finish_pace(control, outcome: str) -> None:
         new, reason, rate_limited = pace.decide(allowance, submits=stats["submits"], signals=signals,
                                                 refusals=stats["refusals"], outcome=outcome,
                                                 pushback=stats.get("pushback", 0),
-                                                scoped=stats.get("scoped", 0), accepted=accepted)
+                                                scoped=stats.get("scoped", 0), accepted=accepted,
+                                                ceiling=pace.active_ceiling(stats["plan"]))
         last_run = {"submits": stats["submits"], "accepted": accepted, "refusals": stats["refusals"] + sum(
                         1 for s in signals if s.get("kind") == "capacity" and s.get("reason") == "network_refused"),
                     "pushback": stats.get("pushback", 0), "scoped": stats.get("scoped", 0),
                     "rate_limited": rate_limited, "used_full_allowance": accepted >= allowance,
                     "ended": pace.iso()}
+        cut = pace.classify(signals, stats["refusals"], stats.get("pushback", 0),
+                            stats.get("scoped", 0))[0] == "cut"
         saved = pace.record(control.directory, stats["plan"], new_allowance=new, reason=reason,
                             last_run=last_run, gap_used_s=stats["gap_s"], usable_s=stats["usable_s"],
                             promotion=getattr(control, "pace_promotion", None), at=last_run["ended"],
-                            run_started=stats.get("started"))
+                            run_started=stats.get("started"),
+                            ceiling=pace.next_ceiling(stats["plan"], allowance, cut, last_run["ended"]))
         print(pace.journal_line(allowance, new, stats["gap_s"], saved["gap_s"], last_run, reason), flush=True)
     except Exception as error:  # noqa: BLE001
         print(f"PACE-ERR {type(error).__name__}: {str(error)[:120]}", flush=True)

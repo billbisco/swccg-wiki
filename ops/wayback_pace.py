@@ -14,6 +14,12 @@ allowance, and tunes it with AIMD (additive increase, multiplicative decrease):
   cuts it; the existing short capacity wait already handles it.
 * A run that ended early (queue empty, deadline, half-open canary, cooldown)
   holds the allowance.
+* Refusal ceiling (#1515, 7 Dec 2026): the allowance that met pushback is
+  remembered for CEILING_HOURS (6 h). While it is fresh, a clean run raises
+  only to one below it and holds there, instead of +2 straight back into the
+  refusal (5 -> refused -> 3 -> 5 -> refused ..., each refusal costing a
+  15-minute shared cooldown). After CEILING_HOURS without pushback the ceiling
+  lapses and the allowance probes upward again.
 * Submit timeouts and unclassified "no job_id" answers count as pushback
   (halve, like a refusal); a per-source limit (target_host_limit and friends)
   is neutral: it holds the allowance. "Used the full allowance" counts only
@@ -53,6 +59,7 @@ SUBMIT_RESERVE_S = 90     # the submit loop stops 90 s before the run deadline
 # Provider events that mean "slow down". capacity_wait reasons other than
 # network_refused are SPN2 concurrency / accounting and stay neutral.
 CUT_CAPACITY_REASONS = {"network_refused", "replay_throttled"}
+CEILING_HOURS = 6.0       # how long a refused allowance caps later raises (#1515)
 RUN_STARTS_KEPT = 8       # measured run starts kept in pace-state.json
 RUN_INTERVAL_MAX_S = 3 * 3600  # gaps longer than this (pauses, outages) are not a timer interval
 
@@ -175,11 +182,13 @@ def classify(signals: list[dict], refusals: int, pushback: int = 0,
 
 def decide(allowance: int, *, submits: int, signals: list[dict], refusals: int,
            outcome: str, b: dict | None = None, pushback: int = 0, scoped: int = 0,
-           accepted: int | None = None) -> tuple[int, str, bool]:
+           accepted: int | None = None, ceiling: int | None = None) -> tuple[int, str, bool]:
     """AIMD step: (new_allowance, reason, rate_limited).
 
     accepted: submits that got an SPN2 job id (default: submits). Only those
-    count toward "used the full allowance"."""
+    count toward "used the full allowance".
+    ceiling: a recently refused allowance (active_ceiling); a raise stops one
+    below it (#1515)."""
     b = b or bounds()
     accepted = submits if accepted is None else accepted
     verdict, rate_limited = classify(signals, refusals, pushback, scoped)
@@ -200,14 +209,55 @@ def decide(allowance: int, *, submits: int, signals: list[dict], refusals: int,
         return allowance, (f"run had {accepted} accepted of {allowance} submits ({submits} attempts; "
                            f"queue or time ran out); holding"), rate_limited
     new = min(b["max"], max(b["min"], allowance + RAISE_STEP))
+    if ceiling is not None and new >= ceiling:
+        capped = max(allowance, min(new, ceiling - 1))
+        if capped == allowance:
+            return allowance, (f"clean full run; holding one below {ceiling}, the allowance archive.org "
+                               f"refused in the last {CEILING_HOURS:g} h"), rate_limited
+        return capped, (f"clean full run ({accepted} accepted submits); raised to {capped}, one below "
+                        f"{ceiling}, the allowance archive.org refused in the last {CEILING_HOURS:g} h"), rate_limited
     if new == allowance:
         return allowance, f"clean full run at the {b['max']}-submit ceiling; holding", rate_limited
     return new, f"clean full run ({accepted} accepted submits, no refusal or 429); raised by {RAISE_STEP}", rate_limited
 
 
+def ceiling_hours() -> float:
+    return _env_float("WAYBACK_PACE_CEILING_HOURS", CEILING_HOURS, 0.0)
+
+
+def _parse_iso(value) -> datetime | None:
+    try:
+        return datetime.strptime(str(value), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def active_ceiling(state: dict | None, now_t: datetime | None = None) -> int | None:
+    """The refused allowance still in force (younger than ceiling_hours()), or None."""
+    c = (state or {}).get("ceiling")
+    if not isinstance(c, dict) or type(c.get("allowance")) is not int:
+        return None
+    at = _parse_iso(c.get("at"))
+    if at is None:
+        return None
+    age_h = ((now_t or datetime.now(timezone.utc)) - at).total_seconds() / 3600.0
+    return c["allowance"] if 0 <= age_h < ceiling_hours() else None
+
+
+def next_ceiling(state: dict | None, allowance: int, cut: bool, at: str) -> dict | None:
+    """Ceiling to store after this run: a cut sets it to the refused allowance
+    (or keeps a lower fresh one); otherwise a fresh ceiling is kept as is."""
+    current = active_ceiling(state, _parse_iso(at))
+    if cut:
+        if current is not None and current <= allowance:
+            return dict((state or {})["ceiling"])
+        return {"allowance": int(allowance), "at": at}
+    return dict((state or {})["ceiling"]) if current is not None else None
+
+
 def record(directory: Path, state: dict, *, new_allowance: int, reason: str, last_run: dict,
            gap_used_s: float, usable_s: float, promotion: dict | None, at: str | None = None,
-           run_started: float | None = None) -> dict:
+           run_started: float | None = None, ceiling: dict | None = None) -> dict:
     """Persist the next pace atomically and append a log line if anything changed.
 
     run_started (epoch seconds) is added to run_starts, the last
@@ -222,6 +272,8 @@ def record(directory: Path, state: dict, *, new_allowance: int, reason: str, las
     out = {"schema_version": SCHEMA_VERSION, "updated_at": at, "allowance": int(new_allowance),
            "gap_s": float(new_gap), "bounds": b, "last_run": last_run, "reason": reason,
            "promotion": promotion, "run_starts": sorted(starts)[-RUN_STARTS_KEPT:]}
+    if ceiling:
+        out["ceiling"] = ceiling
     atomic_json(directory / STATE_FILE, out)
     old = int(state.get("allowance", new_allowance))
     if old != new_allowance or abs(float(gap_used_s) - new_gap) >= 0.05 or state.get("fresh"):
