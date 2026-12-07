@@ -29,6 +29,8 @@ rows still in queue.txt, so these stayed failed forever.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 import urllib.parse
 from datetime import datetime, timezone
@@ -195,3 +197,63 @@ def retry_walk(urls: list[str], done: dict, *, worker, now_t: datetime | None = 
                 continue
         out.append(url)
     return out
+
+
+SETTLE_INBOX = "settle-inbox"
+SETTLE_DONE = "settle-receipts"
+
+
+def apply_settle_inbox(directory, urls: list[str], done: dict, changed: dict, *,
+                       now_t: datetime | None = None, log=print) -> int:
+    """Settle rows a person or AI checked by hand (#1518): unsavable sources (site
+    gone and no usable capture anywhere) and URLs no wiki page cites any more.
+
+    <control>/settle-inbox/*.json: {"schema": 1, "ticket": N, "updates":
+    {url: {"reason": "...", "evidence": "..."}}}. A row settles only while it is
+    still open (failed / retry / pending / unverified / ok) or an untried queue
+    line; verified or already settled rows are left alone. Each file moves to
+    settle-receipts/ with what happened to every row, so nothing is lost.
+    """
+    inbox = Path(directory) / SETTLE_INBOX
+    if not inbox.is_dir():
+        return 0
+    queued = set(urls)
+    at = _iso(now_t)
+    count = 0
+    for path in sorted(inbox.glob("*.json")):
+        report = {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            ticket = int(data.get("ticket") or 0)
+            if data.get("schema") != 1 or ticket <= 0 or not isinstance(data.get("updates"), dict):
+                raise ValueError("needs schema 1, a ticket number and updates")
+            for url, row in data["updates"].items():
+                reason = str((row or {}).get("reason") or "").strip()
+                evidence = str((row or {}).get("evidence") or "").strip()
+                entry = done.get(url)
+                status = (entry or {}).get("status") if entry else ("new" if url in queued else None)
+                if not reason:
+                    report[url] = "no reason"
+                elif status is None:
+                    report[url] = "not in the ledger or queue"
+                elif status not in OPEN | WAITING | {"new"}:
+                    report[url] = f"left alone ({status})"
+                else:
+                    new = dict(entry or {"capture": "", "tries": 0})
+                    new.update(status=SETTLED, last=(entry or {}).get("last") or at,
+                               settled={"at": at, "reason": reason, "was": status, "ticket": ticket,
+                                        **({"evidence": evidence} if evidence else {}), "by": "settle-inbox"})
+                    done[url] = changed[url] = new
+                    report[url] = "settled"
+                    count += 1
+                    log("SETTLED", url, "|", reason[:100], flush=True)
+        except (OSError, ValueError, TypeError, AttributeError) as error:
+            report = {"$file": f"rejected: {type(error).__name__}: {str(error)[:120]}"}
+        out = Path(directory) / SETTLE_DONE
+        out.mkdir(parents=True, exist_ok=True)
+        (out / path.name).write_text(json.dumps({"at": at, "report": report,
+                                                 "original": path.read_text(encoding="utf-8")[:1 << 20]},
+                                                indent=1), encoding="utf-8")
+        os.unlink(path)
+        log("SETTLE-INBOX", path.name, sum(1 for v in report.values() if v == "settled"), "settled", flush=True)
+    return count
