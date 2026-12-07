@@ -168,6 +168,28 @@ def save_ledger(led: dict) -> None:
     tmp.replace(STATE / "ledger.json")
 
 
+def load_rejected() -> dict:
+    """Files archive.org refused for good (HTTP 400 BadContent, e.g. malformed PDFs).
+
+    Kept apart from ledger.json, which lists only real item copies. A row is
+    skipped while the file keeps the same size and mtime; a changed file is
+    tried again (swccg-guild/work#1359)."""
+    f = STATE / "rejected.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def save_rejected(rej: dict) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = STATE / "rejected.json.part"
+    tmp.write_text(json.dumps(rej, indent=0, sort_keys=True))
+    tmp.replace(STATE / "rejected.json")
+
+
+def permanently_rejected(error: Exception) -> bool:
+    text = str(error)
+    return "HTTP 400" in text and "BadContent" in text
+
+
 class Stop(Exception):
     pass
 
@@ -264,6 +286,7 @@ def main() -> int:
     ap.add_argument("--verify-only", action="store_true")
     a = ap.parse_args()
     led = load_ledger()
+    rej = load_rejected()
     if a.verify_only or not a.group:
         items = sorted({r["item"] for r in led.values() if not r.get("verified")})
         st = verify(led, items); save_ledger(led)
@@ -288,6 +311,13 @@ def main() -> int:
         except Stop as e:
             print("IA-STOP", str(e), flush=True); stop.set(); return
         except RuntimeError as e:
+            if permanently_rejected(e):
+                with lock:
+                    rej[key] = {"item": item, "name": name, "size": st.st_size, "mtime": int(st.st_mtime),
+                                "sha1": sha1hex, "error": "HTTP 400 BadContent",
+                                "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                print("IA-REJECTED", key, "archive.org BadContent; not retried until the file changes", flush=True)
+                bump("rejected"); return
             print("IA-ERR", key, str(e)[:120], flush=True); bump("errors"); return
         with lock:
             led[key] = {"item": item, "name": name, "size": st.st_size, "mtime": int(st.st_mtime),
@@ -321,6 +351,9 @@ def main() -> int:
                 row = led.get(key)
                 if row and row.get("size") == st.st_size and row.get("mtime") == int(st.st_mtime):
                     continue
+                bad = rej.get(key)
+                if bad and bad.get("size") == st.st_size and bad.get("mtime") == int(st.st_mtime):
+                    bump("skipped_rejected"); continue
                 md5hex, sha1hex = hashes(p)
                 if row and row.get("sha1") == sha1hex:
                     with lock:
@@ -342,6 +375,7 @@ def main() -> int:
             for f in inflight:
                 f.result()
     save_ledger(led)
+    save_rejected(rej)
     total = {}
     for r in led.values():
         total[r["item"]] = total.get(r["item"], 0) + 1

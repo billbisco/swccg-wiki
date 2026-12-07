@@ -46,6 +46,37 @@ class BackupTests(unittest.TestCase):
             calls.clear(); self.run_main()
             self.assertEqual([], calls)  # unchanged files are not sent again
 
+    def test_badcontent_is_recorded_once_and_retried_only_when_the_file_changes(self):
+        # #1359: 5 malformed PDFs were sent again on every run (51 times a week).
+        calls = []
+        lock = threading.Lock()
+        def put(auth, item, name, path, md5, meta, f):
+            with lock:
+                calls.append(name)
+            if name == "a/f7.txt":
+                raise RuntimeError("HTTP 400: <Error><Code>BadContent</Code><Message>Uploaded content is unacceptable")
+        with patch.object(B, "put", side_effect=put):
+            led = self.run_main("--workers", "2")
+            self.assertNotIn("it/a/f7.txt", led)
+            rej = json.loads((self.state / "rejected.json").read_text())
+            self.assertEqual(["it/a/f7.txt"], list(rej))
+            calls.clear(); self.run_main()
+            self.assertEqual([], calls)  # not sent again
+            (self.root / "a" / "f7.txt").write_text("fixed upload")
+            calls.clear(); self.run_main()
+            self.assertEqual(["a/f7.txt"], calls)  # a changed file is tried again
+
+    def test_other_http_errors_are_still_retried(self):
+        calls = []
+        def put(auth, item, name, path, md5, meta, f):
+            calls.append(name)
+            if name == "a/f3.txt":
+                raise RuntimeError("HTTP 503: SlowDown")
+        with patch.object(B, "put", side_effect=put):
+            self.run_main("--workers", "1")
+            calls.clear(); self.run_main()
+        self.assertEqual(["a/f3.txt"], calls)
+
     def test_stop_halts_run(self):
         n = [0]
         def put(*a):
