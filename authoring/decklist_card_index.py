@@ -2,7 +2,8 @@
 """Card-type index for decklist tools (swccg-guild/work#1487).
 
 Builds `decklist-card-index.json`: every wiki card article (title -> type) from the card-type categories,
-plus side, printed title and image for each Defensive Shield page (used to relink shield lines that point
+its side from Category:Light / Category:Dark (work#1501: a deck links only its own side's pages),
+plus printed title and image for each Defensive Shield page (used to relink shield lines that point
 at a same-name non-shield page).  Redirect targets found later are cached in the same file.
 
   python decklist_card_index.py build            # read-only API calls, about 50 requests
@@ -19,6 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 INDEX_PATH = HERE / "decklist-card-index.json"
+SIDES = ("Light", "Dark")
 TYPES = [
     "Defensive Shield", "Jedi Test", "Character", "Effect", "Interrupt", "Location", "Starship", "Vehicle",
     "Weapon", "Device", "Objective", "Creature", "Epic Event", "Admiral's Order", "Podracer", "Game Aid",
@@ -56,6 +58,10 @@ def build() -> dict:
     for t in TYPES:
         for title in _members(t):
             cards.setdefault(title, {"type": t})
+    for side in SIDES:
+        for title in _members(side):
+            if title in cards:
+                cards[title]["side"] = side
     shields = sorted(k for k, v in cards.items() if v["type"] == "Defensive Shield")
     for i in range(0, len(shields), 50):
         r = _api({"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
@@ -109,6 +115,11 @@ class CardIndex:
         i = self.info(title)
         return i["type"] if i else None
 
+    def side_of(self, title: str) -> str | None:
+        """'Light' / 'Dark' for a card page (after redirects), else None."""
+        i = self.info(title)
+        return (i or {}).get("side") or None
+
     def is_shield(self, title: str) -> bool:
         return self.type_of(title) == "Defensive Shield"
 
@@ -139,6 +150,9 @@ class CardIndex:
                     ty = next((c for c in TYPES if c in cats), None)
                     if ty:
                         self.cards[tgt] = {"type": ty}
+                        side = next((c for c in SIDES if c in cats), None)
+                        if side:
+                            self.cards[tgt]["side"] = side
                 if tgt == t and (not p or "missing" in p):
                     self.redirects[t] = None
             self.dirty = True

@@ -21,6 +21,10 @@ Warnings:
                     Effect: check the source (the PC form has had no shields box since 16 Nov 2016)
   COLUMN-BALANCE    the deck table's two columns are uneven: another single cut of the type blocks is more even, and
                     the columns differ by more than 25% of the longer one or by more than the biggest type block
+  WRONG-SIDE        a card line (Deck or Outside the deck) links a card page of the other side (a Light deck
+                    linking the Dark A New Hope [[Kiffex]] instead of [[Kiffex (Jabba's Palace)]]; ,
+                    work#1501). Deck side: the Side line, the Light/Dark Side decks category or LS/DS in the title,
+                    only when they agree. Needs decklist-card-index.json with sides (decklist_card_index.py build)
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
@@ -77,6 +81,32 @@ LABEL_QUALIFIER_RX = re.compile(
     r"Defensive Shield|Virtual Shields|Premium|Limited)\)")
 
 
+SIDE_LINE_RX = re.compile(r"'''Side:?'''\s*:?\s*\[*(Light|Dark)\b")
+SIDE_CAT_RX = re.compile(r"\[\[Category:(Light|Dark) Side decks\b")
+SIDE_TITLE_RX = re.compile(r"\b(LS|DS|Light|Dark)\b")
+
+
+def deck_side(text: str, title: str = "") -> str | None:
+    """'Light' / 'Dark' when the Side line, the side category and LS/DS (Light/Dark) in the title agree, else None."""
+    seen = set(SIDE_LINE_RX.findall(text)) | set(SIDE_CAT_RX.findall(text))
+    seen |= {{"LS": "Light", "DS": "Dark"}.get(w, w) for w in SIDE_TITLE_RX.findall(title or "")}
+    return seen.pop() if len(seen) == 1 else None
+
+
+def wrong_side_links(pg, side: str, idx) -> list[str]:
+    """Card lines (Deck part and Outside the deck) whose link target is a card page of the other side."""
+    cards = list(deck_lines(pg))
+    if pg.block:
+        cards += [c for k in range(pg.block[0] + 1, pg.block[1] + 1) if (c := parse_card(k, pg.lines[k]))]
+    out = []
+    for c in cards:
+        other = idx.side_of(c.dest) if c.dest else None
+        if other and other != side:
+            out.append(f"WRONG-SIDE  {c.visible} links {c.dest}, a {other} Side card, on a {side} Side deck: link the "
+                       f"{side} Side card of that title (work#1501)")
+    return out
+
+
 def lint_decklist(text: str, title: str = "") -> list[str]:
     pg = parse_page(text)
     if pg.rs < 0:
@@ -101,6 +131,9 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
         if LABEL_QUALIFIER_RX.search(lab):
             out.append(f"LABEL-QUALIFIER  shown name '{lab}' carries a page-title qualifier; show the card name "
                        "('Endor (location)')")
+    side, sidx = deck_side(text, title), _index()
+    if side and sidx and hasattr(sidx, "side_of"):
+        out += wrong_side_links(pg, side, sidx)
     cb = do.column_balance(pg.lines, pg.rs, pg.re_)
     if cb and cb["unbalanced"]:
         out.append(f"COLUMN-BALANCE  deck table columns have {cb['left']} and {cb['right']} lines; one cut gives "

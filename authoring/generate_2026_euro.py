@@ -230,6 +230,28 @@ def zero_side_label(dest: str | None, fallback: str) -> str:
     return fallback
 
 
+_SIDE_INDEX = None
+
+
+def _side_of(dest: str | None) -> str | None:
+    """Side of a wiki card page from decklist-card-index.json (None when unknown). work#1501."""
+    global _SIDE_INDEX
+    if not dest:
+        return None
+    if _SIDE_INDEX is None:
+        try:
+            from decklist_card_index import CardIndex
+            _SIDE_INDEX = CardIndex.load()
+        except Exception:  # noqa: BLE001
+            _SIDE_INDEX = False
+    return _SIDE_INDEX.side_of(dest) if _SIDE_INDEX and hasattr(_SIDE_INDEX, "side_of") else None
+
+
+def _same_side(dest: str | None, side_word: str) -> bool:
+    s = _side_of(dest)
+    return not s or not side_word or s == side_word
+
+
 def lookup_dest(title: str, dests, title_map, bp, side_word: str):
     bare = norm_pc_title(title)
     want_v = " (V)" in title
@@ -243,6 +265,17 @@ def lookup_dest(title: str, dests, title_map, bp, side_word: str):
             hits.append(d)
     if dest:
         hits.append(dest)
+    # A deck links only its own side's card pages (work#1501: Light decks got the Dark [[Kiffex]], Dark decks the
+    # Light [[Jabba's Palace: Audience Chamber]]). Drop other-side pages; with none left, return None (unlinked).
+    hits = [d for d in hits if _same_side(d, side_word)]
+    if dest and not _same_side(dest, side_word):
+        dest = None
+    if not hits and not dest and side_word:
+        # same title on the deck's side: "X (Dark)" / "X (Light)", else one "X (<set>)" page of that side
+        mine = [d for d in dests if _side_of(d) == side_word and ug.strip_u(d).startswith(bare + " (")]
+        exact = [d for d in mine if ug.strip_u(d) == f"{bare} ({side_word})"]
+        if exact or len(mine) == 1:
+            return (exact or mine)[0]
     if not hits:
         return dest
     if want_v:
