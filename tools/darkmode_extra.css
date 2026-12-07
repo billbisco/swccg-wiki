@@ -1,0 +1,22 @@
+/* Hand-written dark rules: inline styles in templates and the Main Page (#1523) */
+html.skin-theme-clientpref-night [style*="color:#54595d"],html.skin-theme-clientpref-night [style*="color: #54595d"]{color:#a7adb4 !important}
+html.skin-theme-clientpref-night [style*="background:#fffaf0"],html.skin-theme-clientpref-night [style*="background: #fffaf0"]{background:#2b261d !important;border-color:#a07a2a !important}
+html.skin-theme-clientpref-night [style*="color:#8b6508"],html.skin-theme-clientpref-night [style*="color: #8b6508"]{color:#e0b85a !important}
+html.skin-theme-clientpref-night [style*="background:#ffe566"],html.skin-theme-clientpref-night [style*="background: #ffe566"]{background:#5c4a00 !important;color:#fff3b0 !important}
+html.skin-theme-clientpref-night [style*="background:#fff3cd"],html.skin-theme-clientpref-night [style*="background: #fff3cd"]{background:#3d3420 !important;border-color:#8a7330 !important}
+html.skin-theme-clientpref-night [style*="background:#f8f9fa"],html.skin-theme-clientpref-night [style*="background: #f8f9fa"]{background:#23272c !important;border-color:#4a525c !important}
+/* Any other light inline background authors used: tone it down rather than leave a white island */
+html.skin-theme-clientpref-night .mw-parser-output [style*="background:#fff"]:not([style*="background:#fff3"]):not([style*="background:#fffa"]),html.skin-theme-clientpref-night .mw-parser-output [style*="background:white"],html.skin-theme-clientpref-night .mw-parser-output [style*="background-color:#fff"],html.skin-theme-clientpref-night .mw-parser-output [style*="background-color:white"]{background:#1f2327 !important}
+/* Images: never recolour. Give transparent line art a light card so black ink stays visible. */
+html.skin-theme-clientpref-night .mw-parser-output img.skin-invert,html.skin-theme-clientpref-night .mw-parser-output .skin-invert img{filter:invert(1) hue-rotate(180deg)}
+html.skin-theme-clientpref-night .mw-parser-output .notheme,html.skin-theme-clientpref-night .mw-parser-output img.swccg-lineart,html.skin-theme-clientpref-night .mw-parser-output .swccg-lineart img{background:#f8f9fa;color:#202122}
+/* Theme switch (added by MediaWiki:Common.js) */
+#swccg-theme-switch{display:inline-flex;gap:0;margin-left:0.6em;vertical-align:middle;border:1px solid var(--swccg-switch-border,#a2a9b1);border-radius:3px;overflow:hidden;font-size:0.95em}
+#swccg-theme-switch button{border:0;margin:0;padding:0.1em 0.5em;background:transparent;color:inherit;cursor:pointer;font:inherit;line-height:1.4}
+#swccg-theme-switch button[aria-pressed="true"]{background:#c8ced6;font-weight:bold}
+html.skin-theme-clientpref-night #swccg-theme-switch{border-color:#4a525c}
+html.skin-theme-clientpref-night #swccg-theme-switch button[aria-pressed="true"]{background:#3a414a;color:#eef0f2}
+/* Both themes: WCAG AA contrast fixes found by the #1523 axe check (Go button text 4.47:1, Collapse link 4.35:1) */
+#searchButton{opacity:1 !important}
+.mw-collapsible-toggle a,.mw-collapsible-toggle .mw-collapsible-text{color:#2a5db0}
+html.skin-theme-clientpref-night .mw-collapsible-toggle a,html.skin-theme-clientpref-night .mw-collapsible-toggle .mw-collapsible-text{color:#91abde}
