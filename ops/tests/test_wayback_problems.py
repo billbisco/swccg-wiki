@@ -203,3 +203,41 @@ class PromotionAndPolicy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SettleInbox(unittest.TestCase):
+    def test_settles_open_rows_and_keeps_a_receipt(self):
+        import json as _json
+        with tempfile.TemporaryDirectory() as d:
+            inbox = Path(d) / P.SETTLE_INBOX
+            inbox.mkdir()
+            dead = "http://www.angelfire.com/scifi2/x"
+            line = "https://forum.starwarsccg.org/viewtopic.php?p=1"
+            ok = "https://a.com/ok"
+            done = {dead: {"status": "failed", "error": "Cannot resolve host", "last": OLD},
+                    ok: {"status": "verified"}}
+            (inbox / "b1.json").write_text(_json.dumps({"schema": 1, "ticket": 1518, "updates": {
+                dead: {"reason": "site gone; no capture anywhere", "evidence": "CDX empty 2026-12-07"},
+                line: {"reason": "not cited on the wiki"}, ok: {"reason": "x"}, "https://zz.com/": {"reason": "y"}}}))
+            changed = {}
+            with contextlib.redirect_stdout(io.StringIO()):
+                n = P.apply_settle_inbox(d, [line], done, changed, now_t=NOW)
+            self.assertEqual(2, n)
+            self.assertEqual(("settled", 1518, "failed"),
+                             (done[dead]["status"], done[dead]["settled"]["ticket"], done[dead]["settled"]["was"]))
+            self.assertEqual("new", done[line]["settled"]["was"])
+            self.assertEqual("verified", done[ok]["status"])
+            self.assertFalse(list(inbox.glob("*.json")))
+            rep = _json.loads((Path(d) / P.SETTLE_DONE / "b1.json").read_text())["report"]
+            self.assertEqual("left alone (verified)", rep[ok])
+            self.assertEqual("not in the ledger or queue", rep["https://zz.com/"])
+
+    def test_rejects_a_file_without_ticket(self):
+        import json as _json
+        with tempfile.TemporaryDirectory() as d:
+            inbox = Path(d) / P.SETTLE_INBOX
+            inbox.mkdir()
+            (inbox / "b.json").write_text(_json.dumps({"schema": 1, "updates": {"https://a.com/": {"reason": "x"}}}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(0, P.apply_settle_inbox(d, [], {"https://a.com/": {"status": "failed"}}, {}))
+            self.assertIn("$file", _json.loads((Path(d) / P.SETTLE_DONE / "b.json").read_text())["report"])
