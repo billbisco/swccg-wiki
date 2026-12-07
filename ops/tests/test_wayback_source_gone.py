@@ -54,6 +54,16 @@ class Check(unittest.TestCase):
     def test_alive_source_is_left_to_the_worker(self):
         verdict, state = self.run_check({"state": "alive", "detail": "HTTP 200"}, [], [])
         self.assertEqual({}, G.receipt([{"url": GONE}], state)["updates"])
+        self.assertEqual({}, G.retry_batch(state, 1518)["updates"])
+
+    def test_alive_source_with_a_bad_recorded_capture_goes_back_to_retry(self):
+        state = {}
+        with mock.patch.object(G, "probe_source", return_value={"state": "alive", "detail": "HTTP 200"}), \
+                mock.patch.object(G, "cdx_200", side_effect=AssertionError("no archive.org read")):
+            G.check([{"url": GONE, "capture": OLD, "reason": "capture HTTP 404"}], state, 60, log=lambda *a, **k: None)
+        batch = G.retry_batch(state, 1518)
+        self.assertEqual("retry", batch["updates"][GONE]["action"])
+        self.assertEqual(1518, batch["ticket"])
 
     def test_no_capture_opens(self):
         _, state = self.run_check({"state": "blocked", "detail": "HTTP 403"}, [], [(False, "HTTP 404", {})])
