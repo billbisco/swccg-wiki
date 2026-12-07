@@ -77,3 +77,12 @@ class Recovery(unittest.TestCase):
         with patch.object(R,'lookup',return_value=CAP),patch.object(W,'verify',return_value=('verified',{'method':'sha256','sha256':'b'*64})):
             self.run_one()
         self.assertEqual('failed',self.done[URL]['status'])
+
+
+class AliasCapture(unittest.TestCase):
+    def test_alias_url_matches_its_forwarding_targets_capture(self):
+        src='https://stevetotheizz0.github.io/decktech_archives/14925/'
+        cap='https://web.archive.org/web/20261027143550/https://www.stephenskilton.com/decktech_archives/14925/'
+        self.assertTrue(R.matches_capture(W,src,cap))
+        self.assertFalse(R.matches_capture(W,src,'https://web.archive.org/web/20261027143550/https://www.stephenskilton.com/decktech_archives/1/'))
+        self.assertFalse(R.matches_capture(W,'https://example.com/x',cap))
