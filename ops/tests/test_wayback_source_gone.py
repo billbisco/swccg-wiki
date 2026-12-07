@@ -67,6 +67,13 @@ class Check(unittest.TestCase):
             self.assertEqual("refused", G.check([{"url": GONE}], state, 60, log=lambda *a, **k: None))
         self.assertEqual({}, state["results"])
 
+    def test_dead_host_is_probed_once(self):
+        hosts = {}
+        with mock.patch.object(G, "_open", side_effect=urllib.error.URLError(socket.gaierror(-2, "no"))) as o:
+            G.probe_source(GONE, hosts)
+            self.assertEqual("gone", G.probe_source("http://www.decktech.net/other", hosts)["state"])
+        self.assertEqual(1, o.call_count)
+
     def test_probe_classifies(self):
         def boom(reason):
             return mock.patch.object(G, "_open", side_effect=urllib.error.URLError(reason))

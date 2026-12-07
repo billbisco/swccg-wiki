@@ -12,15 +12,17 @@ enough bytes, a real title for HTML, no challenge / consent / not-archived page)
 The receipt says how it was verified (``method: cdx-200-capture-check``) and
 what the source answered, so these stay distinguishable from byte/text matches.
 
-Two halves, so the archive.org reads run from a local PC (manpc), not from the
-saver's IP on gemp:
+The archive.org reads are CDX and replay reads only (never a save), one every
+ARCHIVE_GAP_S, and a pass stops at the first refusal or 429/5xx:
 
-  # on gemp: rows to check (JSON on stdout)
+  # rows to check (JSON on stdout)
   python3 ops/wayback_source_gone.py candidates > rows.json
-  # on manpc: probe sources, read CDX, open captures; resumable, time-boxed
+  # probe sources, read CDX, open captures; resumable. Time-boxed for manpc
+  # (--seconds 55), or --loop on gemp as a one-off unit: it waits out a refusal
+  # (--cooldown, default 15 min) and stops after --max-hours.
   python3 ops/wayback_source_gone.py check rows.json --state state.json --seconds 55
-  # on manpc: write the verify-inbox receipt for the worker (lane "source-gone")
-  python3 ops/wayback_source_gone.py receipt state.json > source-gone-<date>.json
+  # write the verify-inbox receipt for the worker (lane "source-gone")
+  python3 ops/wayback_source_gone.py receipt rows.json state.json > source-gone-<date>.json
 
 The worker applies the receipt through apply_verify_inbox (the only writer of
 done.json). A receipt may replace a row's recorded capture only when it names
@@ -53,7 +55,8 @@ UA = "swccg-wiki-preservation/1.0 (https://github.com/billbisco/swccg-wiki; sour
 SKIP_HOSTS = {"www.youtube.com", "youtube.com", "youtu.be", "m.youtube.com"}
 CANDIDATE_STATUSES = {"unverified", "failed", "retry"}
 MIN_BYTES = 1500
-ARCHIVE_GAP_S = 3.0
+ARCHIVE_GAP_S = 4.0
+PROBE_TIMEOUT_S = 12
 BAD_TITLE = re.compile(r"just a moment|attention required|before you continue|consent|"
                        r"\b404\b|not found|page not found|access denied|forbidden|"
                        r"wayback machine|internet archive: digital library|\bhrm\b|"
@@ -103,10 +106,23 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def probe_source(url: str) -> dict:
-    """What the live source answers: gone | blocked | alive (never archive.org)."""
+def probe_source(url: str, hosts: dict | None = None) -> dict:
+    """What the live source answers: gone | blocked | alive (never archive.org).
+
+    hosts caches a whole-host answer (no DNS, refused, timed out) so a dead
+    site with hundreds of rows is probed once."""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if hosts is not None and host in hosts:
+        return dict(hosts[host])
+    out = _probe(url)
+    if hosts is not None and out["state"] == "gone" and not out["detail"].startswith("HTTP"):
+        hosts[host] = out
+    return out
+
+
+def _probe(url: str) -> dict:
     try:
-        code, _h, _b = _open(url, 25)
+        code, _h, _b = _open(url, PROBE_TIMEOUT_S)
     except urllib.error.URLError as e:
         reason = e.reason
         if isinstance(reason, socket.gaierror):
@@ -187,13 +203,14 @@ def check(rows: list[dict], state: dict, seconds: float, log=print) -> str:
     """Resumable pass. Returns 'done', 'more' or 'refused'."""
     t0 = time.monotonic()
     results = state.setdefault("results", {})
+    hosts = state.setdefault("hosts", {})
     for row in rows:
         url = row["url"]
         if url in results:
             continue
         if time.monotonic() - t0 > seconds:
             return "more"
-        source = probe_source(url)
+        source = probe_source(url, hosts)
         res = {"at": now_iso(), "source": source}
         if source["state"] == "alive":
             res["outcome"] = "source alive; the worker's normal comparison applies"
@@ -259,6 +276,9 @@ def main(argv=None) -> int:
     k.add_argument("rows")
     k.add_argument("--state", required=True)
     k.add_argument("--seconds", type=float, default=55)
+    k.add_argument("--loop", action="store_true", help="repeat passes until done (one-off unit on gemp)")
+    k.add_argument("--cooldown", type=float, default=900)
+    k.add_argument("--max-hours", type=float, default=6)
     r = sub.add_parser("receipt")
     r.add_argument("rows")
     r.add_argument("state")
@@ -272,16 +292,21 @@ def main(argv=None) -> int:
     rows = json.loads(Path(a.rows).read_text(encoding="utf-8"))
     if a.cmd == "check":
         path = Path(a.state)
-        state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        try:
-            verdict = check(rows, state, a.seconds)
-        finally:
-            tmp = path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(state, indent=0), encoding="utf-8")
-            os.replace(tmp, path)
-        n = len(state.get("results") or {})
-        print(f"SOURCE-GONE {verdict.upper()} checked {n} of {len(rows)}", flush=True)
-        return 0
+        stop_at = time.monotonic() + a.max_hours * 3600
+        while True:
+            state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+            try:
+                verdict = check(rows, state, a.seconds)
+            finally:
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text(json.dumps(state, indent=0), encoding="utf-8")
+                os.replace(tmp, path)
+            n = len(state.get("results") or {})
+            print(f"SOURCE-GONE {verdict.upper()} checked {n} of {len(rows)}", flush=True)
+            if not a.loop or verdict == "done" or time.monotonic() > stop_at:
+                return 0
+            if verdict == "refused":
+                time.sleep(a.cooldown)
     state = json.loads(Path(a.state).read_text(encoding="utf-8"))
     json.dump(receipt(rows, state), sys.stdout, indent=0)
     return 0
