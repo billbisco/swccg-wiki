@@ -78,6 +78,31 @@ def ticket_number(value) -> int | None:
     return n if n > 0 else None
 
 
+_OWNER_TICKET = re.compile(r"(?:work#|#|\bStory\s*|\bstory\s*|\btask\s*)(\d{1,6})\b")
+
+
+def request_ticket(request: dict) -> int | None:
+    """The work ticket a registration carries (#1515).
+
+    approval_scope.ticket first. Older registrations (14 Nov 2026, #381/#412,
+    Story636) carry it as approval_scope.follow_up / story, or only in owner
+    ("MemoryCoreChatGPT / swccg-guild/work#412", "... / Story636"); before
+    #1515 those 289 ready outside sources were flagged ticketless and never
+    approved."""
+    scope = request.get("approval_scope") or {}
+    if not isinstance(scope, dict):
+        scope = {}
+    for field in ("ticket", "follow_up", "story"):
+        n = ticket_number(scope.get(field))
+        if n is not None:
+            return n
+    m = _OWNER_TICKET.search(str(request.get("owner") or ""))
+    if m:
+        n = int(m.group(1))
+        return n if n > 0 else None
+    return None
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -126,7 +151,7 @@ def decide(registry: Path, object_id: str, request: dict) -> tuple[str, int | No
             return "suppressed", None
     except Exception:
         return "invalid", None
-    ticket = ticket_number((request.get("approval_scope") or {}).get("ticket"))
+    ticket = request_ticket(request)
     if ticket is None:
         # Only ready objects go on the flagged no-ticket list (status page).
         return ("no-ticket" if state == "ready" else "stage-no-ticket"), None

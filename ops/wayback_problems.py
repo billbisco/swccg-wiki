@@ -36,6 +36,11 @@ from pathlib import Path
 
 SETTLED = "settled"
 OPEN = {"failed", "retry"}
+# Rows still waiting on archive.org. Only the "a verified URL already covers
+# this" rules (alias target, superseded -bf twin, route C snapshot) settle them;
+# 545 October stevetotheizz0 jobs whose stephenskilton target is verified sat
+# in the 10-per-run stale-job reconciler (#1515).
+WAITING = {"pending", "unverified", "ok"}
 # Our own repositories that are private on GitHub: archive.org gets a 404.
 PRIVATE_GITHUB_REPOS = {"billbisco/ai-team-skills", "billbisco/grok-skills", "swccg-guild/work"}
 _WAYBACK_CAPTURE = re.compile(r"^https?://web\.archive\.org/web/\d{4,14}(?:[a-z]{2}_)?/", re.I)
@@ -106,6 +111,12 @@ def why_settled(url: str, entry: dict | None, done: dict, *, worker, ia_covered:
         twin = _BF.sub(".html", url)
         if _verified(done, twin) and not snapshot_exists(url):
             return "superseded snapshot: file gone, the same page without -bf is verified", twin
+    if (entry or {}).get("status") in WAITING:
+        if worker.banned(url):
+            snap = route_c_snapshot(url)
+            if _verified(done, snap):
+                return "live Cloudflare-blocked URL; its route C swccg.com snapshot is verified", snap
+        return None
     if ia_covered:
         try:
             from ia_item_backup import ledger_key_for_url
@@ -136,7 +147,7 @@ def settle(urls: list[str], done: dict, changed: dict, *, worker, ia_covered: se
         return bool(f) and f.exists()
 
     at = _iso(now_t)
-    candidates = [u for u, e in done.items() if isinstance(e, dict) and e.get("status") in OPEN]
+    candidates = [u for u, e in done.items() if isinstance(e, dict) and e.get("status") in OPEN | WAITING]
     # Untried queue lines that can never be open work (a Wayback capture, a private
     # repo, a banned live URL). Never settles an untried line by item copy or alias:
     # order_queue already places or skips those.
