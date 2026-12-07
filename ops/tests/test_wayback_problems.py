@@ -1,0 +1,134 @@
+"""Settle resolved Archive Droid problems; retry transient failures outside queue.txt (#1515). No network."""
+import io
+import contextlib
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import wayback_problems as P  # noqa: E402
+import wayback_worker as W  # noqa: E402
+
+NOW = datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc)
+OLD = "2026-10-20T00:00:00Z"
+
+
+def run_settle(urls, done, covered=None, root=None):
+    changed = {}
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"SWCCG_SNAPSHOT_ROOT": root or d}):
+        with contextlib.redirect_stdout(io.StringIO()):
+            n = P.settle(urls, done, changed, worker=W, ia_covered=covered, now_t=NOW)
+    return n, changed
+
+
+class Settle(unittest.TestCase):
+    def test_alias_with_verified_target(self):
+        gh = "https://stevetotheizz0.github.io/decktech_archives/14907/"
+        sk = "https://www.stephenskilton.com/decktech_archives/14907/"
+        done = {gh: {"status": "failed", "error": "<urlopen error [Errno 111] Connection refused>", "last": OLD,
+                     "tries": 6, "capture": ""}, sk: {"status": "verified"}}
+        n, changed = run_settle([], done)
+        self.assertEqual(1, n)
+        self.assertEqual("settled", done[gh]["status"])
+        self.assertEqual(sk, done[gh]["settled"]["by"])
+        self.assertEqual("failed", done[gh]["settled"]["was"])
+        self.assertEqual("<urlopen error [Errno 111] Connection refused>", done[gh]["error"])  # history kept
+        self.assertIn(gh, changed)
+
+    def test_alias_with_unverified_target_stays_open(self):
+        gh = "https://stevetotheizz0.github.io/decktech_archives/1/"
+        done = {gh: {"status": "failed", "last": OLD},
+                "https://www.stephenskilton.com/decktech_archives/1/": {"status": "retry"}}
+        self.assertEqual(0, run_settle([], done)[0])
+
+    def test_bf_snapshot_superseded_only_when_file_gone_and_twin_verified(self):
+        bf = "https://swccg.com/snapshots/pc/2022-x-ds-bf.html"
+        twin = "https://swccg.com/snapshots/pc/2022-x-ds.html"
+        done = {bf: {"status": "failed", "error": "stalled SPN2 pending", "last": OLD}, twin: {"status": "verified"}}
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pc").mkdir()
+            (Path(d) / "pc" / "2022-x-ds-bf.html").write_text("x")
+            self.assertEqual(0, run_settle([], dict(done), root=d)[0])  # file still there: leave it
+        n, _ = run_settle([], done)
+        self.assertEqual(1, n)
+        self.assertEqual(twin, done[bf]["settled"]["by"])
+
+    def test_own_file_with_verified_item_copy(self):
+        url = "https://swccg.com/wiki/images/0/00/Has_copy.png"
+        done = {url: {"status": "retry", "last": OLD}}
+        self.assertEqual(0, run_settle([], dict(done))[0])
+        n, _ = run_settle([], done, covered={"swccg-wiki-images-0/00/Has_copy.png"})
+        self.assertEqual(1, n)
+        self.assertIn("item copy", done[url]["settled"]["reason"])
+
+    def test_wayback_capture_and_private_repo(self):
+        wb = "https://web.archive.org/web/20071024153847/http://www.swccgpc.com/Resources/VirtualCards1.pdf"
+        priv = "https://github.com/billbisco/ai-team-skills/blob/824fa96/shared/x.md"
+        pub = "https://github.com/PlayersCommittee/gemp-swccg-public/blob/master/x"
+        done = {u: {"status": "failed", "error": "error:not-found", "last": OLD} for u in (wb, priv, pub)}
+        n, _ = run_settle([], done)
+        self.assertEqual(2, n)
+        self.assertEqual("failed", done[pub]["status"])
+        self.assertIn("private GitHub repository billbisco/ai-team-skills", done[priv]["settled"]["reason"])
+
+    def test_banned_live_queue_line_with_verified_snapshot(self):
+        live = "https://www.starwarsccg.org/2021-regional-championships/"
+        other = "https://www.starwarsccg.org/2026-04-san-diego/"
+        done = {"https://swccg.com/snapshots/pc/2021-regional-championships.html": {"status": "verified"},
+                "https://swccg.com/snapshots/pc/2026-04-san-diego.html": {"status": "unverified"}}
+        n, _ = run_settle([live, other], done)
+        self.assertEqual(1, n)
+        self.assertEqual("settled", done[live]["status"])
+        self.assertEqual("new", done[live]["settled"]["was"])
+        self.assertNotIn(other, done)
+
+    def test_route_c_mapping(self):
+        self.assertEqual("https://swccg.com/snapshots/forum/p1300861.html",
+                         P.route_c_snapshot("https://forum.starwarsccg.org/viewtopic.php?p=1300861"))
+        self.assertEqual("https://swccg.com/snapshots/forum/t83672-start20.html",
+                         P.route_c_snapshot("https://forum.starwarsccg.org/viewtopic.php?start=20&t=83672"))
+        self.assertEqual("https://swccg.com/snapshots/forum/t83968.html",
+                         P.route_c_snapshot("https://forum.starwarsccg.org/viewtopic.php?t=83968"))
+        self.assertIsNone(P.route_c_snapshot("https://example.com/x/"))
+
+    def test_real_failures_stay(self):
+        done = {"https://x.com/swccg/status/1": {"status": "failed", "error": "HTTP Error 401", "last": OLD},
+                "http://www.angelfire.com/x": {"status": "failed", "error": "Cannot resolve host", "last": OLD}}
+        self.assertEqual(0, run_settle([], done)[0])
+
+    def test_worker_never_submits_settled(self):
+        self.assertIn("settled", W.__dict__["problems"].SETTLED)
+
+
+class RetryWalk(unittest.TestCase):
+    def test_transient_failures_outside_queue_come_back(self):
+        yt = "https://www.youtube.com/channel/UC1"
+        refused = "https://www.stephenskilton.com/decktech_archives/2/"
+        dead = "https://garbagerollers.com/x"
+        queued = "https://a.com/1"
+        own = "https://swccg.com/wiki/images/0/00/X.png"
+        recent = "https://b.com/1"
+        done = {yt: {"status": "failed", "error": "no job_id: This host has been already captured 250 times today",
+                     "last": OLD},
+                refused: {"status": "retry", "error": "<urlopen error [Errno 111] Connection refused>", "last": OLD},
+                dead: {"status": "failed", "error": "error:not-found", "last": OLD},
+                queued: {"status": "failed", "error": "Connection refused", "last": OLD},
+                own: {"status": "failed", "error": "Connection refused", "last": OLD},
+                recent: {"status": "failed", "error": "Connection refused", "last": "2026-12-07T17:00:00Z"},
+                "https://forum.starwarsccg.org/viewtopic.php?t=1": {"status": "retry", "last": OLD}}
+        self.assertEqual([yt, refused], P.retry_walk([queued], done, worker=W, now_t=NOW))
+
+    def test_retries_walk_after_new_work_outside_first(self):
+        yt = "https://www.youtube.com/channel/UC1"
+        done = {yt: {"status": "failed", "error": "host has been already captured", "last": OLD}}
+        new_own = "https://swccg.com/wiki/Foo"
+        new_out = "https://a.com/1"
+        self.assertEqual([new_out, new_own, yt], W.order_queue([new_own, new_out, yt], done))
+
+
+if __name__ == "__main__":
+    unittest.main()
