@@ -1118,6 +1118,22 @@ def own_wiki_url(url: str) -> bool:
     return not (host in SNAPSHOT_HOSTS and parts.path.startswith("/snapshots/"))
 
 
+def item_copy_covered(ia_covered: set[str] | None):
+    """url -> True when it is one of our own files with a SHA-1-verified archive.org
+    item copy (that copy is its archive.org backup, #1375 D2). Always False when
+    the item ledger is missing or empty."""
+    if not ia_covered:
+        return lambda url: False
+    from ia_item_backup import ledger_key_for_url
+
+    def covered(url: str) -> bool:
+        try:
+            return ledger_key_for_url(url) in ia_covered
+        except Exception:  # noqa: BLE001
+            return False
+    return covered
+
+
 def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None) -> list[str]:
     """Walk order for saves (swccg-guild/work#1340, #1375 D3, #1515).
 
@@ -1661,7 +1677,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         if scope is None:
             allowed = allowed | ticket_policy_window(control, allowed, deadline)
             # Adaptive promotion (#1375): top queue.txt up to ~6 h of untried work.
-            buffer = pace.untried_buffer(urls, done)
+            buffer = pace.untried_buffer(urls, done, skip=item_copy_covered(ia_covered_keys()))
             target = pace.target_buffer(submit_limit, stats["plan"])
             cap = pace.promotion_cap(buffer, target)
             seconds = min(pace.promote_seconds(), max(0.0, deadline - 60 - time.monotonic()))
@@ -1683,7 +1699,9 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         if scope is None:
             promotion["promoted"] = prepared.get("prepared", 0)
             promotion["adopted"] = getattr(adapter, "prepare_adopted", 0)
-            print(f"promotion: promoted={promotion['promoted']} adopted={promotion['adopted']}", flush=True)
+            promotion["skipped_item_copy"] = getattr(adapter, "promotion_skipped_item_copy", 0)
+            print(f"promotion: promoted={promotion['promoted']} adopted={promotion['adopted']} "
+                  f"skipped_item_copy={promotion['skipped_item_copy']}", flush=True)
         done.update(prepared["ledger_updates"])
         changed.update(prepared["ledger_updates"])
         registry_recovered(control, "prepare")

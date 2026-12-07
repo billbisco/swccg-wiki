@@ -214,6 +214,32 @@ class OwnerAdapter:
         return (key in self.allowed and
                 object_state(request) in {"ready", "awaiting_stage"})
 
+    def _outside_first(self, ordered):
+        """#1515: promote outside sources before our own wiki,
+        and leave out our own files whose archive.org item copy is verified
+        (that copy is their archive.org backup, #1375 D2; archiving.md: do not
+        queue wiki uploads for Wayback). The cursor rotation holds within a group."""
+        own = getattr(self.worker, "own_wiki_url", None)
+        covered_for = getattr(self.worker, "item_copy_covered", None)
+        keys_for = getattr(self.worker, "ia_covered_keys", None)
+        if own is None:
+            return ordered
+        try:
+            covered = covered_for(keys_for()) if covered_for and keys_for else (lambda url: False)
+        except Exception:  # noqa: BLE001 - a bad ledger never stops promotion
+            covered = lambda url: False  # noqa: E731
+        outside, mine, skipped = [], [], 0
+        for key, group in ordered:
+            url = group["entry"]["request"]["source"].get("url") or ""
+            if covered(url):
+                skipped += 1
+            elif own(url):
+                mine.append((key, group))
+            else:
+                outside.append((key, group))
+        self.promotion_skipped_item_copy = skipped
+        return outside + mine
+
     def _groups(self):
         groups = {}
         for entry in iter_records(self.registry, object_ids=self.allowed):
@@ -610,6 +636,7 @@ class OwnerAdapter:
         attempted, ledger_updates = 0, {}
         groups = self._groups()
         ordered = [(key, value) for key, value in groups.items() if key > cursor] + [(key, value) for key, value in groups.items() if key <= cursor]
+        ordered = self._outside_first(ordered)
         for job, group in ordered:
             if attempted >= self.limit or time.monotonic() > stop_at or not self._may_prepare():
                 break
