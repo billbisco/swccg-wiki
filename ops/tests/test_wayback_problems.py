@@ -131,12 +131,12 @@ class RetryWalk(unittest.TestCase):
                 "https://forum.starwarsccg.org/viewtopic.php?t=1": {"status": "retry", "last": OLD}}
         self.assertEqual([yt, refused], P.retry_walk([queued], done, worker=W, now_t=NOW))
 
-    def test_retries_walk_after_new_work_outside_first(self):
+    def test_outside_retries_walk_before_own_wiki(self):
         yt = "https://www.youtube.com/channel/UC1"
         done = {yt: {"status": "failed", "error": "host has been already captured", "last": OLD}}
         new_own = "https://swccg.com/wiki/Foo"
         new_out = "https://a.com/1"
-        self.assertEqual([new_out, new_own, yt], W.order_queue([new_own, new_out, yt], done))
+        self.assertEqual([new_out, yt, new_own], W.order_queue([new_own, new_out, yt], done))
 
 
 if __name__ == "__main__":

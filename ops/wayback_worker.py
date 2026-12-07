@@ -1121,11 +1121,12 @@ def own_wiki_url(url: str) -> bool:
 def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None) -> list[str]:
     """Walk order for saves (swccg-guild/work#1340, #1375 D3, #1515).
 
-    1. Never-saved URLs before retries. Within each of those two groups:
-       outside sources first (other sites, and our swccg.com snapshots of
-       outside pages), then our own wiki, then anything that already has a
-       verified archive.org item copy (ia_covered, ledger keys).
-       (#1515): back up outside sites before our own wiki.
+    1. Outside sources first (other sites, and our swccg.com snapshots of
+       outside pages), then our own content (wiki, our GitHub repos), then
+       anything that already has a verified archive.org item copy
+       (ia_covered, ledger keys). (#1515): back up outside
+       sites before our own wiki. Within each group, never-saved URLs come
+       before retries.
     2. Round-robin across target hosts, so one site cannot use up its
        per-host daily allowance at archive.org and stall the rest.
     3. Skip a forwarding alias when its target is queued or saved.
@@ -1145,7 +1146,7 @@ def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None)
         rank = 1 if own_wiki_url(url) else 0
         if key_for and key_for(url) in ia_covered:
             rank = 2
-        tier = 9 if banned(url) else (0 if url not in done else 3) + rank
+        tier = 9 if banned(url) else rank * 2 + (0 if url not in done else 1)
         tiers.setdefault(tier, {}).setdefault(host, []).append(url)
     out = []
     for tier in sorted(tiers):

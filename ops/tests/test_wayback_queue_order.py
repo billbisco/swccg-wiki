@@ -7,7 +7,7 @@ import wayback_worker as W
 
 
 class QueueOrderTests(unittest.TestCase):
-    def test_new_outside_first_then_own_wiki_then_retries(self):
+    def test_outside_new_then_outside_retries_then_own_wiki(self):
         # #1515: outside sites before our own wiki. A swccg.com
         # snapshot is our copy of an outside page, so it walks with the outside sources.
         wiki = "https://swccg.com/wiki/index.php?oldid=1&action=raw"
@@ -15,7 +15,7 @@ class QueueOrderTests(unittest.TestCase):
              "https://swccg.com/snapshots/forum/p1.html", "https://c.com/old"]
         done = {"https://c.com/old": {"status": "retry"}}
         self.assertEqual(["https://a.com/1", "https://b.com/1", "https://swccg.com/snapshots/forum/p1.html",
-                          "https://a.com/2", "https://a.com/3", wiki, "https://c.com/old"], W.order_queue(q, done))
+                          "https://a.com/2", "https://a.com/3", "https://c.com/old", wiki], W.order_queue(q, done))
 
     def test_res_starwarsccg_org_is_an_outside_site(self):
         res = "https://res.starwarsccg.org/virtual/DErrata.pdf"
@@ -55,13 +55,14 @@ class IACopyDemotionTests(unittest.TestCase):  # #1375 D3
         q = [self.OWN_IA, self.SNAP_IA, self.OUT[0], self.OWN, self.OUT[1], "https://c.com/old"]
         done = {"https://c.com/old": {"status": "retry"}}
         covered = {"swccg-wiki-images-0/00/Has_copy.png", "swccg-com-snapshots/forum/p1.html"}
-        self.assertEqual([self.OUT[0], self.OUT[1], self.OWN, self.OWN_IA, self.SNAP_IA, "https://c.com/old"],
+        self.assertEqual([self.OUT[0], self.OUT[1], "https://c.com/old", self.OWN, self.OWN_IA, self.SNAP_IA],
                          W.order_queue(q, done, covered))
 
-    def test_retries_stay_after_never_saved(self):
-        q = [self.OWN_IA, "https://c.com/old", self.OWN]
-        done = {self.OWN_IA: {"status": "retry"}, "https://c.com/old": {"status": "retry"}}
-        self.assertEqual([self.OWN, "https://c.com/old", self.OWN_IA],
+    def test_outside_retries_before_own_and_retries_after_new_within_a_group(self):
+        q = [self.OWN_IA, "https://c.com/old", self.OWN, "https://swccg.com/wiki/Old"]
+        done = {self.OWN_IA: {"status": "retry"}, "https://c.com/old": {"status": "retry"},
+                "https://swccg.com/wiki/Old": {"status": "retry"}}
+        self.assertEqual(["https://c.com/old", self.OWN, "https://swccg.com/wiki/Old", self.OWN_IA],
                          W.order_queue(q, done, {"swccg-wiki-images-0/00/Has_copy.png"}))
 
     def test_encoded_url_matches_ledger_name(self):
