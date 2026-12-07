@@ -1738,7 +1738,9 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     if scope is None:
         # #1515: settle problems that are already resolved; never let this stop saves.
         try:
-            if problems.settle(urls, done, changed, worker=sys.modules[__name__], ia_covered=ia_covered):
+            settled = problems.settle(urls, done, changed, worker=sys.modules[__name__], ia_covered=ia_covered)
+            settled += problems.apply_settle_inbox(control.directory, urls, done, changed)
+            if settled:
                 control.checkpoint(done, control.initial_done)
         except Exception as error:  # noqa: BLE001
             print(f"SETTLE-ERR {type(error).__name__}: {str(error)[:120]}", flush=True)
