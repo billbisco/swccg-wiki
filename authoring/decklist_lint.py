@@ -27,6 +27,8 @@ Warnings:
                     only when they agree. Needs decklist-card-index.json with sides (decklist_card_index.py build)
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
+  COUNTER-TITLE     a card link names a version by an old counter suffix ("(Errata 2)", "(PC Errata)", "(Card list
+                    text)") instead of the printed object ("(PC Errata 2013 card)"): , work#1506
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
 """
 from __future__ import annotations
@@ -65,6 +67,10 @@ def set_index(index) -> None:
     _INDEX = index
 
 LIMITED_RX = re.compile(r"(?i)sealed|draft|limited|booster")
+# Old version-page suffixes retired by #1506; the version titles now name the printed object.
+COUNTER_RX = re.compile(r"\((?:Errata(?: \d+)?|PC Errata(?: \d{4})?|PC Gallery Text|PC Slip Text|PC Rules Supplement"
+                        r"|Card list text|July 2016 Errata|Errata August 2008|Errata, 1996)\)\s*$")
+LINK_RX = re.compile(r"\[\[([^\[\]{}|#]+)|\{\{CardLink\|([^{}|]+)")
 
 
 def page_format(text: str) -> str:
@@ -173,6 +179,13 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
                 if m and pg.lines[k] not in (do.UNDER_SE_LABEL, do.OTHER_LABEL_CLASSIC):
                     out.append(f"BLOCK-FORMAT  unknown sub-group '{m.group(1)}' (use Under the Starting Effect / "
                                "Other cards outside the deck)")
+    seen = set()
+    for m in LINK_RX.finditer(text):
+        t = (m.group(1) or m.group(2)).strip()
+        if t not in seen and COUNTER_RX.search(t):
+            seen.add(t)
+            out.append(f"COUNTER-TITLE  [[{t}]]: link the version page by its object title, e.g. "
+                       "(PC Errata 2013 card) (work#1506)")
     return out
 
 
