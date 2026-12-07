@@ -16,6 +16,8 @@ html.skin-theme-clientpref-night .mw-parser-output .notheme,html.skin-theme-clie
 #swccg-theme-switch button[aria-pressed="true"]{background:#c8ced6;font-weight:bold}
 html.skin-theme-clientpref-night #swccg-theme-switch{border-color:#4a525c}
 html.skin-theme-clientpref-night #swccg-theme-switch button[aria-pressed="true"]{background:#3a414a;color:#eef0f2}
+/* Black interface icons (OOUI, Vector menu arrows, WikiEditor) become light on dark; coloured icons keep their colour */
+html.skin-theme-clientpref-night .oo-ui-iconElement-icon:not(.oo-ui-image-progressive):not(.oo-ui-image-destructive):not(.oo-ui-image-success):not(.oo-ui-image-warning):not(.oo-ui-image-error):not(.oo-ui-image-invert),html.skin-theme-clientpref-night .oo-ui-indicatorElement-indicator,html.skin-theme-clientpref-night .vector-menu-dropdown .vector-menu-heading::after,html.skin-theme-clientpref-night .wikiEditor-ui-toolbar .tabs span.tab a::before,html.skin-theme-clientpref-night .wikiEditor-ui-toolbar .group .tool:not(.oo-ui-widget),html.skin-theme-clientpref-night .mw-rcfilters-ui-filterTagMultiselectWidget-views-select-widget .oo-ui-iconElement-icon{filter:invert(1) hue-rotate(180deg)}
 /* Both themes: WCAG AA contrast fixes found by the #1523 axe check (Go button text 4.47:1, Collapse link 4.35:1) */
 #searchButton{opacity:1 !important}
 .mw-collapsible-toggle a,.mw-collapsible-toggle .mw-collapsible-text{color:#2a5db0}
