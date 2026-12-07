@@ -234,6 +234,13 @@ def apply_settle_inbox(directory, urls: list[str], done: dict, changed: dict, *,
                 evidence = str((row or {}).get("evidence") or "").strip()
                 entry = done.get(url)
                 status = (entry or {}).get("status") if entry else ("new" if url in queued else None)
+                if (row or {}).get("action") == "retry" and status == SETTLED and \
+                        ((entry or {}).get("settled") or {}).get("by") == "settle-inbox":
+                    # A row settled by hand can be reopened for another save.
+                    was = entry["settled"].get("was")
+                    status = was if was in {"unverified", "failed", "retry"} else "retry"
+                    entry = {k: v for k, v in entry.items() if k != "settled"}
+                    entry["status"] = status
                 if not reason:
                     report[url] = "no reason"
                 elif status is None:
