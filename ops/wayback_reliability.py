@@ -18,6 +18,7 @@ LIMIT_CODES = {
 EVENTS = frozenset({'account_sessions','account_daily_limit','url_daily_limit','target_host_limit','target_redirects',
                     'unknown_limit','http_throttled','http_unavailable','http_auth','capacity_unknown','capacity_available'})
 INTERVAL = 12 * 60
+STALE_PER_RUN = 10  # status reads per run; each row is tried at most once a day
 
 
 def classify(payload):
@@ -77,13 +78,31 @@ def stale_counts(data,done):
 
 
 def reconcile_stale(w,control,data,done,changed,urls,deadline):
-    """One acknowledged job/status reconciliation per 12 minutes, never a save."""
+    """Up to STALE_PER_RUN acknowledged job/status reconciliations per 12-minute
+    run, spaced by the worker's VERIFY_GAP_S; never a save. One per run left a
+    backlog of 1,140 October jobs about ten days from done (#1359)."""
+    if not data or not w.AUTH or control.state.get('mode')!='healthy':return
     now=control.clock()
-    if not data or control.state.get('mode')!='healthy' or not w.AUTH or now<data['next_at'] or time.monotonic()>deadline-180:return
+    if now<data['next_at'] or time.monotonic()>deadline-180:return
+    data['next_at']=int(now)+INTERVAL
+    for n in range(STALE_PER_RUN):
+        if control.state.get('mode')!='healthy' or time.monotonic()>deadline-180:return
+        if n: time.sleep(getattr(w,'VERIFY_GAP_S',4.0))
+        if not _reconcile_one_stale(w,control,data,done,changed,urls):return
+
+
+def _reconcile_one_stale(w,control,data,done,changed,urls):
+    """Reconcile the next waiting row. False when there is none."""
+    now=control.clock()
     rows=[(u,r) for u,r in data['rows'].items() if r['state']=='waiting' and r['next_at']<=now and (done.get(u) or {}).get('status')=='pending']
-    if not rows:return
+    if not rows:return False
     url,row=min(rows,key=lambda pair:(pair[1].get('attempts',0),not bool(done[pair[0]].get('capture')),pair[0]))
-    data['next_at']=int(now)+INTERVAL; row['attempts']=row.get('attempts',0)+1; row['next_at']=int(now)+86400; save_stale(control.directory,data)
+    row['attempts']=row.get('attempts',0)+1; row['next_at']=int(now)+86400; save_stale(control.directory,data)
+    _reconcile_row(w,control,data,done,changed,urls,url,row)
+    return True
+
+
+def _reconcile_row(w,control,data,done,changed,urls,url,row):
     current=done[url]; terminal=False; capture=current.get('capture')
     if not recovery.eligible(w,control.directory,url): row['state']='review'; save_stale(control.directory,data); return
     try:

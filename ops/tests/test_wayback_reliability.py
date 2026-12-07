@@ -89,6 +89,26 @@ class ReliabilityTests(unittest.TestCase):
             R.reconcile_stale(W,self.c,m,d,{},[URL],time.monotonic()+600)
         self.assertEqual(1,status.call_count);self.assertEqual('pending',d[URL]['status']);self.assertEqual(e,R.load_stale(self.root)['rows'][URL]['original'])
 
+    def test_several_stale_rows_per_run_each_at_most_once(self):
+        # #1359: one row per 12-minute run left 1,140 rows ~10 days from done.
+        d={f'https://example.com/{i}':{'status':'pending','job_id':f'j{i}','last':'2026-01-01T00:00:00Z','tries':1} for i in range(15)}
+        self.c.done=d;self.c.initial_done={u:dict(e) for u,e in d.items()}
+        m=R.initialize_stale(W,self.root,d,self.time)
+        with patch.object(W,'spn2_status',return_value={'status':'pending'}) as status,patch.object(W,'VERIFY_GAP_S',0):
+            R.reconcile_stale(W,self.c,m,d,{},list(d),time.monotonic()+600)
+            self.assertEqual(R.STALE_PER_RUN,status.call_count)
+            R.reconcile_stale(W,self.c,m,d,{},list(d),time.monotonic()+600)  # same run window: no more
+            self.assertEqual(R.STALE_PER_RUN,status.call_count)
+            self.time+=R.INTERVAL
+            R.reconcile_stale(W,self.c,m,d,{},list(d),time.monotonic()+600)
+        self.assertEqual(15,status.call_count)  # next run takes the 5 left, never one twice
+
+    def test_stale_rows_wait_while_circuit_is_not_healthy(self):
+        e={'status':'pending','job_id':'old','last':'2026-01-01T00:00:00Z','tries':1};d={URL:e};self.c.done=d;self.c.initial_done={URL:dict(e)}
+        m=R.initialize_stale(W,self.root,d,self.time); self.c.state['mode']='half_open'
+        with patch.object(W,'spn2_status',side_effect=AssertionError('no status read')):
+            R.reconcile_stale(W,self.c,m,d,{},[URL],time.monotonic()+600)
+
     def test_stale_success_adopts_exact_capture_and_keeps_original_job(self):
         e={'status':'pending','job_id':'old','last':'2026-01-01T00:00:00Z','tries':1};d={URL:e};self.c.done=d;self.c.initial_done={URL:dict(e)}
         m=R.initialize_stale(W,self.root,d,self.time)

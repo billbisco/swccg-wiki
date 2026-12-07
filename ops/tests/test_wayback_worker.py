@@ -76,6 +76,24 @@ class LedgerTimestamps(unittest.TestCase):
         self.assertEqual(["fraction", "whole"], W.pending_confirm_urls(rows, now_t=now, cap=2))
 
 
+class CanaryVerify(unittest.TestCase):
+    """#1359: the half-open canary is verified at once, not left for the bulk CDX check."""
+    URL = "https://swccg.com/snapshots/forum/p1.html"
+
+    def test_own_file_waits_for_bulk_check_unless_it_is_the_canary(self):
+        from types import SimpleNamespace
+        self.assertTrue(W.batch_checked(self.URL))
+        for state, verified in (({"mode": "healthy", "probe_url": None}, False),
+                                ({"mode": "half_open", "probe_url": "https://example.org/other"}, False),
+                                ({"mode": "half_open", "probe_url": "https://swccg.com/snapshots/forum/p1.html"}, True)):
+            e = {"status": "ok", "capture": "https://web.archive.org/web/20261207000000/" + self.URL}
+            with patch.object(W, "ACTIVE_CONTROL", SimpleNamespace(state=state)), \
+                 patch.object(W, "verify_entry") as check:
+                W.try_verify(self.URL, e)
+            self.assertEqual(verified, check.called, state)
+            self.assertEqual(not verified, (e.get("verify") or {}).get("defer") == "cdx-batch")
+
+
 class IdUrl(unittest.TestCase):
     def test_id_url(self):
         self.assertEqual(W.id_url(CAP), "https://web.archive.org/web/20261020174512id_/https://res.starwarsccg.org/legacyblocks/VirtualBlock7_1.pdf")
