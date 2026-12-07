@@ -262,5 +262,66 @@ class WorkerHooks(Env):
         self.assertIn("PACE held", out.getvalue())
 
 
+class RefusalCeiling(Env):
+    """#1515: the 5 -> refused -> 3 -> 5 -> refused bounce settles one below the refusal."""
+
+    def test_raise_stops_one_below_a_fresh_ceiling_and_holds(self):
+        new, reason, _ = pace.decide(3, submits=3, signals=[], refusals=0, outcome="completed", ceiling=5)
+        self.assertEqual(4, new)
+        self.assertIn("one below 5", reason)
+        new, reason, _ = pace.decide(4, submits=4, signals=[], refusals=0, outcome="completed", ceiling=5)
+        self.assertEqual(4, new)
+        self.assertIn("holding", reason)
+
+    def test_ceiling_does_not_soften_a_cut(self):
+        new, reason, _ = pace.decide(4, submits=4, signals=[], refusals=1, outcome="completed", ceiling=5)
+        self.assertEqual(3, new)
+        self.assertIn("halved", reason)
+
+    def test_ceiling_at_the_floor_holds_the_floor(self):
+        self.assertEqual(3, pace.decide(3, submits=3, signals=[], refusals=0, outcome="completed", ceiling=3)[0])
+
+    def test_no_ceiling_is_the_old_step(self):
+        self.assertEqual(5, pace.decide(3, submits=3, signals=[], refusals=0, outcome="completed")[0])
+
+    def test_active_and_next_ceiling(self):
+        state = {"ceiling": {"allowance": 5, "at": "2026-12-07T12:00:00Z"}}
+        t = pace._parse_iso
+        self.assertEqual(5, pace.active_ceiling(state, t("2026-12-07T17:59:00Z")))
+        self.assertIsNone(pace.active_ceiling(state, t("2026-12-07T18:00:01Z")))
+        self.assertIsNone(pace.active_ceiling({}, t("2026-12-07T13:00:00Z")))
+        self.assertIsNone(pace.active_ceiling({"ceiling": {"allowance": "5", "at": "x"}}))
+        # A cut sets the ceiling to the refused allowance; a lower fresh one stays.
+        self.assertEqual({"allowance": 4, "at": "2026-12-07T13:00:00Z"},
+                         pace.next_ceiling(state, 4, True, "2026-12-07T13:00:00Z"))
+        self.assertEqual(state["ceiling"], pace.next_ceiling(state, 6, True, "2026-12-07T13:00:00Z"))
+        # A clean run keeps a fresh ceiling and drops a stale one.
+        self.assertEqual(state["ceiling"], pace.next_ceiling(state, 4, False, "2026-12-07T13:00:00Z"))
+        self.assertIsNone(pace.next_ceiling(state, 4, False, "2026-12-08T13:00:00Z"))
+
+    def test_env_hours(self):
+        with patch.dict(os.environ, {"WAYBACK_PACE_CEILING_HOURS": "1"}):
+            state = {"ceiling": {"allowance": 5, "at": "2026-12-07T12:00:00Z"}}
+            self.assertIsNone(pace.active_ceiling(state, pace._parse_iso("2026-12-07T13:30:00Z")))
+
+    def test_bounce_settles_at_four_through_finish_pace(self):
+        """Replays today's journal: 5 refused, then clean runs. Ends at 4, not 5."""
+        def run(submits, refused):
+            plan = pace.load(self.dir, initial=5, initial_gap_s=0, usable_s=630)
+            control = SimpleNamespace(directory=self.dir, pace_signals=[], pace_promotion=None,
+                                      pace_run={"plan": plan, "allowance": plan["allowance"], "gap_s": 100.0,
+                                                "submits": submits, "accepted": submits,
+                                                "refusals": 1 if refused else 0, "usable_s": 630})
+            with contextlib.redirect_stdout(io.StringIO()):
+                W.finish_pace(control, "paused" if refused else "completed")
+            return json.loads((self.dir / pace.STATE_FILE).read_text())
+        self.assertEqual(3, run(5, True)["allowance"])
+        state = run(3, False)
+        self.assertEqual(4, state["allowance"])
+        self.assertEqual(5, state["ceiling"]["allowance"])
+        self.assertEqual(4, run(4, False)["allowance"])
+        self.assertEqual(4, run(4, False)["allowance"])
+
+
 if __name__ == "__main__":
     unittest.main()
