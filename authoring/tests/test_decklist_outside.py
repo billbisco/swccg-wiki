@@ -234,6 +234,12 @@ class TestLint(unittest.TestCase):
         src = table_page(deck(["'''Character'''", "* [[Jabba's Prize]]"]), ["'''Location'''", "* [[Kessel]]"])
         self.assertTrue(any(x.startswith("OUTSIDE-IN-DECK") for x in lint_decklist(src)))
 
+    def test_decipher_jabbas_prize_counts_in_deck(self):
+        # work#1491: the Reflections II Jabba's Prize is a Dark Side card that counts toward the deck
+        line = "* {{CardLink|Jabba's Prize (Reflections II)|Ref2-D-jabbasprizefront.gif|label=Jabba's Prize / Jabba's Prize}}"
+        src = table_page(deck(["'''Character'''", line]), ["'''Location'''", "* [[Kessel]]"])
+        self.assertFalse(any(x.startswith("OUTSIDE-IN-DECK") for x in lint_decklist(src)))
+
 
 class TestRender(unittest.TestCase):
     def test_exact_block(self):
