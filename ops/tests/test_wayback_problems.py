@@ -241,3 +241,27 @@ class SettleInbox(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(0, P.apply_settle_inbox(d, [], {"https://a.com/": {"status": "failed"}}, {}))
             self.assertIn("$file", _json.loads((Path(d) / P.SETTLE_DONE / "b.json").read_text())["report"])
+
+
+class RetryAction(unittest.TestCase):
+    def test_retry_resets_bad_capture_rows_only(self):
+        import json as _json
+        with tempfile.TemporaryDirectory() as d:
+            inbox = Path(d) / P.SETTLE_INBOX
+            inbox.mkdir()
+            bad = "https://www.decktech.net/starwarsccg/deck/1/"
+            ok = "https://a.com/ok"
+            pend = "https://a.com/p"
+            done = {bad: {"status": "unverified", "capture": "https://web.archive.org/web/1/" + bad, "verify_tries": 3,
+                          "verify": {"reason": "capture HTTP 404"}, "tries": 1, "last": OLD},
+                    ok: {"status": "verified"}, pend: {"status": "pending", "job_id": "x", "last": OLD}}
+            (inbox / "r.json").write_text(_json.dumps({"schema": 1, "ticket": 1518, "updates": {
+                bad: {"action": "retry", "reason": "alive; bad capture"}, ok: {"action": "retry", "reason": "x"},
+                pend: {"action": "retry", "reason": "x"}}}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(1, P.apply_settle_inbox(d, [], done, {}, now_t=NOW))
+            self.assertEqual(("retry", 0, ""), (done[bad]["status"], done[bad]["tries"], done[bad]["capture"]))
+            self.assertNotIn("verify", done[bad])
+            self.assertEqual("https://web.archive.org/web/1/" + bad, done[bad]["reset"]["old_capture"])
+            self.assertEqual("pending", done[pend]["status"])
+            self.assertIn(bad, P.retry_walk([], done, worker=W, now_t=datetime(2026, 12, 8, tzinfo=timezone.utc)))

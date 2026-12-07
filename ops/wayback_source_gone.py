@@ -63,6 +63,8 @@ BAD_TITLE = re.compile(r"just a moment|attention required|before you continue|co
                        r"sign in|log in to|captcha|domain (?:is )?for sale|parked", re.I)
 BAD_BODY = re.compile(r"cf-browser-verification|challenge-platform|Wayback Machine has not archived|"
                       r"consent\.youtube\.com|This page is not available", re.I)
+# A recorded capture that does not exist or points at another time.
+BAD_CAPTURE = re.compile(r"capture HTTP 404|redirects to another capture|strict check|not archived", re.I)
 WB = re.compile(r"^https?://web\.archive\.org/web/(\d{14})(?:[a-z]{2}_)?/(.+)$")
 
 
@@ -213,7 +215,10 @@ def check(rows: list[dict], state: dict, seconds: float, log=print) -> str:
         source = probe_source(url, hosts)
         res = {"at": now_iso(), "source": source}
         if source["state"] == "alive":
-            res["outcome"] = "source alive; the worker's normal comparison applies"
+            if BAD_CAPTURE.search(row.get("reason") or ""):
+                res["outcome"] = "retry"  # live source, recorded capture is bad: save again
+            else:
+                res["outcome"] = "source alive; the worker's normal comparison applies"
             results[url] = res
             continue
         try:
@@ -267,6 +272,15 @@ def receipt(rows: list[dict], state: dict) -> dict:
     return {"schema": 1, "lane": LANE, "updates": updates}
 
 
+def retry_batch(state: dict, ticket: int) -> dict:
+    """settle-inbox batch: live sources whose recorded capture is bad go back to retry."""
+    updates = {url: {"action": "retry", "reason": "source is alive; the recorded capture does not exist "
+                                                   "or redirects to another time, so save it again",
+                     "evidence": f"{res['source']['detail']} at {res['at']}"}
+               for url, res in (state.get("results") or {}).items() if res.get("outcome") == "retry"}
+    return {"schema": 1, "ticket": ticket, "updates": updates}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -282,12 +296,18 @@ def main(argv=None) -> int:
     r = sub.add_parser("receipt")
     r.add_argument("rows")
     r.add_argument("state")
+    t = sub.add_parser("retry-batch")
+    t.add_argument("state")
+    t.add_argument("--ticket", type=int, default=1518)
     a = ap.parse_args(argv)
     if a.cmd == "candidates":
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import wayback_worker as worker
         done = json.loads((Path(a.repo) / worker.DONE).read_text(encoding="utf-8"))
         json.dump(candidates(done, worker), sys.stdout)
+        return 0
+    if a.cmd == "retry-batch":
+        json.dump(retry_batch(json.loads(Path(a.state).read_text(encoding="utf-8")), a.ticket), sys.stdout, indent=0)
         return 0
     rows = json.loads(Path(a.rows).read_text(encoding="utf-8"))
     if a.cmd == "check":

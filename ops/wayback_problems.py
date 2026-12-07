@@ -207,9 +207,11 @@ def apply_settle_inbox(directory, urls: list[str], done: dict, changed: dict, *,
                        now_t: datetime | None = None, log=print) -> int:
     """Settle rows a person or AI checked by hand (#1518): unsavable sources (site
     gone and no usable capture anywhere) and URLs no wiki page cites any more.
+    With "action": "retry" a row whose source is alive but whose recorded
+    capture is bad goes back to retry (tries 0, capture cleared, old one kept).
 
     <control>/settle-inbox/*.json: {"schema": 1, "ticket": N, "updates":
-    {url: {"reason": "...", "evidence": "..."}}}. A row settles only while it is
+    {url: {"reason": "...", "evidence": "...", "action": "settle" | "retry"}}}. A row settles only while it is
     still open (failed / retry / pending / unverified / ok) or an untried queue
     line; verified or already settled rows are left alone. Each file moves to
     settle-receipts/ with what happened to every row, so nothing is lost.
@@ -238,6 +240,23 @@ def apply_settle_inbox(directory, urls: list[str], done: dict, changed: dict, *,
                     report[url] = "not in the ledger or queue"
                 elif status not in OPEN | WAITING | {"new"}:
                     report[url] = f"left alone ({status})"
+                elif (row or {}).get("action") == "retry":
+                    # The source is alive but the recorded capture is bad (it does
+                    # not exist, or redirects to another time): save it again.
+                    if status not in {"unverified", "failed", "retry"}:
+                        report[url] = f"retry only for unverified/failed/retry ({status})"
+                        continue
+                    new = dict(entry)
+                    new.update(status="retry", tries=0, last=at,
+                               reset={"at": at, "reason": reason, "was": status, "ticket": ticket,
+                                      "old_capture": entry.get("capture") or "", "by": "settle-inbox"})
+                    new["capture"] = ""
+                    for k in ("job_id", "verify", "verify_tries"):
+                        new.pop(k, None)
+                    done[url] = changed[url] = new
+                    report[url] = "retry"
+                    count += 1
+                    log("RESET-RETRY", url, "|", reason[:100], flush=True)
                 else:
                     new = dict(entry or {"capture": "", "tries": 0})
                     new.update(status=SETTLED, last=(entry or {}).get("last") or at,
@@ -255,5 +274,6 @@ def apply_settle_inbox(directory, urls: list[str], done: dict, changed: dict, *,
                                                  "original": path.read_text(encoding="utf-8")[:1 << 20]},
                                                 indent=1), encoding="utf-8")
         os.unlink(path)
-        log("SETTLE-INBOX", path.name, sum(1 for v in report.values() if v == "settled"), "settled", flush=True)
+        log("SETTLE-INBOX", path.name, sum(1 for v in report.values() if v == "settled"), "settled",
+            sum(1 for v in report.values() if v == "retry"), "retry", flush=True)
     return count
