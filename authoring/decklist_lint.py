@@ -107,6 +107,18 @@ def wrong_side_links(pg, side: str, idx) -> list[str]:
     return out
 
 
+DECIPHER_JABBAS_PRIZE = "Jabba's Prize (Reflections II)"
+
+
+def _counts_toward_deck(c) -> bool:
+    """The Decipher Jabba's Prize (Reflections II, a Dark Side card) counts toward the deck; only the Light Side
+    Jabba's Prize (V) / Virtual Block 6 card never does (work#1491: 56 false alarms on <=2006 Carbon Chamber
+    Testing decks)."""
+    if not do._in(do.base_title(c.visible), ["Jabba's Prize"]) and not do._in(c.visible, ["Jabba's Prize"]):
+        return False
+    return do.norm(c.dest or "") == do.norm(DECIPHER_JABBAS_PRIZE)
+
+
 def lint_decklist(text: str, title: str = "") -> list[str]:
     pg = parse_page(text)
     if pg.rs < 0:
@@ -120,6 +132,8 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
     if deck and n != 60 and not LIMITED_RX.search(page_format(text)):
         out.append(f"DECK-COUNT  Deck part totals {n}, not 60")
     for c in deck:
+        if _counts_toward_deck(c):
+            continue
         if do._in(do.base_title(c.visible), do.OUTSIDE_ONLY) or do._in(c.visible, do.OUTSIDE_ONLY):
             out.append(f"OUTSIDE-IN-DECK  {c.visible} never counts toward the deck; list it under Outside the deck")
     cands = [c for c in deck if do._in(c.visible, do.UNDER_SE_CANDIDATES)]
