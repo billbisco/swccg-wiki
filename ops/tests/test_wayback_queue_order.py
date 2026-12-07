@@ -24,6 +24,9 @@ class QueueOrderTests(unittest.TestCase):
         self.assertFalse(W.own_wiki_url(res))
         self.assertTrue(W.own_wiki_url(img))
         self.assertFalse(W.own_wiki_url("https://swccg.com/snapshots/pc/x.html"))
+        self.assertTrue(W.own_wiki_url("https://raw.githubusercontent.com/billbisco/swccg-wiki/abc/x.md"))
+        self.assertTrue(W.own_wiki_url("https://api.github.com/repos/billbisco/swccg-wiki/commits/abc"))
+        self.assertFalse(W.own_wiki_url("https://raw.githubusercontent.com/swccgpc/holotable/abc/x.gif"))
 
     def test_banned_live_hosts_go_last(self):
         live = "https://www.starwarsccg.org/2021-regional-championships/"

@@ -95,6 +95,15 @@ class Settle(unittest.TestCase):
                          P.route_c_snapshot("https://forum.starwarsccg.org/viewtopic.php?t=83968"))
         self.assertIsNone(P.route_c_snapshot("https://example.com/x/"))
 
+    def test_untried_queue_lines_settle_only_when_never_open_work(self):
+        wb = "https://web.archive.org/web/20071218114340/http://www.swccgpc.com/cards/v1/ds/x.gif"
+        priv = "https://github.com/billbisco/ai-team-skills/blob/abc/x.md"
+        img = "https://swccg.com/wiki/images/0/00/Has_copy.png"
+        done = {}
+        n, _ = run_settle([wb, priv, img], done, covered={"swccg-wiki-images-0/00/Has_copy.png"})
+        self.assertEqual(2, n)
+        self.assertNotIn(img, done)
+
     def test_real_failures_stay(self):
         done = {"https://x.com/swccg/status/1": {"status": "failed", "error": "HTTP Error 401", "last": OLD},
                 "http://www.angelfire.com/x": {"status": "failed", "error": "Cannot resolve host", "last": OLD}}

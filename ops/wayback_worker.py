@@ -1095,15 +1095,24 @@ def ia_covered_keys() -> set[str] | None:
 # a snapshot is our copy of an outside page (route C), so it is outside content.
 # res.starwarsccg.org is the Players Committee's site, not ours (#1515).
 OWN_WIKI_HOSTS = {"swccg.com", "www.swccg.com", "wiki.swccg.com"}
+# Our own GitHub repositories: GitHub and local PC clones already hold them.
+OWN_GITHUB_OWNERS = {"billbisco", "swccg-guild"}
+_GITHUB_HOSTS = {"github.com", "raw.githubusercontent.com", "api.github.com"}
 
 
 def own_wiki_url(url: str) -> bool:
-    """True for our own wiki content; False for outside sources and their swccg.com snapshots."""
+    """True for our own content (wiki pages, revisions, uploads, our GitHub repos);
+    False for outside sources and our swccg.com snapshots of outside pages."""
     try:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
         return False
     host = (parts.hostname or "").lower()
+    if host in _GITHUB_HOSTS:
+        bits = [b for b in parts.path.split("/") if b]
+        if host == "api.github.com" and bits[:1] == ["repos"]:
+            bits = bits[1:]
+        return bool(bits) and bits[0].lower() in OWN_GITHUB_OWNERS
     if host not in OWN_WIKI_HOSTS:
         return False
     return not (host in SNAPSHOT_HOSTS and parts.path.startswith("/snapshots/"))

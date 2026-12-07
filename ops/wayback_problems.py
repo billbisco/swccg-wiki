@@ -137,7 +137,11 @@ def settle(urls: list[str], done: dict, changed: dict, *, worker, ia_covered: se
 
     at = _iso(now_t)
     candidates = [u for u, e in done.items() if isinstance(e, dict) and e.get("status") in OPEN]
-    candidates += [u for u in dict.fromkeys(urls) if u not in done and worker.banned(u)]
+    # Untried queue lines that can never be open work (a Wayback capture, a private
+    # repo, a banned live URL). Never settles an untried line by item copy or alias:
+    # order_queue already places or skips those.
+    candidates += [u for u in dict.fromkeys(urls) if u not in done and (
+        worker.banned(u) or _WAYBACK_CAPTURE.match(u) or private_repo(u))]
     count = 0
     for url in candidates:
         entry = done.get(url)
