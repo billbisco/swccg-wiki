@@ -442,7 +442,7 @@ def migrate(text: str, title: str, index: CardIndex, online: bool = False, scan:
                 else:
                     new_entries.append(do.OutsideEntry(cl.text, "under_se"))
                     res.flags.append("all shields: needs the #1489 shield-legality list" if date >= do.UNLIMITED_DATE
-                                     else "all shields: exceeded the Starting Effect's limit at the time (decision B)")
+                                     else "all shields: kept as on the sheet (pre-16 Nov 2016; no outside-of-deck cap)")
                 continue
             line, is_shield = relink(cl, side, finder, res.changes)
             ctype = index.type_of(cl.dest) if cl.dest else None
