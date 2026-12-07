@@ -954,6 +954,13 @@ def verify_candidates(done: dict, *, limit: int = 40) -> list[dict]:
     return rows[:limit]
 
 
+def lane_of(data) -> str:
+    try:
+        return str(data.get("lane") or "manpc")
+    except AttributeError:
+        return ""
+
+
 def apply_verify_inbox(control: Control, done: dict, changed: dict, *, allowed_urls=None) -> int:
     """Consume schema-1 receipts without losing unresolved or malformed evidence."""
     import base64
@@ -991,6 +998,7 @@ def apply_verify_inbox(control: Control, done: dict, changed: dict, *, allowed_u
             "original_base64":base64.b64encode(raw).decode("ascii"),
         })
         dispositions, pending, updates = {}, {}, {}
+        data = None
         try:
             data = json.loads(raw)
             if data.get("schema") != 1 or not isinstance(data.get("updates"), dict):
@@ -1008,7 +1016,10 @@ def apply_verify_inbox(control: Control, done: dict, changed: dict, *, allowed_u
                 if not cur or not cap:
                     dispositions[url] = "missing_prior_done_or_capture"
                     continue
-                if cur.get("capture") and cur["capture"] != cap:
+                if cur.get("capture") and cur["capture"] != cap and not (
+                        lane == "source-gone" and receipt.get("replaces_capture") == cur["capture"]):
+                    # #1518: a source-gone receipt may replace the recorded capture
+                    # only when it names that exact capture.
                     dispositions[url] = "capture_conflict"
                     continue
                 if cur.get("status") == "verified":
@@ -1043,6 +1054,10 @@ def apply_verify_inbox(control: Control, done: dict, changed: dict, *, allowed_u
         changed.update(pending)
         complete = bool(dispositions) and all(v in {"applied", "already_verified"}
                                              for v in dispositions.values())
+        if lane_of(data) == "source-gone" and "$receipt" not in dispositions:
+            # #1518: a one-off checked batch. Rows it could not apply are reported
+            # in verify-receipts; the next batch is built fresh, so never retain it.
+            complete = bool(dispositions)
         if complete:
             control.checkpoint(done, getattr(control, "initial_done", original_done))
             path.unlink()
