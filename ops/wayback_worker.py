@@ -76,6 +76,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitsync import commit_and_push, reset_to_origin  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from wayback_cdx_settle import batch_checked  # noqa: E402
+from wayback_cdx_settle import local_file as batch_local_file, sha1_b32 as batch_sha1_b32  # noqa: E402,F401
 from preservation_owner import OwnerAdapter, load_allowed_objects  # noqa: E402
 import preservation_policy  # noqa: E402
 from preservation_suppression import suppressed_source, suppressed_url  # noqa: E402
@@ -1649,6 +1650,8 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
                 promotion["seconds"] = round(time.monotonic() - started, 1)
         if scope is None:
             promotion["promoted"] = prepared.get("prepared", 0)
+            promotion["adopted"] = getattr(adapter, "prepare_adopted", 0)
+            print(f"promotion: promoted={promotion['promoted']} adopted={promotion['adopted']}", flush=True)
         done.update(prepared["ledger_updates"])
         changed.update(prepared["ledger_updates"])
         registry_recovered(control, "prepare")
@@ -2049,6 +2052,8 @@ def run(repo: Path, minutes: float, *, native_object_ids=None) -> None:
                 if adapter is not None:
                     try:
                         adapter.finish(control.registry_deadline)
+                        print(f"REGISTRY-FINISH adopted={getattr(adapter, 'finish_adopted', 0)} "
+                              f"checked={getattr(adapter, 'finish_checked', 0)}", flush=True)
                         registry_recovered(control, "finish")
                     except TRANSIENT_RUN_ERRORS as error:
                         # archive.org refused/timed out while the owner checked a

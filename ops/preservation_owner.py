@@ -36,6 +36,30 @@ DEFAULT_WORK = Path("/mnt/HC_Volume_107153504/work/swccg-preservation-owner")
 DEFAULT_OBSERVE_MAX = 10
 DEFAULT_OBSERVE_GAP_S = 4.0   # used when the worker has no VERIFY_GAP_S
 OBSERVE_STATUSES = {"verified", "ok", "unverified", "failed", "retry"}
+# One site under two spellings: wiki.swccg.com redirects to swccg.com/wiki, so
+# Save Page Now files a wiki.swccg.com target under its swccg.com/wiki URL (#1359).
+SAME_SITE = (("https://wiki.swccg.com/", "https://swccg.com/wiki/"),)
+ADOPT_MAX = 2000  # worker proofs adopted per run (local reads only, no archive.org request)
+
+
+def _sha256_file(path):
+    h, size = hashlib.sha256(), 0
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+            size += len(chunk)
+    return h.hexdigest(), size
+
+
+def same_site_url(url):
+    for alias, canonical in SAME_SITE:
+        if url.startswith(alias):
+            return canonical + url[len(alias):]
+    return url
+
+
+def same_capture_target(original, url):
+    return original == url or same_site_url(original) == same_site_url(url)
 
 
 def _env_observe_max() -> int:
@@ -97,6 +121,9 @@ class OwnerAdapter:
         self.last_stage_bytes = 0
         self.replay_deferred = False
         self.canary_only = False
+        self._queue_cache = None
+        self.finish_adopted = 0
+        self.prepare_adopted = 0
         self.observe_left = _env_observe_max() if observe_max is None else max(0, int(observe_max))
         self.observe_gap = float(getattr(worker, "VERIFY_GAP_S", DEFAULT_OBSERVE_GAP_S))
         self.observations_made = 0
@@ -464,6 +491,13 @@ class OwnerAdapter:
         if delta:
             self._queued_deltas[url] = delta
 
+    def _queue_present(self):
+        if self._queue_cache is None:
+            path = self.repository / self.worker.QUEUE
+            text = path.read_text(encoding="utf-8") if path.exists() else ""
+            self._queue_cache = {line.strip() for line in text.splitlines()}
+        return self._queue_cache
+
     def _flush_queue(self):
         """One commit_and_push for every buffered URL; returns (events, deltas).
 
@@ -594,6 +628,19 @@ class OwnerAdapter:
             if existing and existing["state"] in {"queued", "submitted", "verified"}:
                 if existing["approved_object_ids"] != object_ids:
                     store_event(self.registry, dict(existing, approved_object_ids=object_ids))
+                if (existing["state"] == "queued" and source["url"] not in self.control.done and
+                        source["url"] not in self._queue_present()):
+                    # Queued receipt whose URL is in neither queue.txt nor the ledger
+                    # (184 such on 7 Dec): nothing would ever submit it (#1359).
+                    attempted += 1
+                    atomic_json(cursor_path, {"after": job})
+                    try:
+                        if not self._check_public(source):
+                            raise ValueError("queued source no longer matches its exact payload")
+                        self._enqueue(source["url"])
+                    except Exception as error:
+                        self._attention(entry, object_ids, job, error)
+                    continue
                 if existing["state"] == "queued":
                     try:
                         delta = self._queued_epoch_delta(existing, source, self.control.done.get(source["url"], {}))
@@ -607,6 +654,10 @@ class OwnerAdapter:
                         self._attention(entry, object_ids, job, error)
                 continue
             legacy = self.control.done.get(source["url"], {})
+            if (legacy and self.prepare_adopted < ADOPT_MAX and object_state(request) == "ready" and
+                    self._adopt_worker_proof([entry], legacy, object_ids)):
+                self.prepare_adopted += 1  # already preserved: no queue slot, no archive.org request
+                continue
             observe = self._needs_observe(legacy)
             if observe and not self._observe_available():
                 # Needs archive.org beyond this run's observation budget (or
@@ -679,7 +730,7 @@ class OwnerAdapter:
                 time.monotonic() > deadline - 30):
             return "pending"
         _, original = self.worker.capture_parts(capture)
-        if original != source["url"]:
+        if not same_capture_target(original, source["url"]):
             return "identity_mismatch"
         self._observe_slot()
         try:
@@ -728,6 +779,57 @@ class OwnerAdapter:
                     verification={"strict_index": True, "raw_sha256": actual["sha256"], "raw_bytes": actual["size"]}))
         return "verified"
 
+    def _adopt_worker_proof(self, entries, legacy, object_ids):
+        """Record "verified" from the worker's own exact-payload proof, without
+        another archive.org request (#1359).
+
+        The worker already proved this capture holds the registered bytes:
+        - method sha256: the replayed capture's SHA-256 and size equal the
+          registered payload's;
+        - method cdx-sha1 (own files): the capture's CDX SHA-1 digest equals our
+          local file, and that local file's SHA-256 and size equal the
+          registered payload's (checked here, locally).
+        Re-observing each of these at 6 per run left about 1,600 worker-verified
+        objects "queued" in the policy window, which then blocked promotion of
+        every later approval. GitHub pages keep their commit check."""
+        source = entries[0]["request"]["source"]
+        proof = legacy.get("verify") or {}
+        capture = legacy.get("capture")
+        if (legacy.get("status") != "verified" or not capture or
+                source.get("representation") == GITHUB_REPRESENTATION or
+                proof.get("capture_id") != self.worker.id_url(capture)):
+            return False
+        try:
+            _, original = self.worker.capture_parts(capture)
+        except ValueError:
+            return False
+        if not same_capture_target(original, source["url"]):
+            return False
+        method = proof.get("method")
+        if method == "sha256":
+            if proof.get("sha256") != source["sha256"] or proof.get("bytes", source["bytes"]) != source["bytes"]:
+                return False
+            verification = {"method": "worker-sha256", "raw_sha256": proof["sha256"], "raw_bytes": source["bytes"]}
+        elif method == "cdx-sha1":
+            local = getattr(self.worker, "batch_local_file", lambda url: None)(source["url"])
+            if local is None:
+                return False
+            digest, size = _sha256_file(local)
+            if (digest != source["sha256"] or size != source["bytes"] or
+                    self.worker.batch_sha1_b32(local) != proof.get("sha1_b32")):
+                return False
+            verification = {"method": "worker-cdx-sha1", "cdx_sha1_b32": proof["sha1_b32"],
+                            "local_sha256": digest, "local_bytes": size}
+        else:
+            return False
+        verification.update(worker_verified_at=proof.get("at"), index=proof.get("index"),
+                            lane=proof.get("lane") or "worker")
+        store_event(self.registry, self._event(entries, "verified",
+                    "worker proof matches the exact registered original bytes",
+                    approved_object_ids=object_ids, capture=capture, capture_original_url=original,
+                    verified_at=datetime.now(timezone.utc).isoformat(), verification=verification))
+        return True
+
     def finish(self, deadline):
         """Record real accepted jobs even while paused; verify only when healthy.
 
@@ -742,12 +844,13 @@ class OwnerAdapter:
 
     def _finish(self, deadline):
         checked = self.finish_checked = 0
+        adopted = self.finish_adopted = 0
         cursor_path = self.registry / "owner-finish-cursor.json"
         cursor = json.loads(cursor_path.read_text(encoding="utf-8")).get("after", "") if cursor_path.exists() else ""
         groups = self._groups()
         for wrap in (False, True):
             for job, group in groups.items():
-                if checked >= self.finish_limit or time.monotonic() >= deadline:
+                if time.monotonic() >= deadline or (checked >= self.finish_limit and adopted >= ADOPT_MAX):
                     return checked
                 if (job <= cursor) != wrap:
                     continue
@@ -757,8 +860,16 @@ class OwnerAdapter:
                 if event and event["state"] == "verified":
                     continue
                 legacy = self.control.done.get(request["source"]["url"])
+                if legacy and adopted < ADOPT_MAX and self._adopt_worker_proof([entry], legacy, group["objects"]):
+                    adopted += 1
+                    self.finish_adopted = adopted
+                    continue
                 if legacy:
+                    if checked >= self.finish_limit:
+                        continue  # observation budget spent; keep adopting local proofs
                     if legacy.get("capture") and not self._observe_available():
+                        if adopted < ADOPT_MAX:
+                            continue  # keep adopting local proofs; observations wait for a healthy run
                         return checked
                     outcome = self._observe([entry], legacy, deadline, group["objects"])
                     if outcome == "different_payload" and self._epoch_applied(request["source"], legacy):

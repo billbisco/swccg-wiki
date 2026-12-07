@@ -103,6 +103,83 @@ class OwnerTests(unittest.TestCase):
             self.assertEqual(0, self.adapter().prepare(time.monotonic() + 300)["prepared"])
         self.assertEqual([], self.commits)
 
+    def _verified_worker_row(self, request, **proof):
+        # The capture is filed under swccg.com/wiki: wiki.swccg.com redirects there.
+        url = request["source"]["url"].replace("https://wiki.swccg.com/", "https://swccg.com/wiki/")
+        capture = "https://web.archive.org/web/20261114000000/" + url
+        verify = {"at": "2026-12-01T00:00:00Z", "index": "cdx", "capture_id": self.worker.id_url(capture)}
+        verify.update(proof)
+        self.control.done[request["source"]["url"]] = {"status": "verified", "capture": capture, "verify": verify}
+        return capture
+
+    def _no_archive_requests(self):
+        self.worker.strict_check = lambda url: self.fail("no archive.org observation")
+        self.worker.fetch = lambda url: self.fail("no fetch")
+
+    def test_finish_adopts_worker_sha256_proof_without_archive_requests(self):
+        # #1359: ~1,600 worker-verified objects sat "queued" and blocked the policy window.
+        request, _ = self.add()
+        self.assertEqual(1, self.adapter().prepare(time.monotonic() + 300)["prepared"])
+        capture = self._verified_worker_row(request, method="sha256", sha256=request["source"]["sha256"],
+                                            bytes=request["source"]["bytes"])
+        self.control.state["mode"] = "half_open"  # adoption is local: allowed while paused
+        self._no_archive_requests()
+        adapter = self.adapter(observe_max=0)
+        adapter.finish(time.monotonic() + 300)
+        event = load_event(self.registry, request["source"])
+        self.assertEqual("verified", event["state"])
+        self.assertEqual(capture, event["capture"])
+        self.assertEqual("worker-sha256", event["verification"]["method"])
+        self.assertEqual(1, adapter.finish_adopted)
+
+    def test_worker_proof_of_other_bytes_or_capture_is_not_adopted(self):
+        request, _ = self.add()
+        self.adapter().prepare(time.monotonic() + 300)
+        self._no_archive_requests()
+        for proof in ({"method": "sha256", "sha256": "d" * 64, "bytes": request["source"]["bytes"]},
+                      {"method": "sha256", "sha256": request["source"]["sha256"], "bytes": 1},
+                      {"method": "text", "text_match": 1.0}):
+            self._verified_worker_row(request, **proof)
+            self.control.state["mode"] = "half_open"
+            self.adapter(observe_max=0).finish(time.monotonic() + 300)
+            self.assertEqual("queued", load_event(self.registry, request["source"])["state"], proof)
+        self._verified_worker_row(request, method="sha256", sha256=request["source"]["sha256"])
+        self.control.done[request["source"]["url"]]["verify"]["capture_id"] = "https://web.archive.org/web/20200101000000id_/x"
+        self.adapter(observe_max=0).finish(time.monotonic() + 300)
+        self.assertEqual("queued", load_event(self.registry, request["source"])["state"])
+
+    def test_finish_adopts_cdx_sha1_proof_bound_to_local_exact_bytes(self):
+        import base64
+        request, _ = self.add()
+        self.adapter().prepare(time.monotonic() + 300)
+        local = self.root / "local.png"
+        local.write_bytes(self.payload)
+        sha1 = base64.b32encode(hashlib.sha1(self.payload).digest()).decode()
+        self.worker.batch_local_file = lambda url: local
+        self.worker.batch_sha1_b32 = lambda path: base64.b32encode(hashlib.sha1(path.read_bytes()).digest()).decode()
+        self._no_archive_requests()
+        self._verified_worker_row(request, method="cdx-sha1", sha1_b32=sha1)
+        local.write_bytes(b"replaced upload")  # the local file no longer holds the registered bytes
+        self.adapter(observe_max=0).finish(time.monotonic() + 300)
+        self.assertEqual("queued", load_event(self.registry, request["source"])["state"])
+        local.write_bytes(self.payload)
+        self.adapter(observe_max=0).finish(time.monotonic() + 300)
+        event = load_event(self.registry, request["source"])
+        self.assertEqual("verified", event["state"])
+        self.assertEqual("worker-cdx-sha1", event["verification"]["method"])
+
+    def test_queued_receipt_missing_from_queue_and_ledger_is_queued_again(self):
+        # #1359: 184 receipts were "queued" with the URL in neither queue.txt nor done.json.
+        request, _ = self.add()
+        self.adapter().prepare(time.monotonic() + 300)
+        queue = self.repo / self.worker.QUEUE
+        self.assertIn(request["source"]["url"], queue.read_text())
+        queue.write_text("")
+        self.assertEqual(1, self.adapter().prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual(request["source"]["url"] + "\n", queue.read_text())
+        self.assertEqual(0, self.adapter().prepare(time.monotonic() + 300)["prepared"])  # back in queue.txt: nothing to do
+        self.assertEqual(request["source"]["url"] + "\n", queue.read_text())
+
     def test_provider_pause_during_prepare_propagates_without_more_work(self):
         request, _ = self.add()
         capture = "https://web.archive.org/web/20261114000000/" + request["source"]["url"]
