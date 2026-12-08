@@ -99,3 +99,25 @@ class Deck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PreRelease(unittest.TestCase):
+    """A set's pre-release / preview date lets events from that day link its first printings (work#1547)."""
+
+    def test_set_page_forms(self):
+        table = "{| class=\"wikitable expansion-infobox\"\n! Date\n| 19 July 2000\n|-\n! Pre-release\n| 24 June 2000<ref>x</ref>\n|}"
+        self.assertEqual(V.set_prerelease(table), "2000-06-24")
+        self.assertEqual(V.set_prerelease("{{Set infobox\n|name=X\n|prerelease=13 November 1999\n}}"), "1999-11-13")
+        self.assertEqual(V.set_prerelease("! Preview\n| 5 September 2000\n! Pre-release\n| 5 October 2000"), "2000-09-05")
+        self.assertIsNone(V.set_prerelease("! Date\n| 19 July 2000"))
+
+    def test_check_accepts_first_printing_from_prerelease(self):
+        r = row("P", "2000-07-19", line="D", fam="P")
+        vs = V.Versions({"P": r + ["2000-06-24"], "P (PC Errata 2017 slip)": row("P", "2017-05-31", line="D", fam="P") + [None]})
+        self.assertEqual(vs.check("P", ("2000-06-24", "2000-06-24"))[0], "ok")
+        self.assertIn("pre-release", vs.check("P", ("2000-06-29", "2000-06-29"))[1])
+        self.assertNotEqual(vs.check("P", ("2000-06-23", "2000-06-23"))[0], "ok")   # before the pre-release
+        self.assertNotEqual(vs.check("P (PC Errata 2017 slip)", ("2000-06-29", "2000-06-29"))[0], "ok")
+
+    def test_rows_without_the_field_still_work(self):
+        self.assertEqual(VS.check("X (V) (PC Errata 2017 slip)", ("2018-01-05", "2018-01-07"))[0], "ok")
