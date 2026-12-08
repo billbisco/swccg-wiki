@@ -29,6 +29,8 @@ def convert(text, title, C, talk=''):
     b = m.start() if m else len(text)
     body = [l for l in text[a:b].split('\n')[1:] if l.strip()]
     why = []; order = []; qty = collections.Counter()
+    sm = re.search(r"'''Side:'''\s*\[*(Dark|Light)", text)
+    side = sm.group(1) if sm else ('Dark' if re.search(r'\bDS\b', title) else 'Light' if re.search(r'\bLS\b', title) else None)
     for l in body:
         mm = LINE.fullmatch(l.rstrip())
         if not mm: why.append('line not a plain card link: ' + l[:70]); continue
@@ -37,6 +39,8 @@ def convert(text, title, C, talk=''):
         if not c: why.append('not a card page: ' + d); continue
         if '(V)' in lab and '(V)' not in d and '(V)' not in (c.get('title') or '') and 'Virtual' not in (c.get('set') or ''):
             why.append(f'(V) on the sheet but links the Decipher card: {d}')
+        if side and c.get('side') in ('Dark', 'Light') and c.get('side') != side:
+            why.append(f'{c.get("side")} Side card on a {side} Side deck: {d}')
         if ctype(c) not in LEFT + RIGHT: why.append(f'unknown type {ctype(c)!r}: {d}')
         if not c.get('image'): why.append('card page has no image: ' + d)
         if d not in qty: order.append(d)
