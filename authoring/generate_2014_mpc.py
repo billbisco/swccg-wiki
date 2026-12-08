@@ -88,23 +88,23 @@ g15.CANON.update(
     }
 )
 
-TYPE_ORDER = [
+TYPE_ORDER = [  # (work#1554): Objective first, then the other card types A-Z
     "Objective",
-    "Mission",
     "Admiral's Order",
     "Character",
     "Creature",
+    "Defensive Shield",
     "Device",
     "Effect",
     "Epic Event",
     "Interrupt",
     "Jedi Test",
     "Location",
+    "Mission",
     "Podracer",
     "Starship",
     "Vehicle",
     "Weapon",
-    "Defensive Shield",
     "Unknown",
 ]
 

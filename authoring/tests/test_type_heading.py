@@ -132,6 +132,86 @@ class TypeHeading(unittest.TestCase):
         self.assertEqual(th.canon_heading("Mission"), "Mission")
 
 
+def heads(text):
+    return [l.strip("'") for l in text.split("\n") if l.startswith("'''") and not l.startswith("''''")]
+
+
+class HeadingOrder(unittest.TestCase):
+    """work#1554: Objective first, then every other type A-Z (Mission included), non-types last."""
+
+    def setUp(self):
+        self.old = decklist_lint._INDEX
+        decklist_lint.set_index(IDX)
+
+    def tearDown(self):
+        decklist_lint.set_index(self.old)
+
+    def order_warnings(self, text):
+        return [w for w in decklist_lint.lint_decklist(text, "2013 MPC Day 1 Jeremy G DS Kessel")
+                if w.startswith("HEADING-ORDER")]
+
+    def test_jeremy_mission_sorts_alphabetically(self):
+        new, changes, _ = th.fix(JEREMY, IDX)
+        self.assertEqual(heads(new), ["Admiral's Order", "Effect", "Interrupt", "Location", "Mission", "Starship"])
+        self.assertEqual(self.order_warnings(new), [])
+        self.assertEqual(th.fix(new, IDX)[1], [])
+
+    def test_objective_first_then_alphabetical(self):
+        text = page(["'''Character'''", "* [[General Grievous]]", "", "'''Objective'''", "* [[Obj]]", "",
+                     "'''Starship'''", "* [[Victory]]"],
+                    ["'''Unknown'''", "* Something", "", "'''Mission'''", "* [[Spice Mine Operations]]", "",
+                     "'''Effect'''", "* [[Protocol Failure]]", "", "'''Admiral's Order'''", "* [[Fighter Cover]]"])
+        self.assertEqual(len(self.order_warnings(text)), 1)
+        new, status = th.order(text)
+        self.assertEqual(status, "ordered")
+        self.assertEqual(heads(new), ["Objective", "Admiral's Order", "Character", "Effect", "Mission", "Starship",
+                                      "Unknown"])
+        self.assertEqual(sorted(l for l in new.split("\n") if l.startswith("*")),
+                         sorted(l for l in text.split("\n") if l.startswith("*")))
+        self.assertEqual(self.order_warnings(new), [])
+        self.assertEqual(th.order(new), (new, "ok"))
+
+    def test_columns_recut_with_best_cut(self):
+        text = page(["'''Starship'''"] + [f"* [[S{i}]]" for i in range(3)],
+                    ["'''Character'''"] + [f"* [[C{i}]]" for i in range(10)] + ["", "'''Effect'''"]
+                    + [f"* [[E{i}]]" for i in range(8)])
+        new, _ = th.order(text)
+        left, right = new.split('| style="width:50%; vertical-align:top;" |')[1:3]
+        self.assertEqual(heads(left), ["Character"])            # 11 | 9 + 4 = 13: the most even single cut
+        self.assertEqual(heads(right), ["Effect", "Starship"])
+
+    def test_headerless_continuation_joins_its_type(self):
+        idx = CardIndex({"cards": {"Victory": {"type": "Starship", "side": "Dark"},
+                                   "Avenger": {"type": "Starship", "side": "Dark"},
+                                   "Tempest 1": {"type": "Vehicle", "side": "Dark"}}, "redirects": {}})
+        text = page(["'''Starship'''", "* [[Victory]]", "", "'''Vehicle'''", "* [[Tempest 1]]"],
+                    ["* [[Avenger]]", "", "'''Effect'''", "* [[Protocol Failure]]"])
+        self.assertEqual(th.order(text)[1], "skip-headerless")       # no index: left alone
+        new, status = th.order(text, idx)
+        self.assertEqual(status, "ordered")
+        self.assertIn("'''Starship'''\n* [[Victory]]\n* [[Avenger]]", new)
+
+    def test_known_cards_section(self):
+        text = ("== Known cards ==\n\n" + page(["'''Effect'''", "* [[Protocol Failure]]"],
+                                              ["'''Objective'''", "* [[Obj]]"]).split("== Decklist ==\n\n")[1])
+        new, status = th.order(text)
+        self.assertEqual(status, "ordered")
+        self.assertEqual(heads(new), ["Objective", "Effect"])
+
+    def test_generator_balance_columns_puts_objective_first(self):
+        import decklist_outside as do
+        left, right = do.balance_columns("'''Mission'''\n* [[M]]\n\n'''Character'''\n* [[C1]]\n* [[C2]]",
+                                         "'''Objective'''\n* [[O]]\n\n'''Effect'''\n* [[E]]")
+        self.assertEqual(heads(left + "\n" + right), ["Objective", "Character", "Effect", "Mission"])
+
+    def test_order_key(self):
+        import decklist_outside as do
+        names = ["Weapon", "Not identified", "Mission", "Objectives", "Admiral's Order", "Character", "Unknown"]
+        self.assertEqual(sorted(names, key=do.heading_order_key),
+                         ["Objectives", "Admiral's Order", "Character", "Mission", "Weapon", "Not identified",
+                          "Unknown"])
+
+
 class Labels(unittest.TestCase):
     P = {"Mara Jade With Lightsaber": "Mara Jade With Lightsaber", "Tatooine (Light) (Coruscant)": "Tatooine",
          "Masterful Move & •Endor Occupation": "Masterful Move & •Endor Occupation",

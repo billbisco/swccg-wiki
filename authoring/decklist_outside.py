@@ -604,12 +604,110 @@ def type_sort_key(block: list[str]) -> str:
     return re.sub(r"^[^A-Za-z0-9]+", "", (m.group(1) if m else block[0] if block else "")).casefold()
 
 
+# ------------------------------------------------------------------------ heading order (work#1554)
+# One standard for every decklist deck table: '''Objective''' first (the rules deploy it first at the start of the
+# game: Advanced Rulebook "A player who has an Objective card in his deck must start with it"), then every other card
+# type heading in alphabetical order. Mission sorts alphabetically: Missions deploy only during the deploy phase
+# (AR 2.0 ch. 9); a [Setup] Mission comes out at the start only through an optional Starting Interrupt, like the
+# Effects and sites Starting Interrupts deploy. Headings that are not card types ("Not identified", "Unknown") go last.
+CARD_TYPES = ["Admiral's Order", "Character", "Creature", "Defensive Shield", "Device", "Effect", "Epic Event",
+              "Game Aid", "Interrupt", "Jedi Test", "Location", "Mission", "Objective", "Podracer", "Starship",
+              "Vehicle", "Weapon"]
+_TYPE_CANON = {t.casefold(): t for t in CARD_TYPES}
+_TYPE_CANON.update({t.casefold() + "s": t for t in CARD_TYPES})
+_TYPE_CANON.update({"admirals order": "Admiral's Order", "admiral's orders": "Admiral's Order",
+                    "admirals orders": "Admiral's Order"})
+FIRST_TYPE = "Objective"
+
+
+def canon_type(header: str | None) -> str | None:
+    """The card type a heading names ('Characters' -> 'Character', "Admiral'S Order" -> "Admiral's Order"), or None."""
+    h = re.sub(r"\s+", " ", (header or "").replace("’", "'")).strip().casefold()
+    return _TYPE_CANON.get(h)
+
+
+def heading_order_key(header: str | None) -> tuple[int, str]:
+    """Sort key of a deck-table heading: Objective, then card types A-Z, then non-type headings A-Z.
+    None (lines before the first heading) sorts first."""
+    if header is None:
+        return (-1, "")
+    t = canon_type(header)
+    if t == FIRST_TYPE:
+        return (0, "")
+    name = t or header
+    return (1 if t else 2, re.sub(r"^[^A-Za-z0-9]+", "", name).casefold())
+
+
+def block_header(block: list[str]) -> str | None:
+    m = TYPE_HEADER_RX.match(block[0]) if block else None
+    return m.group(1).strip() if m else None
+
+
+def block_order_key(block: list[str]) -> tuple[int, str]:
+    return heading_order_key(block_header(block))
+
+
+def headings_in_order(headers: list[str | None]) -> bool:
+    keys = [heading_order_key(h) for h in headers if h is not None]
+    return keys == sorted(keys)
+
+
+def order_table(lines: list[str], start: int = 0, stop: int | None = None,
+                line_type: Callable[[str], str | None] | None = None) -> tuple[list[str], str]:
+    """Put the deck table's heading blocks in the standard order and re-cut the columns at best_cut. Card lines,
+    links and each block's own lines are kept. Returns (lines, status): 'ok' (already in order: unchanged),
+    'ordered', 'no-table' or 'skip-headerless'.
+    Card lines with no heading after the first block (a type split across the two columns with the heading only on
+    the left): with line_type (card line -> its linked page's card type) they join the group of that type when all
+    of them link one type and the table has that group; otherwise the table is left alone ('skip-headerless')."""
+    t = find_table_columns(lines, start, stop)
+    if not t:
+        return lines, "no-table"
+    blocks: list[list[str]] = []
+    orphans: list[list[str]] = []
+    for i, b in enumerate(t.blocks):
+        if block_header(b) is None:
+            if not block_size(b):
+                continue                    # blank lines at the top of a cell
+            if i:
+                orphans.append(b)
+                continue
+        blocks.append(b)
+    for b in orphans:
+        types = {line_type(l) for l in b if l.strip()} if line_type else {None}
+        home = [x for x in blocks if len(types) == 1 and canon_type(block_header(x)) == next(iter(types)) is not None]
+        if len(home) != 1:
+            return lines, "skip-headerless"
+        h = home[0]
+        while h and not h[-1].strip():
+            h.pop()
+        h += [l for l in b if l.strip()] + [""]
+    if not orphans and headings_in_order([block_header(b) for b in blocks]):
+        return lines, "ok"
+    spaced = any(b and not b[-1].strip() for b in t.blocks[:-1])
+    blocks = sorted(blocks, key=block_order_key)          # stable: a heading used twice keeps its own order
+    k = best_cut([block_size(b) for b in blocks])
+
+    def col(bs: list[list[str]]) -> list[str]:
+        out: list[str] = []
+        for n, b in enumerate(bs):
+            b = list(b)
+            while b and not b[-1].strip():
+                b.pop()
+            if n and spaced and out and out[-1].strip():
+                out.append("")
+            out += b
+        return out
+    new = lines[: t.start] + col(blocks[:k]) + [lines[t.mid]] + col(blocks[k:]) + lines[t.end:]
+    return new, "ordered"
+
+
 def balance_columns(left: str, right: str, sort: bool = True) -> tuple[str, str]:
-    """Generators: re-cut two column texts. sort=True puts the type blocks in alphabetical order first (skill rule);
-    blocks are joined with one blank line."""
+    """Generators: re-cut two column texts. sort=True puts the type blocks in the standard heading order first
+    (Objective, then the other types A-Z: heading_order_key); blocks are joined with one blank line."""
     blocks = [b for b in type_blocks(left.split("\n")) + type_blocks(right.split("\n")) if block_size(b)]
     if sort:
-        blocks.sort(key=type_sort_key)
+        blocks.sort(key=block_order_key)
     k = best_cut([block_size(b) for b in blocks])
 
     def join(bs: list[list[str]]) -> str:

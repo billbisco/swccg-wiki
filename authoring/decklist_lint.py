@@ -45,6 +45,9 @@ Warnings:
   VERSION-PAIR      an Effect heading holds a line linking a Defensive Shield page or the reverse: the heading may be
                     right and the link the wrong version (work#1492 rule 11); not regrouped
   UNTYPED-GROUP     a heading that is not a card type ("Not identified", "Unknown") whose lines link no card page
+  HEADING-ORDER     the deck table's headings are not in the standard order: Objective first, then every other card
+                    type A-Z (Mission included: Missions deploy only in the deploy phase), then non-type headings
+                    (work#1554). decklist_type_heading.order() sorts and re-cuts the columns
   LOGIC-<RULE>      with --logic CARDS_JSON only: decklist_logic rules on transcribed pages (== Scan ==): REQ-DEPLOY,
                     REQ-OBJECTIVE, OBJECTIVE-COUNT, DUP-LOCATION, DUP-SHIELD, NO-SUCH-CARD, CARD-AFTER-EVENT, NOT-IN-POOL
                     (work#1545; see decklist_logic/README.md). Off by default: it needs card data
