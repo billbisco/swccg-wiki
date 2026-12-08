@@ -735,18 +735,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030908.gif": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261101215015/http://forfeitzero.comicgenesis.com/comics/20030908.gif",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261208060200/http://forfeitzero.comicgenesis.com/comics/20030908.gif",
+  "job_id": "spn2-388b41b25c76a9234b699f6fc74eedfe51154f33",
+  "last": "2026-12-08T06:10:58Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T06:10:58Z",
+   "capture_id": "https://web.archive.org/web/20261208060200id_/http://forfeitzero.comicgenesis.com/comics/20030908.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101205513 (no capture at 20261208060200)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030910.gif": {
   "capture": "",
@@ -85682,10 +85681,11 @@
  },
  "https://starwars.fandom.com/wiki/Rebel_Leader": {
   "capture": "",
-  "error": "no job_id: The same snapshot had been made 339 hours, 34 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-10-22T23:31:41Z",
-  "status": "failed",
-  "tries": 6
+  "error": "error:no-request",
+  "job_id": "spn2-7091371447b9253e47952a79a9f0c65a951292e8",
+  "last": "2026-12-08T06:11:01Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://starwars.fandom.com/wiki/Second_Anthology": {
   "capture": "https://web.archive.org/web/20250626013106/https://starwars.fandom.com/wiki/Second_Anthology",
@@ -258488,17 +258488,10 @@
  },
  "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chess_board_opening_staunton.jpg": {
   "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261105100132/https://upload.wikimedia.org/wikipedia/commons/c/c3/Chess_board_opening_staunton.jpg",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
+  "error": "no job_id: already archived",
+  "last": "2026-12-08T06:06:26Z",
   "status": "retry",
-  "tries": 0
+  "tries": 1
  },
  "https://upload.wikimedia.org/wikipedia/commons/e/e5/Chesapeake_Conference_Center.JPG": {
   "capture": "https://web.archive.org/web/20261106022409/https://upload.wikimedia.org/wikipedia/commons/e/e5/Chesapeake_Conference_Center.JPG",
@@ -290551,10 +290544,11 @@
  },
  "https://www.trekcc.org/1e/rules_archive/decipher/Z_KLAUSERS_ARCHIVE/Tourn/tournamentguide0699.pdf": {
   "capture": "",
-  "error": "no job_id: The same snapshot had been made 341 hours, 37 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-10-23T01:39:55Z",
-  "status": "failed",
-  "tries": 6
+  "error": "error:no-request",
+  "job_id": "spn2-85d0824f41dcdb8b6e1390007f20701f43bec3ba",
+  "last": "2026-12-08T06:11:05Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://www.twitch.tv/nrabbit": {
   "capture": "https://web.archive.org/web/20261022222939/https://www.twitch.tv/nrabbit",
