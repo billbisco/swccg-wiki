@@ -119,7 +119,10 @@ def why_settled(url: str, entry: dict | None, done: dict, *, worker, ia_covered:
             if _verified(done, snap):
                 return "live Cloudflare-blocked URL; its route C swccg.com snapshot is verified", snap
         return None
-    if ia_covered:
+    # #1530 ("If it's an obvious issue where we need a fresh wayback copy. Just
+    # proceed."): a row demoted because its cited Wayback capture vanished (recapture) needs a
+    # fresh capture; the item copy does not replace the dead link the wiki cites.
+    if ia_covered and not (entry or {}).get("recapture"):
         try:
             from ia_item_backup import ledger_key_for_url
             key = ledger_key_for_url(url)
@@ -139,6 +142,30 @@ def why_settled(url: str, entry: dict | None, done: dict, *, worker, ia_covered:
     return None
 
 
+ITEM_COPY_REASON = "verified archive.org item copy"
+
+
+def reopen_recaptures(done: dict, changed: dict, *, worker, now_t: datetime | None = None, log=print) -> int:
+    """#1530: rows demoted for a dead Wayback capture (recapture) that were settled on their
+    item copy go back to retry, due now, so the worker saves a fresh capture."""
+    now_t = now_t or datetime.now(timezone.utc)
+    n = 0
+    for url, e in done.items():
+        if not (isinstance(e, dict) and e.get("status") == SETTLED and e.get("recapture")):
+            continue
+        st = e.get("settled") or {}
+        if st.get("by") or not str(st.get("reason", "")).startswith(ITEM_COPY_REASON):
+            continue
+        e.pop("settled", None)
+        e.update(status="retry", tries=0, last=_iso(now_t - worker.RETRY_AFTER),
+                 reopened={"at": _iso(now_t), "was": "settled", "reason": "dead capture needs a fresh one",
+                           "ticket": 1530})
+        changed[url] = e
+        n += 1
+        log("REOPENED", url, "| dead capture needs a fresh one (#1530)", flush=True)
+    return n
+
+
 def settle(urls: list[str], done: dict, changed: dict, *, worker, ia_covered: set[str] | None = None,
            now_t: datetime | None = None, log=print) -> int:
     """Mark resolved problems (and never-submittable queue lines) settled. Returns how many."""
@@ -149,6 +176,7 @@ def settle(urls: list[str], done: dict, changed: dict, *, worker, ia_covered: se
         return bool(f) and f.exists()
 
     at = _iso(now_t)
+    reopen_recaptures(done, changed, worker=worker, now_t=now_t, log=log)
     candidates = [u for u, e in done.items() if isinstance(e, dict) and e.get("status") in OPEN | WAITING]
     # Untried queue lines that can never be open work (a Wayback capture, a private
     # repo, a banned live URL). Never settles an untried line by item copy or alias:
