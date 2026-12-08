@@ -73,8 +73,11 @@ class Universe:
     def is_title(self, name, side):
         t = rules.norm_title(name)
         sides = [side] if side else list(self.titles)
+        # new Players Committee cards with no Decipher original have "(V)" in the wiki title only (Black Leader (V),
+        # Jedi Survivor (V), Galen, Secret Apprentice (V)): the bare printed title is a card title too (work#1545)
+        t_v = rules.norm_title(name + " (V)")
         return any(t in self.titles[s] or rules.norm_title(re.sub(r"\s*\(V\)$", "", name)) in self.titles[s]
-                   for s in sides)
+                   or t_v in self.titles[s] for s in sides)
 
     def near(self, name, side, n=3):
         t = rules.norm_title(name)
