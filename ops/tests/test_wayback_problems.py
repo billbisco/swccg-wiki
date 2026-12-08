@@ -80,6 +80,36 @@ class Settle(unittest.TestCase):
         self.assertEqual(1, n)
         self.assertIn("item copy", done[url]["settled"]["reason"])
 
+    def test_dead_capture_row_is_not_settled_by_item_copy(self):
+        # #1530: a demoted row (its cited Wayback capture vanished) needs a fresh capture
+        url = "https://swccg.com/snapshots/forum/p1270352.html"
+        done = {url: {"status": "retry", "last": OLD, "recapture": True, "tries": 0}}
+        n, _ = run_settle([], done, covered={"swccg-com-snapshots/forum/p1270352.html"})
+        self.assertEqual(0, n)
+        self.assertEqual("retry", done[url]["status"])
+
+    def test_dead_capture_row_settled_on_item_copy_reopens(self):
+        url = "https://swccg.com/snapshots/forum/p1083744.html"
+        other = "https://swccg.com/snapshots/forum/p1.html"
+        hand = "https://swccg.com/snapshots/forum/p2.html"
+        item = "verified archive.org item copy (SHA-1 checked) is the archive.org backup (#1375 D2)"
+        done = {url: {"status": "settled", "recapture": True, "tries": 0, "last": OLD,
+                      "settled": {"reason": item, "was": "retry", "ticket": 1515}},
+                other: {"status": "settled", "last": OLD, "settled": {"reason": item, "was": "retry"}},
+                hand: {"status": "settled", "recapture": True, "last": OLD,
+                       "settled": {"reason": item, "by": "settle-inbox", "was": "retry"}}}
+        covered = {"swccg-com-snapshots/forum/p1083744.html", "swccg-com-snapshots/forum/p1.html",
+                   "swccg-com-snapshots/forum/p2.html"}
+        n, changed = run_settle([], done, covered=covered)
+        self.assertEqual(0, n)
+        self.assertEqual("retry", done[url]["status"])
+        self.assertNotIn("settled", done[url])
+        self.assertEqual(1530, done[url]["reopened"]["ticket"])
+        self.assertIn(url, changed)
+        self.assertEqual("settled", done[other]["status"])
+        self.assertEqual("settled", done[hand]["status"])
+        self.assertIn(url, P.retry_walk([], done, worker=W, now_t=NOW))
+
     def test_wayback_capture_and_private_repo(self):
         wb = "https://web.archive.org/web/20071024153847/http://www.swccgpc.com/Resources/VirtualCards1.pdf"
         priv = "https://github.com/billbisco/ai-team-skills/blob/824fa96/shared/x.md"
@@ -152,6 +182,19 @@ class RetryWalk(unittest.TestCase):
         new_own = "https://swccg.com/wiki/Foo"
         new_out = "https://a.com/1"
         self.assertEqual([new_out, yt, new_own], W.order_queue([new_own, new_out, yt], done))
+
+
+class RecaptureOrder(unittest.TestCase):
+    def test_dead_capture_row_walks_with_outside_sources(self):
+        snap = "https://swccg.com/snapshots/forum/p1270352.html"
+        wiki = "https://swccg.com/wiki/images/0/00/X.png"
+        outside = "https://a.example.com/1"
+        done = {snap: {"status": "retry", "recapture": True}, outside: {"status": "retry"}}
+        covered = {"swccg-com-snapshots/forum/p1270352.html"}
+        self.assertEqual({outside, snap}, set(W.order_queue([wiki, snap, outside], done, covered)[:2]))
+        self.assertEqual(wiki, W.order_queue([wiki, snap, outside], done, covered)[-1])
+        done[snap].pop("recapture")
+        self.assertEqual(snap, W.order_queue([wiki, snap, outside], done, covered)[-1])
 
 
 class PromotionAndPolicy(unittest.TestCase):
