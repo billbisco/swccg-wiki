@@ -1275,11 +1275,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031208.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261208122722/http://forfeitzero.comicgenesis.com/comics/20031208.gif",
   "job_id": "spn2-012c4b1c6d0f0e58e6e5f6f9c5ed436dc9253b5c",
-  "last": "2026-12-08T12:27:22Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-08T12:48:58Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T12:48:58Z",
+   "capture_id": "https://web.archive.org/web/20261208122722id_/http://forfeitzero.comicgenesis.com/comics/20031208.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101210859 (no capture at 20261208122722)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031210.gif": {
   "capture": "",
@@ -220145,6 +220151,21 @@
    "sha1_b32": "FCAV7UDEAQ2A4MJCBPWDCVGUO7EWY3E7"
   }
  },
+ "https://swccg.com/wiki/images/5/5e/2021_World_Championship_Slack_11_October.jpg": {
+  "capture": "https://web.archive.org/web/20261208124925/https://swccg.com/wiki/images/5/5e/2021_World_Championship_Slack_11_October.jpg",
+  "job_id": "spn2-53d7b7a84a9ab78d23e75fba606b121c81502b5b",
+  "last": "2026-12-08T12:52:02Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T12:52:02Z",
+   "bytes": 780005,
+   "capture_id": "https://web.archive.org/web/20261208124925id_/https://swccg.com/wiki/images/5/5e/2021_World_Championship_Slack_11_October.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "861fba2b057d3eb1a974a7716dc30ddb45ab964c5aefd657a33bd2b093d3075b"
+  }
+ },
  "https://swccg.com/wiki/images/5/5e/2021_World_Championship_long_table_12.jpg": {
   "capture": "https://web.archive.org/web/20261123171053/https://swccg.com/wiki/images/5/5e/2021_World_Championship_long_table_12.jpg",
   "job_id": "spn2-b1e2cb0aa3635c4a3952993a68735176b7e9e688",
@@ -291286,11 +291307,19 @@
   }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YR-JV379jsT7S5GYTvy_hkk": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261208122953/https://www.youtube.com/playlist?list=PLQSFYZX0M9YR-JV379jsT7S5GYTvy_hkk",
   "job_id": "spn2-03fb57dbe4f2b715a7b568b5d5473c50f1af55d6",
-  "last": "2026-12-08T12:29:49Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-08T12:48:48Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T12:48:48Z",
+   "capture_id": "https://web.archive.org/web/20261208122953id_/https://www.youtube.com/playlist?list=PLQSFYZX0M9YR-JV379jsT7S5GYTvy_hkk",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 33% (< 85%)",
+   "text_match": 0.333
+  }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YR1HOXIuvwOCtxCnDopFC9T": {
   "capture": "https://web.archive.org/web/20221006131830/https://www.youtube.com/playlist?list=PLQSFYZX0M9YR1HOXIuvwOCtxCnDopFC9T",
