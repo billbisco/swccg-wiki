@@ -11,6 +11,28 @@ def setrank(s):
     m=re.match(r'Virtual (Set|Block) (\d+)',s)
     if m: return (1,int(m.group(2)))
     return (2,0)
+_MON={m:i for i,m in enumerate(['january','february','march','april','may','june','july','august','september','october','november','december'],1)}
+def _date(s):
+    s=re.sub(r'<ref.*','',s or '',flags=re.S)
+    m=re.search(r'(\d{1,2}) (\w+) (\d{4})',s)
+    if m and m.group(2).lower() in _MON: return (int(m.group(3)),_MON[m.group(2).lower()],int(m.group(1)))
+    m=re.search(r'(\w+) (\d{1,2}),? (\d{4})',s)
+    if m and m.group(1).lower() in _MON: return (int(m.group(3)),_MON[m.group(1).lower()],int(m.group(2)))
+    m=re.search(r'(\w+) (\d{4})',s)
+    if m and m.group(1).lower() in _MON: return (int(m.group(2)),_MON[m.group(1).lower()],1)
+    return None
+SETDATE={}
+for _c in C:
+    _d=_date(_c.get('released'))
+    if _d and _c.get('set') and (_c['set'] not in SETDATE or _d<SETDATE[_c['set']]): SETDATE[_c['set']]=_d
+for _n in range(1,6): SETDATE['Virtual Block %d'%_n]=(2009,9,_n)  # no date on the set pages; keep block order
+_sf=os.path.join(DATA,'setdate.json')
+if os.path.exists(_sf):  # set page Released/Date rows win over card data
+    for _s,_d in json.load(open(_sf)).items():
+        if _d: SETDATE[_s]=tuple(_d)
+def setdate(s):
+    """Release order of a set: its set page date (setdate.json), else the earliest card release date in card data."""
+    return SETDATE.get(s or '',(9999,0,0)), s or ''
 def is_site(c):
     return c.get('type')=='Location' and ':' in norm(c.get('title')) and (c.get('subtype') or '')!='System'
 SITES=[c for c in C if is_site(c)]
@@ -43,8 +65,9 @@ def site_rows(x):
             if not s or s in sets: continue
             if c is not h and REPRINT.search(s): continue
             sets.append(s)
+        sets.sort(key=lambda s:(s!=h.get('set'),setdate(s)))
         rows.append(dict(head=h['page'],title=norm(h['title']),side=h.get('side'),sets=sets,pages=[c['page'] for c in l]))
-    rows.sort(key=lambda r:(r['side']!='Light',r['title'].lower()))
+    rows.sort(key=lambda r:(setdate(r['sets'][0] if r['sets'] else ''),r['title'].lower(),r['side']!='Light'))
     return rows
 def italic(x,kd): return f"''{x}''" if kd in('starship','vehicle') else x
 def table(x):
@@ -62,7 +85,7 @@ def table(x):
         if al: intro+=' '+' '.join(f"{a} sites are {x} sites, although their titles do not say so." for a in al)
         cite="Chapter 9, Related Locations (sites deployed to the same system are \"related to that system\")"
     out=['{{#ifeq:{{{heading|}}}|no||<h2>Related sites</h2>}}',
-         f'<div class="card-related-sites">{intro} <small>({AR}, {cite}.)</small> Each site links to its first published version; the Set(s) column links each set it was printed in.',
+         f'<div class="card-related-sites">{intro} <small>({AR}, {cite}.)</small> Sites are listed by the release date of their first set, then alphabetically. Each site links to its first published version; the Set(s) column links each set it was printed in.',
          '{| class="wikitable card-sites"','! Site !! Side !! Set(s)']
     for r in rows:
         sl=' · '.join(f"[[{SETPAGE.get(s,s)}|{s}]]" if SETPAGE.get(s,s)!=s else f"[[{s}]]" for s in r['sets'])
