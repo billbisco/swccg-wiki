@@ -1642,8 +1642,10 @@ def ticket_policy_window(control: Control, explicit: set[str], deadline: float) 
     to the explicit operator approvals only.
     """
     try:
+        covered = item_copy_covered(ia_covered_keys())
         result = preservation_policy.apply(control.directory / "registry", explicit,
-                                           seconds_left=deadline - time.monotonic())
+                                           seconds_left=deadline - time.monotonic(),
+                                           skip=lambda url: own_wiki_url(url) and covered(url))
     except Exception as error:
         print(f"policy-approval error: {type(error).__name__}", flush=True)
         return set()
