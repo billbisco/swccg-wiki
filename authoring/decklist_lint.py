@@ -27,10 +27,12 @@ Warnings:
                     only when they agree. Needs decklist-card-index.json with sides (decklist_card_index.py build)
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
-  STARTING-EFFECT-VERSION  a link to Knowledge And Defense (V) / Anger, Fear, Aggression (V) (Virtual Block 4) is not
-                    the version in force on the event date (12 cards under it before 6 April 2013, 15 from then (work#1542);
-                    starting_effect_versions.py, work#1526). Event date: --event-date / event_date=, else the Date line,
-                    else the year (2013 alone cannot decide)
+  STARTING-EFFECT-VERSION  a link to Knowledge And Defense (V) / Anger, Fear, Aggression (V) is not the version in
+                    force on the event date: Virtual Block 4 (12 cards under it before 6 April 2013, 15 from then;
+                    work#1526, #1542) or Virtual Modern (Set 0, PC errata 16 Nov 2016, Remastered 31 Jul 2022; work#1544);
+                    starting_effect_versions.py. Event date: --event-date / event_date=, else the Date line, else
+                    decklist_v3/event_dates.json (every era, from the event pages: decklist_event_dates.py), else the
+                    year (a year that holds a version date cannot decide)
   STARTING-EFFECT-COUNT  more cards Under the Starting Effect than the linked version allows: list for review
   VERSION-AFTER-EVENT  a card link in the deck part names a version dated after the deck's event ("Unless you think they are time travelers, please apply this logic everywhere"; work#1544). Says
                     which version was in force (same family, side, game title, card type and printing line), or that
@@ -166,11 +168,22 @@ def _counts_toward_deck(c) -> bool:
     return do.norm(c.dest or "") == do.norm(DECIPHER_JABBAS_PRIZE)
 
 
+_EVENT_DATES: dict | None = None
+
+
 def event_date_of(text: str, title: str = "") -> str:
-    """The Date line (ISO) or the year (title or [[Category:YYYY]]); '' when neither is there."""
+    """The Date line (ISO), the event date in decklist_v3/event_dates.json (all eras, work#1544), or the year (title or
+    [[Category:YYYY]]); '' when none is there."""
+    global _EVENT_DATES
     m = re.search(r"'''Date:'''\s*(\d{4}-\d\d-\d\d)", text)
     if m:
         return m.group(1)
+    if title:
+        if _EVENT_DATES is None:
+            import decklist_event_dates as ded
+            _EVENT_DATES = ded.load()
+        if title in _EVENT_DATES:
+            return _EVENT_DATES[title]
     m = re.match(r"(\d{4})\b", title or "") or re.search(r"\[\[Category:(\d{4})\]\]", text)
     return m.group(1) if m else ""
 
@@ -318,7 +331,8 @@ def main(argv=None) -> int:
     ap.add_argument("--batch")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--event-date", default="", help="event date (ISO) for STARTING-EFFECT-VERSION")
-    ap.add_argument("--event-dates", help="--batch: JSON {page title: event date (ISO)}")
+    ap.add_argument("--event-dates", help="--batch: JSON {page title: event date (ISO)}; default "
+                    "decklist_v3/event_dates.json (all eras, decklist_event_dates.py)")
     ap.add_argument("--logic", metavar="CARDS_JSON", help="also run the transcribed-decklist logic checks (LOGIC-*) "
                     "on pages with == Scan ==, using this card data (decklist_logic/cards.py output)")
     ap.add_argument("--logic-universe", metavar="CARDS_JSONL", help="--logic: every card page (cards.jsonl), so "
@@ -332,7 +346,8 @@ def main(argv=None) -> int:
     warned = 0
     if a.batch:
         pages = json.loads(Path(a.batch).read_text(encoding="utf-8"))
-        dates = json.loads(Path(a.event_dates).read_text(encoding="utf-8")) if a.event_dates else {}
+        import decklist_event_dates as ded
+        dates = ded.load(a.event_dates)
         for t in sorted(pages):
             txt = pages[t]["text"] if isinstance(pages[t], dict) else pages[t]
             for w in lint_decklist(txt, t, dates.get(t, "")):
