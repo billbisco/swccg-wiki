@@ -174,6 +174,18 @@ class PromotionAndPolicy(unittest.TestCase):
         self.assertEqual(["c", "d", "a"], [k for k, _ in adapter._outside_first(ordered)])
         self.assertEqual(1, adapter.promotion_skipped_item_copy)
 
+    def test_snapshot_with_item_copy_is_still_promoted(self):
+        from types import SimpleNamespace
+        from preservation_owner import OwnerAdapter
+        snap = "https://swccg.com/snapshots/forum/p1.html"
+        worker = SimpleNamespace(own_wiki_url=W.own_wiki_url, item_copy_covered=W.item_copy_covered,
+                                 ia_covered_keys=lambda: {"swccg-com-snapshots/forum/p1.html"})
+        adapter = OwnerAdapter.__new__(OwnerAdapter)
+        adapter.worker = worker
+        ordered = [("s", {"entry": {"request": {"source": {"url": snap}}}, "objects": []})]
+        self.assertEqual(["s"], [k for k, _ in adapter._outside_first(ordered)])
+        self.assertEqual(0, adapter.promotion_skipped_item_copy)
+
     def test_promotion_order_without_worker_helpers_is_unchanged(self):
         from types import SimpleNamespace
         from preservation_owner import OwnerAdapter
