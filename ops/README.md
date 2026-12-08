@@ -109,3 +109,23 @@ On 6 Dec and 8 Dec 2026 a `docker logs` client that never finished (left behind 
 - Bound `docker exec` too (`timeout 60 docker exec <container> ...`).
 - **Guard already running:** `/usr/local/sbin/docker-logs-reaper` runs every 5 minutes from `docker-logs-reaper.timer` on gemp. It kills `docker logs` clients older than 10 minutes that are not following (`-f`/`--follow`), and never touches dockerd, containerd or containers. Kills are logged with pid, age and args: `journalctl -t docker-logs-reaper`. Check only: `docker-logs-reaper --dry-run`.
 - Docker log rotation (json-file max-size 10m) is prepared in `/etc/docker/daemon.json.proposed-rotation-10m` for the next planned restart (`/etc/docker/README-log-rotation-proposed.md`); not applied.
+
+## Where the wiki's data lives on gemp (moved 2026-12-08, #1504)
+
+Everything the live and staging wiki keep on disk is on gemp's 200 GB Hetzner volume (`/mnt/HC_Volume_107153504`, `/dev/sdb`), bind-mounted back onto the old paths by `/etc/fstab` (`bind,nofail,x-systemd.requires-mounts-for=...`). Containers, compose files and nginx did not change; the paths are the same, only the disk under them moved ([swccg-guild/work#1504](https://github.com/swccg-guild/work/issues/1504)).
+
+| Path the containers and scripts use | Real folder on the volume |
+|---|---|
+| `/var/lib/docker/volumes/swccg-wiki_wiki_db/_data` (live wiki MariaDB) | `/mnt/HC_Volume_107153504/swccg-wiki/db` |
+| `/var/lib/docker/volumes/swccg-wiki_wiki_cache/_data` | `/mnt/HC_Volume_107153504/swccg-wiki/cache` |
+| `/var/lib/docker/volumes/swccg-wiki_wiki_images/_data` (uploads, since Oct 2026) | `/mnt/HC_Volume_107153504/wiki_images` |
+| `/opt/swccg-wiki` (LocalSettings, compose, extensions, `.env`) | `/mnt/HC_Volume_107153504/swccg-wiki/opt` |
+| `/opt/swccg-wiki-staging` | `/mnt/HC_Volume_107153504/swccg-wiki-staging/opt` |
+| staging DB, staging cache, staging GEMP DB (`swccg-wiki-staging_staging_{db,cache,gemp_db}`) | `/mnt/HC_Volume_107153504/swccg-wiki-staging/{db,cache,gemp_db}` |
+
+Only the 16 MB staging thumbnail volume (`swccg-wiki-staging_staging_images`) stays on the root disk.
+
+- **Check:** `findmnt /opt/swccg-wiki /var/lib/docker/volumes/swccg-wiki_wiki_db/_data` must show `/dev/sdb[...]`. If the volume is missing after a reboot, do not start `swccg_wiki_db`: its root-disk folder is empty (on purpose, so a stale copy can't take writes). Mount the volume (`mount -a`) and start the containers again.
+- **Edit config as before** under `/opt/swccg-wiki`; it writes to the volume. Restart (`docker restart swccg_wiki`) after replacing a bind-mounted file.
+- **Backups unchanged:** the nightly B2 job and the GitHub backup use `docker exec` and the API, so they follow the move.
+- **Rollback (while the old root copies still exist):** `/mnt/HC_Volume_107153504/work/alpha2-wikimove-20261208/rollback.sh` (returns to the root copies as of the cutover moment, 2026-12-08 4:37 PM UTC-4; later edits would need a fresh dump first). Pre-move full dump: `wiki-db-all-predump.sql.gz` in the same folder. Old root copies are removed only after the OK (`cleanup-root-copies.sh`).
