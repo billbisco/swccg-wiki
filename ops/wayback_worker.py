@@ -1159,7 +1159,8 @@ def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None)
        anything that already has a verified archive.org item copy
        (ia_covered, ledger keys). (#1515): back up outside
        sites before our own wiki. Within each group, never-saved URLs come
-       before retries.
+       before retries. A row demoted for a dead cited capture (recapture)
+       ranks with the outside sources (#1530).
     2. Round-robin across target hosts, so one site cannot use up its
        per-host daily allowance at archive.org and stall the rest.
     3. Skip a forwarding alias when its target is queued or saved.
@@ -1179,6 +1180,8 @@ def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None)
         rank = 1 if own_wiki_url(url) else 0
         if key_for and key_for(url) in ia_covered:
             rank = 2
+        if (done.get(url) or {}).get("recapture"):
+            rank = 0  # #1530: the wiki cites a dead capture of this URL; replace it first
         tier = 9 if banned(url) else rank * 2 + (0 if url not in done else 1)
         tiers.setdefault(tier, {}).setdefault(host, []).append(url)
     out = []
