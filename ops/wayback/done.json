@@ -1144,18 +1144,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031114.gif": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261101220502/http://forfeitzero.comicgenesis.com/comics/20031114.gif",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261208084441/http://forfeitzero.comicgenesis.com/comics/20031114.gif",
+  "job_id": "spn2-a475ba79f6cf01105a92ceff23c92b03bcbe1b64",
+  "last": "2026-12-08T08:52:40Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T08:52:40Z",
+   "capture_id": "https://web.archive.org/web/20261208084441id_/http://forfeitzero.comicgenesis.com/comics/20031114.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101210224 (no capture at 20261208084441)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031117.gif": {
   "capture": "",
@@ -85677,9 +85676,9 @@
   "capture": "",
   "error": "error:no-request",
   "job_id": "spn2-7091371447b9253e47952a79a9f0c65a951292e8",
-  "last": "2026-12-08T08:08:49Z",
+  "last": "2026-12-08T08:52:43Z",
   "status": "retry",
-  "tries": 3
+  "tries": 4
  },
  "https://starwars.fandom.com/wiki/Second_Anthology": {
   "capture": "https://web.archive.org/web/20250626013106/https://starwars.fandom.com/wiki/Second_Anthology",
@@ -291126,11 +291125,19 @@
   }
  },
  "https://www.youtube.com/playlist?list=PLI7PBER0cHZw": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 303 hours, 36 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-10-21T15:04:56Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261208084954/https://www.youtube.com/playlist?list=PLI7PBER0cHZw",
+  "job_id": "spn2-9ed37364c616fad7a074fed9b1310513c08433ff",
+  "last": "2026-12-08T08:53:07Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T08:53:07Z",
+   "capture_id": "https://web.archive.org/web/20261208084954id_/https://www.youtube.com/playlist?list=PLI7PBER0cHZw",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 35% (< 85%)",
+   "text_match": 0.355
+  }
  },
  "https://www.youtube.com/playlist?list=PLN-qhQuDLtRMX7n8uimQp-t45QMx66AvY": {
   "capture": "https://web.archive.org/web/20261023012528/https://www.youtube.com/playlist?list=PLN-qhQuDLtRMX7n8uimQp-t45QMx66AvY",
