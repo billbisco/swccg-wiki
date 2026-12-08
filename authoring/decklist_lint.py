@@ -29,6 +29,12 @@ Warnings:
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
   COUNTER-TITLE     a card link names a version by an old counter suffix ("(Errata 2)", "(PC Errata)", "(Card list
                     text)") instead of the printed object ("(PC Errata 2013 card)"): , work#1506
+  TYPE-HEADING      a card line in the deck table sits under a '''Type''' heading other than the |type= of the card page it
+                    links (Mission is its own heading, never Objective), or a heading is a misspelt type
+                    ("Admiral'S Order", "Characters"): , work#1527. decklist_type_heading.fix() regroups
+  VERSION-PAIR      an Effect heading holds a line linking a Defensive Shield page or the reverse: the heading may be
+                    right and the link the wrong version (work#1492 rule 11); not regrouped
+  UNTYPED-GROUP     a heading that is not a card type ("Not identified", "Unknown") whose lines link no card page
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
 """
 from __future__ import annotations
@@ -154,6 +160,9 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
     side, sidx = deck_side(text, title), _index()
     if side and sidx and hasattr(sidx, "side_of"):
         out += wrong_side_links(pg, side, sidx)
+    if sidx:
+        import decklist_type_heading as th
+        out += [str(i) for i in th.check(text, sidx)]
     cb = do.column_balance(pg.lines, pg.rs, pg.re_)
     if cb and cb["unbalanced"]:
         out.append(f"COLUMN-BALANCE  deck table columns have {cb['left']} and {cb['right']} lines; one cut gives "

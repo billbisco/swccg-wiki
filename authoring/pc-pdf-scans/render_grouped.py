@@ -13,7 +13,7 @@ def live(title):
     r = R._q(action="query", titles=title, prop="revisions", rvprop="content", rvslots="main")
     p = r["query"]["pages"][0]
     return p["revisions"][0]["slots"]["main"]["content"] if p.get("revisions") else None
-LEFT = ["Objective", "Character", "Effect", "Interrupt", "Epic Event", "Admiral's Order", "Jedi Test", "Podracer"]
+LEFT = ["Objective", "Mission", "Character", "Effect", "Interrupt", "Epic Event", "Admiral's Order", "Jedi Test", "Podracer"]
 RIGHT = ["Location", "Starship", "Vehicle", "Weapon", "Device", "Creature", "Defensive Shield", "Not identified"]
 # "Defensive Shield" here is only a shield written on lines 1-60 (decision C); the sheet's Defensive Shields box
 # goes to === Outside the deck === (work#1487).

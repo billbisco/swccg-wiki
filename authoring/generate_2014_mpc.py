@@ -90,6 +90,7 @@ g15.CANON.update(
 
 TYPE_ORDER = [
     "Objective",
+    "Mission",
     "Admiral's Order",
     "Character",
     "Creature",
@@ -109,6 +110,7 @@ TYPE_ORDER = [
 
 CAT_MAP = {
     "OBJECTIVE": "Objective",
+    "MISSION": "Mission",
     "CHARACTER": "Character",
     "CREATURE": "Creature",
     "DEVICE": "Device",
@@ -140,7 +142,7 @@ CAT_MAP = {
 WIKI_TYPES: dict[str, str] | None = None
 TYPE_CACHE = ROOT / "_wiki_card_types.json"
 TYPE_OVERRIDE = {
-    "spice mine operations": "Objective",
+    "spice mine operations": "Mission",   # a Mission, not an Objective (work#1527)
     "weapon levitation (jabba's palace)": "Interrupt",
     "weapon levitation (jabba's palace) (dark)": "Interrupt",
     # Premiere Anakin is a Character; GEMP bp wrongly stores it as INTERRUPT.
@@ -208,8 +210,7 @@ TYPE_OVERRIDE = {
     "ghhhk & all too easy": "Interrupt",
     "masterful move & endor celebration": "Interrupt",
     "where are you taking this thing?": "Interrupt",
-    "spice mine operations": "Objective",
-    "knowledge and defense": "Interrupt",
+    "spice mine operations": "Mission",   # a Mission, not an Objective (work#1527)
     "the mandalorian, father of fett": "Character",
     "lando's luxury yacht": "Starship",
     "keeping the empire out forever": "Effect",
@@ -389,11 +390,9 @@ def card_heading(
     if prefer_sh:
         return "Defensive Shield"
     bare = re.sub(r"\s*\(V\)\s*$", "", name, flags=re.I).lower()
-    ov_keys = [name.lower()]
-    if is_v:
-        ov_keys.insert(0, f"{bare} (v)")
-    else:
-        ov_keys.append(bare)
+    # work#1527: a (V) card never takes the type kept for the Decipher card of its title (Knowledge And Defense (V)
+    # is a Starting Effect; the old "knowledge and defense": "Interrupt" entry put it under Interrupt)
+    ov_keys = [f"{bare} (v)"] if is_v else [name.lower(), bare]
     for k in ov_keys:
         ov = TYPE_OVERRIDE.get(k)
         if ov:
@@ -402,14 +401,12 @@ def card_heading(
         return "Objective"
     if ":" in name:
         return "Location"
-    keys = [
+    keys = [f"{bare} (v)"] if is_v else [
         name.lower(),
         bare,
         name.split(" / ")[0].strip().lower(),
         re.sub(r"\s*\(AI\)\s*$", "", name, flags=re.I).lower(),
     ]
-    if is_v:
-        keys.insert(0, f"{bare} (v)")
     for k in keys:
         rec = by_title.get(k) or {}
         cat = (rec.get("cat") or rec.get("cardCategory") or "").upper().replace(" ", "_")
@@ -503,7 +500,7 @@ def render_groups(groups, side: str, add=None, date: str | None = None, source: 
     import decklist_outside as DO
     # one even cut in the source's type order (decklists skill; work#1493)
     left, right = DO.balance_columns("\n\n".join(blocks), "", sort=False)
-    return (
+    table = (
         '{| class="wikitable" style="width:100%;"\n'
         "|-\n"
         '| style="width:50%; vertical-align:top;" |\n'
@@ -511,7 +508,13 @@ def render_groups(groups, side: str, add=None, date: str | None = None, source: 
         '| style="width:50%; vertical-align:top;" |\n'
         f"{right}\n"
         "|}\n"
-    ) + (("\n" + outside_block) if outside_block else "")
+    )
+    # work#1527: the heading is the |type= of the page each line links (the name-based guesses above are only a
+    # first cut: they put Spice Mine Operations under Objective and Revenge Of The Sith (Virtual Block 6) under
+    # Epic Event)
+    import decklist_type_heading as TH
+    table = TH.regroup_table(table)
+    return table + (("\n" + outside_block) if outside_block else "")
 
 
 def starting_from_groups(groups, side: str) -> tuple[str, bool, bool, str]:
