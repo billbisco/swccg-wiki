@@ -241,8 +241,12 @@ def scan(registry: Path, explicit: set[str], approved: dict[str, dict], *, at: s
     return new, flagged
 
 
-def window(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap: int) -> set[str]:
-    """First-approved-first policy objects still ready and not yet owner-verified."""
+def window(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap: int, skip=None) -> set[str]:
+    """First-approved-first policy objects still ready and not yet owner-verified.
+
+    skip(url) -> True leaves an object out of the window (#1518: our own files with a
+    verified archive.org item copy are never promoted, so they must not fill the
+    bounded window and keep newer outside sources out of it)."""
     registry = Path(registry)
     out: set[str] = set()
     if cap <= 0:
@@ -255,6 +259,9 @@ def window(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap
         job = str(rec.get("job_id") or "")
         sha = job.split(":", 1)[1] if job.startswith("payload:") else ""
         if not re.fullmatch(r"[0-9a-f]{64}", sha):
+            continue
+        url = str((rec.get("source") or {}).get("url") or "")
+        if skip is not None and url and skip(url):
             continue
         request = _latest(registry / "requests" / sha / oid)
         if request is None or decide(registry, oid, request)[0] != "approve":
@@ -271,7 +278,7 @@ def window(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap
 
 
 def apply(registry: Path, explicit: set[str], *, seconds_left: float, now: float | None = None,
-          force_scan: bool = False) -> dict:
+          force_scan: bool = False, skip=None) -> dict:
     """Record new policy approvals (hourly scan) and return this run's bounded window."""
     registry = Path(registry)
     now = time.time() if now is None else now
@@ -300,7 +307,7 @@ def apply(registry: Path, explicit: set[str], *, seconds_left: float, now: float
         atomic_json(state_path, state)
         scanned = True
     cap = MAX_ALLOWED - len(set(explicit))
-    win = window(registry, approved, set(explicit), cap=cap)
+    win = window(registry, approved, set(explicit), cap=cap, skip=skip)
     return {"window": win, "new": len(new), "new_by_ticket": dict(Counter(r["ticket"] for r in new)),
             "approved_total": len(approved), "no_ticket": state.get("no_ticket"),
             "scanned": scanned, "cap": cap}
