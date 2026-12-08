@@ -28,7 +28,7 @@ Warnings:
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
   STARTING-EFFECT-VERSION  a link to Knowledge And Defense (V) / Anger, Fear, Aggression (V) (Virtual Block 4) is not
-                    the version in force on the event date (12 cards under it before 27 April 2013, 15 from then;
+                    the version in force on the event date (12 cards under it before 6 April 2013, 15 from then (work#1542);
                     starting_effect_versions.py, work#1526). Event date: --event-date / event_date=, else the Date line,
                     else the year (2013 alone cannot decide)
   STARTING-EFFECT-COUNT  more cards Under the Starting Effect than the linked version allows: list for review
