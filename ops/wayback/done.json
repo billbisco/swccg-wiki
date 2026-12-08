@@ -1316,11 +1316,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031214.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261208140134/http://forfeitzero.comicgenesis.com/comics/20031214.gif",
   "job_id": "spn2-2c51ed6d6c6075f0605483b618a9a81149e8e7f9",
-  "last": "2026-12-08T14:01:34Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-08T14:23:15Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T14:23:15Z",
+   "capture_id": "https://web.archive.org/web/20261208140134id_/http://forfeitzero.comicgenesis.com/comics/20031214.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101210943 (no capture at 20261208140134)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031217.gif": {
   "capture": "",
@@ -106015,18 +106021,16 @@
  },
  "https://swccg.com/snapshots/forum/p1270352.html": {
   "capture": "https://web.archive.org/web/20261125053226/https://swccg.com/snapshots/forum/p1270352.html",
+  "dead_capture": "https://web.archive.org/web/20261125053226/https://swccg.com/snapshots/forum/p1270352.html",
   "job_id": "spn2-95a4706ccb319380975b04526ad66407cccbdf5a",
-  "last": "2026-11-25T17:06:41Z",
-  "status": "verified",
-  "tries": 1,
+  "last": "2026-12-08T13:58:44Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-11-25T16:46:13Z",
-   "bytes": 1851781,
-   "capture_id": "https://web.archive.org/web/20261125053226id_/https://swccg.com/snapshots/forum/p1270352.html",
-   "index": "cdx",
-   "lane": "manpc",
-   "method": "sha256",
-   "sha256": "8b66bfadb55bc504faab7b2359e1b1426f445d55efd17d9e7f65a446c4a71960"
+   "at": "2026-12-08T14:28:44Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/forum/p1270397.html": {
@@ -247434,6 +247438,21 @@
    "sha1_b32": "GGVVIHWEWUSD5AMNKFXOYLBHLVB6MDYC"
   }
  },
+ "https://swccg.com/wiki/images/e/e5/ANH-L-mhydbinarydroid-hires.webp": {
+  "capture": "https://web.archive.org/web/20261208142321/https://swccg.com/wiki/images/e/e5/ANH-L-mhydbinarydroid-hires.webp",
+  "job_id": "spn2-a3a25c50c11e8959000acafb72538c2f387a559f",
+  "last": "2026-12-08T14:26:01Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T14:26:01Z",
+   "bytes": 967044,
+   "capture_id": "https://web.archive.org/web/20261208142321id_/https://swccg.com/wiki/images/e/e5/ANH-L-mhydbinarydroid-hires.webp",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "86498187d8ab414795f0113e17ca690e798e10004dc440575aa9b91d30afbcd4"
+  }
+ },
  "https://swccg.com/wiki/images/e/e5/Dagobah-Revised-D-executormeditationchamber-physical-photo.png": {
   "capture": "https://web.archive.org/web/20261120191813/https://swccg.com/wiki/images/e/e5/Dagobah-Revised-D-executormeditationchamber-physical-photo.png",
   "job_id": "spn2-c61d38805c870c3b164c6f3a246e508e1069a6e5",
@@ -291444,11 +291463,19 @@
   }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YT2GfXh-UzVT0r4VU30gAXP": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261208140405/https://www.youtube.com/playlist?list=PLQSFYZX0M9YT2GfXh-UzVT0r4VU30gAXP",
   "job_id": "spn2-1cef65a34c2cac680e9f8edec86a9a2ece156920",
-  "last": "2026-12-08T14:04:02Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-08T14:22:58Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T14:22:58Z",
+   "capture_id": "https://web.archive.org/web/20261208140405id_/https://www.youtube.com/playlist?list=PLQSFYZX0M9YT2GfXh-UzVT0r4VU30gAXP",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 29% (< 85%)",
+   "text_match": 0.286
+  }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YTCrWDXcWybAWlrzF3kph1q": {
   "capture": "",
