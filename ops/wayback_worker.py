@@ -30,9 +30,11 @@ registry owner's capture check, or escapes a step (#1375), sets the shared
 go on the wire IRI-safe (wire_url); the ledger keeps them exactly as queued.
 
 Verified https://swccg.com/snapshots/… URLs: after verify, delete the staging file under
-/opt/swccg-res/snapshots/ only when a main-namespace wiki article already cites a Wayback
+/opt/swccg-res/snapshots/ only when a wiki article or File page already cites a Wayback
 URL of that exact snapshot path (cite-before-delete; 2026-10-13 prune rule).
-The cite index is the wiki DB externallinks table (ns0, Wayback host, snapshot path). Do
+The cite index is the wiki DB externallinks table (ns0 and ns6, Wayback host, snapshot path;
+File pages count since swccg-guild/work#1530: a snapshot cited only there was never
+re-checked, so a capture that later vanished from the Wayback Machine stayed "verified"). Do
 not use truncated exturlusage of all web.archive.org/web/ links — that list fills with
 DeckTech/YouTube and misses snapshot cites. Wiki File: pages and archive.org items stay.
 Uncited verified files stay on disk. KEEP-UNCITED logs only when the staging file still exists.
@@ -126,7 +128,7 @@ WIKI_CITE_SQL = """
 SELECT DISTINCT el_to_path
 FROM externallinks e
 JOIN page p ON p.page_id = e.el_from
-WHERE p.page_namespace = 0
+WHERE p.page_namespace IN (0, 6)
   AND e.el_to_domain_index LIKE '%archive.web%'
   AND e.el_to_path LIKE '%swccg.com/snapshots/%'
 """
@@ -1301,7 +1303,7 @@ def wiki_snapshot_wayback_paths_from_api(get_json) -> set[str]:
             "euprotocol": "https",
             "eulimit": "500",
             "euprop": "title|url",
-            "eunamespace": "0",
+            "eunamespace": "0|6",
             "format": "json", "formatversion": "2",
         }
         q.update(cont)
@@ -1318,7 +1320,7 @@ def wiki_snapshot_wayback_paths_from_api(get_json) -> set[str]:
 
 
 def wiki_snapshot_wayback_paths(get_json=None) -> set[str]:
-    """Relative snapshot paths that a main-namespace article cites via a Wayback URL."""
+    """Relative snapshot paths that an article or File page cites via a Wayback URL."""
     if get_json is None:
         db = wiki_snapshot_wayback_paths_from_db()
         if db is not None:
@@ -1361,7 +1363,7 @@ def delete_check(url: str, e: dict) -> tuple[bool, str]:
 def delete_verified_snapshot(url: str, e: dict, root: Path | None = None,
                              log_path: Path | None = None,
                              cited_paths: set[str] | None = None) -> bool:
-    """Delete the staging file when verified AND a wiki article cites a Wayback URL of that path
+    """Delete the staging file when verified AND a wiki article or File page cites a Wayback URL of that path
     AND the capture passes strict_check again now (never on the stored 'verified' alone)."""
     if e.get("status") != "verified":
         return False
