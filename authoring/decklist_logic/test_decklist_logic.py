@@ -202,3 +202,11 @@ def test_deploy_named_by_other_card():
                                         "[[Dual Laser Cannon (V){{!}}Dual Laser Cannon]] aboard."}, None)
     assert rules.deploy_named_by_other(dlc, [dlc, atrt])
     assert not rules.deploy_named_by_other(dlc, [dlc])
+
+
+def test_bare_title_of_pc_original_card():
+    """Black Leader is printed without (V); the wiki page is Black Leader (V) (a PC card with no Decipher original)."""
+    u = check.Universe([{"page": "Black Leader (V)", "title": "Black Leader (V)", "side": "Dark", "type": "Starship",
+                         "set": "Virtual Block 4"}])
+    assert u.is_title("Black Leader", "Dark") and u.is_title("Black Leader (V)", "Dark")
+    assert not u.is_title("Black Leaders Squadron", "Dark")
