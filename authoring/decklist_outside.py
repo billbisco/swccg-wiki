@@ -56,7 +56,7 @@ COLUMNS_OPEN = ('<div class="decklist-outside" style="display:grid; '
                 'grid-template-columns:repeat(auto-fill, minmax(18em, 1fr)); column-gap:2em;">')
 COLUMN_OPEN = "<div>"               # read back: any <div ...> line (v2 pilot pages used flex boxes)
 COLUMNS_CLOSE = "</div>"
-LAYOUT = "classic"                  # "classic" | "compact"
+LAYOUT = "compact"                  # "classic" | "compact" (compact = v3, the default since the 7 Dec 2026 rollout, #1493)
 
 # Why a non-shield card sits outside the deck: the card whose text uses it there (gemp-out-of-game.md table,
 # checked against the swccg-gemp card classes). Keys are the classify() sub-labels.

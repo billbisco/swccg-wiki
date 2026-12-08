@@ -67,6 +67,15 @@ def tom_like():
     return table_page(left, right)
 
 
+class _Classic(unittest.TestCase):
+    """These tests build classic-layout pages: pin the pre-rollout default (LAYOUT is "compact" since #1493)."""
+    def setUp(self):
+        self._layout = do.LAYOUT; do.LAYOUT = "classic"
+
+    def tearDown(self):
+        do.LAYOUT = self._layout
+
+
 class TestClassify(unittest.TestCase):
     def ctx(self, date, names, source="sheet"):
         return do.DeckContext(date, "Dark", names, source)
@@ -115,7 +124,7 @@ class TestClassify(unittest.TestCase):
             self.assertEqual(do.group_kind(h), k, h)
 
 
-class TestMigrate(unittest.TestCase):
+class TestMigrate(_Classic):
     def run_m(self, text, title="2009 Match Play Championship Day 1 X DS Y", scan=None, iso="2009-05-02"):
         return mg.migrate(text, title, IDX, scan=scan, scan_iso=iso)
 
@@ -241,7 +250,7 @@ class TestLint(unittest.TestCase):
         self.assertFalse(any(x.startswith("OUTSIDE-IN-DECK") for x in lint_decklist(src)))
 
 
-class TestRender(unittest.TestCase):
+class TestRender(_Classic):
     def test_exact_block(self):
         lines = do.render_outside_block([
             do.OutsideEntry("* 1x [[Resistance (Defensive Shield)|Resistance]]", "under_se"),
@@ -259,7 +268,7 @@ COL = do.COLUMN_OPEN
 N = "''(listed in the sheet's Defensive Shields box)''"
 
 
-class TestCompact(unittest.TestCase):
+class TestCompact(_Classic):
     """#1493 (v2): balanced flex columns for the Starting Effect pile, labelled note lines that say
     why every other outside card is there."""
 
