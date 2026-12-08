@@ -45,5 +45,39 @@ class T(unittest.TestCase):
         self.assertTrue(any(x.startswith("STARTING-EFFECT-VERSION") for x in w))
 
 
+class Modern1544(unittest.TestCase):
+    """swccg-guild/work#1544: Virtual Modern K&D (V) / AFA (V): Set 0, 16 Nov 2016 errata, 31 Jul 2022 Remastered."""
+    KD0, KD16, KDR = "Knowledge And Defense (V)", "Knowledge And Defense (V) (PC Errata 2016 errata post)", \
+        "Knowledge And Defense (V) (Remastered)"
+
+    def test_in_force(self):
+        f = "Knowledge And Defense (V) (Modern)"
+        self.assertEqual(sev.in_force(f, "2014-08-21")[0], self.KD0)   # Reset Beta, before Set 0's release
+        self.assertEqual(sev.in_force(f, "2016-11-15")[0], self.KD0)
+        self.assertEqual(sev.in_force(f, "2016-11-16")[0], self.KD16)
+        self.assertEqual(sev.in_force(f, "2022-07-23")[0], self.KD16)
+        self.assertEqual(sev.in_force(f, "2022-08-13")[0], self.KDR)
+        self.assertIsNone(sev.in_force(f, "2016"))
+        self.assertEqual(sev.in_force("Anger, Fear, Aggression (V) (Modern)", "2019")[0],
+                         "Anger, Fear, Aggression (V) (PC Errata 2016 errata post)")
+
+    def test_warnings(self):
+        w = sev.check(page(self.KD0, 20, "2019"), "2019-08-02")
+        self.assertEqual([x.split()[0] for x in w], ["STARTING-EFFECT-VERSION", "STARTING-EFFECT-COUNT"])
+        self.assertIn(self.KD16, w[0])
+        self.assertEqual(sev.check(page(self.KD16, 20, "2019"), "2019-08-02"), [])   # no count limit after 2016
+        self.assertEqual(sev.check(page(self.KDR, 20, "2024"), "2024-04-01"), [])
+        w = sev.check(page(self.KDR, 15, "2014"), "2014-09-12")                      # Reset Beta deck
+        self.assertTrue(w and self.KD0 + " (up to 15" in w[0])
+
+    def test_event_dates_file(self):
+        import decklist_event_dates as ded
+        d = ded.load()
+        self.assertGreater(len(d), 12000)
+        self.assertEqual(d.get("2014 Worlds Reset Beta Keith Brown DS No Money, No Parts, No Deal!"), "2014-08-21")
+        self.assertEqual(ded.parse_range("30 May – 1 June 2015"), ("2015-05-30", "2015-06-01"))
+        self.assertEqual(ded.parse_range("December 2, 2017"), ("2017-12-02", "2017-12-02"))
+
+
 if __name__ == "__main__":
     unittest.main()
