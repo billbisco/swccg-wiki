@@ -1236,11 +1236,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031201.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261208102035/http://forfeitzero.comicgenesis.com/comics/20031201.gif",
   "job_id": "spn2-3591d804ecae55618499ae88cef6f0f707014f8b",
-  "last": "2026-12-08T10:20:35Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-08T10:42:38Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T10:42:38Z",
+   "capture_id": "https://web.archive.org/web/20261208102035id_/http://forfeitzero.comicgenesis.com/comics/20031201.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101211913 (no capture at 20261208102035)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031203.gif": {
   "capture": "",
@@ -104821,17 +104827,16 @@
  },
  "https://swccg.com/snapshots/forum/p1073811.html": {
   "capture": "https://web.archive.org/web/20261124033807/https://swccg.com/snapshots/forum/p1073811.html",
+  "dead_capture": "https://web.archive.org/web/20261124033807/https://swccg.com/snapshots/forum/p1073811.html",
   "job_id": "spn2-7ce58cbf117f9ddbe15658fef60616759ce71819",
-  "last": "2026-11-24T03:57:54Z",
-  "status": "verified",
-  "tries": 1,
+  "last": "2026-12-08T10:17:08Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-11-24T03:57:54Z",
-   "bytes": 2438810,
-   "capture_id": "https://web.archive.org/web/20261124033807id_/https://swccg.com/snapshots/forum/p1073811.html",
-   "index": "cdx",
-   "method": "sha256",
-   "sha256": "58c26124d1b4f0b57e62a4e3d8c61ce3d070c5d4f1c651852eab63bacf213f4e"
+   "at": "2026-12-08T10:47:08Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/forum/p1078010.html": {
@@ -202147,12 +202152,16 @@
  "https://swccg.com/wiki/images/0/06/Open_SYCFA_Smith_DS_2015_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204065021/https://swccg.com/wiki/images/0/06/Open_SYCFA_Smith_DS_2015_MPC.txt",
   "job_id": "spn2-04934e15cddb84cf025f37622d9aeb0587939d6e",
-  "last": "2026-12-04T06:54:26Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:26Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204065021id_/https://swccg.com/wiki/images/0/06/Open_SYCFA_Smith_DS_2015_MPC.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "BPSNNX7O4DBNWMKDXBQJFT3SBTA4N6HT"
   }
  },
  "https://swccg.com/wiki/images/0/07/2007_Illinois_State_Championship_Ben_Scott_LS.png": {
@@ -206640,12 +206649,16 @@
  "https://swccg.com/wiki/images/1/1e/Open_Combat_Preparedness_Nelson_LS_2015.txt": {
   "capture": "https://web.archive.org/web/20261204064914/https://swccg.com/wiki/images/1/1e/Open_Combat_Preparedness_Nelson_LS_2015.txt",
   "job_id": "spn2-c394b2110b7d38805fb24fd626ba0b1a75cf269b",
-  "last": "2026-12-04T06:54:28Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:28Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204064914id_/https://swccg.com/wiki/images/1/1e/Open_Combat_Preparedness_Nelson_LS_2015.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "KHHRYJQV4FIN4JCCGJWH7MHRNNIG2S4K"
   }
  },
  "https://swccg.com/wiki/images/1/1e/Open_EOps_Fred_DS_2015_TMW.txt": {
@@ -208825,12 +208838,16 @@
  "https://swccg.com/wiki/images/2/29/Open_EOps_Consoli_DS_2016_Worlds.txt": {
   "capture": "https://web.archive.org/web/20261204065126/https://swccg.com/wiki/images/2/29/Open_EOps_Consoli_DS_2016_Worlds.txt",
   "job_id": "spn2-ac8e3efe7bfc8f5ae62e1ca8dcb472969616ac48",
-  "last": "2026-12-04T06:54:23Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:23Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204065126id_/https://swccg.com/wiki/images/2/29/Open_EOps_Consoli_DS_2016_Worlds.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "6ET6VHWE4W5NWNYWAB3WHSCYHKSIBUBY"
   }
  },
  "https://swccg.com/wiki/images/2/29/Open_HB_Schmaltz_LS_2015_MPC.txt": {
@@ -227927,12 +227944,16 @@
  "https://swccg.com/wiki/images/8/82/Open_CCT_Sokol_DS_2016_Worlds.txt": {
   "capture": "https://web.archive.org/web/20261204064737/https://swccg.com/wiki/images/8/82/Open_CCT_Sokol_DS_2016_Worlds.txt",
   "job_id": "spn2-1197d49d1816eb3d60184727d7f7dbea8cc8fb78",
-  "last": "2026-12-04T06:54:32Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:32Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204064737id_/https://swccg.com/wiki/images/8/82/Open_CCT_Sokol_DS_2016_Worlds.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "M2WAH5B4JXBHECL5TNP22ICCTSR56BM3"
   }
  },
  "https://swccg.com/wiki/images/8/82/Open_EOps_Wallin_DS_2016_Worlds_2.txt": {
@@ -233883,12 +233904,16 @@
  "https://swccg.com/wiki/images/a/a2/POVS1_HD_Papp_DS_2002_DeckTech.txt": {
   "capture": "https://web.archive.org/web/20261204065053/https://swccg.com/wiki/images/a/a2/POVS1_HD_Papp_DS_2002_DeckTech.txt",
   "job_id": "spn2-c0ffdf956a734f74cfaa0d313b36241e1d89468e",
-  "last": "2026-12-04T06:54:24Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:24Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204065053id_/https://swccg.com/wiki/images/a/a2/POVS1_HD_Papp_DS_2002_DeckTech.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "E3QAKWXCCFG7CNVAO5T6L5OK4DJHXYNK"
   }
  },
  "https://swccg.com/wiki/images/a/a2/V0-D-kuatdriveyards.gif": {
@@ -236984,12 +237009,16 @@
  "https://swccg.com/wiki/images/b/b1/Open_Senate_Occupied_Schmaltz_DS_2016.txt": {
   "capture": "https://web.archive.org/web/20261204064152/https://swccg.com/wiki/images/b/b1/Open_Senate_Occupied_Schmaltz_DS_2016.txt",
   "job_id": "spn2-8ab07a24c9ace37a564f249827174e1ed91a8c15",
-  "last": "2026-12-04T06:47:32Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:47:32Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204064152id_/https://swccg.com/wiki/images/b/b1/Open_Senate_Occupied_Schmaltz_DS_2016.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "AMDBE2N5Z7KCJOMYHI2IZ52IXBZYJIES"
   }
  },
  "https://swccg.com/wiki/images/b/b1/Open_TRM_Westergard_LS_2016_EGP.txt": {
@@ -238936,12 +238965,16 @@
  "https://swccg.com/wiki/images/b/bc/Open_BHBM_Kessling_DS_2016_TMW.txt": {
   "capture": "https://web.archive.org/web/20261204064841/https://swccg.com/wiki/images/b/bc/Open_BHBM_Kessling_DS_2016_TMW.txt",
   "job_id": "spn2-f8086df164b933d28b3f0306604a5f108331e314",
-  "last": "2026-12-04T06:54:29Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:29Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204064841id_/https://swccg.com/wiki/images/b/bc/Open_BHBM_Kessling_DS_2016_TMW.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "DP6FIMWOW4E2CLDMJ4PIOZ2XRNYCER7T"
   }
  },
  "https://swccg.com/wiki/images/b/bc/Open_HB_Destefanis_LS_2016_EC.txt": {
@@ -241173,12 +241206,16 @@
  "https://swccg.com/wiki/images/c/c7/Open_Combat_Preparedness_Westergard_2.txt": {
   "capture": "https://web.archive.org/web/20261204064224/https://swccg.com/wiki/images/c/c7/Open_Combat_Preparedness_Westergard_2.txt",
   "job_id": "spn2-5e47b1fec2fcd649f49f63978f6ec68bca56dfee",
-  "last": "2026-12-04T06:47:30Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:47:30Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204064224id_/https://swccg.com/wiki/images/c/c7/Open_Combat_Preparedness_Westergard_2.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "KZ3SU65M3JUNLRN4R7E7WOBXZ4MKCMYQ"
   }
  },
  "https://swccg.com/wiki/images/c/c7/Open_WYS_Tegeler_LS_2016_EC.txt": {
@@ -243429,6 +243466,21 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "234CLYK5FXLGQZ3YUR63UQLJZGYP4ULA"
+  }
+ },
+ "https://swccg.com/wiki/images/d/d3/Hoth-L-infantrymine.gif": {
+  "capture": "https://web.archive.org/web/20261208104243/https://swccg.com/wiki/images/d/d3/Hoth-L-infantrymine.gif",
+  "job_id": "spn2-752e6e26f52b92c64d3752102b46dfb3bf81f1ab",
+  "last": "2026-12-08T10:45:25Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T10:45:25Z",
+   "bytes": 441728,
+   "capture_id": "https://web.archive.org/web/20261208104243id_/https://swccg.com/wiki/images/d/d3/Hoth-L-infantrymine.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "85cccf9b0a337053767a17ce4304a72a6a5725cdd607005e8b6b60539662f070"
   }
  },
  "https://swccg.com/wiki/images/d/d3/Hoth-L-zevsenesca-hires.webp": {
@@ -248067,12 +248119,16 @@
  "https://swccg.com/wiki/images/e/e8/Open_Combat_Preparedness_Smith_LS_2015.txt": {
   "capture": "https://web.archive.org/web/20261204064809/https://swccg.com/wiki/images/e/e8/Open_Combat_Preparedness_Smith_LS_2015.txt",
   "job_id": "spn2-8c7b64ebbe887b83f9f015553492fe65a7057329",
-  "last": "2026-12-04T06:54:31Z",
-  "status": "ok",
+  "last": "2026-12-08T10:41:56Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:54:31Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T10:21:21Z",
+   "capture_id": "https://web.archive.org/web/20261204064809id_/https://swccg.com/wiki/images/e/e8/Open_Combat_Preparedness_Smith_LS_2015.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "OS77CERTJGZZ3MLLQ3VXBK3MZ4PYRAEM"
   }
  },
  "https://swccg.com/wiki/images/e/e8/Open_HB_Bali_LS_2015_MPC.txt": {
@@ -291171,12 +291227,15 @@
   "capture": "https://web.archive.org/web/20261208093350/https://www.youtube.com/playlist?list=PLQSFYZX0M9YQOr2wLL2JQMshuie6hLniG",
   "job_id": "spn2-a53a0e3fbd992a3a4710765b2c9c372e398f4066",
   "last": "2026-12-08T09:52:31Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T09:52:31Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-08T10:45:34Z",
+   "capture_id": "https://web.archive.org/web/20261208093350id_/https://www.youtube.com/playlist?list=PLQSFYZX0M9YQOr2wLL2JQMshuie6hLniG",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 43% (< 85%)",
+   "text_match": 0.429
   }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YQ_9BL8VcsfvHD371AW5aWM": {
