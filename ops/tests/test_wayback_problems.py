@@ -189,12 +189,17 @@ class RecaptureOrder(unittest.TestCase):
         snap = "https://swccg.com/snapshots/forum/p1270352.html"
         wiki = "https://swccg.com/wiki/images/0/00/X.png"
         outside = "https://a.example.com/1"
-        done = {snap: {"status": "retry", "recapture": True}, outside: {"status": "retry"}}
+        done = {snap: {"status": "retry", "recapture": True}}
         covered = {"swccg-com-snapshots/forum/p1270352.html"}
-        self.assertEqual({outside, snap}, set(W.order_queue([wiki, snap, outside], done, covered)[:2]))
+        self.assertEqual([snap, outside], W.order_queue([wiki, snap, outside], done, covered)[:2])
         self.assertEqual(wiki, W.order_queue([wiki, snap, outside], done, covered)[-1])
         done[snap].pop("recapture")
         self.assertEqual(snap, W.order_queue([wiki, snap, outside], done, covered)[-1])
+
+    def test_dead_capture_row_on_a_banned_host_stays_last(self):
+        url = "https://forum.starwarsccg.org/viewtopic.php?p=1"
+        done = {url: {"status": "retry", "recapture": True}}
+        self.assertEqual(url, W.order_queue([url, "https://a.example.com/1"], done)[-1])
 
 
 class PromotionAndPolicy(unittest.TestCase):
