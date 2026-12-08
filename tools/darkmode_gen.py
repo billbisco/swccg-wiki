@@ -225,7 +225,7 @@ def fetch(url):
 
 
 if __name__ == "__main__":
-    # Usage: darkmode_gen.py [extra.css] > dark.css   (prints the block to append to MediaWiki:Common.css)
+    # Usage: darkmode_gen.py [extra.css] > dark.css   (prints the block to put after the marker in MediaWiki:Common.css)
     import os
     extra = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "darkmode_extra.css")
     src = ""
@@ -246,4 +246,8 @@ if __name__ == "__main__":
     print(len(TOKENS), "tokens", file=sys.stderr)
     night = tok + "\n" + emit(uniq, NIGHT)
     print(len(night), "chars night block", file=sys.stderr)
-    sys.stdout.write(night + "\n" + open(extra).read())
+    block = night + "\n" + open(extra).read()
+    # Automatic (#1524): the same rules for html.skin-theme-clientpref-os while the device asks for dark,
+    # so Auto needs no JavaScript and draws dark from the first paint.
+    os_block = "/* Auto: same rules while the device is in dark mode */\n@media (prefers-color-scheme: dark){\n" + block.replace(NIGHT, OS) + "\n}\n"
+    sys.stdout.write(block + "\n" + os_block)

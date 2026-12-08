@@ -2,9 +2,9 @@
    The choice lives in MediaWiki's own client-preferences cookie (wikimwclientpreferences) as
    skin-theme-clientpref-day|night|os, the same classes Vector 2022 and Minerva use. Dark styles are in
    MediaWiki:Common.css under html.skin-theme-clientpref-night. Automatic adds the night class while the
-   device asks for dark (prefers-color-scheme) and follows changes live. Default for new readers: Light. */
+   device asks for dark (prefers-color-scheme) and follows changes live. Default for new readers: Auto (#1524). */
 (function () {
-  var COOKIE = 'wikimwclientpreferences', KEY = 'skin-theme', DEFAULT = 'day';
+  var COOKIE = 'wikimwclientpreferences', KEY = 'skin-theme', DEFAULT = 'os';
   var root = document.documentElement;
   var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
