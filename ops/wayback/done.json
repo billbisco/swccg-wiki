@@ -1223,18 +1223,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031128.gif": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261101220629/http://forfeitzero.comicgenesis.com/comics/20031128.gif",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261208100838/http://forfeitzero.comicgenesis.com/comics/20031128.gif",
+  "job_id": "spn2-4d1868ff39bd976a632a668f270b95619aba4243",
+  "last": "2026-12-08T10:16:45Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T10:16:45Z",
+   "capture_id": "https://web.archive.org/web/20261208100838id_/http://forfeitzero.comicgenesis.com/comics/20031128.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101210418 (no capture at 20261208100838)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20031201.gif": {
   "capture": "",
@@ -64474,13 +64473,14 @@
   "capture": "https://web.archive.org/web/20261208023327/https://challonge.com/kapftrvm",
   "job_id": "spn2-824914f59d3a490750cce987d6842f649ee9bbbf",
   "last": "2026-12-08T02:36:54Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T06:52:14Z",
-   "error": "source HTTP 403"
+   "at": "2026-12-08T10:17:01Z",
+   "error": "source HTTP 403",
+   "reason": "could not fetch after 3 tries"
   },
-  "verify_tries": 2
+  "verify_tries": 3
  },
  "https://childcancerfund.org/": {
   "capture": "https://web.archive.org/web/20261027032352/https://childcancerfund.org/",
@@ -85641,11 +85641,11 @@
  },
  "https://starwars.fandom.com/wiki/Premiere_Introductory_Two-Player_Game": {
   "capture": "",
-  "error": "error:no-request",
+  "error": "error:not-found",
   "job_id": "spn2-99651b8c2ae83e83aaced05776e907c8bd34532a",
-  "last": "2026-12-08T09:25:55Z",
-  "status": "retry",
-  "tries": 5
+  "last": "2026-12-08T10:16:49Z",
+  "status": "failed",
+  "tries": 6
  },
  "https://starwars.fandom.com/wiki/Premiere_Limited": {
   "capture": "https://web.archive.org/web/20260603213012/https://starwars.fandom.com/wiki/Premiere_Limited",
@@ -85669,9 +85669,10 @@
  },
  "https://starwars.fandom.com/wiki/Rebel_Leader": {
   "capture": "",
+  "error": "error:no-request",
   "job_id": "spn2-7091371447b9253e47952a79a9f0c65a951292e8",
-  "last": "2026-12-08T09:31:16Z",
-  "status": "pending",
+  "last": "2026-12-08T10:08:34Z",
+  "status": "retry",
   "tries": 5
  },
  "https://starwars.fandom.com/wiki/Second_Anthology": {
@@ -290634,9 +290635,9 @@
   "capture": "",
   "error": "error:no-request",
   "job_id": "spn2-85d0824f41dcdb8b6e1390007f20701f43bec3ba",
-  "last": "2026-12-08T09:04:15Z",
+  "last": "2026-12-08T10:16:52Z",
   "status": "retry",
-  "tries": 4
+  "tries": 5
  },
  "https://www.twitch.tv/nrabbit": {
   "capture": "https://web.archive.org/web/20261022222939/https://www.twitch.tv/nrabbit",
