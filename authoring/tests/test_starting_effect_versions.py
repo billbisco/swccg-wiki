@@ -18,7 +18,8 @@ def page(link, n, year="2014"):
 
 class T(unittest.TestCase):
     def test_in_force(self):
-        self.assertEqual(sev.in_force("Knowledge And Defense (V)", "2013-04-19")[0], KD)
+        self.assertEqual(sev.in_force("Knowledge And Defense (V)", "2013-04-05")[0], KD)
+        self.assertEqual(sev.in_force("Knowledge And Defense (V)", "2013-04-06")[0], KD15)   # work#1542
         self.assertEqual(sev.in_force("Knowledge And Defense (V)", "2013-04-27")[0], KD15)
         self.assertEqual(sev.in_force("Anger, Fear, Aggression (V)", "2014")[1], 15)
         self.assertIsNone(sev.in_force("Knowledge And Defense (V)", "2013"))      # year alone cannot decide
