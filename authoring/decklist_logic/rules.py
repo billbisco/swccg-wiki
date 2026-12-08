@@ -217,10 +217,21 @@ def deck_cards(deck, cards):
     return [(l, cards(l)) for l in deck.lines]
 
 
+TREATED_AS_RX = re.compile(r"[“\"]([^”\"]+)[”\"][^.]*?\bmay be treated as\b")
+
+
+def treated_as_terms(allc) -> set:
+    """Terms another deck card lets stand in for its own kind: AT-RT (Virtual Block 9): '"T-47" on [Hoth] weapons may be
+    treated as "AT-RT"', so Dual Laser Cannon (V) ("Deploy on your T-47") is fine in an AT-RT deck (work#1545,
+    8 Dec 2026: 8 Republic At War decks of 2014)."""
+    return {m.group(1).strip().lower() for c in allc for m in TREATED_AS_RX.finditer(c.game_text)}
+
+
 def rule_requirements(deck, view, universe=None):
     """REQ-DEPLOY: Weapons / Devices name the card they deploy on; Effects that deploy on 'your ...' too."""
     out = []
     allc = [cd for _, cd in view if cd is not None]
+    aliased = treated_as_terms(allc)
     # lines with no card data (plain text, red links, "unconfirmed" readings) might be the card that is needed:
     # they count as a match when their shown text names it
     loose = [unwiki(l.shown) for l, cd in view if cd is None and l.shown]
@@ -244,6 +255,8 @@ def rule_requirements(deck, view, universe=None):
                 continue
             if any(any(m[2](c) for c in allc if c is not cd) for m in ms):
                 continue
+            if any(m[1].lower() in aliased for m in ms):
+                continue                                  # another deck card lets its own kind count as this one
             if loose and any(re.search(r"(?i)(?<![\w-])" + re.escape(m[1].split()[-1]), t) for t in loose for m in ms):
                 continue
             if loose and any(m[0] == "persona" and any(re.search(r"(?<![\w-])" + re.escape(x), t)
@@ -415,6 +428,17 @@ def in_pool(set_name: str, pool) -> bool:
     return (int(m.group(1)) if m else 0) <= pool[1]
 
 
+def dated_into_pool(card: dict, pool, event_date: str) -> bool:
+    """A card of a later release of the same era whose own date is on or before the event was in use already: preview
+    cards (V9.1 Preview Set, July 2013: Much To Learn, You Still Have at the 2013 World Championship, which this wiki
+    files under Premiere - Virtual Block 8.3; work#1545). Here a "by" date counts as the date: it is the latest the
+    card can have appeared."""
+    if era(card.get("set", "")) != pool[0] or pool[0] == "D":
+        return False
+    d, _ = pdate(card.get("released"))
+    return bool(d and event_date and not after(d, event_date))
+
+
 def rule_dates_pool(deck, view, universe, event_date: str):
     """CARD-AFTER-EVENT / NOT-IN-POOL only when NO card of that game title (same side, with or without (V), any
     family) was printed by the event / is in the pool: then the sheet cannot have meant it. A later version of a card
@@ -442,7 +466,9 @@ def rule_dates_pool(deck, view, universe, event_date: str):
                             f"{l.shown} links {cd.w.get('page')} (released={d}), dated after the event ({event_date}); "
                             "an earlier card of this title exists (link fix: #1544b / #1529b)", l.shown, l.dest,
                             sharded=False))
-        if pool and not in_pool(cd.w.get("set", ""), pool) and not any(in_pool(x.get("set", ""), pool) for x in same):
+        if pool and not in_pool(cd.w.get("set", ""), pool) and not any(in_pool(x.get("set", ""), pool) or
+                                                                        dated_into_pool(x, pool, event_date)
+                                                                        for x in same):
             out.append(Flag(deck.title, l.lineno, "NOT-IN-POOL",
                             f"{l.shown}: no card of this title is in the {deck.fmt} pool (sets: "
                             f"{', '.join(sorted({x.get('set', '') for x in same}))})", l.shown, l.dest))

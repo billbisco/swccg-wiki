@@ -45,6 +45,9 @@ Warnings:
   VERSION-PAIR      an Effect heading holds a line linking a Defensive Shield page or the reverse: the heading may be
                     right and the link the wrong version (work#1492 rule 11); not regrouped
   UNTYPED-GROUP     a heading that is not a card type ("Not identified", "Unknown") whose lines link no card page
+  LOGIC-<RULE>      with --logic CARDS_JSON only: decklist_logic rules on transcribed pages (== Scan ==): REQ-DEPLOY,
+                    REQ-OBJECTIVE, OBJECTIVE-COUNT, DUP-LOCATION, DUP-SHIELD, NO-SUCH-CARD, CARD-AFTER-EVENT, NOT-IN-POOL
+                    (work#1545; see decklist_logic/README.md). Off by default: it needs card data
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
 """
 from __future__ import annotations
@@ -77,6 +80,21 @@ def _index():
         except Exception:  # noqa: BLE001
             _INDEX = False
     return _INDEX or None
+
+
+_LOGIC = None
+_LOGIC_CHECK = None
+
+
+def set_logic(ctx) -> None:
+    """Turn on the transcribed-decklist logic checks (decklist_logic, work#1545 AC3) with a check.LintContext, or off
+    with None. Off by default: they need card data (cards.json from decklist_logic/cards.py)."""
+    global _LOGIC, _LOGIC_CHECK
+    if ctx is not None and _LOGIC_CHECK is None:
+        sys.path.insert(0, str(HERE / "decklist_logic"))
+        import check as _c  # noqa: E402
+        _LOGIC_CHECK = _c
+    _LOGIC = ctx
 
 
 def set_index(index) -> None:
@@ -232,6 +250,8 @@ def lint_decklist(text: str, title: str = "", event_date: str = "") -> list[str]
             seen.add(t)
             out.append(f"COUNTER-TITLE  [[{t}]]: link the version page by its object title, e.g. "
                        "(PC Errata 2013 card) (work#1506)")
+    if _LOGIC is not None:
+        out += _LOGIC_CHECK.lint_page(title, text, _LOGIC, event_date)
     return out
 
 
@@ -280,7 +300,16 @@ def main(argv=None) -> int:
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--event-date", default="", help="event date (ISO) for STARTING-EFFECT-VERSION")
     ap.add_argument("--event-dates", help="--batch: JSON {page title: event date (ISO)}")
+    ap.add_argument("--logic", metavar="CARDS_JSON", help="also run the transcribed-decklist logic checks (LOGIC-*) "
+                    "on pages with == Scan ==, using this card data (decklist_logic/cards.py output)")
+    ap.add_argument("--logic-universe", metavar="CARDS_JSONL", help="--logic: every card page (cards.jsonl), so "
+                    "NO-SUCH-CARD and CARD-AFTER-EVENT see all titles")
+    ap.add_argument("--logic-events", metavar="EVENTS_JSON", help="--logic: {event page: {\"date\": ISO}}")
     a = ap.parse_args(argv)
+    if a.logic:
+        sys.path.insert(0, str(HERE / "decklist_logic"))
+        import check as _c  # noqa: E402
+        set_logic(_c.LintContext.load(a.logic, a.logic_universe, a.logic_events))
     warned = 0
     if a.batch:
         pages = json.loads(Path(a.batch).read_text(encoding="utf-8"))
