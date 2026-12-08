@@ -16,6 +16,11 @@ Rules:
     shield's own blueprint, from the card article's gemp_id when it has one (gemp_outside.py, #1486).
   * In a "Premiere - Original VS*" deck a "(V)" title is an Original Virtual slip: left out (swccg-gemp has not coded the
     Original Virtual cards yet; mapping it would land on a PC "(V)" or printed card).
+  * Each row is the version the deck page links (gemp_version.py, #1486): the version page's |gemp_id=, then
+    |card_uid= (text-state classes such as 1_19o / 110_12o and blueprintMapping aliases count), checked against the
+    class's game text; else a class with the version's text; else the nearest card of the same title and line stands
+    in and a comment line names the version played (the stand-ins are the swccg-gemp coding
+    backlog). picks.tsv lists every row's pick. Text-state ids are legal in Anything Goes only.
   * Only ids swccg-gemp has go in the file; the rest are named in the GEMP line "(omits …: not in GEMP)".
   * A card of the other side (posted in error) is left out and named "(leaves out …: Light card in a Dark list, as posted)".
   * --texts-json: locally fixed page texts (e.g. wrong-side row fixes) are used, and written to pages/, instead of the live text.
@@ -37,6 +42,7 @@ from pathlib import Path
 import gemp_importable as gi
 import gemp_map
 import gemp_outside as go
+import gemp_version as gv
 
 API = "https://wiki.swccg.com/api.php"
 GEMP_LINE = re.compile(r"^\* '''GEMP Importable deck:''' \[\[Media:([^|\]]+?)\s*\|Download\]\].*$", re.M)
@@ -111,9 +117,9 @@ def format_of(text: str) -> str:
     return m.group(1) if m else ""
 
 
-def article_ids(titles: list[str]) -> dict[str, str]:
-    """Wiki card article -> its infobox `|gemp_id=` (redirects followed). Used for outside-the-deck cards (#1486)."""
-    out: dict[str, str] = {}
+def article_pages(titles: list[str]) -> dict[str, tuple[str, dict[str, str]]]:
+    """Linked title -> (version page title, its {{Card}} infobox fields), redirects followed (#1486)."""
+    out: dict[str, tuple[str, dict[str, str]]] = {}
     titles = sorted(set(titles))
     for i in range(0, len(titles), 50):
         b = titles[i:i + 50]
@@ -126,9 +132,19 @@ def article_ids(titles: list[str]) -> dict[str, str]:
             n = norm.get(t, t)
             n = red.get(n, n)
             x = ((pages.get(n) or {}).get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", "")
-            m = re.search(r"^\|\s*gemp_id\s*=\s*([0-9]+_[0-9A-Za-z_]+)", x, re.M)
-            if m:
-                out[t] = m.group(1)
+            if re.search(r"\{\{Card\s*\n", x or ""):
+                out[t] = (n, gv.infobox(x))
+    return out
+
+
+def article_ids(titles: list[str], pages: dict | None = None) -> dict[str, str]:
+    """Wiki card article -> its infobox `|gemp_id=`, else its `|card_uid=` (redirects followed; #1486)."""
+    pages = article_pages(titles) if pages is None else pages
+    out = {}
+    for t, (_, f) in pages.items():
+        ids = gv.ids_of(f)
+        if ids:
+            out[t] = ids[0]
     return out
 
 
@@ -137,25 +153,30 @@ def card_titles(text: str) -> list[str]:
     return [r.title + (" (Dark)" if r.hint else "") for r in parts.deck + parts.outside]
 
 
-def build(text: str, ids: dict[str, str] | None = None) -> tuple[str | None, list[str], list[str]]:
-    """Deck part -> `<card>`; shields and other outside-the-deck cards -> `<cardOutsideDeck>` (#1486)."""
+def build(text: str, ids: dict[str, str] | None = None, pages: dict | None = None,
+          log: list | None = None) -> tuple[str | None, list[str], list[str]]:
+    """Deck part -> `<card>`; shields and other outside-the-deck cards -> `<cardOutsideDeck>` (#1486).
+
+    `pages` (article_pages): linked title -> (version page, infobox). Each row is written as the version the page
+    links (gemp_version.pick: the page's id, then a class with the version's text; else the nearest card of the same
+    title and line plus a comment line naming the version played). Without page data, a version GEMP lacks gets the
+    current card of its title (stand_in) and the same comment. `log` collects (row, page, id, how, own)."""
     side, fmt = side_of(text), format_of(text)
     if not side:
         return None, [], ["no Side"]
     original_vs = "Original VS" in fmt
     parts = go.split_decklist(text)
-    cards, outside, omitted, wrong = [], [], [], []
+    cards, outside, omitted, wrong, notes = [], [], [], [], []
+    side_u = "LIGHT" if side.upper() in {"LS", "LIGHT"} else "DARK"
     for r in parts.deck + parts.outside:
         t = r.title.replace("•", "").strip()
         key = r.title + (" (Dark)" if r.hint else "")
-        card = go.article_card(key, side, ids)  # the card article's own |gemp_id= (swccg-card-identity)
+        card = go.article_card(key, side, ids)  # the card article's own |gemp_id= / |card_uid= (swccg-card-identity)
         if not card and "(Virtual Set" in t:
             card = go.ovs_lookup(t, side)  # Virtual Original slips: GEMP sets 1100-1117
-        if card:
-            pass
-        elif (original_vs and re.search(r"\(V\)", t)) or "(Virtual Set" in t:
-            omitted.append(t)
-            continue
+        ovs = (original_vs and re.search(r"\(V\)", t)) or "(Virtual Set" in t
+        if card or ovs:
+            pass  # an Original Virtual slip is never resolved by title (it would land on a PC "(V)" or printed card)
         elif r.group == "deck":
             card = go.resolve_deck_card(key, side, ids, r.label)
             if not card and r.hint:
@@ -166,13 +187,38 @@ def build(text: str, ids: dict[str, str] | None = None) -> tuple[str | None, lis
                 card = go.resolve_outside(t, side, r.group, ids)
         if card and r.group == "deck" and not go.article_card(key, side, ids):
             card = go.prefer_image_printing(card, r.image, t)
-        if not card and go.resolve_title(t, "Light" if side == "Dark" else "Dark"):
+        info = (pages or {}).get(key) or (pages or {}).get(r.title) or (pages or {}).get(t)
+        how = None
+        if info:
+            cur = card["cardId"] if card and gemp_map.in_target(card["cardId"]) else None
+            p = gv.pick(info[0], info[1], side, cur)
+            new = go.card_by_id(p.card_id, side, t) if p.card_id and gemp_map.in_target(p.card_id) else None
+            if new and (new.get("side") or "").upper() not in ("", side_u):
+                new = None  # the page is the other side's card: the wrong-side handling below names it
+            if new and go.is_shield(card) and not go.is_shield(new):
+                new = None  # a shield row linked to the same-title Effect page: keep the shield (#1486)
+            if new:
+                card, how = new, p.how
+                if p.note:
+                    notes.append(p.note)
+            elif p.card_id is None and cur and not go.is_shield(card):
+                card, how = None, p.how  # only cards of another line (other cards) carry this title
+            if log is not None:
+                log.append((key, info[0], card["cardId"] if card else None, how or "resolver", p.own))
+        other = "Light" if side == "Dark" else "Dark"
+        if not card and ((info and (info[1].get("side") or "").strip().lower() == other.lower())
+                         or (not info and go.resolve_title(t, other))):
             wrong.append(t)  # a card of the other side, as posted: GEMP cannot hold it in this deck
             continue
+        if (not card or not gemp_map.in_target(card["cardId"])) and not info:
+            card = go.stand_in(t, side, r.label)  # the version has no GEMP card; never leave it out
+            if card:
+                notes.append(f"{t} played: GEMP has no card for this version; {card['cardId']} "
+                             f"({gemp_map.db_title(card['cardId']) or card['title']}) stands in")
         if not card or not gemp_map.in_target(card["cardId"]):
             omitted.append(t)
             continue
-        card = {**card, "title": gemp_map.db_title(card["cardId"])
+        card = {**card, "title": gemp_map.db_title(gemp_map.bare_id(card["cardId"]))
                 or gemp_map.db_title(gemp_map.alias_target(card["cardId"]) or "") or card["title"]}
         (cards if r.group == "deck" else outside).extend([card] * r.qty)
     omitted = list(dict.fromkeys(omitted))
@@ -180,7 +226,7 @@ def build(text: str, ids: dict[str, str] | None = None) -> tuple[str | None, lis
         omitted.append(("wrong", list(dict.fromkeys(wrong)), side))
     if not cards:
         return None, omitted, ["no importable cards"]
-    return go.xml_lines(cards, outside), omitted, []
+    return go.xml_lines(cards, outside, notes), omitted, []
 
 
 def main() -> int:
@@ -201,14 +247,15 @@ def main() -> int:
     have = {t: GEMP_LINE.search(x) for t, x in texts.items()}
     names = [m.group(1).strip() for m in have.values() if m]
     shas = file_sha1(names)
-    ids = article_ids([o for x in texts.values() for o in card_titles(x)])
-    rep, tsv = [], []
+    pages = article_pages([o for x in texts.values() for o in card_titles(x)])
+    ids = article_ids([], pages)
+    rep, tsv, picks = [], [], {}
     for t, x in sorted(texts.items()):
         m = have[t]
         if not m:
             continue
         fn = m.group(1).strip()
-        xml, omitted, err = build(x, ids)
+        xml, omitted, err = build(x, ids, pages, picks.setdefault(t, []))
         if err:
             rep.append([t, fn, "skip: " + "; ".join(err), ", ".join(o for o in omitted if isinstance(o, str))])
             continue
@@ -240,6 +287,12 @@ def main() -> int:
         rep.append([t, fn, ("file+page" if file_changed and page_changed else "file" if file_changed else
                             "page" if page_changed else "same"), ", ".join(omitted)])
     (out / f"{out.name}.tsv").write_text("".join(tsv), encoding="utf-8")
+    with (out / "picks.tsv").open("w", encoding="utf-8", newline="") as fh:  # one row per linked version and deck
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["page", "row", "version_page", "blueprint", "how", "own_gemp_card"])
+        for t, rows in sorted(picks.items()):
+            for row in dict.fromkeys(rows):
+                w.writerow([t, *row])
     with (out / "report.tsv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["page", "file", "status", "omitted"])

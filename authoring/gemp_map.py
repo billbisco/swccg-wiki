@@ -47,12 +47,34 @@ SIDE_WORDS = {"Dark", "Light"}
 _JAVA: dict[str, set[str]] | None = None
 
 
+# Card class file name -> blueprint id. Besides Card<set>_<n>.java, swccg-gemp has text-state classes (Card1_019o =
+# 1_19o as printed, Card2_045d = 2_45d Decipher's last word, Card15_002o2) and "ai" classes (Card1250_045ai); each is
+# its own blueprint (swccg-card-identity "Text states"). _BACK classes are the back of a card, not a blueprint.
+CLASS_RE = re.compile(r"^Card(\d+)_0*(\d+)((?:ai)?(?:o\d?|d)?)$")
+STATE_RE = re.compile(r"^(\d+_\d+(?:ai)?)(o\d?|d)$")
+
+
+def class_id(path: str) -> str | None:
+    m = CLASS_RE.match(os.path.basename(path)[:-5])
+    return f"{m.group(1)}_{m.group(2)}{m.group(3)}" if m else None
+
+
+def is_text_state(card_id: str) -> bool:
+    """1_19o, 2_45d, 15_2o2, 1250_45aio: an older text of one printing (legal in Anything Goes only)."""
+    return bool(STATE_RE.match(card_id or ""))
+
+
+def bare_id(card_id: str) -> str:
+    m = STATE_RE.match(card_id or "")
+    return m.group(1) if m else card_id
+
+
 def _java_ids(root: Path) -> set[str]:
     out = set()
     for p in glob.glob(str(root / "**" / "Card*_*.java"), recursive=True):
-        m = re.match(r"^Card(\d+)_0*(\d+)$", os.path.basename(p)[:-5])
-        if m:
-            out.add(f"{m.group(1)}_{m.group(2)}")
+        cid = class_id(p)
+        if cid:
+            out.add(cid)
     return out
 
 
@@ -68,10 +90,9 @@ def java_index() -> list[dict]:
             if not root.exists():
                 continue
             for p in glob.glob(str(root / "**" / "Card*_*.java"), recursive=True):
-                m = re.match(r"^Card(\d+)_0*(\d+)$", os.path.basename(p)[:-5])
-                if not m:
+                cid = class_id(p)
+                if not cid:
                     continue
-                cid = f"{m.group(1)}_{m.group(2)}"
                 if cid in seen:
                     continue
                 head = open(p, encoding="utf-8", errors="replace").read(4000)
@@ -83,6 +104,7 @@ def java_index() -> list[dict]:
                 sub = re.search(r"^\s*\* Subtype: (.+)$", head, re.M)
                 typ = re.search(r"^\s*\* Type: (.+)$", head, re.M)
                 seen[cid] = {"cardId": cid, "title": t.group(1).strip(), "side": side, "source": src,
+                             "suffixed": not re.fullmatch(r"\d+_\d+", cid),
                              "cardSubtype": (sub.group(1).strip().upper() if sub else ""),
                              "cardCategory": (typ.group(1).strip().upper().replace(" ", "_") if typ else "")}
         _JIDX = list(seen.values())
@@ -105,6 +127,12 @@ def all_cards() -> list[dict]:
         have = {c["cardId"] for c in db}
         _ALL = merged + [c for c in jx.values() if c["cardId"] not in have]
     return _ALL
+
+
+def title_cards() -> list[dict]:
+    """all_cards() without the suffixed classes (text states, "ai"): title resolution picks a printing's bare id;
+    a text state is written only when the version page names it (gemp_version)."""
+    return [c for c in all_cards() if not c.get("suffixed")]
 
 
 _DBT: dict[str, str] | None = None
@@ -147,7 +175,13 @@ def aliases() -> dict[str, str]:
 
 
 def alias_target(card_id: str) -> str | None:
-    return aliases().get(card_id)
+    """The id an alias line points at, following chains (51_164o -> 1_164o) to a class swccg-gemp has."""
+    a = aliases()
+    t, seen = a.get(card_id), 0
+    fork = java_ids()["fork"]
+    while t and fork and t not in fork and t in a and seen < 4:
+        t, seen = a[t], seen + 1
+    return t
 
 
 def status_of(card_id: str) -> str:
@@ -219,7 +253,7 @@ def resolve(title: str, side: str, allowed: set[int] | None = None) -> tuple[dic
     side_u = "LIGHT" if side.upper() in {"LS", "LIGHT"} else "DARK"
     ov = overrides().get((side_u, title))
     allc = all_cards()
-    pool = [c for c in allc if (c.get("side") or "").upper() == side_u
+    pool = [c for c in allc if (c.get("side") or "").upper() == side_u and not c.get("suffixed")
             and "DEFENSIVE_SHIELD" not in (c.get("cardCategory") or "").upper()]
     if ov:
         hit = [c for c in allc if c["cardId"] == ov]

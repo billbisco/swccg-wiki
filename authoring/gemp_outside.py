@@ -214,7 +214,7 @@ def prefer_image_printing(card: dict | None, image: str, title: str) -> dict | N
     key = gemp_map._norm_q(card.get("title") or "")
     side = (card.get("side") or "").upper()
     alt = [
-        c for c in gemp_map.all_cards()
+        c for c in gemp_map.title_cards()
         if gi.set_num(c["cardId"]) == want and (c.get("side") or "").upper() == side
         and gemp_map._norm_q(c.get("title") or "") == key and gemp_map.in_target(c["cardId"])
         and (c.get("cardCategory") or "") == (card.get("cardCategory") or "")
@@ -223,9 +223,17 @@ def prefer_image_printing(card: dict | None, image: str, title: str) -> dict | N
     return alt[0] if alt else card
 
 
-def xml_lines(deck: list[dict], outside: list[dict]) -> str:
-    """GEMP deck XML: one `<card>` per deck copy, then one `<cardOutsideDeck>` per outside copy."""
+def xml_comment(text: str) -> str:
+    """An XML comment line (GEMP's importer reads only <card>/<cardOutsideDeck> elements and skips comments)."""
+    t = re.sub(r"\s+", " ", re.sub(r"-{2,}", "-", text)).strip().rstrip("-").strip()
+    return f"    <!-- {t} -->"
+
+
+def xml_lines(deck: list[dict], outside: list[dict], notes: list[str] | None = None) -> str:
+    """GEMP deck XML: comment lines (versions played that have no GEMP card yet: the stand-in written for each,
+    , work#1486), one `<card>` per deck copy, then one `<cardOutsideDeck>` per outside copy."""
     lines = ['<?xml version="1.0" encoding="UTF-8" standalone="no"?>', "<deck>"]
+    lines += [xml_comment(n) for n in dict.fromkeys(notes or [])]
     for tag, cards in (("card", deck), ("cardOutsideDeck", outside)):
         for c in cards:
             hz = "true" if (c.get("cardSubtype") or "").upper() == "SITE" else "false"
@@ -246,7 +254,7 @@ def shield_pool(side: str) -> list[dict]:
     import gemp_map
 
     side_u = "LIGHT" if side.upper() in {"LS", "LIGHT"} else "DARK"
-    return tuple(c for c in gemp_map.all_cards() if (c.get("side") or "").upper() == side_u and is_shield(c))
+    return tuple(c for c in gemp_map.title_cards() if (c.get("side") or "").upper() == side_u and is_shield(c))
 
 
 def _base_title(t: str) -> str:
@@ -317,7 +325,7 @@ def ovs_lookup(title: str, side: str) -> dict | None:
     side_u = "LIGHT" if side.upper() in {"LS", "LIGHT"} else "DARK"
     key = gemp_map._norm_q(base)
     hit = [
-        c for c in gemp_map.all_cards()
+        c for c in gemp_map.title_cards()
         if gi.set_num(c["cardId"]) == set_no and (c.get("side") or "").upper() == side_u
         and gemp_map._norm_q(_base_title((c.get("title") or "").split(" / ")[0])) == key
         and gemp_map.in_target(c["cardId"])
@@ -395,3 +403,22 @@ def resolve_deck_card(title: str, side: str, article_ids: dict[str, str] | None 
         if c and is_shield(c):
             return c
     return shield_lookup(t, side)
+
+
+_QUAL = re.compile(r"\s*\((?!V\)|Dark\)|Light\))[^()]*(?:\([^()]*\)[^()]*)*\)")
+
+
+def stand_in(title: str, side: str, label: str = "") -> dict | None:
+    """Nearest current GEMP card of the same title for a linked version with no card page data and no GEMP card
+    (work#1486): "Imperial Decree (V) (Virtual Set 0, Original)" -> the current Imperial Decree (V);
+    then the printed label. Never drops "(V)" (a Virtual card is not its Decipher namesake). None when no card of that
+    title exists on this side."""
+    import gemp_map
+
+    t = title.replace("\u2022", "").strip()
+    base = _QUAL.sub("", t).strip()
+    for c in dict.fromkeys(x for x in (base, (label or "").replace("\u2022", "").strip()) if x):
+        card = resolve_title(c, side)
+        if card and gemp_map.in_target(card["cardId"]):
+            return card
+    return None
