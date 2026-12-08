@@ -227,6 +227,21 @@ def treated_as_terms(allc) -> set:
     return {m.group(1).strip().lower() for c in allc for m in TREATED_AS_RX.finditer(c.game_text)}
 
 
+def _squash(s: str) -> str:
+    return re.sub(r"(.)\1+", r"\1", unwiki(s).lower())
+
+
+def deploy_named_by_other(cd, allc) -> bool:
+    """Another deck card names this one as going on it: AT-RT (PC Errata 2014 card) "Dual Laser Cannnon may deploy
+    aboard" / "may [download] Dual Laser Cannon aboard" (typos like 'Cannnon' are squashed)."""
+    name = re.sub(r"\s*\(V\)", "", base_title(cd.title)).strip()
+    if len(name) < 4:
+        return False
+    k = re.escape(_squash(name))
+    rx = re.compile(k + r"[^.]*\bmay (?:deploy|be deployed)\b|\bmay (?:▼|download|deploy) [^.]*" + k)
+    return any(rx.search(_squash(o.game_text)) for o in allc if o is not cd)
+
+
 def rule_requirements(deck, view, universe=None):
     """REQ-DEPLOY: Weapons / Devices name the card they deploy on; Effects that deploy on 'your ...' too."""
     out = []
@@ -241,6 +256,8 @@ def rule_requirements(deck, view, universe=None):
         if cd.side and deck.side and cd.side != deck.side:
             continue
         text = cd.game_text
+        if deploy_named_by_other(cd, allc):
+            continue
         for quote, owner, alts in requirement_terms(text):
             if re.search(r"(?i)or use \d+ Force to deploy|\bor\b[^.]*\bdeploy on\b", text[text.find(quote):][:200]):
                 continue                                  # another way to deploy it
@@ -448,7 +465,8 @@ def rule_dates_pool(deck, view, universe, event_date: str):
     for l, cd in view:
         if cd is None or not cd.w or l.part != "deck":
             continue
-        same = universe.same_title(cd.title or l.shown, cd.side or deck.side) or [cd.w]
+        same = [x for x in universe.same_title(cd.title or l.shown, cd.side or deck.side)
+                if x.get("page") != cd.w.get("page")] + [cd.w]      # the linked page's own (fresh) data wins
         d, by = pdate(cd.w.get("released"))
 
         def early(x):

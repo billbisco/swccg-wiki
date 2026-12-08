@@ -192,3 +192,13 @@ def test_lint_page_hook():
         decklist_lint.set_logic(None)
     assert any(w.startswith("LOGIC-REQ-DEPLOY") for w in ws2)
     assert not any(w.startswith("LOGIC-") for w in decklist_lint.lint_decklist(PAGE, "t", "2014-08-21"))
+
+
+def test_deploy_named_by_other_card():
+    dlc = rules.CardData({"title": "Dual Laser Cannon (V)", "side": "Light", "type": "Weapon",
+                          "game_text": "Deploy on your T-47."}, None)
+    atrt = rules.CardData({"title": "AT-RT", "side": "Light", "type": "Vehicle",
+                           "game_text": "Dual Laser Cannnon may deploy aboard. When deployed, may ▼ "
+                                        "[[Dual Laser Cannon (V){{!}}Dual Laser Cannon]] aboard."}, None)
+    assert rules.deploy_named_by_other(dlc, [dlc, atrt])
+    assert not rules.deploy_named_by_other(dlc, [dlc])
