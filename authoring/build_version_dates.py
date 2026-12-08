@@ -68,6 +68,10 @@ def texts(titles):
     return out
 
 
+def is_set_page(t) -> bool:
+    return bool(t) and ("expansion-infobox" in t or "{{Set infobox" in t)
+
+
 def cached(path: Path, make):
     if path.exists():
         return json.load(gzip.open(path, "rt"))
@@ -100,7 +104,11 @@ def main(argv=None):
     errata = cached(wd / "errata.json.gz", lambda: {p["title"]: p["revisions"][0]["slots"]["main"]["content"] for p in gen(
         action="query", generator="allpages", gapprefix="Card errata/", gapnamespace=10, gaplimit=50, prop="revisions",
         rvprop="content", rvslots="main")})
-    sets = cached(wd / "sets.json.gz", lambda: texts(sorted({c.get("set") for c in cards if c.get("set")})))
+    names = sorted({c.get("set") for c in cards if c.get("set")})
+    # a set whose name is also a card title has its page at "X (expansion)" or "X (set)" (Death Star II, Coruscant)
+    sets = cached(wd / "sets2.json.gz", lambda: texts([n + q for n in names for q in ("", " (expansion)", " (set)")]))
+    sets = {n: next((t for t in (sets.get(n + q) for q in ("", " (expansion)", " (set)")) if is_set_page(t)), sets.get(n))
+            for n in names}
     decks = cached(wd / "deck-events.json.gz", lambda: sorted({e for p in gen(
         action="query", generator="categorymembers", gcmtitle="Category:Decklists", gcmlimit=50, gcmnamespace=0,
         prop="revisions", rvprop="content", rvslots="main")
@@ -115,8 +123,10 @@ def main(argv=None):
             dm = re.search(r"\|date=([^|}]*)", seg)
             if dm and dm.group(1).strip():
                 cols.setdefault(m.group(1).strip(), dm.group(1).strip())
-    setdate = {}
+    setdate, setpre = {}, {}
     for s, t in sets.items():
+        if V.set_prerelease(t):
+            setpre[s] = V.set_prerelease(t)
         m = re.search(r"^! (?:Date|Released|Release date)s?\s*\n\|\s*([^\n]*)", t or "", re.M)
         if m and V.interval(m.group(1)):
             setdate[s] = V.interval(m.group(1))
@@ -168,7 +178,8 @@ def main(argv=None):
                                  sdate[0] if sdate else None) if x]
             lo = min(max(floor), hi) if floor else "0000-00-00"
         rows[p] = [c.get("title"), c.get("side"), c.get("type"), fam, lo, hi, by,
-                   (s[0] + ": " + V._clean(s[1])[:70]).strip(": "), V.line(c.get("set") or ""), late]
+                   (s[0] + ": " + V._clean(s[1])[:70]).strip(": "), V.line(c.get("set") or ""), late,
+                   None if late else setpre.get(c.get("set"))]
         src[s[0]] += 1
     (HERE / "version-dates.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), "utf-8")
     ev = {}

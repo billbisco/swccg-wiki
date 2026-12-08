@@ -7,8 +7,13 @@ else (first printings) its set's release date; lo/hi are the first and last day 
 1997-08-01..1997-08-31); by = the date is "by D" (known to exist by D, maybe earlier).
 Event dates come from the event page (Dates row of its infobox), else the deck's Published line, else its year.
 
+Pre-release (swccg-guild/work#1547): a set page may record a pre-release or preview date (wikitable row "! Pre-release" /
+"! Preview", or Set infobox |prerelease= / |preview=). Its first printings (not errata/remasters) were in players' hands
+from that day: an event on or after it may link them (row field 10 = that date, None otherwise).
+
 check(link page, event interval) ->
-  ("ok", why)                        version dated on or before the event
+  ("ok", why)                        version dated on or before the event, or a first printing of a set whose
+                                     pre-release / preview date is on or before the event
   ("move", target, why)              version provably dated after the event; target = latest version of the same
                                      family, side, game title and card type dated on or before the event
   ("late-no-target", why)            dated after the event but the family has no version of that title in force then
@@ -111,6 +116,16 @@ def interval(s: str, year_hint: str = "") -> tuple[str, str] | None:
     return (min(lo), max(hi)) if lo else None
 
 
+PRERELEASE_RX = re.compile(r"^! (?:Pre-?release|Preview)(?: date)?s?\s*\n\|\s*([^\n]*)|^\|\s*(?:pre-?release|preview)\s*=([^\n]*)",
+                           re.M | re.I)
+
+
+def set_prerelease(text: str):
+    """First day of a set page's pre-release / preview date ('YYYY-MM-DD'), or None. The earliest of the rows given."""
+    days = [iv[0] for m in PRERELEASE_RX.finditer(text or "") if (iv := interval(m.group(1) or m.group(2) or ""))]
+    return min(days) if days else None
+
+
 def is_by(s: str) -> bool:
     return bool(re.match(r"(?i)\s*by\b", _clean(s or "")))
 
@@ -143,6 +158,9 @@ class Versions:
             return ("undecided", f"{page} has no date")
         if hi <= ev[1]:
             return ("ok", f"dated {src}, event {ev[0]}..{ev[1]}")
+        pre = r[10] if len(r) > 10 else None
+        if pre and pre <= ev[1]:
+            return ("ok", f"dated {src}; its set's pre-release/preview {pre} is on or before the event {ev[0]}..{ev[1]}")
         if lo <= ev[1]:
             return ("undecided", f"{page} ({src}) may predate the event {ev[0]}..{ev[1]}")
         cands = []
