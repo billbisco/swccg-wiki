@@ -35,6 +35,8 @@ Warnings:
   VERSION-PAIR      an Effect heading holds a line linking a Defensive Shield page or the reverse: the heading may be
                     right and the link the wrong version (work#1492 rule 11); not regrouped
   UNTYPED-GROUP     a heading that is not a card type ("Not identified", "Unknown") whose lines link no card page
+A Defensive Shield type block in the table that makes the deck exactly 60 (no Outside the deck block) counts toward
+the deck: decision C, the player put those shields in the 60 (work#1491).
 Sealed, draft and other limited formats skip DECK-COUNT (their decks are not 60 cards).
 """
 from __future__ import annotations
@@ -49,7 +51,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import decklist_outside as do  # noqa: E402
-from decklist_outside_migrate import parse_page, parse_card, deck_lines, page_date, shields_are_effects, \
+from decklist_outside_migrate import parse_page, parse_card, deck_lines, page_date, shields_are_effects, page_source, \
     is_shield_type_block  # noqa: E402
 
 _INDEX = None
@@ -141,6 +143,18 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
     eff_groups = [g for g in pg.groups if as_effects and is_shield_type_block(g)]
     deck += [c for g in eff_groups for c in (parse_card(k, pg.lines[k]) for k in g.cards) if c]
     n = sum(c.qty for c in deck)
+    # decision C (#1415): a Defensive Shield type block in the table that makes the deck exactly 60, on a page with no
+    # Outside the deck block, holds shields the player put in the 60 (decklist_outside_migrate leaves it as is).
+    # Count it toward the deck and do not ask to move it (work#1491). GEMP exports have one outside bucket: not these.
+    in60 = [g for g in pg.groups if g not in eff_groups and is_shield_type_block(g)]
+    in60_cards = [c for g in in60 for c in (parse_card(k, pg.lines[k]) for k in g.cards) if c]
+    if in60 and not pg.block and n != 60 and n + sum(c.qty for c in in60_cards) == 60 and page_source(text) != "gemp":
+        deck += in60_cards
+        n = 60
+        eff_groups = eff_groups + in60
+        in60_ok = set(id(g) for g in in60)
+    else:
+        in60_ok = set()
     if deck and n != 60 and not LIMITED_RX.search(page_format(text)):
         out.append(f"DECK-COUNT  Deck part totals {n}, not 60")
     for c in deck:
@@ -168,6 +182,8 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
         out.append(f"COLUMN-BALANCE  deck table columns have {cb['left']} and {cb['right']} lines; one cut gives "
                    f"{cb['best_left']} and {cb['best_right']} (decklist_outside_migrate.py --rebalance)")
     for g in eff_groups:
+        if id(g) in in60_ok:
+            continue
         out.append(f"SHIELD-AS-EFFECT  '{g.header}' group on a post-2016 non-GEMP list: these are main-deck Effects; "
                    "merge them into Effect and link the Effect versions (work#1492)")
     idx = _index() if as_effects else None
