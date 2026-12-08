@@ -35,3 +35,29 @@ for pg in r['query']['pages'].values():
             keys = []
 json.dump(mem, open(os.path.join(DATA, 'persona_members.json'), 'w'), indent=0)
 print('famorder', len(order), 'sets', len(S), 'personas', len(mem))
+# Release date of each set from its set page infobox ("Released" / "Date" row).
+_M = {m: i for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'], 1)}
+def _pd(s):
+    s = re.sub(r'<ref.*', '', s or '', flags=re.S)
+    m = re.search(r'(\d{1,2}) (\w+),? (\d{4})', s)
+    if m and m.group(2).lower() in _M: return [int(m.group(3)), _M[m.group(2).lower()], int(m.group(1))]
+    m = re.search(r'(\w+) (\d{1,2}),? (\d{4})', s)
+    if m and m.group(1).lower() in _M: return [int(m.group(3)), _M[m.group(1).lower()], int(m.group(2))]
+    m = re.search(r'(\w+) (\d{4})', s)
+    if m and m.group(1).lower() in _M: return [int(m.group(2)), _M[m.group(1).lower()], 1]
+    return None
+SP = json.load(open(os.path.join(DATA, 'setpage.json')))
+tg = sorted(set(SP.values())); sd = {}
+for i in range(0, len(tg), 50):
+    r = q(action='query', prop='revisions', rvprop='content', rvslots='main', redirects=1, titles='|'.join(tg[i:i + 50]))
+    red = {d['from']: d['to'] for d in r['query'].get('redirects', [])}
+    txt = {p['title']: p['revisions'][0]['slots']['main']['*'] for p in r['query']['pages'].values() if 'revisions' in p}
+    for t in tg[i:i + 50]:
+        w = txt.get(red.get(t, t), '')
+        m = re.search(r'^!\s*(?:Released|Release date|Date)\s*\n\|\s*([^\n]+)', w, re.M) or re.search(r'\|\s*(?:released|release_date)\s*=\s*([^\n]+)', w)
+        d = _pd(m.group(1)) if m else None
+        if not d:
+            m = re.search(r'[Rr]eleased (?:on |in )?([^.]{0,40})', w); d = _pd(m.group(1)) if m else None
+        sd[t] = d
+json.dump({s: sd.get(SP[s]) for s in SP}, open(os.path.join(DATA, 'setdate.json'), 'w'), indent=0)
+print('set dates', sum(1 for v in sd.values() if v), '/', len(sd), 'missing:', [t for t, v in sd.items() if not v])
