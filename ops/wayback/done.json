@@ -106025,7 +106025,13 @@
   "job_id": "spn2-95a4706ccb319380975b04526ad66407cccbdf5a",
   "last": "2026-12-08T13:58:44Z",
   "recapture": true,
-  "status": "retry",
+  "settled": {
+   "at": "2026-12-08T14:32:25Z",
+   "reason": "verified archive.org item copy (SHA-1 checked) is the archive.org backup (#1375 D2)",
+   "ticket": 1515,
+   "was": "retry"
+  },
+  "status": "settled",
   "tries": 0,
   "verify": {
    "at": "2026-12-08T14:28:44Z",
