@@ -487,6 +487,11 @@ class WikiCiteIndex(unittest.TestCase):
         paths = W.wiki_snapshot_wayback_paths(get_json)
         self.assertEqual(paths, {"pc/outrider-cup-ii.html", "forum/t86781.html"})
         self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0]["eunamespace"], "0|6")
+
+    def test_cite_index_counts_file_pages(self):
+        # #1530: a snapshot cited only on a File page must be re-checked like an article cite
+        self.assertIn("p.page_namespace IN (0, 6)", W.WIKI_CITE_SQL)
 
     def test_parses_el_to_path(self):
         self.assertEqual(
