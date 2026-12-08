@@ -286,3 +286,17 @@ class Reopen(unittest.TestCase):
             self.assertNotIn("settled", done[hand])
             self.assertEqual("unverified", done[hand]["reset"]["was"])
             self.assertEqual("settled", done[auto]["status"])
+
+
+class PolicyWindow(unittest.TestCase):
+    def test_window_skips_item_copy_files_so_outside_sources_fit(self):
+        import preservation_policy as policy
+        from unittest.mock import patch
+        approved = {"a" * 64: {"job_id": "payload:" + "1" * 64, "source": {"url": "https://swccg.com/wiki/images/0/00/A.png"}},
+                    "b" * 64: {"job_id": "payload:" + "2" * 64, "source": {"url": "https://swccg.com/snapshots/x/1.html"}}}
+        with patch.object(policy, "_latest", return_value={"source": {}}), \
+                patch.object(policy, "decide", return_value=("approve", 1518)), \
+                patch.object(policy, "load_event", return_value=None):
+            skip = lambda url: "/wiki/images/" in url
+            self.assertEqual({"b" * 64}, policy.window(Path("/nonexistent"), approved, set(), cap=1, skip=skip))
+            self.assertEqual({"a" * 64}, policy.window(Path("/nonexistent"), approved, set(), cap=1))
