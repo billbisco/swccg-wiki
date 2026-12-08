@@ -99,3 +99,13 @@ checkout; deployments must verify their working-copy isolation/coordination
 separately. Do not infer that this change serializes unrelated backup writers.
 
 Rollback of the verify change: `/opt/swccg-backups/wayback-worker-<date>/rollback.sh` on the VPS (pins the previous worker with a systemd drop-in and maps verified/unverified back to ok), or revert the merge commit on GitHub.
+
+## GEMP VPS: always bound `docker logs` (Approved 2026-12-08, #1495)
+
+On 6 Dec and 8 Dec 2026 a `docker logs` client that never finished (left behind by an agent's orphaned `bash -c ... | cut` pipeline) made `dockerd` spin one CPU core at 100% for hours ([#1495](https://github.com/swccg-guild/work/issues/1495)).
+
+- **Every `docker logs` call must be bounded:** `timeout 20 docker logs --tail N <container>`. Always give `--tail N` (or `--since`), and always wrap it in `timeout`.
+- **Never** run a bare `docker logs <container>`, and never put `docker logs` in a pipeline that can be orphaned (for example `bash -c '... docker logs ... | cut ...'`). Run it in the foreground and check it returned.
+- Bound `docker exec` too (`timeout 60 docker exec <container> ...`).
+- **Guard already running:** `/usr/local/sbin/docker-logs-reaper` runs every 5 minutes from `docker-logs-reaper.timer` on gemp. It kills `docker logs` clients older than 10 minutes that are not following (`-f`/`--follow`), and never touches dockerd, containerd or containers. Kills are logged with pid, age and args: `journalctl -t docker-logs-reaper`. Check only: `docker-logs-reaper --dry-run`.
+- Docker log rotation (json-file max-size 10m) is prepared in `/etc/docker/daemon.json.proposed-rotation-10m` for the next planned restart (`/etc/docker/README-log-rotation-proposed.md`); not applied.
