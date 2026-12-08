@@ -10,6 +10,9 @@ import decklist_outside as do  # noqa: E402
 import decklist_outside_migrate as mg  # noqa: E402
 from decklist_card_index import CardIndex  # noqa: E402
 from decklist_lint import lint_decklist  # noqa: E402
+import version_after_event  # noqa: E402
+
+version_after_event.set_versions(False)   # synthetic pages: no VERSION-AFTER-EVENT against live card dates (work#1544)
 
 IDX = CardIndex({"cards": {
     "Resistance (Defensive Shield)": {"type": "Defensive Shield", "side": "Dark", "printed": "Resistance",
