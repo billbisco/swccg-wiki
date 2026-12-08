@@ -129,9 +129,9 @@ def frequencies(decks, cards):
     return freq
 
 
-def check_deck(deck, cards, universe, events, freq):
+def check_deck(deck, cards, universe, events, freq, ed=None):
     view = build_view(deck, cards, universe)
-    ed = event_date(deck, events)
+    ed = ed or event_date(deck, events)
     out = []
     out += rules.rule_requirements(deck, view, universe)
     out += rules.rule_objective(deck, view)
@@ -140,6 +140,49 @@ def check_deck(deck, cards, universe, events, freq):
     out += rules.rule_dates_pool(deck, view, universe, ed)
     out += rules.rule_titles(deck, view, universe, freq)
     return out
+
+
+class LintContext:
+    """Card data for decklist_lint.py --logic (AC3 of work#1545): one page at a time, no network.
+    cards: cards.fetch() output ({link target: infobox fields}); universe: cards.jsonl rows (optional; without it the
+    linked pages themselves are the universe, so NO-SUCH-CARD / CARD-AFTER-EVENT only see those)."""
+
+    def __init__(self, cards: dict, universe_rows=None, events=None):
+        self.cards = cards
+        rows = universe_rows if universe_rows is not None else [dict(v, page=v.get("page", k)) for k, v in cards.items()]
+        sc = []
+        for p in SCOMP:
+            if os.path.exists(p):
+                sc += json.load(open(p))["cards"]
+        self.universe = Universe(rows, sc)
+        self.events = events or {}
+
+    @classmethod
+    def load(cls, cards_path, universe_path=None, events_path=None):
+        rows = [json.loads(l) for l in open(universe_path)] if universe_path else None
+        ev = json.load(open(events_path)) if events_path else None
+        return cls(json.load(open(cards_path)), rows, ev)
+
+
+# rules owned elsewhere (reported by decklist_lint.py's own checks): VERSION-AFTER-EVENT, WRONG-SIDE
+LINT_SKIP = {"VERSION-AFTER-EVENT", "OTHER-SIDE"}
+
+
+def lint_page(title: str, text: str, ctx: "LintContext", event_date_iso: str = "") -> list:
+    """['LOGIC-<RULE>  reason', ...] for one transcribed decklist page (a page with == Scan ==); [] otherwise.
+    NEAR-MISS needs play counts over many decks, so it is not run here."""
+    if not parse.is_transcribed(text):
+        return []
+    d = parse.parse(title, text)
+    view = build_view(d, ctx.cards, ctx.universe)
+    ed = event_date_iso or event_date(d, ctx.events)
+    fl = []
+    fl += rules.rule_requirements(d, view, ctx.universe)
+    fl += rules.rule_objective(d, view)
+    fl += rules.rule_counts(d, view)
+    fl += rules.rule_dates_pool(d, view, ctx.universe, ed)
+    fl += [f for f in rules.rule_titles(d, view, ctx.universe, collections.Counter()) if f.rule != "NEAR-MISS"]
+    return [f"LOGIC-{f.rule}  line {f.lineno}: {f.reason}" for f in fl if f.rule not in LINT_SKIP]
 
 
 SYSTEMIC_RULES = {"CARD-AFTER-EVENT", "NOT-IN-POOL", "REQ-DEPLOY"}

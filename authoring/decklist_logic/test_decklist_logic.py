@@ -143,3 +143,52 @@ def test_other_side_card_deployed_by_objective():
     l = d.lines[0]
     assert rules.deployed_by_deck(mpg, [(l, io), (l, mpg)]) == "Imperial Occupation (V)"
     assert not rules.rule_side(d, [(l, io), (l, mpg)])
+
+
+def test_treated_as_satisfies_requirement():
+    """Dual Laser Cannon (V) "Deploy on your T-47" in an AT-RT deck: AT-RT says '"T-47" on [Hoth] weapons may be
+    treated as "AT-RT"' (8 Republic At War decks of 2014, work#1545)."""
+    dlc = {"page": "Dual Laser Cannon (V)", "title": "Dual Laser Cannon (V)", "side": "Light", "type": "Weapon",
+           "set": "Virtual Block 2", "released": "by 21 July 2012",
+           "game_text": "Deploy on your T-47. May target a character or vehicle for free."}
+    atrt = {"page": "AT-RT", "title": "AT-RT", "side": "Light", "type": "Vehicle", "subtype": "Combat: AT-RT",
+            "set": "Virtual Block 9", "released": "by 10 January 2014",
+            "game_text": "May add 1 pilot. “T-47” on [Hoth] weapons may be treated as “AT-RT”."}
+    d = parse.parse("2014 Worlds Day 2 Test LS Republic At War", PAGE.replace("Dark Side decks", "Light Side decks"))
+    line = d.lines[0]
+    view_without = [(line, rules.CardData(dlc, None))]
+    view_with = view_without + [(d.lines[1], rules.CardData(atrt, None))]
+    d.side = "Light"
+    assert rules.rule_requirements(d, view_without)
+    assert not rules.rule_requirements(d, view_with)
+    assert rules.treated_as_terms([rules.CardData(atrt, None)]) == {"t-47"}
+
+
+def test_preview_card_in_earlier_pool():
+    """V9.1 Preview Set cards (July 2013) at the 2013 World Championship (Premiere - Virtual Block 8.3 pool)."""
+    pool = rules.pool_of("Premiere - Virtual Block 8.3")
+    preview = {"set": "Virtual Block 9", "released": "by 9 August 2013"}
+    later = {"set": "Virtual Block 9", "released": "by 10 January 2014"}
+    assert not rules.in_pool("Virtual Block 9", pool)
+    assert rules.dated_into_pool(preview, pool, "2013-08-09")
+    assert not rules.dated_into_pool(later, pool, "2013-08-09")
+    assert not rules.dated_into_pool({"set": "Virtual Set 25", "released": "2010"}, pool, "2013-08-09")
+
+
+def test_lint_page_hook():
+    """decklist_lint.py --logic: LOGIC-* warnings for a transcribed page, none for a page without a scan."""
+    ctx = check.LintContext(CARDS, UNIVERSE, {"2014 World Championship": {"date": "2014-08-21"}})
+    ws = check.lint_page("2014 Worlds Day 2 Test DS You Can Run", PAGE, ctx)
+    assert any(w.startswith("LOGIC-REQ-DEPLOY  line 14:") for w in ws)
+    assert any(w.startswith("LOGIC-DUP-LOCATION") for w in ws)
+    assert not [w for w in ws if "VERSION-AFTER-EVENT" in w or "OTHER-SIDE" in w]
+    assert check.lint_page("x", PAGE.split("== Scan ==")[0], ctx) == []
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import decklist_lint
+    decklist_lint.set_logic(ctx)
+    try:
+        ws2 = decklist_lint.lint_decklist(PAGE, "2014 Worlds Day 2 Test DS You Can Run", "2014-08-21")
+    finally:
+        decklist_lint.set_logic(None)
+    assert any(w.startswith("LOGIC-REQ-DEPLOY") for w in ws2)
+    assert not any(w.startswith("LOGIC-") for w in decklist_lint.lint_decklist(PAGE, "t", "2014-08-21"))
