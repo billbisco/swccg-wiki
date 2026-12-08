@@ -1694,7 +1694,8 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         if scope is None:
             allowed = allowed | ticket_policy_window(control, allowed, deadline)
             # Adaptive promotion (#1375): top queue.txt up to ~6 h of untried work.
-            buffer = pace.untried_buffer(urls, done, skip=item_copy_covered(ia_covered_keys()))
+            covered_now = item_copy_covered(ia_covered_keys())
+            buffer = pace.untried_buffer(urls, done, skip=lambda url: own_wiki_url(url) and covered_now(url))
             target = pace.target_buffer(submit_limit, stats["plan"])
             cap = pace.promotion_cap(buffer, target)
             seconds = min(pace.promote_seconds(), max(0.0, deadline - 60 - time.monotonic()))

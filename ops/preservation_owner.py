@@ -231,7 +231,10 @@ class OwnerAdapter:
         outside, mine, skipped = [], [], 0
         for key, group in ordered:
             url = group["entry"]["request"]["source"].get("url") or ""
-            if covered(url):
+            if own(url) and covered(url):
+                # Our own wiki file: the item copy is its backup. A swccg.com
+                # snapshot is outside content and still needs its Wayback capture
+                # for citations (its item copy is a backup only), so it is promoted.
                 skipped += 1
             elif own(url):
                 mine.append((key, group))
