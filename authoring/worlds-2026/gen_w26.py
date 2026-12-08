@@ -163,10 +163,10 @@ def link(i, gemp_title):
     return f"[[{i['title']}]]" if lab == i["title"] else f"[[{i['title']}|{lab}]]"
 
 CAT = {"CHARACTER": "Character", "DEVICE": "Device", "EFFECT": "Effect", "EPIC_EVENT": "Epic Event", "LOCATION": "Location",
-       "OBJECTIVE": "Objective", "JEDI_TEST": "Jedi Test", "PODRACER": "Podracer", "STARSHIP": "Starship", "VEHICLE": "Vehicle",
+       "OBJECTIVE": "Objective", "MISSION": "Mission", "JEDI_TEST": "Jedi Test", "PODRACER": "Podracer", "STARSHIP": "Starship", "VEHICLE": "Vehicle",
        "WEAPON": "Weapon", "INTERRUPT": "Interrupt", "DEFENSIVE_SHIELD": "Defensive Shield", "ADMIRALS_ORDER": "Admiral's Order",
        "CREATURE": "Creature"}
-LEFT = ["Character", "Device", "Effect", "Epic Event", "Location", "Objective", "Jedi Test", "Podracer", "Creature"]
+LEFT = ["Character", "Device", "Effect", "Epic Event", "Location", "Mission", "Objective", "Jedi Test", "Podracer", "Creature"]
 RIGHT = ["Starship", "Vehicle", "Weapon", "Interrupt", "Admiral's Order", "Defensive Shield"]   # Defensive Shield: only a shield in the 60 (decision C)
 _text = {}
 def page_text(t):
@@ -191,7 +191,8 @@ for (player, t8, side), (f, fname, arch) in sorted(files.items()):
     for cid, t, tag in cards:
         i = wiki_for(cid, t, side)
         row = DB.get(cid, {})
-        cat = CAT.get(row.get("cardCategory", ""), None) or (i["type"] if i else "Not identified")
+        # work#1527: the linked wiki page's |type= decides the heading; GEMP's category only when no page matched
+        cat = (i["type"] if i and i.get("type") else None) or CAT.get(row.get("cardCategory", ""), None) or "Not identified"
         if cat == "Admiral's Order" or (cat or "").lower().startswith("admiral"): cat = "Admiral's Order"
         key = i["title"] if i else "TEXT:" + t
         info[key] = (i, t)

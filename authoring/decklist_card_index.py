@@ -23,7 +23,7 @@ INDEX_PATH = HERE / "decklist-card-index.json"
 SIDES = ("Light", "Dark")
 TYPES = [
     "Defensive Shield", "Jedi Test", "Character", "Effect", "Interrupt", "Location", "Starship", "Vehicle",
-    "Weapon", "Device", "Objective", "Creature", "Epic Event", "Admiral's Order", "Podracer", "Game Aid",
+    "Weapon", "Device", "Objective", "Mission", "Creature", "Epic Event", "Admiral's Order", "Podracer", "Game Aid",
 ]
 
 

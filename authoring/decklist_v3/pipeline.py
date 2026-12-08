@@ -48,6 +48,11 @@ def run(t, txt):
         if r.changed:
             new = r.text; rep['parts'].append('A' if classic else 'B'); rep['migrate'] = r.changes
         rep['deck'] = [r.deck_before, r.deck_after]; rep['talk'] = r.talk; rep['flags'] = r.flags
+    # work#1527: a relinked line (era version, plan C) takes the heading of its new page's |type=
+    import decklist_type_heading as TH
+    nt, thc, thn = TH.fix(new, IDX)
+    if thc: new = nt; rep['parts'].append('T'); rep['type_heading'] = thc
+    if thn: rep['type_heading_notes'] = thn
     rep['changed'] = new != txt
     if rep['changed']:
         before = set(L.lint_decklist(txt, t)); after = L.lint_decklist(new, t)
@@ -60,6 +65,7 @@ def summary(rep):
     if 'C' in p: s.append('completed sheet list shown as the grouped deck table')
     if 'A' in p: s.append('Outside the deck v3 layout and even deck columns')
     if 'B' in p: s.append('even deck columns')
+    if 'T' in p: s.append("card type headings follow the linked card pages (work#1527)")
     return 'Decklist: ' + '; '.join(s) + ' (swccg-guild/work#1493)'
 if __name__ == '__main__':
     src, od = sys.argv[1], Path(sys.argv[2]); (od / 'new').mkdir(parents=True, exist_ok=True)
