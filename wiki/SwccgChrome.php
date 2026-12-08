@@ -10,6 +10,20 @@ require_once '/swccg-chrome/photograph-presentation.php';
 class SwccgChrome {
 
 	public static function onBeforePageDisplay( $out, $skin ): void {
+		// Dark mode (swccg-guild/work#1523, #1524): put a theme class on <html> server-side so the page draws
+		// in the reader's theme from the first paint. Anonymous pages can be file-cached, so they get the default
+		// (Auto) and MediaWiki's inline head script swaps it from the wikimwclientpreferences cookie before render.
+		// Signed-in pages are never cached (and get no inline client-prefs script), so read the cookie here.
+		if ( $skin->getSkinName() === 'vector' ) {
+			$theme = 'os';
+			if ( $out->getUser()->isNamed() ) {
+				$pref = rawurldecode( (string)$out->getRequest()->getCookie( 'mwclientpreferences' ) );
+				if ( preg_match( '/(?:^|,)skin-theme-clientpref-(day|night|os)(?:,|$)/', $pref, $m ) ) {
+					$theme = $m[1];
+				}
+			}
+			$out->addHtmlClasses( 'skin-theme-clientpref-' . $theme );
+		}
 		# ResourceLoader site.styles can lag behind MediaWiki:Common.css.
 		# Inline so portrait+Info stay left even when load.php is stale.
 		$out->addInlineStyle(
