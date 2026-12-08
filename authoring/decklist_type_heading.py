@@ -13,7 +13,14 @@ Jeremy G DS Kessel.
                        card page, e.g. "Not identified")
   fix(text, idx)    -> (new text, changes, notes): moves each mismatched line to its type's group (creating or
                        renaming the group), drops emptied groups, keeps every line's text (the link and label are
-                       never changed), re-cuts the columns only when the table is uneven (lint COLUMN-BALANCE).
+                       never changed), puts the groups in the standard order and re-cuts the columns when the
+                       order changed or the table is uneven (lint COLUMN-BALANCE).
+  order(text, idx) -> (new text, status): the standard heading order only (work#1554).
+
+Heading order (work#1554): '''Objective''' first, then every other card type A-Z (Admiral's Order,
+Character, Creature, Defensive Shield, Device, Effect, Epic Event, Interrupt, Jedi Test, Location, Mission, Podracer,
+Starship, Vehicle, Weapon), then non-type headings ("Not identified", "Unknown"). Mission is not a starting card
+(AR 2.0: "Missions deploy on table for free, but only during your deploy phase"). Lint: HEADING-ORDER.
 
 `idx` is a decklist_card_index.CardIndex (type_of / target / info). Lines that link no card page, and an Effect line
 that links a Defensive Shield page (or the reverse), are left where they are: which version the line links is
@@ -32,9 +39,7 @@ sys.path.insert(0, str(HERE))
 import decklist_outside as do  # noqa: E402
 from decklist_outside_migrate import parse_card  # noqa: E402
 
-CARD_TYPES = ["Admiral's Order", "Character", "Creature", "Defensive Shield", "Device", "Effect", "Epic Event",
-              "Game Aid", "Interrupt", "Jedi Test", "Location", "Mission", "Objective", "Podracer", "Starship",
-              "Vehicle", "Weapon"]
+CARD_TYPES = do.CARD_TYPES
 _CANON = {t.casefold(): t for t in CARD_TYPES}
 _CANON.update({t.casefold() + "s": t for t in CARD_TYPES})
 _CANON.update({"admirals order": "Admiral's Order", "admiral's orders": "Admiral's Order",
@@ -59,6 +64,9 @@ class Issue:
     want: str | None    # the card page's type (None for UNTYPED-GROUP)
 
     def __str__(self) -> str:
+        if self.code == "HEADING-ORDER":
+            return (f"HEADING-ORDER  deck table headings read {self.line}; the standard is Objective first, then the "
+                    "other card types A-Z (work#1554; decklist_type_heading.order)")
         if self.code == "TYPE-HEADING" and not self.line:
             return f"TYPE-HEADING  heading '{self.header}' is not spelled as the card type '{self.want}'"
         if self.code == "TYPE-HEADING":
@@ -77,14 +85,52 @@ def _type(idx, dest: str) -> str | None:
     return t if t in CARD_TYPES else None
 
 
-def _table(lines: list[str]):
-    """The deck table (TableColumns) inside == Decklist == (or, for a bare table from a generator, the first
-    two-column table), or None."""
-    from decklist_outside_migrate import parse_page
+KNOWN_RX = re.compile(r"^==\s*Known cards\s*==\s*$", re.I)
+
+
+def _region(lines: list[str]) -> tuple[int, int] | None:
+    """(start, stop) of == Decklist == (or == Known cards ==, the partial lists from tournament reports); for a
+    bare table from a generator the whole text; None when the page has neither."""
+    from decklist_outside_migrate import LEVEL2_RX, parse_page
     pg = parse_page("\n".join(lines))
-    if pg.rs < 0:
-        return do.find_table_columns(lines) if lines and lines[0].startswith("{|") else None
-    return do.find_table_columns(lines, pg.rs, pg.re_)
+    if pg.rs >= 0:
+        return pg.rs, pg.re_
+    for i, l in enumerate(lines):
+        if KNOWN_RX.match(l):
+            j = next((j for j in range(i + 1, len(lines)) if LEVEL2_RX.match(lines[j])), len(lines))
+            return i, j
+    if lines and lines[0].startswith("{|"):
+        return 0, len(lines)
+    return None
+
+
+def _table(lines: list[str]):
+    """The deck table (TableColumns) inside == Decklist == (or == Known cards ==, or for a bare table from a
+    generator the first two-column table), or None."""
+    r = _region(lines)
+    return do.find_table_columns(lines, r[0], r[1]) if r else None
+
+
+def _line_type(idx):
+    if idx is None:
+        return None
+
+    def f(line: str) -> str | None:
+        c = parse_card(0, line)
+        return _type(idx, c.dest) if c else None
+    return f
+
+
+def order(text: str, idx=None) -> tuple[str, str]:
+    """Standard heading order (Objective first, then A-Z) and an even re-cut; nothing else changes. Returns
+    (text, status) with status from decklist_outside.order_table. With idx, card lines left without a heading at
+    the top of the right column join their type's group."""
+    lines = text.split("\n")
+    r = _region(lines)
+    if not r:
+        return text, "no-table"
+    new, status = do.order_table(lines, r[0], r[1], _line_type(idx))
+    return "\n".join(new), status
 
 
 _IDX = None
@@ -115,6 +161,9 @@ def check(text: str, idx) -> list[Issue]:
     if not t:
         return []
     out: list[Issue] = []
+    hs = [_header(b) for b in t.blocks]
+    if not do.headings_in_order(hs):
+        out.append(Issue("HEADING-ORDER", "", " > ".join(h for h in hs if h), "", None))
     for b in t.blocks:
         h = _header(b)
         if h is None:
@@ -221,7 +270,8 @@ def fix(text: str, idx) -> tuple[str, list[str], list[str]]:
                     continue
                 moves.append((ci, bi, k, want))
     if not moves and not changes:
-        return text, [], notes
+        new, status = order(text, idx)
+        return new, (["headings in standard order; columns re-cut"] if status == "ordered" else []), notes
 
     # 3. a whole group going to one type that has no group yet: rename the heading in place (keeps its place)
     by_block: dict[tuple[int, int], list[tuple[int, str]]] = {}
@@ -276,18 +326,17 @@ def fix(text: str, idx) -> tuple[str, list[str], list[str]]:
         return out + [""] * _trailing_blank(old)
     new = (lines[:t.start] + emit(cols[0], lines[t.start:t.mid]) + [lines[t.mid]]
            + emit(cols[1], lines[t.mid + 1:t.end]) + lines[t.end:])
-    rs = _region_start(new)
-    cb = do.column_balance(new, rs)
-    if cb and cb["unbalanced"]:
-        new, moved = do.rebalance_table(new, rs)
-        if moved:
-            changes.append("columns re-cut")
+    r = _region(new) or (0, len(new))
+    new, status = do.order_table(new, r[0], r[1], _line_type(idx))
+    if status == "ordered":
+        changes.append("headings in standard order; columns re-cut")
+    else:
+        cb = do.column_balance(new, r[0], r[1])
+        if cb and cb["unbalanced"]:
+            new, moved = do.rebalance_table(new, r[0], r[1])
+            if moved:
+                changes.append("columns re-cut")
     return "\n".join(new), changes, notes
-
-
-def _region_start(lines: list[str]) -> int:
-    from decklist_outside_migrate import parse_page
-    return max(0, parse_page("\n".join(lines)).rs)
 
 
 def _trailing_blank(col: list[str]) -> int:
@@ -299,37 +348,21 @@ def _trailing_blank(col: list[str]) -> int:
     return n
 
 
-def _alpha(keys: list[str]) -> bool:
-    body = keys[1:] if keys and keys[0] in ("objective", "mission") else keys
-    return body == sorted(body)
-
-
 def _rename_keeps_order(cols, ci: int, bi: int, want: str) -> bool:
-    """Renaming a group in place is fine unless it breaks a page whose groups are in alphabetical order."""
-    keys = [_sort_key(_header(b) or "") for col in cols for b in col]
-    if not _alpha(keys):
-        return True
-    pos = sum(len(c) for c in cols[:ci]) + bi
-    keys[pos] = _sort_key(want)
-    return _alpha(keys)
+    """Renaming a group in place is always fine: fix() puts the groups in the standard order afterwards."""
+    return True
 
 
 def _new_block_position(cols, ci: int, bi: int, want: str) -> tuple[int, int]:
-    """Where a new '''want''' group goes: its alphabetical place when the page's groups are in alphabetical order
-    (a first Objective / Mission group, the starting card, may stay first); otherwise right after the group the
-    card came from."""
-    flat = [(c, i, _header(b) or "") for c, col in enumerate(cols) for i, b in enumerate(col)]
-    keys = [_sort_key(h) for _c, _i, h in flat]
-    body = keys[1:] if keys and keys[0] in ("objective", "mission") else keys
-    if body == sorted(body):
-        k = _sort_key(want)
-        start = 1 if len(body) < len(keys) else 0
-        for (c, i, _h), key in list(zip(flat, keys))[start:]:
-            if k < key:
+    """Where a new group goes: its place in the standard order (Objective, then A-Z); fix() re-sorts anyway."""
+    k = do.heading_order_key(want)
+    for c, col in enumerate(cols):
+        for i, b in enumerate(col):
+            h = _header(b)
+            if h is not None and k < do.heading_order_key(h):
                 return c, i
-        c = len(cols) - 1 if cols[-1] else 0
-        return c, len(cols[c])
-    return ci, bi + 1
+    c = len(cols) - 1 if cols[-1] else 0
+    return c, len(cols[c])
 
 
 # ------------------------------------------------------------------------------------------ labels (work#1527 AC3)

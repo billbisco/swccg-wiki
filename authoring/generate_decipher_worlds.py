@@ -33,18 +33,23 @@ OBJ_DEST = {
     ),
 }
 DARK_SHARED = {"Alter", "Sense", "Control"}
-TYPE_ORDER = [
+TYPE_ORDER = [  # (work#1554): Objective first, then the other card types A-Z
     "Objective",
+    "Admiral's Order",
     "Character",
     "Creature",
+    "Defensive Shield",
     "Device",
-    "Weapon",
-    "Starship",
-    "Vehicle",
-    "Location",
     "Effect",
+    "Epic Event",
     "Interrupt",
     "Jedi Test",
+    "Location",
+    "Mission",
+    "Podracer",
+    "Starship",
+    "Vehicle",
+    "Weapon",
 ]
 CATS = """
 {{#if:1|<nowiki />
@@ -115,7 +120,8 @@ def decklist_table(slots: dict[str, int], side: str) -> str:
     extra = [t for t in groups if t not in TYPE_ORDER]
     for t in sorted(extra):
         ordered.append((t, sorted(groups[t], key=lambda x: x[0].lower())))
-    mid = (len(ordered) + 1) // 2
+    import decklist_outside as DO
+    mid = DO.best_cut([1 + len(rows) for _t, rows in ordered])   # one even cut (decklists skill)
     left, right = ordered[:mid], ordered[mid:]
 
     def col(parts: list) -> str:

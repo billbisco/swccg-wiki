@@ -479,20 +479,23 @@ FMT_CODE = {
     "Premiere - Tatooine": "premiere_tatooine",
 }
 
-TYPE_ORDER = [
+TYPE_ORDER = [  # (work#1554): Objective first, then the other card types A-Z
     "Objective",
+    "Admiral's Order",
     "Character",
     "Creature",
+    "Defensive Shield",
     "Device",
-    "Weapon",
-    "Starship",
-    "Vehicle",
-    "Location",
     "Effect",
+    "Epic Event",
     "Interrupt",
     "Jedi Test",
-    "Admiral's Order",
-    "Epic Event",
+    "Location",
+    "Mission",
+    "Podracer",
+    "Starship",
+    "Vehicle",
+    "Weapon",
 ]
 
 TYPE_WORD = (
