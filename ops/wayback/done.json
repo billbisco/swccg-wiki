@@ -99057,7 +99057,14 @@
   "job_id": "spn2-919ab03783685d74b6f379564c712bd429b6fa64",
   "last": "2026-10-26T20:51:12Z",
   "recapture": true,
-  "status": "retry",
+  "settled": {
+   "at": "2026-12-08T16:38:20Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/19563/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "retry"
+  },
+  "status": "settled",
   "tries": 0,
   "verify": {
    "at": "2026-10-26T21:22:12Z",
