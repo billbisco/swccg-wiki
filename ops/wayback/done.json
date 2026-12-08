@@ -1237,17 +1237,10 @@
  },
  "http://forfeitzero.comicgenesis.com/comics/20031201.gif": {
   "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261101220417/http://forfeitzero.comicgenesis.com/comics/20031201.gif",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "job_id": "spn2-3591d804ecae55618499ae88cef6f0f707014f8b",
+  "last": "2026-12-08T10:20:35Z",
+  "status": "pending",
+  "tries": 1
  },
  "http://forfeitzero.comicgenesis.com/comics/20031203.gif": {
   "capture": "",
@@ -291187,11 +291180,19 @@
   }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YQ_9BL8VcsfvHD371AW5aWM": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 301 hours, 8 minutes ago. You can make new capture of this URL after 720 hour",
-  "last": "2026-10-21T15:16:08Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261123220003/https://www.youtube.com/playlist?list=PLQSFYZX0M9YQ_9BL8VcsfvHD371AW5aWM",
+  "last": "2026-12-08T10:23:11Z",
+  "note": "already archived within 30d",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T10:23:20Z",
+   "capture_id": "https://web.archive.org/web/20261123220003id_/https://www.youtube.com/playlist?list=PLQSFYZX0M9YQ_9BL8VcsfvHD371AW5aWM",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 35% (< 85%)",
+   "text_match": 0.355
+  }
  },
  "https://www.youtube.com/playlist?list=PLQSFYZX0M9YQyN9rdxO76-KtAPoVIbhCA": {
   "capture": "",
