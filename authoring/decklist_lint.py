@@ -32,6 +32,11 @@ Warnings:
                     starting_effect_versions.py, work#1526). Event date: --event-date / event_date=, else the Date line,
                     else the year (2013 alone cannot decide)
   STARTING-EFFECT-COUNT  more cards Under the Starting Effect than the linked version allows: list for review
+  VERSION-AFTER-EVENT  a card link in the deck part names a version dated after the deck's event ("Unless you think they are time travelers, please apply this logic everywhere"; work#1544). Says
+                    which version was in force (same family, side, game title, card type and printing line), or that
+                    none was (listed). Version dates: version-dates.json (version_after_event.py); event dates:
+                    --event-date(s), else the event page (event-dates-all.json), else the Published line, else the year.
+                    "by" dates and month/year dates that may predate the event are not flagged
   COUNTER-TITLE     a card link names a version by an old counter suffix ("(Errata 2)", "(PC Errata)", "(Card list
                     text)") instead of the printed object ("(PC Errata 2013 card)"): , work#1506
   TYPE-HEADING      a card line in the deck table sits under a '''Type''' heading other than the |type= of the card page it
@@ -55,6 +60,7 @@ sys.path.insert(0, str(HERE))
 
 import decklist_outside as do  # noqa: E402
 import starting_effect_versions as sev  # noqa: E402
+import version_after_event as vae  # noqa: E402
 from decklist_outside_migrate import parse_page, parse_card, deck_lines, page_date, shields_are_effects, \
     is_shield_type_block  # noqa: E402
 
@@ -218,6 +224,7 @@ def lint_decklist(text: str, title: str = "", event_date: str = "") -> list[str]
                     out.append(f"BLOCK-FORMAT  unknown sub-group '{m.group(1)}' (use Under the Starting Effect / "
                                "Other cards outside the deck)")
     out += sev.check(text, event_date or event_date_of(text, title))
+    out += vae.lint(text, title, event_date, skip=frozenset(sev.PAGE))   # K&D / AFA: STARTING-EFFECT-VERSION above
     seen = set()
     for m in LINK_RX.finditer(text):
         t = (m.group(1) or m.group(2)).strip()
