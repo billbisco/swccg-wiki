@@ -243,6 +243,18 @@ class TestLint(unittest.TestCase):
         src = table_page(deck(["'''Character'''", "* [[Jabba's Prize]]"]), ["'''Location'''", "* [[Kessel]]"])
         self.assertTrue(any(x.startswith("OUTSIDE-IN-DECK") for x in lint_decklist(src)))
 
+    def test_shield_block_making_60_counts_in_deck(self):
+        # work#1491, decision C: a table Defensive Shield block that makes the deck exactly 60 is in the 60
+        left = deck(["'''Effect'''", "* [[Fear Is My Ally]]"], 59)
+        src = table_page(left, ["'''Defensive Shield'''", "* [[Secret Plans]]"])
+        w = lint_decklist(src)
+        self.assertFalse(any(x.startswith(("DECK-COUNT", "LEGACY-OUTSIDE")) for x in w), w)
+        # a block that does not make 60 is still an old outside group
+        src2 = table_page(deck(["'''Effect'''", "* [[Fear Is My Ally]]"]),
+                          ["'''Defensive Shield'''", "* [[Secret Plans]]"])
+        w2 = lint_decklist(src2)
+        self.assertTrue(any(x.startswith("LEGACY-OUTSIDE") for x in w2), w2)
+
     def test_decipher_jabbas_prize_counts_in_deck(self):
         # work#1491: the Reflections II Jabba's Prize is a Dark Side card that counts toward the deck
         line = "* {{CardLink|Jabba's Prize (Reflections II)|Ref2-D-jabbasprizefront.gif|label=Jabba's Prize / Jabba's Prize}}"
