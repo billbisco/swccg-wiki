@@ -129,3 +129,13 @@ Only the 16 MB staging thumbnail volume (`swccg-wiki-staging_staging_images`) st
 - **Edit config as before** under `/opt/swccg-wiki`; it writes to the volume. Restart (`docker restart swccg_wiki`) after replacing a bind-mounted file.
 - **Backups unchanged:** the nightly B2 job and the GitHub backup use `docker exec` and the API, so they follow the move.
 - **Fallback if the volume copy is lost:** the old root-disk copies were **deleted on 2026-12-08 at about 4:43 PM UTC-4, with the OK**, so `rollback.sh` no longer works (it is kept only as a record). The only local fallback is the pre-move full dump `/mnt/HC_Volume_107153504/work/alpha2-wikimove-20261208/wiki-db-all-predump.sql.gz` (taken 2026-12-08 4:35 PM UTC-4, kept), plus the nightly encrypted B2/local database dumps (§ Backups). Restore = load the dump into a new MariaDB data folder on the volume.
+
+## Wiki job queue runner (2026-12-08, swccg-guild/work#1576)
+
+`$wgJobRunRate = 0`, so web requests never run jobs. Two cron runners on the VPS (root crontab, every 5 minutes) do all of it:
+
+`flock -n /run/lock/swccg-wiki-runjobs-N.lock timeout -k 15 330 docker exec -u www-data swccg_wiki nice -n 10 php maintenance/run.php runJobs --maxtime 270`
+
+- `flock -n` stops a slot from overlapping its own previous run. `timeout` is the failsafe for a hung `docker exec` client. `nice -n 10` keeps GEMP and the wiki's web workers ahead of the runner. A runner with no jobs exits at once, so a quiet queue costs nothing.
+- Why a backlog appears: editing `Template:Card` (about 14,800 pages transclude it) queues one `refreshLinks` job per page, and each parse takes about 0.3 s. One edit is roughly 12k jobs. Several template edits in a day stack up. This is normal and drains by itself. Batch Template:Card edits when you can.
+- Check the queue: `docker exec -u www-data swccg_wiki php maintenance/run.php showJobs --group`. Stuck jobs show as "abandoned".
