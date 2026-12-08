@@ -27,6 +27,11 @@ Warnings:
                     only when they agree. Needs decklist-card-index.json with sides (decklist_card_index.py build)
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
+  STARTING-EFFECT-VERSION  a link to Knowledge And Defense (V) / Anger, Fear, Aggression (V) (Virtual Block 4) is not
+                    the version in force on the event date (12 cards under it before 27 April 2013, 15 from then;
+                    starting_effect_versions.py, work#1526). Event date: --event-date / event_date=, else the Date line,
+                    else the year (2013 alone cannot decide)
+  STARTING-EFFECT-COUNT  more cards Under the Starting Effect than the linked version allows: list for review
   COUNTER-TITLE     a card link names a version by an old counter suffix ("(Errata 2)", "(PC Errata)", "(Card list
                     text)") instead of the printed object ("(PC Errata 2013 card)"): , work#1506
   TYPE-HEADING      a card line in the deck table sits under a '''Type''' heading other than the |type= of the card page it
@@ -49,6 +54,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import decklist_outside as do  # noqa: E402
+import starting_effect_versions as sev  # noqa: E402
 from decklist_outside_migrate import parse_page, parse_card, deck_lines, page_date, shields_are_effects, \
     is_shield_type_block  # noqa: E402
 
@@ -131,7 +137,16 @@ def _counts_toward_deck(c) -> bool:
     return do.norm(c.dest or "") == do.norm(DECIPHER_JABBAS_PRIZE)
 
 
-def lint_decklist(text: str, title: str = "") -> list[str]:
+def event_date_of(text: str, title: str = "") -> str:
+    """The Date line (ISO) or the year (title or [[Category:YYYY]]); '' when neither is there."""
+    m = re.search(r"'''Date:'''\s*(\d{4}-\d\d-\d\d)", text)
+    if m:
+        return m.group(1)
+    m = re.match(r"(\d{4})\b", title or "") or re.search(r"\[\[Category:(\d{4})\]\]", text)
+    return m.group(1) if m else ""
+
+
+def lint_decklist(text: str, title: str = "", event_date: str = "") -> list[str]:
     pg = parse_page(text)
     if pg.rs < 0:
         return []
@@ -202,6 +217,7 @@ def lint_decklist(text: str, title: str = "") -> list[str]:
                 if m and pg.lines[k] not in (do.UNDER_SE_LABEL, do.OTHER_LABEL_CLASSIC):
                     out.append(f"BLOCK-FORMAT  unknown sub-group '{m.group(1)}' (use Under the Starting Effect / "
                                "Other cards outside the deck)")
+    out += sev.check(text, event_date or event_date_of(text, title))
     seen = set()
     for m in LINK_RX.finditer(text):
         t = (m.group(1) or m.group(2)).strip()
@@ -255,18 +271,21 @@ def main(argv=None) -> int:
     ap.add_argument("--title")
     ap.add_argument("--batch")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--event-date", default="", help="event date (ISO) for STARTING-EFFECT-VERSION")
+    ap.add_argument("--event-dates", help="--batch: JSON {page title: event date (ISO)}")
     a = ap.parse_args(argv)
     warned = 0
     if a.batch:
         pages = json.loads(Path(a.batch).read_text(encoding="utf-8"))
+        dates = json.loads(Path(a.event_dates).read_text(encoding="utf-8")) if a.event_dates else {}
         for t in sorted(pages):
             txt = pages[t]["text"] if isinstance(pages[t], dict) else pages[t]
-            for w in lint_decklist(txt, t):
+            for w in lint_decklist(txt, t, dates.get(t, "")):
                 print(f"{t}\t{w}")
                 warned += 1
     else:
         txt = Path(a.page).read_text(encoding="utf-8") if a.page else _fetch(a.title)
-        for w in lint_decklist(txt, a.title or ""):
+        for w in lint_decklist(txt, a.title or "", a.event_date):
             print("WARN     DECKLIST " + w)
             warned += 1
         print(f"{warned} decklist warning(s)")
