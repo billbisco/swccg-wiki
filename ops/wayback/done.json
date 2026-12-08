@@ -104825,23 +104825,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/p1073811.html": {
-  "capture": "https://web.archive.org/web/20261124033807/https://swccg.com/snapshots/forum/p1073811.html",
-  "dead_capture": "https://web.archive.org/web/20261124033807/https://swccg.com/snapshots/forum/p1073811.html",
+  "capture": "https://web.archive.org/web/20261208171233/https://swccg.com/snapshots/forum/p1073811.html",
   "job_id": "spn2-7ce58cbf117f9ddbe15658fef60616759ce71819",
-  "last": "2026-12-08T14:49:53Z",
+  "last": "2026-12-08T17:18:20Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-08T10:47:08Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2026-12-08T17:18:20Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/p1078010.html": {
@@ -104964,23 +104956,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/p1083744.html": {
-  "capture": "https://web.archive.org/web/20261124040940/https://swccg.com/snapshots/forum/p1083744.html",
-  "dead_capture": "https://web.archive.org/web/20261124040940/https://swccg.com/snapshots/forum/p1083744.html",
+  "capture": "https://web.archive.org/web/20261208171520/https://swccg.com/snapshots/forum/p1083744.html",
   "job_id": "spn2-d5018719eb4063221aea2b96c0fc4d012f1ceb1c",
-  "last": "2026-12-08T14:49:53Z",
+  "last": "2026-12-08T17:18:24Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-08T12:04:38Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2026-12-08T17:18:24Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/p1084057.html": {
@@ -290258,21 +290242,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2001-07-03-girard-goes-to-denver-6-29-7-1-01d2571/": {
-  "capture": "",
-  "dead_capture": "https://web.archive.org/web/20261026033122/https://www.stephenskilton.com/decktech_archives/reports/2001-07-03-girard-goes-to-denver-6-29-7-1-01d2571/",
-  "last": "2026-12-07T22:34:05Z",
-  "note": "saved by Comlink Cursor archive pass (Decipher staff held pages)",
+  "capture": "https://web.archive.org/web/20261208170943/https://www.stephenskilton.com/decktech_archives/reports/2001-07-03-girard-goes-to-denver-6-29-7-1-01d2571/",
+  "job_id": "spn2-af883e8e2b10da9c0ff4ad2f12a4d7b1a2a69b74",
+  "last": "2026-12-08T17:18:17Z",
   "recapture": true,
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261026033122/https://www.stephenskilton.com/decktech_archives/reports/2001-07-03-girard-goes-to-denver-6-29-7-1-01d2571/",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "retry"
-  },
-  "status": "retry",
-  "tries": 0
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T17:18:17Z",
+   "bytes": 42934,
+   "capture_id": "https://web.archive.org/web/20261208170943id_/https://www.stephenskilton.com/decktech_archives/reports/2001-07-03-girard-goes-to-denver-6-29-7-1-01d2571/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "16b7371569b3bec35acb4cc7cf596649de4bfe3f60a90498da0c3dbf4a7df718"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2001-07-05-collectormania-open-06-30-01d2578/": {
   "capture": "https://web.archive.org/web/20261026033327/https://www.stephenskilton.com/decktech_archives/reports/2001-07-05-collectormania-open-06-30-01d2578/",
