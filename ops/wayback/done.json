@@ -828,18 +828,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030924.gif": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261101215223/http://forfeitzero.comicgenesis.com/comics/20030924.gif",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261208072720/http://forfeitzero.comicgenesis.com/comics/20030924.gif",
+  "job_id": "spn2-c65a404eab6a4e21507ce8ad29042de679dc826f",
+  "last": "2026-12-08T07:36:04Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-08T07:36:04Z",
+   "capture_id": "https://web.archive.org/web/20261208072720id_/http://forfeitzero.comicgenesis.com/comics/20030924.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101205605 (no capture at 20261208072720)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030926.gif": {
   "capture": "https://web.archive.org/web/20261101210757/http://forfeitzero.comicgenesis.com/comics/20030926.gif",
@@ -85240,9 +85239,9 @@
   "capture": "",
   "error": "error:gone",
   "job_id": "spn2-c79071d153d0e01da6aa4519ac0ca9ad3ac1eec9",
-  "last": "2026-12-08T06:48:04Z",
+  "last": "2026-12-08T07:36:08Z",
   "status": "retry",
-  "tries": 3
+  "tries": 4
  },
  "https://scomp.starwarsccg.org/?s=Haven": {
   "capture": "",
@@ -207456,12 +207455,16 @@
  "https://swccg.com/wiki/images/2/22/Open_TRM_Fred_LS_2016_EGP.txt": {
   "capture": "https://web.archive.org/web/20261204065830/https://swccg.com/wiki/images/2/22/Open_TRM_Fred_LS_2016_EGP.txt",
   "job_id": "spn2-ef57370143902239f3f23cfe36e7f4908d2ebdc6",
-  "last": "2026-12-04T07:02:35Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:02:35Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204065830id_/https://swccg.com/wiki/images/2/22/Open_TRM_Fred_LS_2016_EGP.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "L3KBQBC3UGB6D7CO56PGHRKJP6ET67LK"
   }
  },
  "https://swccg.com/wiki/images/2/22/Open_WYS_Partridge_LS_2016_Worlds.txt": {
@@ -211496,12 +211499,16 @@
  "https://swccg.com/wiki/images/3/35/Open_Imperial_Entanglements_Konsker_DS.txt": {
   "capture": "https://web.archive.org/web/20261204070812/https://swccg.com/wiki/images/3/35/Open_Imperial_Entanglements_Konsker_DS.txt",
   "job_id": "spn2-f0f29a8bacc240700df2caf899a6c01f1c40c56b",
-  "last": "2026-12-04T07:11:34Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:11:34Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204070812id_/https://swccg.com/wiki/images/3/35/Open_Imperial_Entanglements_Konsker_DS.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "FQNPVTZMQX7OTSQI2UBA2AFMRFBEXIG7"
   }
  },
  "https://swccg.com/wiki/images/3/35/Open_QMC_Haid_LS_2016_Worlds.txt": {
@@ -212315,12 +212322,16 @@
  "https://swccg.com/wiki/images/3/39/Open_Deal_Wirfs_DS_2015_Worlds.txt": {
   "capture": "https://web.archive.org/web/20261204072750/https://swccg.com/wiki/images/3/39/Open_Deal_Wirfs_DS_2015_Worlds.txt",
   "job_id": "spn2-c05ad838e166173e08837eafb0c8083d14cfce48",
-  "last": "2026-12-04T07:32:48Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:32:48Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204072750id_/https://swccg.com/wiki/images/3/39/Open_Deal_Wirfs_DS_2015_Worlds.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "QR6ETOUHXL6EJSG7Y6YEEFISFT4ACV6T"
   }
  },
  "https://swccg.com/wiki/images/3/39/Open_EOps_Shaw_DS_2016_MPC.txt": {
@@ -216634,12 +216645,16 @@
  "https://swccg.com/wiki/images/4/4e/Open_You_Can_Either_Profit_By_This_Johns.txt": {
   "capture": "https://web.archive.org/web/20261204072327/https://swccg.com/wiki/images/4/4e/Open_You_Can_Either_Profit_By_This_Johns.txt",
   "job_id": "spn2-0f9ff5a1889b6557f7400090501e5c27c1a5eca2",
-  "last": "2026-12-04T07:27:10Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:27:10Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204072327id_/https://swccg.com/wiki/images/4/4e/Open_You_Can_Either_Profit_By_This_Johns.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "JPE2XISZ7SIAGRYPKYKVBKDETXIMHSUH"
   }
  },
  "https://swccg.com/wiki/images/4/4e/Rectenna-Errata-stamp-crop.png": {
@@ -225501,12 +225516,16 @@
  "https://swccg.com/wiki/images/7/76/Open_AOBS_Kelly_DS_2016_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204065650/https://swccg.com/wiki/images/7/76/Open_AOBS_Kelly_DS_2016_MPC.txt",
   "job_id": "spn2-6ea17ccb3ad4c7ef7c67b612173ee58db62c9813",
-  "last": "2026-12-04T07:02:40Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:02:40Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204065650id_/https://swccg.com/wiki/images/7/76/Open_AOBS_Kelly_DS_2016_MPC.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "SFUAHFUVY2OKTNRF5CDRNKCBVC6KLS42"
   }
  },
  "https://swccg.com/wiki/images/7/76/Open_Combat_Readiness_%28V%29_Lingrell_DS.txt": {
@@ -233067,12 +233086,16 @@
  "https://swccg.com/wiki/images/9/9e/Open_HD_Anderson_DS_2016_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204070636/https://swccg.com/wiki/images/9/9e/Open_HD_Anderson_DS_2016_MPC.txt",
   "job_id": "spn2-f13072dbfe48b493397414a780262f13ec853c6d",
-  "last": "2026-12-04T07:11:39Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:11:39Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204070636id_/https://swccg.com/wiki/images/9/9e/Open_HD_Anderson_DS_2016_MPC.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "X5Y4RVINMXOBMKJ43PKA73WRNDAB46CC"
   }
  },
  "https://swccg.com/wiki/images/9/9e/Open_HD_Schmaltz_DS_2015_MPC.txt": {
@@ -235172,12 +235195,16 @@
  "https://swccg.com/wiki/images/a/a8/Open_Combat_Readiness_%28V%29_Karge_DS_2016.txt": {
   "capture": "https://web.archive.org/web/20261204071716/https://swccg.com/wiki/images/a/a8/Open_Combat_Readiness_%28V%29_Karge_DS_2016.txt",
   "job_id": "spn2-b4d84d8e16ffe82eeaa17e23aea61bb19475d2be",
-  "last": "2026-12-04T07:20:56Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:20:56Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204071716id_/https://swccg.com/wiki/images/a/a8/Open_Combat_Readiness_%28V%29_Karge_DS_2016.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "VN3H522AT3XW6DLLO2VBBRFJ5IWJWOFS"
   }
  },
  "https://swccg.com/wiki/images/a/a8/Open_Combat_Readiness_Ptak_DS_2015_EC.txt": {
@@ -237525,12 +237552,16 @@
  "https://swccg.com/wiki/images/b/b4/Open_SYCFA_Haid_DS_2015_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204065436/https://swccg.com/wiki/images/b/b4/Open_SYCFA_Haid_DS_2015_MPC.txt",
   "job_id": "spn2-2bbda5beeb06de5c81cfa255197ff30ff489af12",
-  "last": "2026-12-04T07:02:45Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:02:45Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204065436id_/https://swccg.com/wiki/images/b/b4/Open_SYCFA_Haid_DS_2015_MPC.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "2BVDH77ZSKQWMNUTU6P5RTUO2T7IV4P7"
   }
  },
  "https://swccg.com/wiki/images/b/b4/Open_This_Is_Getting_Out_Of_Hand_Sha_3.txt": {
@@ -238168,12 +238199,17 @@
  "https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Fred_DS_2016.txt": {
   "capture": "https://web.archive.org/web/20261204054800/https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Fred_DS_2016.txt",
   "job_id": "spn2-e6973a0daf5c79ec93734d131d750fca5b90c4f6",
-  "last": "2026-12-04T05:52:14Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T05:52:14Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:16:22Z",
+   "bytes": 6173,
+   "capture_id": "https://web.archive.org/web/20261204054800id_/https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Fred_DS_2016.txt",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "afde0d9d370809555945f4dd28d9c339713f51dad97d4ce52c368fa03a1bf867"
   }
  },
  "https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Kirkpatrick_DS.txt": {
@@ -238194,12 +238230,17 @@
  "https://swccg.com/wiki/images/b/b8/Open_NMNPND_Dearing_DS_2015_SDGP.txt": {
   "capture": "https://web.archive.org/web/20261204061310/https://swccg.com/wiki/images/b/b8/Open_NMNPND_Dearing_DS_2015_SDGP.txt",
   "job_id": "spn2-5ba5a278bd33b5f6a58e793c5036a0828935870c",
-  "last": "2026-12-04T06:16:46Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:16:46Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:16:32Z",
+   "bytes": 6114,
+   "capture_id": "https://web.archive.org/web/20261204061310id_/https://swccg.com/wiki/images/b/b8/Open_NMNPND_Dearing_DS_2015_SDGP.txt",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "b9268bfa846063128ae2d59377ba68a234cc83de41c0310a855471c2ca6ef997"
   }
  },
  "https://swccg.com/wiki/images/b/b8/Open_Vile_Thornton_DS_2016_EGP.txt": {
@@ -242996,12 +243037,16 @@
  "https://swccg.com/wiki/images/d/d1/Open_Coruscant_Jedi_Council_Chamber_Row.txt": {
   "capture": "https://web.archive.org/web/20261204072147/https://swccg.com/wiki/images/d/d1/Open_Coruscant_Jedi_Council_Chamber_Row.txt",
   "job_id": "spn2-284c6a701411d4099fef193d3ec66e2a6d38ef9c",
-  "last": "2026-12-04T07:27:14Z",
-  "status": "ok",
+  "last": "2026-12-08T07:26:55Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T07:27:14Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-08T07:21:46Z",
+   "capture_id": "https://web.archive.org/web/20261204072147id_/https://swccg.com/wiki/images/d/d1/Open_Coruscant_Jedi_Council_Chamber_Row.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "KYKBCQA5DB4RJGBRBLHCJXMUKFCIOHOC"
   }
  },
  "https://swccg.com/wiki/images/d/d1/Players_Committee_2024_Donations_Program_tiers.png": {
@@ -290577,9 +290622,9 @@
   "capture": "",
   "error": "error:no-request",
   "job_id": "spn2-85d0824f41dcdb8b6e1390007f20701f43bec3ba",
-  "last": "2026-12-08T06:11:05Z",
+  "last": "2026-12-08T07:36:11Z",
   "status": "retry",
-  "tries": 1
+  "tries": 2
  },
  "https://www.twitch.tv/nrabbit": {
   "capture": "https://web.archive.org/web/20261022222939/https://www.twitch.tv/nrabbit",
