@@ -356,3 +356,45 @@ class IARun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------- review after edit (FlaggedRevs)
+class ReviewAfterEdit(unittest.TestCase):
+    def wiki(self, revisions, stable, review_ok=True):
+        w = L.Wiki.__new__(L.Wiki)
+        w.csrf = "tok"
+        w.calls = []
+
+        def call(params, post=False):
+            w.calls.append(params)
+            if params["action"] == "edit":
+                return {"edit": {"result": "Success", "newrevid": revisions[0]["revid"]}}
+            if params["action"] == "query":
+                return {"query": {"pages": [{"revisions": revisions,
+                                             "flagged": {"stable_revid": stable}}]}}
+            if params["action"] == "review":
+                return {"review": {"result": "Success"}} if review_ok else {"error": {"code": "x"}}
+            raise AssertionError(params)
+        w.call = call
+        return w
+
+    def reviewed(self, w):
+        return [c for c in w.calls if c["action"] == "review"]
+
+    def test_team_only_pending_is_reviewed(self):
+        w = self.wiki([{"revid": 30, "user": "Archive Droid"}, {"revid": 20, "user": "Datacard Grok"}], 20)
+        self.assertEqual(w.edit("File:A.png", "t", "b", "s", "sum"), "edited")
+        r = self.reviewed(w)
+        self.assertEqual(len(r), 1)
+        self.assertEqual(r[0]["revid"], 30)
+
+    def test_outside_pending_left_alone(self):
+        w = self.wiki([{"revid": 30, "user": "Archive Droid"},
+                       {"revid": 25, "user": "Some Visitor"}], 20)
+        self.assertEqual(w.edit("File:A.png", "t", "b", "s", "sum"), "edited")
+        self.assertEqual(self.reviewed(w), [])
+
+    def test_newer_revision_left_alone(self):
+        w = self.wiki([{"revid": 31, "user": "Archive Droid"}], 20)
+        self.assertEqual(w.review_team_only("File:A.png", 30), "skipped:newer-revision")
+        self.assertEqual(self.reviewed(w), [])
