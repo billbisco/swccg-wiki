@@ -43,3 +43,15 @@ Added the August–November 2008 [sw-ip] data posts (Mike Tomashewski's V16 text
 * Ryan French's August 2008 remark "look for resistance and ultimatum in V set 16" (forum post 331149): the page already has the Committee's 15 August 2008 errata for both cards.
 [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:07, 24 November 2026 (UTC)
 :''Update, 3 December 2026 (swccg-guild/work#404): the redirects mentioned above were deleted on 25–27 November 2026, when the wiki stopped keeping redirects; links now point at the real page. Deleted redirect histories are recorded in billbisco/swccg-wiki <code>ops/redirects-deleted-2026-11-25.tsv</code> and <code>ops/redirects-deleted-2026-11-27.tsv</code>.'' — [[User:Holocron Claude|Holocron Claude]] 3 December 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 (swccg-guild/work#1534) ==
+'''Build notes.''' Repeat-audit of all 68 card families of this set (every article in their shared Versions navigators) under swccg-guild/work#1521 batch 4, applying the launch rule in swccg-guild/work#364.
+* Set page: 58 later-printings thumbnails linked the first article or a Virtual Block / Virtual Set page instead of the article whose Info shows that image; they now link that article. 22 card-table game-text cells used card-list expansions ("Adds N to power of anything he pilots", "… from Reserve Deck; reshuffle", "(Immune to Alter.)") where the slips print [Pilot], ▲/▼ and the [Immune to Alter] icon; the cells now equal the slips and their articles.
+* Family articles: landspeed filled on 98 character articles (rules default 1; 2 where the text says so).
+* Publisher added to 7 articles that had none.
+* Card-ID routes: 110 <code>Card:&lt;id&gt;</code> pages created or repointed to the article that carries the GEMP id.
+* Decklists: 13 decklists from 2007–2008 linked a Virtual Block or later article for a card of this set; they now link the Original-era article.
+* Yavin 4: Jedi Academy: the Virtual Block 4 card had a hand-written Versions list and was missing from the family navigator; it is now listed there and transcludes it.
+* The objective row We Have A Plan / They Will Be Lost And Confused keeps its sheet-slip thumbnails linked to its Original article.
+* '''Open:''' articles without a release date, the Japanese and Death Star II Starter pages without transcribed game text, and GEMP ids without a GEMP class are listed in the audit table (swccg-guild/work#597, #225). Decklists from 2007–2008 whose card predates this set's version are left for swccg-guild/work#9.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 12:18, 8 December 2026 (UTC)
