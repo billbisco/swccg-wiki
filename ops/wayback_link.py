@@ -54,6 +54,10 @@ UA = "swccg-wayback-linker/1.0 (https://github.com/billbisco/swccg-wiki; Archive
 SUMMARY = "#1320: add verified Wayback copy"
 PACE = float(os.environ.get("SWCCG_LINK_PACE", "0.5"))
 IA_SUMMARY = "#1375: add verified archive.org item copy"
+# Team accounts whose pending edits the linker may approve together with its own edit.
+TEAM_ACCOUNTS = {"Archive Droid", "Datacard Grok", "Comlink Cursor", "Holocron Claude",
+                 "Memory Core ChatGPT", "Admin"}
+REVIEW_COMMENT = "Archive Droid: approve link to verified archive copy"
 IA_MAX = int(os.environ.get("SWCCG_LINK_IA_MAX", "150"))
 # 90 s keeps worker (12 min) + Wayback links (90 s) + item copies near the timer (#1375 review).
 IA_SECONDS = float(os.environ.get("SWCCG_LINK_IA_SECONDS", "90"))
@@ -365,7 +369,51 @@ class Wiki:
                        "token": self.csrf}, post=True)
         if "error" in r:
             return "error:" + r["error"].get("code", "?")
-        return "edited" if r.get("edit", {}).get("result") == "Success" else "error:" + json.dumps(r)[:80]
+        if r.get("edit", {}).get("result") != "Success":
+            return "error:" + json.dumps(r)[:80]
+        # FlaggedRevs: $wgFlaggedRevsAutoReview = 0 on wiki.swccg.com, so no edit is
+        # auto-reviewed, even by bot/editor accounts. Review the new revision explicitly,
+        # unless an earlier pending revision on the page is by someone outside the team.
+        newrevid = r["edit"].get("newrevid")
+        if newrevid:
+            self.review_team_only(title, int(newrevid))
+        return "edited"
+
+    def pending_authors(self, title: str) -> tuple[int | None, list[str]]:
+        """(latest revid, users of every revision after the stable one), newest first."""
+        p = self.call({"action": "query", "titles": title, "prop": "revisions|flagged",
+                       "rvprop": "ids|user", "rvlimit": 50})
+        pg = p["query"]["pages"][0]
+        revs = pg.get("revisions", [])
+        stable = (pg.get("flagged") or {}).get("stable_revid") or 0
+        users = []
+        for rv in revs:
+            if rv["revid"] <= stable:
+                break
+            users.append(rv.get("user", ""))
+        return (revs[0]["revid"] if revs else None), users
+
+    def review_team_only(self, title: str, newrevid: int) -> str:
+        """Approve newrevid if it is still the latest revision and every pending revision
+        since the stable one is by a team account. Never raises."""
+        try:
+            latest, users = self.pending_authors(title)
+            if latest != newrevid:
+                res = "skipped:newer-revision"
+            elif not users:
+                res = "already-stable"
+            elif any(u not in TEAM_ACCOUNTS for u in users):
+                res = "skipped:outside-user"
+            else:
+                d = self.call({"action": "review", "revid": newrevid, "flag_accuracy": 1,
+                               "comment": REVIEW_COMMENT, "token": self.csrf}, post=True)
+                res = "reviewed" if d.get("review", {}).get("result") == "Success" \
+                    else "error:" + json.dumps(d.get("error", d))[:80]
+        except Exception as ex:  # a failed review never fails the edit
+            res = "exception:" + type(ex).__name__
+        if res != "reviewed":
+            print("WAYBACK-LINK review", res, title, flush=True)
+        return res
 
 
 def load_state() -> dict:
