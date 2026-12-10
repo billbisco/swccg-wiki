@@ -14,3 +14,14 @@
 * Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
 * Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
 [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:04, 15 October 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 (swccg-guild/work#1534) ==
+'''Build notes.''' Repeat-audit of all 33 card families of this set (every article in their shared Versions navigators) under swccg-guild/work#1521 batch 4, applying the launch rule in swccg-guild/work#364.
+* Set page: 27 later-printings thumbnails linked the first article or a Virtual Block / Virtual Set page instead of the article whose Info shows that image; they now link that article. 19 card-table game-text cells used card-list expansions ("Adds N to power of anything he pilots", "… from Reserve Deck; reshuffle", "(Immune to Alter.)") where the slips print [Pilot], ▲/▼ and the [Immune to Alter] icon; the cells now equal the slips and their articles.
+* Family articles: landspeed filled on 79 character articles (rules default 1; 2 where the text says so).
+* Publisher added to 14 articles that had none.
+* Card-ID routes: 51 <code>Card:&lt;id&gt;</code> pages created or repointed to the article that carries the GEMP id.
+* Yoda, Master Of The Force (V) (2020 card, 2021 E card and the first page) and Our Only Hope (V) no longer show GEMP ids <code>213_44</code> / <code>214_20</code>: GEMP carries the later wording of the 2021 E2 / E1 cards.
+* '''Missing data:''' the set page and its 33 Original articles have no release date (only the 22 December 2007 official-text date); see swccg-guild/work#597.
+* '''Open:''' articles without a release date, the Japanese and Death Star II Starter pages without transcribed game text, and GEMP ids without a GEMP class are listed in the audit table (swccg-guild/work#597, #225). Decklists from 2007–2008 whose card predates this set's version are left for swccg-guild/work#9.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 12:18, 8 December 2026 (UTC)

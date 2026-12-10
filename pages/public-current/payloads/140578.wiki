@@ -1,211 +1,577 @@
-'''Achievements''' are awards for a moment in a game on [[GEMP]]. One moment gives an achievement to each player. Each side has its own name, description, and points. The higher points belong to the side that brought the moment about. The other player receives the smaller award.
+'''Achievements''' are awards for a moment in a game on [[GEMP]]. A paired moment gives each player an achievement, with its own name, description, and points. The higher points belong to the player who brought the moment about. The other player receives the smaller award. Some moments have no paired award.
 
-== Premiere - Cloud City (Modified) ==
+Each row is Generic, Light Side, or Dark Side. A generic achievement can belong to either player. A Light Side or Dark Side achievement is about that side's cards. A higher total also earns each lower step of that same moment.
 
-These achievements are for [[Premiere - Cloud City (Modified)]]: [[Premiere]] through Cloud City.
+GEMP shows a notice and plays a chime the first time a player earns an achievement. A later casual or playtesting game records the earn and shows no notice. A tournament or league game shows the notice again, once for that achievement in that game. Earning that same achievement again later in the game shows no second notice. The game records the achievement once. Each lower step is its own achievement, so each step can show its own notice.
 
-=== Light Side ===
+A black plaque has not been earned. Silver is a casual or playtesting game. Gold is a tournament or a league. A gold plaque stays gold after a later silver game.
 
-{| class="wikitable"
-! Name !! Description !! Points
-|-
-| Great Shot, Kid || You blow away the [[Death Star]]. || 5
-|-
-| Base One Is Gone || [[Yavin 4]] is blown away. || 1
-|-
-| No Escape This Time || The Hoth system is blown away. || 1
-|-
-| Imperial Troops Have Entered the Base || Your [[Hoth: Main Power Generators (1st Marker)|Main Power Generators]] are blown away. || 1
-|-
-| More Powerful Than You Can Imagine || Your Obi-Wan loses an [[Epic Duel]]. || 1
-|-
-| Full of Surprises || You win an [[Epic Duel]] against Vader. || 5
-|-
-| NOOOOOOOOOOOO! || Your Luke is crossed to the Dark Side in an [[Epic Duel]].|| 3
-|-
-| I Know || One of your characters is frozen in carbonite. || 1
-|-
-| Size Matters Not || You complete Jedi Test #5. || 5
-|-
-| This Deal Is Getting Worse All the Time || [[Dark Deal]] is deployed on [[Bespin: Cloud City]]. || 1
-|-
-| Here Goes Nothing || You occupy four Bespin locations and [[Dark Deal]] is canceled. || 5
-|}
+== Battle ==
 
-=== Dark Side ===
+Battles.
 
 {| class="wikitable"
-! Name !! Description !! Points
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
 |-
-| Our Moment of Triumph || Your [[Death Star]] is blown away. || 1
+| Got Him! || You do 10 or more battle damage in one battle. || [[File:Achievement Got Him! black.png|80px]] || [[File:Achievement Got Him! silver.png|80px]] || [[File:Achievement Got Him! gold.png|80px]] || 1 || Generic
 |-
-| You May Fire When Ready || You blow away [[Yavin 4]] with [[Commence Primary Ignition]]. || 5
+| [[I Have You Now]] || You do 20 or more battle damage in one battle. || [[File:Achievement I Have You Now black.png|80px]] || [[File:Achievement I Have You Now silver.png|80px]] || [[File:Achievement I Have You Now gold.png|80px]] || 3 || Generic
 |-
-| The Rebels Are There || You blow away the Hoth system with [[Commence Primary Ignition]]. || 5
+| Intensify Forward Firepower || You do 30 or more battle damage in one battle. || [[File:Achievement Intensify Forward Firepower black.png|80px]] || [[File:Achievement Intensify Forward Firepower silver.png|80px]] || [[File:Achievement Intensify Forward Firepower gold.png|80px]] || 5 || Generic
 |-
-| The Shield Will Be Down in Moments || You blow away [[Hoth: Main Power Generators (1st Marker)]]. (Blowing away the Hoth system does not count.) || 5
+| I'm Hit! || You take 10 or more battle damage in one battle. || [[File:Achievement I'm Hit! black.png|80px]] || [[File:Achievement I'm Hit! silver.png|80px]] || [[File:Achievement I'm Hit! gold.png|80px]] || 1 || Generic
 |-
-| Now I Am the Master || You win an [[Epic Duel]] against Obi-Wan. || 3
+| I Can't Shake Him || You take 20 or more battle damage in one battle. || [[File:Achievement I Can't Shake Him black.png|80px]] || [[File:Achievement I Can't Shake Him silver.png|80px]] || [[File:Achievement I Can't Shake Him gold.png|80px]] || 1 || Generic
 |-
-| Obi-Wan Has Taught You Well || Your Vader loses an [[Epic Duel]]. || 1
+| [[I've Got A Problem Here]] || You take 30 or more battle damage in one battle. || [[File:Achievement I've Got A Problem Here black.png|80px]] || [[File:Achievement I've Got A Problem Here silver.png|80px]] || [[File:Achievement I've Got A Problem Here gold.png|80px]] || 1 || Generic
 |-
-| It Is Your Destiny || Luke loses an [[Epic Duel]] and is crossed to your side. || 10
+| [[Don't Get Cocky]] || You draw 3 battle destiny in one battle. || [[File:Achievement Don't Get Cocky black.png|80px]] || [[File:Achievement Don't Get Cocky silver.png|80px]] || [[File:Achievement Don't Get Cocky gold.png|80px]] || 1 || Generic
 |-
-| He's No Good to Me Dead || You freeze a character in carbonite. || 3
+| [[The Force Is Strong With This One]] || You draw 4 battle destiny in one battle. || [[File:Achievement The Force Is Strong With This One black.png|80px]] || [[File:Achievement The Force Is Strong With This One silver.png|80px]] || [[File:Achievement The Force Is Strong With This One gold.png|80px]] || 3 || Generic
 |-
-| Must Not Become a Jedi || Your opponent completes Jedi Test #5. || 1
+| Most Impressive || You draw 5 battle destiny in one battle. || [[File:Achievement Most Impressive black.png|80px]] || [[File:Achievement Most Impressive silver.png|80px]] || [[File:Achievement Most Impressive gold.png|80px]] || 5 || Generic
 |-
-| Pray I Don't Alter It Any Further || You deploy [[Dark Deal]] on [[Bespin: Cloud City]]. || 5
+| Seven || You draw a battle destiny of 7. || [[File:Achievement Seven black.png|80px]] || [[File:Achievement Seven silver.png|80px]] || [[File:Achievement Seven gold.png|80px]] || 5 || Generic
 |-
-| Bring My Shuttle || Your [[Dark Deal]] is canceled. || 1
+| Their Seven || An opponent draws a battle destiny of 7 against you. || [[File:Achievement Their Seven black.png|80px]] || [[File:Achievement Their Seven silver.png|80px]] || [[File:Achievement Their Seven gold.png|80px]] || 1 || Generic
+|-
+| There Is No Luck || You use a card or an ability number instead of drawing a destiny. || [[File:Achievement There Is No Luck black.png|80px]] || [[File:Achievement There Is No Luck silver.png|80px]] || [[File:Achievement There Is No Luck gold.png|80px]] || 3 || Generic
+|-
+| Expendable || An opponent's character is lost to attrition in a battle with you. || [[File:Achievement Expendable black.png|80px]] || [[File:Achievement Expendable silver.png|80px]] || [[File:Achievement Expendable gold.png|80px]] || 3 || Generic
+|-
+| Eject || Your character is lost to attrition. || [[File:Achievement Eject black.png|80px]] || [[File:Achievement Eject silver.png|80px]] || [[File:Achievement Eject gold.png|80px]] || 1 || Generic
+|-
+| No Ability || You win a battle in which your total ability is 0. || [[File:Achievement No Ability black.png|80px]] || [[File:Achievement No Ability silver.png|80px]] || [[File:Achievement No Ability gold.png|80px]] || 5 || Generic
+|-
+| They Had None || An opponent wins a battle with you in which their total ability is 0. || [[File:Achievement They Had None black.png|80px]] || [[File:Achievement They Had None silver.png|80px]] || [[File:Achievement They Had None gold.png|80px]] || 1 || Generic
+|-
+| In Force || You have 3 copies of the same non-unique card in one battle. || [[File:Achievement In Force black.png|80px]] || [[File:Achievement In Force silver.png|80px]] || [[File:Achievement In Force gold.png|80px]] || 3 || Generic
+|-
+| Three Battles || You start 3 battles in one turn. || [[File:Achievement Three Battles black.png|80px]] || [[File:Achievement Three Battles silver.png|80px]] || [[File:Achievement Three Battles gold.png|80px]] || 3 || Generic
+|-
+| Four Battles || You start 4 battles in one turn. || [[File:Achievement Four Battles black.png|80px]] || [[File:Achievement Four Battles silver.png|80px]] || [[File:Achievement Four Battles gold.png|80px]] || 5 || Generic
+|-
+| Blast Him! || Your weapon hits a character. || [[File:Achievement Blast Him! black.png|80px]] || [[File:Achievement Blast Him! silver.png|80px]] || [[File:Achievement Blast Him! gold.png|80px]] || 3 || Generic
+|-
+| Blasted || Your character is hit by a weapon. || [[File:Achievement Blasted black.png|80px]] || [[File:Achievement Blasted silver.png|80px]] || [[File:Achievement Blasted gold.png|80px]] || 1 || Generic
+|-
+| Operate || A character that was just hit is lost. || [[File:Achievement Operate black.png|80px]] || [[File:Achievement Operate silver.png|80px]] || [[File:Achievement Operate gold.png|80px]] || 3 || Generic
+|-
+| Bad Aim || Your [[Sniper]] or [[Sorry About The Mess]] misses. || [[File:Achievement Bad Aim black.png|80px]] || [[File:Achievement Bad Aim silver.png|80px]] || [[File:Achievement Bad Aim gold.png|80px]] || 1 || Generic
+|-
+| They're Lost || Your [[Sniper]] or [[Sorry About The Mess]] hits an opponent's character. || [[File:Achievement They're Lost black.png|80px]] || [[File:Achievement They're Lost silver.png|80px]] || [[File:Achievement They're Lost gold.png|80px]] || 3 || Generic
+|-
+| Missed Me || An opponent's [[Sniper]] or [[Sorry About The Mess]] misses your character. || [[File:Achievement Missed Me black.png|80px]] || [[File:Achievement Missed Me silver.png|80px]] || [[File:Achievement Missed Me gold.png|80px]] || 1 || Generic
+|-
+| [[Hidden Weapons]] || You resolve [[Hidden Weapons]]. || [[File:Achievement Hidden Weapons black.png|80px]] || [[File:Achievement Hidden Weapons silver.png|80px]] || [[File:Achievement Hidden Weapons gold.png|80px]] || 3 || Generic
 |}
 
-== [[Premiere - Enhanced Jabba's Palace]] ==
+== Duels and Lightsaber Combat ==
 
-These achievements are for [[Premiere - Enhanced Jabba's Palace]]: [[Premiere]] through [[Endor (expansion)|Endor]], [[Special Edition]], Second Anthology, [[Enhanced Premiere]], [[Enhanced Cloud City]], and [[Enhanced Jabba's Palace]]. The [[Premiere - Cloud City (Modified)]] achievements also count in this card pool.
-
-=== Light Side ===
+Epic Duels and lightsaber combat.
 
 {| class="wikitable"
-! Name !! Description !! Points
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
 |-
-| There Will Be No Bargain || Your character is eaten by Opponent's [[Rancor]]. || 1
+| Higher Total || You win lightsaber combat. || [[File:Achievement Higher Total black.png|80px]] || [[File:Achievement Higher Total silver.png|80px]] || [[File:Achievement Higher Total gold.png|80px]] || 3 || Generic
 |-
-| Oona, ah! Oooh la toova! || Opponent's [[Rancor]] is lost. || 5
+| Lowest Total || You lose lightsaber combat. || [[File:Achievement Lowest Total black.png|80px]] || [[File:Achievement Lowest Total silver.png|80px]] || [[File:Achievement Lowest Total gold.png|80px]] || 1 || Generic
 |-
-| Thousand-Year Lunch || Your character is eaten by Opponent's [[Sarlacc]]. || 1
+| The Difference Is 5 || You win lightsaber combat by 5 or more, and the losing character is lost. || [[File:Achievement The Difference Is 5 black.png|80px]] || [[File:Achievement The Difference Is 5 silver.png|80px]] || [[File:Achievement The Difference Is 5 gold.png|80px]] || 5 || Generic
 |-
-| Strangle || Your Strangle causes Opponent's escort to be lost. || 3
+| [[Maul Strikes]] || Your [[Maul]] wins a duel. || [[File:Achievement Maul Strikes black.png|80px]] || [[File:Achievement Maul Strikes silver.png|80px]] || [[File:Achievement Maul Strikes gold.png|80px]] || 5 || Generic
 |-
-| First Chance to Escape || Your [[Princess Leia Organa]] is released. || 5
+| [[No Match For A Sith]] || Your character loses a duel to [[Maul]]. || [[File:Achievement No Match For A Sith black.png|80px]] || [[File:Achievement No Match For A Sith silver.png|80px]] || [[File:Achievement No Match For A Sith gold.png|80px]] || 1 || Generic
 |-
-| Move! Move! Move! || Your [[Deactivate The Shield Generator]] blows away the [[Endor: Bunker|Bunker]]. || 5
+| The Chosen One || Your [[Darth Maul's Demise]] places [[Maul]] out of play. || [[File:Achievement The Chosen One black.png|80px]] || [[File:Achievement The Chosen One silver.png|80px]] || [[File:Achievement The Chosen One gold.png|80px]] || 5 || Generic
 |-
-| More Dangerous Than You Realize || Your Dantooine Base Operations flips. || 5
+| More Powerful Than You Can Imagine || Your Obi-Wan loses an [[Epic Duel]]. || [[File:Achievement More Powerful Than You Can Imagine black.png|80px]] || [[File:Achievement More Powerful Than You Can Imagine silver.png|80px]] || [[File:Achievement More Powerful Than You Can Imagine gold.png|80px]] || 1 || Light Side
 |-
-| Systems Will Slip Through Your Fingers || Your Hidden Base flips. || 5
+| Full of Surprises || You win an [[Epic Duel]] against [[Vader]]. || [[File:Achievement Full of Surprises black.png|80px]] || [[File:Achievement Full of Surprises silver.png|80px]] || [[File:Achievement Full of Surprises gold.png|80px]] || 5 || Light Side
 |-
-| Liberation || Your Local Uprising flips. || 5
+| Now I Am the Master || You win an [[Epic Duel]] against Obi-Wan. || [[File:Achievement Now I Am the Master black.png|80px]] || [[File:Achievement Now I Am the Master silver.png|80px]] || [[File:Achievement Now I Am the Master gold.png|80px]] || 3 || Dark Side
 |-
-| Save You It Can || Your Mind What You Have Learned flips. || 5
-|-
-| Sometimes I Amaze Even Myself || Your Rescue The Princess flips. || 5
-|-
-| Garrison Destroyed || Your Rebel Strike Team flips. || 5
-|-
-| Independent Operation || Your Quiet Mining Colony flips. || 5
-|-
-| Or Be Destroyed || Your You Can Either Profit By This flips. || 5
-|-
-| My Favorite Decoration || Opponent's Carbon Chamber Testing flips. || 1
-|-
-| Their Fire Has Gone Out Of The Universe || Opponent's Hunt Down And Destroy The Jedi flips. || 1
-|-
-| Imperial Control || Opponent's Imperial Occupation flips. || 1
-|-
-| Empire's Sinister Agents || Opponent's ISB Operations flips. || 1
-|-
-| In The Hands Of The Empire || Opponent's Ralltiir Operations flips. || 1
-|-
-| Imperial Outpost || Opponent's Endor Operations flips. || 1
-|-
-| Pray I Don't Alter It Any Further || Opponent's This Deal Is Getting Worse All The Time flips. || 1
-|-
-| I Shall Enjoy Watching You Die || Opponent's Court Of The Vile Gangster flips. || 1
+| Obi-Wan Has Taught You Well || Your [[Vader]] loses an [[Epic Duel]]. || [[File:Achievement Obi-Wan Has Taught You Well black.png|80px]] || [[File:Achievement Obi-Wan Has Taught You Well silver.png|80px]] || [[File:Achievement Obi-Wan Has Taught You Well gold.png|80px]] || 1 || Dark Side
 |}
 
-=== Dark Side ===
+== Force ==
+
+Force drains, cancellations, and insert cards. An insert card is played face down into an opponent's Reserve Deck and resolves when it reaches the top.
 
 {| class="wikitable"
-! Name !! Description !! Points
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
 |-
-| Boscka! || Your [[Rancor]] eats Opponent's character. || 5
+| [[Your Powers Are Weak, Old Man]] || You complete a Force drain of 3 or more. || [[File:Achievement Your Powers Are Weak, Old Man black.png|80px]] || [[File:Achievement Your Powers Are Weak, Old Man silver.png|80px]] || [[File:Achievement Your Powers Are Weak, Old Man gold.png|80px]] || 1 || Generic
 |-
-| Malakili Weeps || Your [[Rancor]] is lost. || 1
+| Don't Underestimate The Force || You complete a Force drain of 5 or more. || [[File:Achievement Don't Underestimate The Force black.png|80px]] || [[File:Achievement Don't Underestimate The Force silver.png|80px]] || [[File:Achievement Don't Underestimate The Force gold.png|80px]] || 3 || Generic
 |-
-| All-Powerful Sarlacc || Your [[Sarlacc]] eats Opponent's character. || 5
+| The Power Of The Force || You complete a Force drain of 6 or more. || [[File:Achievement The Power Of The Force black.png|80px]] || [[File:Achievement The Power Of The Force silver.png|80px]] || [[File:Achievement The Power Of The Force gold.png|80px]] || 5 || Generic
 |-
-| Aacccck! || Your escort is lost to Opponent's Strangle. || 1
+| Curse My Metal Body || An opponent completes a Force drain of 3 or more against you. || [[File:Achievement Curse My Metal Body black.png|80px]] || [[File:Achievement Curse My Metal Body silver.png|80px]] || [[File:Achievement Curse My Metal Body gold.png|80px]] || 1 || Generic
 |-
-| Off the Chain || Your captive [[Princess Leia Organa]] is released. || 1
+| I Felt A Great Disturbance || An opponent completes a Force drain of 5 or more against you. || [[File:Achievement I Felt A Great Disturbance black.png|80px]] || [[File:Achievement I Felt A Great Disturbance silver.png|80px]] || [[File:Achievement I Felt A Great Disturbance gold.png|80px]] || 1 || Generic
 |-
-| The Shield Is Down || Opponent blows away the [[Endor: Bunker|Bunker]]. || 1
+| Suddenly Silenced || An opponent completes a Force drain of 6 or more against you. || [[File:Achievement Suddenly Silenced black.png|80px]] || [[File:Achievement Suddenly Silenced silver.png|80px]] || [[File:Achievement Suddenly Silenced gold.png|80px]] || 1 || Generic
 |-
-| Carbon Chamber Testing || Your Carbon Chamber Testing flips. || 5
+| Three Locations || You Force drain at 3 different locations in one turn. || [[File:Achievement Three Locations black.png|80px]] || [[File:Achievement Three Locations silver.png|80px]] || [[File:Achievement Three Locations gold.png|80px]] || 1 || Generic
 |-
-| Hunt Down And Destroy The Jedi || Your Hunt Down And Destroy The Jedi flips. || 5
+| Five Locations || You Force drain at 5 different locations in one turn. || [[File:Achievement Five Locations black.png|80px]] || [[File:Achievement Five Locations silver.png|80px]] || [[File:Achievement Five Locations gold.png|80px]] || 3 || Generic
 |-
-| Imperial Occupation || Your Imperial Occupation flips. || 5
+| Six Locations || You Force drain at 6 different locations in one turn. || [[File:Achievement Six Locations black.png|80px]] || [[File:Achievement Six Locations silver.png|80px]] || [[File:Achievement Six Locations gold.png|80px]] || 5 || Generic
 |-
-| ISB Operations || Your ISB Operations flips. || 5
+| Drained At Three || An opponent Force drains you at 3 different locations in one turn. || [[File:Achievement Drained At Three black.png|80px]] || [[File:Achievement Drained At Three silver.png|80px]] || [[File:Achievement Drained At Three gold.png|80px]] || 1 || Generic
 |-
-| Ralltiir Operations || Your Ralltiir Operations flips. || 5
+| Drained At Five || An opponent Force drains you at 5 different locations in one turn. || [[File:Achievement Drained At Five black.png|80px]] || [[File:Achievement Drained At Five silver.png|80px]] || [[File:Achievement Drained At Five gold.png|80px]] || 1 || Generic
 |-
-| Endor Operations || Your Endor Operations flips. || 5
+| Drained At Six || An opponent Force drains you at 6 different locations in one turn. || [[File:Achievement Drained At Six black.png|80px]] || [[File:Achievement Drained At Six silver.png|80px]] || [[File:Achievement Drained At Six gold.png|80px]] || 1 || Generic
 |-
-| This Deal Is Getting Worse All The Time || Your This Deal Is Getting Worse All The Time flips. || 5
+| Not This Fight || You cancel a battle, or you hide from a battle. || [[File:Achievement Not This Fight black.png|80px]] || [[File:Achievement Not This Fight silver.png|80px]] || [[File:Achievement Not This Fight gold.png|80px]] || 3 || Generic
 |-
-| Court Of The Vile Gangster || Your Court Of The Vile Gangster flips. || 5
+| They Slipped Away || An opponent cancels a battle with you, or hides from a battle with you. || [[File:Achievement They Slipped Away black.png|80px]] || [[File:Achievement They Slipped Away silver.png|80px]] || [[File:Achievement They Slipped Away gold.png|80px]] || 1 || Generic
 |-
-| Dantooine Base Operations || Opponent's Dantooine Base Operations flips. || 1
+| [[It Could Be Worse]] || You reduce a Force loss with [[It Could Be Worse]]. || [[File:Achievement It Could Be Worse black.png|80px]] || [[File:Achievement It Could Be Worse silver.png|80px]] || [[File:Achievement It Could Be Worse gold.png|80px]] || 3 || Generic
 |-
-| Hidden Base || Opponent's Hidden Base flips. || 1
+| [[It's Worse]] || Your [[It's Worse]] cancels [[It Could Be Worse]], or raises Force an opponent loses from a battle. || [[File:Achievement It's Worse black.png|80px]] || [[File:Achievement It's Worse silver.png|80px]] || [[File:Achievement It's Worse gold.png|80px]] || 3 || Generic
 |-
-| Local Uprising || Opponent's Local Uprising flips. || 1
+| It Soon Was || Opponent's [[It's Worse]] cancels your [[It Could Be Worse]], or raises Force you lose. || [[File:Achievement It Soon Was black.png|80px]] || [[File:Achievement It Soon Was silver.png|80px]] || [[File:Achievement It Soon Was gold.png|80px]] || 1 || Generic
 |-
-| Mind What You Have Learned || Opponent's Mind What You Have Learned flips. || 1
+| Millions Of Voices || Your [[A Disturbance In The Force]] or your [[A Tremor In The Force]] resolves. || [[File:Achievement Millions Of Voices black.png|80px]] || [[File:Achievement Millions Of Voices silver.png|80px]] || [[File:Achievement Millions Of Voices gold.png|80px]] || 5 || Generic
 |-
-| Rescue The Princess || Opponent's Rescue The Princess flips. || 1
+| Never For Attack || Your [[Knowledge And Defense]] resolves. || [[File:Achievement Never For Attack black.png|80px]] || [[File:Achievement Never For Attack silver.png|80px]] || [[File:Achievement Never For Attack gold.png|80px]] || 5 || Generic
 |-
-| Quiet Mining Colony || Opponent's Quiet Mining Colony flips. || 1
+| The Dark Side Are They || Your [[Anger, Fear, Aggression]] resolves. || [[File:Achievement The Dark Side Are They black.png|80px]] || [[File:Achievement The Dark Side Are They silver.png|80px]] || [[File:Achievement The Dark Side Are They gold.png|80px]] || 5 || Generic
 |-
-| Rebel Strike Team || Opponent's Rebel Strike Team flips. || 1
+| Consume You It Will || Opponent's [[Anger, Fear, Aggression]] resolves against you. || [[File:Achievement Consume You It Will black.png|80px]] || [[File:Achievement Consume You It Will silver.png|80px]] || [[File:Achievement Consume You It Will gold.png|80px]] || 1 || Generic
 |-
-| You Can Either Profit By This || Opponent's You Can Either Profit By This flips. || 1
+| Numbers || Opponent loses Force to your [[Never Tell Me The Odds]] or your [[3,720 To 1]]. || [[File:Achievement Numbers black.png|80px]] || [[File:Achievement Numbers silver.png|80px]] || [[File:Achievement Numbers gold.png|80px]] || 5 || Generic
+|-
+| The Possibility || You lose Force to [[Never Tell Me The Odds]] or [[3,720 To 1]]. || [[File:Achievement The Possibility black.png|80px]] || [[File:Achievement The Possibility silver.png|80px]] || [[File:Achievement The Possibility gold.png|80px]] || 1 || Generic
+|-
+| Lost In The Shuffle || You cancel an opponent's insert card. || [[File:Achievement Lost In The Shuffle black.png|80px]] || [[File:Achievement Lost In The Shuffle silver.png|80px]] || [[File:Achievement Lost In The Shuffle gold.png|80px]] || 3 || Generic
+|-
+| It Never Fired || Your insert card is canceled. || [[File:Achievement It Never Fired black.png|80px]] || [[File:Achievement It Never Fired silver.png|80px]] || [[File:Achievement It Never Fired gold.png|80px]] || 1 || Generic
+|-
+| Atrocity || An opponent loses Force to your [[Imperial Atrocity]] or your [[Imperial Propaganda]]. || [[File:Achievement Atrocity black.png|80px]] || [[File:Achievement Atrocity silver.png|80px]] || [[File:Achievement Atrocity gold.png|80px]] || 3 || Generic
+|-
+| The Broadcast || You lose Force to an opponent's [[Imperial Atrocity]] or [[Imperial Propaganda]]. || [[File:Achievement The Broadcast black.png|80px]] || [[File:Achievement The Broadcast silver.png|80px]] || [[File:Achievement The Broadcast gold.png|80px]] || 1 || Generic
 |}
 
-== [[Premiere - Death Star II]] ==
+== People ==
 
-These achievements are for [[Premiere - Death Star II]]. Earlier format lists also count in this card pool. [[Third Anthology]] is part of this pool.
-
-=== Light Side ===
+A character is frozen, eaten, lost, released, or crosses to the other side.
 
 {| class="wikitable"
-! Name !! Description !! Points
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
 |-
-| Commence Attack || Your piloted starfighter blows away the [[Death Star II]] with [[That Thing's Operational]]. || 5
+| Survival Training || You make an opponent's character missing. || [[File:Achievement Survival Training black.png|80px]] || [[File:Achievement Survival Training silver.png|80px]] || [[File:Achievement Survival Training gold.png|80px]] || 3 || Generic
 |-
-| You Were Right || Opponent's Vader crosses to the Light Side. || 10
+| Nobody Knows Where He Is || Your character is missing. || [[File:Achievement Nobody Knows Where He Is black.png|80px]] || [[File:Achievement Nobody Knows Where He Is silver.png|80px]] || [[File:Achievement Nobody Knows Where He Is gold.png|80px]] || 1 || Generic
 |-
-| I Am A Jedi || You complete [[You Must Confront Vader]]. || 5
+| No Warning || Your [[Gravel Storm]] loses an opponent's character. || [[File:Achievement No Warning black.png|80px]] || [[File:Achievement No Warning silver.png|80px]] || [[File:Achievement No Warning gold.png|80px]] || 3 || Generic
 |-
-| I Can Save Him || Your There Is Good In Him flips. || 5
+| Caught In The Rocks || Your character is lost to [[Gravel Storm]]. || [[File:Achievement Caught In The Rocks black.png|80px]] || [[File:Achievement Caught In The Rocks silver.png|80px]] || [[File:Achievement Caught In The Rocks gold.png|80px]] || 1 || Generic
 |-
-| One In A Million || Your Massassi Base Operations flips. || 5
+| I'll See You In Hell || Your [[Ice Storm]] makes an opponent's character missing. || [[File:Achievement I'll See You In Hell black.png|80px]] || [[File:Achievement I'll See You In Hell silver.png|80px]] || [[File:Achievement I'll See You In Hell gold.png|80px]] || 3 || Generic
 |-
-| Bring Him Before Me || Opponent's Bring Him Before Me flips. || 1
+| Left Out In The Cold || Your character is missing because of an [[Ice Storm]]. || [[File:Achievement Left Out In The Cold black.png|80px]] || [[File:Achievement Left Out In The Cold silver.png|80px]] || [[File:Achievement Left Out In The Cold gold.png|80px]] || 1 || Generic
 |-
-| Set Your Course For Alderaan || Opponent's Set Your Course For Alderaan flips. || 1
+| Teeth Of The Wind || Your [[Sandwhirl]] makes an opponent's character missing. || [[File:Achievement Teeth Of The Wind black.png|80px]] || [[File:Achievement Teeth Of The Wind silver.png|80px]] || [[File:Achievement Teeth Of The Wind gold.png|80px]] || 3 || Generic
+|-
+| Lost In The Jundland || Your character is missing because of a [[Sandwhirl]]. || [[File:Achievement Lost In The Jundland black.png|80px]] || [[File:Achievement Lost In The Jundland silver.png|80px]] || [[File:Achievement Lost In The Jundland gold.png|80px]] || 1 || Generic
+|-
+| Eaten By The Snake || Your [[Vine Snake]] eats an opponent's character. || [[File:Achievement Eaten By The Snake black.png|80px]] || [[File:Achievement Eaten By The Snake silver.png|80px]] || [[File:Achievement Eaten By The Snake gold.png|80px]] || 3 || Generic
+|-
+| The Host || Your character is eaten by a [[Vine Snake]]. || [[File:Achievement The Host black.png|80px]] || [[File:Achievement The Host silver.png|80px]] || [[File:Achievement The Host gold.png|80px]] || 1 || Generic
+|-
+| Swallowed || Your creature eats an opponent's character. || [[File:Achievement Swallowed black.png|80px]] || [[File:Achievement Swallowed silver.png|80px]] || [[File:Achievement Swallowed gold.png|80px]] || 3 || Generic
+|-
+| Eaten || Your character is eaten by a creature. || [[File:Achievement Eaten black.png|80px]] || [[File:Achievement Eaten silver.png|80px]] || [[File:Achievement Eaten gold.png|80px]] || 1 || Generic
+|-
+| The Dragon || You defeat a [[Krayt Dragon]]. || [[File:Achievement The Dragon black.png|80px]] || [[File:Achievement The Dragon silver.png|80px]] || [[File:Achievement The Dragon gold.png|80px]] || 5 || Generic
+|-
+| Dragon Bones || Your [[Krayt Dragon]] is defeated. || [[File:Achievement Dragon Bones black.png|80px]] || [[File:Achievement Dragon Bones silver.png|80px]] || [[File:Achievement Dragon Bones gold.png|80px]] || 1 || Generic
+|-
+| [[I Find Your Lack Of Faith Disturbing]] || Your [[Vader]] chokes a character. || [[File:Achievement I Find Your Lack Of Faith Disturbing black.png|80px]] || [[File:Achievement I Find Your Lack Of Faith Disturbing silver.png|80px]] || [[File:Achievement I Find Your Lack Of Faith Disturbing gold.png|80px]] || 5 || Generic
+|-
+| —Hkk! || Your character is choked by an opponent's [[Vader]]. || [[File:Achievement —Hkk! black.png|80px]] || [[File:Achievement —Hkk! silver.png|80px]] || [[File:Achievement —Hkk! gold.png|80px]] || 1 || Generic
+|-
+| [[Disarmed]] || You Disarm an opponent's character. || [[File:Achievement Disarmed black.png|80px]] || [[File:Achievement Disarmed silver.png|80px]] || [[File:Achievement Disarmed gold.png|80px]] || 3 || Generic
+|-
+| Negola Dewaghi Wooldugger || Your character is [[Disarmed]]. || [[File:Achievement Negola Dewaghi Wooldugger black.png|80px]] || [[File:Achievement Negola Dewaghi Wooldugger silver.png|80px]] || [[File:Achievement Negola Dewaghi Wooldugger gold.png|80px]] || 1 || Generic
+|-
+| Take Her Away || You capture an opponent's character. || [[File:Achievement Take Her Away black.png|80px]] || [[File:Achievement Take Her Away silver.png|80px]] || [[File:Achievement Take Her Away gold.png|80px]] || 3 || Generic
+|-
+| A Traitor || Your character is captured. || [[File:Achievement A Traitor black.png|80px]] || [[File:Achievement A Traitor silver.png|80px]] || [[File:Achievement A Traitor gold.png|80px]] || 1 || Generic
+|-
+| [[He's All Yours, Bounty Hunter]] || A bounty on an opponent's character resolves for you. || [[File:Achievement He's All Yours, Bounty Hunter black.png|80px]] || [[File:Achievement He's All Yours, Bounty Hunter silver.png|80px]] || [[File:Achievement He's All Yours, Bounty Hunter gold.png|80px]] || 5 || Generic
+|-
+| The Price On Your Head || A bounty on your character resolves for an opponent. || [[File:Achievement The Price On Your Head black.png|80px]] || [[File:Achievement The Price On Your Head silver.png|80px]] || [[File:Achievement The Price On Your Head gold.png|80px]] || 1 || Generic
+|-
+| [[Undercover]] || You put a spy [[Undercover]]. || [[File:Achievement Undercover black.png|80px]] || [[File:Achievement Undercover silver.png|80px]] || [[File:Achievement Undercover gold.png|80px]] || 1 || Generic
+|-
+| Break Cover || You break cover. || [[File:Achievement Break Cover black.png|80px]] || [[File:Achievement Break Cover silver.png|80px]] || [[File:Achievement Break Cover gold.png|80px]] || 3 || Generic
+|-
+| Blown Cover || Your spy's cover is broken. || [[File:Achievement Blown Cover black.png|80px]] || [[File:Achievement Blown Cover silver.png|80px]] || [[File:Achievement Blown Cover gold.png|80px]] || 1 || Generic
+|-
+| [[Wookiee Strangle]] || Your [[Wookiee Strangle]] loses an opponent's character. || [[File:Achievement Wookiee Strangle black.png|80px]] || [[File:Achievement Wookiee Strangle silver.png|80px]] || [[File:Achievement Wookiee Strangle gold.png|80px]] || 5 || Generic
+|-
+| Three Captives || You have 3 captives at once. || [[File:Achievement Three Captives black.png|80px]] || [[File:Achievement Three Captives silver.png|80px]] || [[File:Achievement Three Captives gold.png|80px]] || 3 || Generic
+|-
+| Five Captives || You have 5 captives at once. || [[File:Achievement Five Captives black.png|80px]] || [[File:Achievement Five Captives silver.png|80px]] || [[File:Achievement Five Captives gold.png|80px]] || 5 || Generic
+|-
+| Three Of Yours || An opponent has 3 of your characters captive at once. || [[File:Achievement Three Of Yours black.png|80px]] || [[File:Achievement Three Of Yours silver.png|80px]] || [[File:Achievement Three Of Yours gold.png|80px]] || 1 || Generic
+|-
+| Five Of Yours || An opponent has 5 of your characters captive at once. || [[File:Achievement Five Of Yours black.png|80px]] || [[File:Achievement Five Of Yours silver.png|80px]] || [[File:Achievement Five Of Yours gold.png|80px]] || 1 || Generic
+|-
+| [[Captive Fury]] || Your [[Captive Fury]] lets one of your captives battle. || [[File:Achievement Captive Fury black.png|80px]] || [[File:Achievement Captive Fury silver.png|80px]] || [[File:Achievement Captive Fury gold.png|80px]] || 5 || Generic
+|-
+| They Rose || An opponent's captive battles you because of [[Captive Fury]]. || [[File:Achievement They Rose black.png|80px]] || [[File:Achievement They Rose silver.png|80px]] || [[File:Achievement They Rose gold.png|80px]] || 1 || Generic
+|-
+| [[Human Shield]] || Your [[Human Shield]] puts a hit on a captive, or you forfeit a captive with it. || [[File:Achievement Human Shield black.png|80px]] || [[File:Achievement Human Shield silver.png|80px]] || [[File:Achievement Human Shield gold.png|80px]] || 3 || Generic
+|-
+| In Front || An opponent's [[Human Shield]] turns your weapon hit onto a captive. || [[File:Achievement In Front black.png|80px]] || [[File:Achievement In Front silver.png|80px]] || [[File:Achievement In Front gold.png|80px]] || 1 || Generic
+|-
+| Mindscan || Your [[Bane Malar]] mindscans an opponent's character. || [[File:Achievement Mindscan black.png|80px]] || [[File:Achievement Mindscan silver.png|80px]] || [[File:Achievement Mindscan gold.png|80px]] || 3 || Generic
+|-
+| Waiting For You || Your [[Greedo]] threatens a smuggler. || [[File:Achievement Waiting For You black.png|80px]] || [[File:Achievement Waiting For You silver.png|80px]] || [[File:Achievement Waiting For You gold.png|80px]] || 3 || Generic
+|-
+| [[Maul|Taken By Maul]] || Your [[Maul]] captures Amidala. || [[File:Achievement Taken By Maul black.png|80px]] || [[File:Achievement Taken By Maul silver.png|80px]] || [[File:Achievement Taken By Maul gold.png|80px]] || 5 || Generic
+|-
+| Amidala Captured || Your Amidala is captured by [[Maul]]. || [[File:Achievement Amidala Captured black.png|80px]] || [[File:Achievement Amidala Captured silver.png|80px]] || [[File:Achievement Amidala Captured gold.png|80px]] || 1 || Generic
+|-
+| Gone || You place an opponent's character out of play. || [[File:Achievement Gone black.png|80px]] || [[File:Achievement Gone silver.png|80px]] || [[File:Achievement Gone gold.png|80px]] || 5 || Generic
+|-
+| No Longer On The Table || Your character is placed out of play. || [[File:Achievement No Longer On The Table black.png|80px]] || [[File:Achievement No Longer On The Table silver.png|80px]] || [[File:Achievement No Longer On The Table gold.png|80px]] || 1 || Generic
+|-
+| Full Power Of The Dark Side || Your [[Force Lightning]] targets one of your characters. || [[File:Achievement Full Power Of The Dark Side black.png|80px]] || [[File:Achievement Full Power Of The Dark Side silver.png|80px]] || [[File:Achievement Full Power Of The Dark Side gold.png|80px]] || 1 || Generic
+|-
+| You Will Be Destroyed || Your [[Force Lightning]] makes an opponent's character lost. || [[File:Achievement You Will Be Destroyed black.png|80px]] || [[File:Achievement You Will Be Destroyed silver.png|80px]] || [[File:Achievement You Will Be Destroyed gold.png|80px]] || 5 || Generic
+|-
+| [[NOOOOOOOOOOOO!]] || Your [[Luke]] is crossed to the Dark Side in an [[Epic Duel]]. || [[File:Achievement NOOOOOOOOOOOO! black.png|80px]] || [[File:Achievement NOOOOOOOOOOOO! silver.png|80px]] || [[File:Achievement NOOOOOOOOOOOO! gold.png|80px]] || 3 || Light Side
+|-
+| [[I Know]] || One of your characters is frozen in carbonite. || [[File:Achievement I Know black.png|80px]] || [[File:Achievement I Know silver.png|80px]] || [[File:Achievement I Know gold.png|80px]] || 1 || Light Side
+|-
+| [[No Bargain|There Will Be No Bargain]] || Your character is eaten by Opponent's [[Rancor]]. || [[File:Achievement There Will Be No Bargain black.png|80px]] || [[File:Achievement There Will Be No Bargain silver.png|80px]] || [[File:Achievement There Will Be No Bargain gold.png|80px]] || 1 || Light Side
+|-
+| Oona, ah! Oooh la toova! || Opponent's [[Rancor]] is lost. || [[File:Achievement Oona, ah! Oooh la toova! black.png|80px]] || [[File:Achievement Oona, ah! Oooh la toova! silver.png|80px]] || [[File:Achievement Oona, ah! Oooh la toova! gold.png|80px]] || 5 || Light Side
+|-
+| Thousand-Year Lunch || Your character is eaten by Opponent's [[Sarlacc]]. || [[File:Achievement Thousand-Year Lunch black.png|80px]] || [[File:Achievement Thousand-Year Lunch silver.png|80px]] || [[File:Achievement Thousand-Year Lunch gold.png|80px]] || 1 || Light Side
+|-
+| [[Strangle]] || Your [[Strangle]] causes Opponent's escort to be lost. || [[File:Achievement Strangle black.png|80px]] || [[File:Achievement Strangle silver.png|80px]] || [[File:Achievement Strangle gold.png|80px]] || 3 || Light Side
+|-
+| First Chance to Escape || Your [[Princess Leia Organa]] is released. || [[File:Achievement First Chance to Escape black.png|80px]] || [[File:Achievement First Chance to Escape silver.png|80px]] || [[File:Achievement First Chance to Escape gold.png|80px]] || 5 || Light Side
+|-
+| You Were Right || Opponent's [[Vader]] crosses to the Light Side. || [[File:Achievement You Were Right black.png|80px]] || [[File:Achievement You Were Right silver.png|80px]] || [[File:Achievement You Were Right gold.png|80px]] || 10 || Light Side
+|-
+| [[Your Destiny|It Is Your Destiny]] || [[Luke]] loses an [[Epic Duel]] and is crossed to your side. || [[File:Achievement It Is Your Destiny black.png|80px]] || [[File:Achievement It Is Your Destiny silver.png|80px]] || [[File:Achievement It Is Your Destiny gold.png|80px]] || 10 || Dark Side
+|-
+| He's No Good to Me Dead || You freeze a character in carbonite. || [[File:Achievement He's No Good to Me Dead black.png|80px]] || [[File:Achievement He's No Good to Me Dead silver.png|80px]] || [[File:Achievement He's No Good to Me Dead gold.png|80px]] || 3 || Dark Side
+|-
+| Boscka! || Your [[Rancor]] eats Opponent's character. || [[File:Achievement Boscka! black.png|80px]] || [[File:Achievement Boscka! silver.png|80px]] || [[File:Achievement Boscka! gold.png|80px]] || 5 || Dark Side
+|-
+| Malakili Weeps || Your [[Rancor]] is lost. || [[File:Achievement Malakili Weeps black.png|80px]] || [[File:Achievement Malakili Weeps silver.png|80px]] || [[File:Achievement Malakili Weeps gold.png|80px]] || 1 || Dark Side
+|-
+| All-Powerful Sarlacc || Your [[Sarlacc]] eats Opponent's character. || [[File:Achievement All-Powerful Sarlacc black.png|80px]] || [[File:Achievement All-Powerful Sarlacc silver.png|80px]] || [[File:Achievement All-Powerful Sarlacc gold.png|80px]] || 5 || Dark Side
+|-
+| Aacccck! || Your escort is lost to Opponent's [[Strangle]]. || [[File:Achievement Aacccck! black.png|80px]] || [[File:Achievement Aacccck! silver.png|80px]] || [[File:Achievement Aacccck! gold.png|80px]] || 1 || Dark Side
+|-
+| Off the Chain || Your captive [[Princess Leia Organa]] is released. || [[File:Achievement Off the Chain black.png|80px]] || [[File:Achievement Off the Chain silver.png|80px]] || [[File:Achievement Off the Chain gold.png|80px]] || 1 || Dark Side
+|-
+| Tell Your Sister || Your [[Vader]] crosses to the Light Side. || [[File:Achievement Tell Your Sister black.png|80px]] || [[File:Achievement Tell Your Sister silver.png|80px]] || [[File:Achievement Tell Your Sister gold.png|80px]] || 3 || Dark Side
 |}
 
-=== Dark Side ===
+== Ships and places ==
+
+A system, site, or starship is blown away.
 
 {| class="wikitable"
-! Name !! Description !! Points
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
 |-
-| The Battle Station || Opponent blows away the [[Death Star II]]. || 1
+| Stay On Target || You make an [[Attack Run]]. || [[File:Achievement Stay On Target black.png|80px]] || [[File:Achievement Stay On Target silver.png|80px]] || [[File:Achievement Stay On Target gold.png|80px]] || 3 || Generic
 |-
-| Tell Your Sister || Your Vader crosses to the Light Side. || 3
+| Pull Up || Your starfighter is lost in the trench during an [[Attack Run]]. || [[File:Achievement Pull Up black.png|80px]] || [[File:Achievement Pull Up silver.png|80px]] || [[File:Achievement Pull Up gold.png|80px]] || 1 || Generic
 |-
-| Young Fool || Opponent completes [[You Must Confront Vader]]. || 1
+| Fast Enough For You || You complete a [[Kessel Run]] and retrieve Force. || [[File:Achievement Fast Enough For You black.png|80px]] || [[File:Achievement Fast Enough For You silver.png|80px]] || [[File:Achievement Fast Enough For You gold.png|80px]] || 5 || Generic
 |-
-| Take Your Father's Place || Your Bring Him Before Me flips. || 5
+| The Spice Mines || Your starship is lost on a [[Kessel Run]]. || [[File:Achievement The Spice Mines black.png|80px]] || [[File:Achievement The Spice Mines silver.png|80px]] || [[File:Achievement The Spice Mines gold.png|80px]] || 1 || Generic
 |-
-| The Ultimate Power In The Universe || Your Set Your Course For Alderaan flips. || 5
+| [[Rycar's Run]] || You complete [[Rycar's Run]] and retrieve Force. || [[File:Achievement Rycar's Run black.png|80px]] || [[File:Achievement Rycar's Run silver.png|80px]] || [[File:Achievement Rycar's Run gold.png|80px]] || 5 || Generic
 |-
-| There Is Good In Him || Opponent's There Is Good In Him flips. || 1
+| They Made The Run || An opponent completes [[Rycar's Run]] and retrieves Force. || [[File:Achievement They Made The Run black.png|80px]] || [[File:Achievement They Made The Run silver.png|80px]] || [[File:Achievement They Made The Run gold.png|80px]] || 1 || Generic
 |-
-| Massassi Base Operations || Opponent's Massassi Base Operations flips. || 1
+| They Do Not Concern Me || An opponent's starship is lost to asteroid destiny. || [[File:Achievement They Do Not Concern Me black.png|80px]] || [[File:Achievement They Do Not Concern Me silver.png|80px]] || [[File:Achievement They Do Not Concern Me gold.png|80px]] || 3 || Generic
+|-
+| Lost In The Field || Your starship is lost to asteroid destiny. || [[File:Achievement Lost In The Field black.png|80px]] || [[File:Achievement Lost In The Field silver.png|80px]] || [[File:Achievement Lost In The Field gold.png|80px]] || 1 || Generic
+|-
+| Ion Control || Your [[Ion Cannon]] hits a starship. || [[File:Achievement Ion Control black.png|80px]] || [[File:Achievement Ion Control silver.png|80px]] || [[File:Achievement Ion Control gold.png|80px]] || 3 || Generic
+|-
+| Disabled || Your starship is hit by an [[Ion Cannon]]. || [[File:Achievement Disabled black.png|80px]] || [[File:Achievement Disabled silver.png|80px]] || [[File:Achievement Disabled gold.png|80px]] || 1 || Generic
+|-
+| Crashed || You crash an opponent's vehicle. || [[File:Achievement Crashed black.png|80px]] || [[File:Achievement Crashed silver.png|80px]] || [[File:Achievement Crashed gold.png|80px]] || 3 || Generic
+|-
+| Downed || Your vehicle is crashed. || [[File:Achievement Downed black.png|80px]] || [[File:Achievement Downed silver.png|80px]] || [[File:Achievement Downed gold.png|80px]] || 1 || Generic
+|-
+| Collapsed || Your [[Proton Bombs]] collapse an interior site. || [[File:Achievement Collapsed black.png|80px]] || [[File:Achievement Collapsed silver.png|80px]] || [[File:Achievement Collapsed gold.png|80px]] || 5 || Generic
+|-
+| [[Bombing Run]] || You win a battle at a [[Bombing Run]]. || [[File:Achievement Bombing Run black.png|80px]] || [[File:Achievement Bombing Run silver.png|80px]] || [[File:Achievement Bombing Run gold.png|80px]] || 5 || Generic
+|-
+| [[Revolution]] || You rotate a location with [[Revolution]]. || [[File:Achievement Revolution black.png|80px]] || [[File:Achievement Revolution silver.png|80px]] || [[File:Achievement Revolution gold.png|80px]] || 3 || Generic
+|-
+| Turned Around || Your location is rotated by [[Revolution]]. || [[File:Achievement Turned Around black.png|80px]] || [[File:Achievement Turned Around silver.png|80px]] || [[File:Achievement Turned Around gold.png|80px]] || 1 || Generic
+|-
+| [[Location, Location, Location]] || You deploy 3 locations in one turn. || [[File:Achievement Location, Location, Location black.png|80px]] || [[File:Achievement Location, Location, Location silver.png|80px]] || [[File:Achievement Location, Location, Location gold.png|80px]] || 3 || Generic
+|-
+| System After System || You deploy 5 locations in one turn. || [[File:Achievement System After System black.png|80px]] || [[File:Achievement System After System silver.png|80px]] || [[File:Achievement System After System gold.png|80px]] || 5 || Generic
+|-
+| They Built It || An opponent deploys 3 or more locations in one turn. || [[File:Achievement They Built It black.png|80px]] || [[File:Achievement They Built It silver.png|80px]] || [[File:Achievement They Built It gold.png|80px]] || 1 || Generic
+|-
+| Picked Up || Your mouse droid picks up an opponent's [[Utinni Effect]]. || [[File:Achievement Picked Up black.png|80px]] || [[File:Achievement Picked Up silver.png|80px]] || [[File:Achievement Picked Up gold.png|80px]] || 3 || Generic
+|-
+| New Order || You change the order of the sites on the table. || [[File:Achievement New Order black.png|80px]] || [[File:Achievement New Order silver.png|80px]] || [[File:Achievement New Order gold.png|80px]] || 3 || Generic
+|-
+| Laser Cannon || You fire a laser cannon. || [[File:Achievement Laser Cannon black.png|80px]] || [[File:Achievement Laser Cannon silver.png|80px]] || [[File:Achievement Laser Cannon gold.png|80px]] || 1 || Generic
+|-
+| Aboard || You deploy a droid to a starship. || [[File:Achievement Aboard black.png|80px]] || [[File:Achievement Aboard silver.png|80px]] || [[File:Achievement Aboard gold.png|80px]] || 1 || Generic
+|-
+| [[Tractor Beam]] || Your tractor beam captures a starship. || [[File:Achievement Tractor Beam black.png|80px]] || [[File:Achievement Tractor Beam silver.png|80px]] || [[File:Achievement Tractor Beam gold.png|80px]] || 5 || Generic
+|-
+| Caught In The Beam || Your starship is captured by a tractor beam. || [[File:Achievement Caught In The Beam black.png|80px]] || [[File:Achievement Caught In The Beam silver.png|80px]] || [[File:Achievement Caught In The Beam gold.png|80px]] || 1 || Generic
+|-
+| Squadron || You replace starfighters with a squadron, or you deploy a squadron. || [[File:Achievement Squadron black.png|80px]] || [[File:Achievement Squadron silver.png|80px]] || [[File:Achievement Squadron gold.png|80px]] || 3 || Generic
+|-
+| Docking Bay || Your [[Ketwol]] or [[Brangus Glee]] exchanges a docking bay with the top card of your Lost Pile. || [[File:Achievement Docking Bay black.png|80px]] || [[File:Achievement Docking Bay silver.png|80px]] || [[File:Achievement Docking Bay gold.png|80px]] || 3 || Generic
+|-
+| Forfeit Zero || Your Tarn Mison makes the characters aboard a starship forfeit = 0. || [[File:Achievement Forfeit Zero black.png|80px]] || [[File:Achievement Forfeit Zero silver.png|80px]] || [[File:Achievement Forfeit Zero gold.png|80px]] || 3 || Generic
+|-
+| [[I Did It!]] || You win [[Boonta Eve Podrace]]. || [[File:Achievement I Did It! black.png|80px]] || [[File:Achievement I Did It! silver.png|80px]] || [[File:Achievement I Did It! gold.png|80px]] || 5 || Generic
+|-
+| [[Bantha Fodder|You're Bantha Fodder]] || You lose [[Boonta Eve Podrace]]. || [[File:Achievement You're Bantha Fodder black.png|80px]] || [[File:Achievement You're Bantha Fodder silver.png|80px]] || [[File:Achievement You're Bantha Fodder gold.png|80px]] || 1 || Generic
+|-
+| It's Skywalker || You draw 3 race destiny in one podrace draw. || [[File:Achievement It's Skywalker black.png|80px]] || [[File:Achievement It's Skywalker silver.png|80px]] || [[File:Achievement It's Skywalker gold.png|80px]] || 3 || Generic
+|-
+| Great Shot, Kid || You blow away the [[Death Star]]. || [[File:Achievement Great Shot, Kid black.png|80px]] || [[File:Achievement Great Shot, Kid silver.png|80px]] || [[File:Achievement Great Shot, Kid gold.png|80px]] || 5 || Light Side
+|-
+| Base One Is Gone || [[Yavin 4]] is blown away. || [[File:Achievement Base One Is Gone black.png|80px]] || [[File:Achievement Base One Is Gone silver.png|80px]] || [[File:Achievement Base One Is Gone gold.png|80px]] || 1 || Light Side
+|-
+| [[No Escape|No Escape This Time]] || The Hoth system is blown away. || [[File:Achievement No Escape This Time black.png|80px]] || [[File:Achievement No Escape This Time silver.png|80px]] || [[File:Achievement No Escape This Time gold.png|80px]] || 1 || Light Side
+|-
+| Imperial Troops Have Entered the Base || Your [[Hoth: Main Power Generators (1st Marker)|Main Power Generators]] are blown away. || [[File:Achievement Imperial Troops Have Entered the Base black.png|80px]] || [[File:Achievement Imperial Troops Have Entered the Base silver.png|80px]] || [[File:Achievement Imperial Troops Have Entered the Base gold.png|80px]] || 1 || Light Side
+|-
+| Move! Move! Move! || Your [[Deactivate The Shield Generator]] blows away the [[Endor: Bunker|Bunker]]. || [[File:Achievement Move! Move! Move! black.png|80px]] || [[File:Achievement Move! Move! Move! silver.png|80px]] || [[File:Achievement Move! Move! Move! gold.png|80px]] || 5 || Light Side
+|-
+| Yee-haaa! || Your piloted starfighter blows away the [[Death Star II]] with [[That Thing's Operational]]. || [[File:Achievement Yee-haaa! black.png|80px]] || [[File:Achievement Yee-haaa! silver.png|80px]] || [[File:Achievement Yee-haaa! gold.png|80px]] || 5 || Light Side
+|-
+| Now This Is Podracing! || Your [[Bravo Fighter]] blows away the [[Blockade Flagship]]. || [[File:Achievement Now This Is Podracing! black.png|80px]] || [[File:Achievement Now This Is Podracing! silver.png|80px]] || [[File:Achievement Now This Is Podracing! gold.png|80px]] || 5 || Light Side
+|-
+| Our Moment of Triumph || Your [[Death Star]] is blown away. || [[File:Achievement Our Moment of Triumph black.png|80px]] || [[File:Achievement Our Moment of Triumph silver.png|80px]] || [[File:Achievement Our Moment of Triumph gold.png|80px]] || 1 || Dark Side
+|-
+| You May Fire When Ready || You blow away [[Yavin 4]] with [[Commence Primary Ignition]]. || [[File:Achievement You May Fire When Ready black.png|80px]] || [[File:Achievement You May Fire When Ready silver.png|80px]] || [[File:Achievement You May Fire When Ready gold.png|80px]] || 5 || Dark Side
+|-
+| The Rebels Are There || You blow away the Hoth system with [[Commence Primary Ignition]]. || [[File:Achievement The Rebels Are There black.png|80px]] || [[File:Achievement The Rebels Are There silver.png|80px]] || [[File:Achievement The Rebels Are There gold.png|80px]] || 5 || Dark Side
+|-
+| The Shield Will Be Down in Moments || You blow away [[Hoth: Main Power Generators (1st Marker)]]. (Blowing away the Hoth system does not count.) || [[File:Achievement The Shield Will Be Down in Moments black.png|80px]] || [[File:Achievement The Shield Will Be Down in Moments silver.png|80px]] || [[File:Achievement The Shield Will Be Down in Moments gold.png|80px]] || 5 || Dark Side
+|-
+| The Shield Is Down || Opponent blows away the [[Endor: Bunker|Bunker]]. || [[File:Achievement The Shield Is Down black.png|80px]] || [[File:Achievement The Shield Is Down silver.png|80px]] || [[File:Achievement The Shield Is Down gold.png|80px]] || 1 || Dark Side
+|-
+| Fully Armed and Operational || Opponent blows away your [[Death Star II]]. || [[File:Achievement Fully Armed and Operational black.png|80px]] || [[File:Achievement Fully Armed and Operational silver.png|80px]] || [[File:Achievement Fully Armed and Operational gold.png|80px]] || 1 || Dark Side
+|-
+| They All Broke-ed || Opponent blows away your [[Blockade Flagship]]. || [[File:Achievement They All Broke-ed black.png|80px]] || [[File:Achievement They All Broke-ed silver.png|80px]] || [[File:Achievement They All Broke-ed gold.png|80px]] || 1 || Dark Side
 |}
 
-[[Category:GEMP]]
+== Plays ==
+
+A card is drawn, deployed, or canceled, other than an objective flipping.
+
+{| class="wikitable"
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
+|-
+| Keep Firing || You play the same Interrupt 3 times in one turn. || [[File:Achievement Keep Firing black.png|80px]] || [[File:Achievement Keep Firing silver.png|80px]] || [[File:Achievement Keep Firing gold.png|80px]] || 3 || Generic
+|-
+| I Sense Something || Your [[Sense]] cancels an opponent's Interrupt. || [[File:Achievement I Sense Something black.png|80px]] || [[File:Achievement I Sense Something silver.png|80px]] || [[File:Achievement I Sense Something gold.png|80px]] || 3 || Generic
+|-
+| Strong Influence || Your [[Alter]] cancels an opponent's Effect. || [[File:Achievement Strong Influence black.png|80px]] || [[File:Achievement Strong Influence silver.png|80px]] || [[File:Achievement Strong Influence gold.png|80px]] || 3 || Generic
+|-
+| The Weak-Minded || Opponent's [[Sense]] or [[Alter]] cancels your Interrupt or your Effect. || [[File:Achievement The Weak-Minded black.png|80px]] || [[File:Achievement The Weak-Minded silver.png|80px]] || [[File:Achievement The Weak-Minded gold.png|80px]] || 1 || Generic
+|-
+| A Presence I've Not Felt Since || Your [[Sense]] cancels an Interrupt you played. || [[File:Achievement A Presence I've Not Felt Since black.png|80px]] || [[File:Achievement A Presence I've Not Felt Since silver.png|80px]] || [[File:Achievement A Presence I've Not Felt Since gold.png|80px]] || 1 || Generic
+|-
+| [[Altering The Deal|I Am Altering The Deal]] || Your [[Alter]] cancels your Effect. || [[File:Achievement I Am Altering The Deal black.png|80px]] || [[File:Achievement I Am Altering The Deal silver.png|80px]] || [[File:Achievement I Am Altering The Deal gold.png|80px]] || 1 || Generic
+|-
+| Loyal Beast || Your [[Houjix]] or your [[Ghhhk]] cancels 10 or more battle damage. || [[File:Achievement Loyal Beast black.png|80px]] || [[File:Achievement Loyal Beast silver.png|80px]] || [[File:Achievement Loyal Beast gold.png|80px]] || 3 || Generic
+|-
+| Spared || Opponent's [[Houjix]] or [[Ghhhk]] cancels 10 or more battle damage. || [[File:Achievement Spared black.png|80px]] || [[File:Achievement Spared silver.png|80px]] || [[File:Achievement Spared gold.png|80px]] || 1 || Generic
+|-
+| [[I Have A Bad Feeling About This]] || You retarget a card. || [[File:Achievement I Have A Bad Feeling About This black.png|80px]] || [[File:Achievement I Have A Bad Feeling About This silver.png|80px]] || [[File:Achievement I Have A Bad Feeling About This gold.png|80px]] || 3 || Generic
+|-
+| Deflected || An opponent retargets your card. || [[File:Achievement Deflected black.png|80px]] || [[File:Achievement Deflected silver.png|80px]] || [[File:Achievement Deflected gold.png|80px]] || 1 || Generic
+|-
+| He Made A Fair Move || Your [[Monnok]] or your [[Grimtaash]] makes an opponent lose cards from hand. || [[File:Achievement He Made A Fair Move black.png|80px]] || [[File:Achievement He Made A Fair Move silver.png|80px]] || [[File:Achievement He Made A Fair Move gold.png|80px]] || 3 || Generic
+|-
+| Hhhhrrrrr-ghh! || You lose the cards you have two or more of from your hand. || [[File:Achievement Hhhhrrrrr-ghh! black.png|80px]] || [[File:Achievement Hhhhrrrrr-ghh! silver.png|80px]] || [[File:Achievement Hhhhrrrrr-ghh! gold.png|80px]] || 1 || Generic
+|-
+| Lucky || You win a hand of sabacc. || [[File:Achievement Lucky black.png|80px]] || [[File:Achievement Lucky silver.png|80px]] || [[File:Achievement Lucky gold.png|80px]] || 3 || Generic
+|-
+| [[Gambler's Luck]] || You win with perfect sabacc. || [[File:Achievement Gambler's Luck black.png|80px]] || [[File:Achievement Gambler's Luck silver.png|80px]] || [[File:Achievement Gambler's Luck gold.png|80px]] || 5 || Generic
+|-
+| Wild Card || You win sabacc with a clone card in your hand. || [[File:Achievement Wild Card black.png|80px]] || [[File:Achievement Wild Card silver.png|80px]] || [[File:Achievement Wild Card gold.png|80px]] || 3 || Generic
+|-
+| Cheater || You win sabacc after your Lando adds 1 to or subtracts 1 from your total. || [[File:Achievement Cheater black.png|80px]] || [[File:Achievement Cheater silver.png|80px]] || [[File:Achievement Cheater gold.png|80px]] || 3 || Generic
+|-
+| Bad Luck || You lose a hand of sabacc. || [[File:Achievement Bad Luck black.png|80px]] || [[File:Achievement Bad Luck silver.png|80px]] || [[File:Achievement Bad Luck gold.png|80px]] || 1 || Generic
+|-
+| Gambler's Folly || You lose to perfect sabacc. || [[File:Achievement Gambler's Folly black.png|80px]] || [[File:Achievement Gambler's Folly silver.png|80px]] || [[File:Achievement Gambler's Folly gold.png|80px]] || 1 || Generic
+|-
+| The Wager || You win a wager. || [[File:Achievement The Wager black.png|80px]] || [[File:Achievement The Wager silver.png|80px]] || [[File:Achievement The Wager gold.png|80px]] || 3 || Generic
+|-
+| The House || You lose a wager. || [[File:Achievement The House black.png|80px]] || [[File:Achievement The House silver.png|80px]] || [[File:Achievement The House gold.png|80px]] || 1 || Generic
+|-
+| Incoming || You react to a battle, or away from a battle. || [[File:Achievement Incoming black.png|80px]] || [[File:Achievement Incoming silver.png|80px]] || [[File:Achievement Incoming gold.png|80px]] || 3 || Generic
+|-
+| They Reacted || An opponent reacts to a battle with you, or away from a battle with you. || [[File:Achievement They Reacted black.png|80px]] || [[File:Achievement They Reacted silver.png|80px]] || [[File:Achievement They Reacted gold.png|80px]] || 1 || Generic
+|-
+| Full Response || You react to one battle with 3 or more cards. || [[File:Achievement Full Response black.png|80px]] || [[File:Achievement Full Response silver.png|80px]] || [[File:Achievement Full Response gold.png|80px]] || 5 || Generic
+|-
+| Grabbed || You grab a card. || [[File:Achievement Grabbed black.png|80px]] || [[File:Achievement Grabbed silver.png|80px]] || [[File:Achievement Grabbed gold.png|80px]] || 1 || Generic
+|-
+| Grabbed From You || An opponent grabs one of your cards. || [[File:Achievement Grabbed From You black.png|80px]] || [[File:Achievement Grabbed From You silver.png|80px]] || [[File:Achievement Grabbed From You gold.png|80px]] || 1 || Generic
+|-
+| Three Grabs || You grab 3 cards in one game. || [[File:Achievement Three Grabs black.png|80px]] || [[File:Achievement Three Grabs silver.png|80px]] || [[File:Achievement Three Grabs gold.png|80px]] || 3 || Generic
+|-
+| Stolen || You take a card from the other side of the Force. || [[File:Achievement Stolen black.png|80px]] || [[File:Achievement Stolen silver.png|80px]] || [[File:Achievement Stolen gold.png|80px]] || 3 || Generic
+|-
+| Taken || An opponent takes one of your cards to their side. || [[File:Achievement Taken black.png|80px]] || [[File:Achievement Taken silver.png|80px]] || [[File:Achievement Taken gold.png|80px]] || 1 || Generic
+|-
+| Three Down || You have 3 face-down cards on characters and sites at the same time. || [[File:Achievement Three Down black.png|80px]] || [[File:Achievement Three Down silver.png|80px]] || [[File:Achievement Three Down gold.png|80px]] || 3 || Generic
+|-
+| No One On Board || Your [[Scanning Crew]] moves a Rebel from an opponent's hand to that player's Used Pile. || [[File:Achievement No One On Board black.png|80px]] || [[File:Achievement No One On Board silver.png|80px]] || [[File:Achievement No One On Board gold.png|80px]] || 3 || Generic
+|-
+| [[Vul Tazaene]] || You add 2 to a destiny of 2 with [[Vul Tazaene]]. || [[File:Achievement Vul Tazaene black.png|80px]] || [[File:Achievement Vul Tazaene silver.png|80px]] || [[File:Achievement Vul Tazaene gold.png|80px]] || 3 || Generic
+|-
+| [[Vul Tazaene|Vul Tazaene: Superstar]] || You add 2 to a destiny of 2 with [[Vul Tazaene]] while [[Kiffex]] is on table. || [[File:Achievement Vul Tazaene - Superstar black.png|80px]] || [[File:Achievement Vul Tazaene - Superstar silver.png|80px]] || [[File:Achievement Vul Tazaene - Superstar gold.png|80px]] || 5 || Generic
+|-
+| [[Rennek]] || Your [[Rennek]]'s power is 6 or more. || [[File:Achievement Rennek black.png|80px]] || [[File:Achievement Rennek silver.png|80px]] || [[File:Achievement Rennek gold.png|80px]] || 3 || Generic
+|-
+| That Power || An opponent's [[Rennek]]'s power is 6 or more. || [[File:Achievement That Power black.png|80px]] || [[File:Achievement That Power silver.png|80px]] || [[File:Achievement That Power gold.png|80px]] || 1 || Generic
+|-
+| Celebration || You deploy a celebration. || [[File:Achievement Celebration black.png|80px]] || [[File:Achievement Celebration silver.png|80px]] || [[File:Achievement Celebration gold.png|80px]] || 3 || Generic
+|-
+| Their Party || An opponent deploys a celebration. || [[File:Achievement Their Party black.png|80px]] || [[File:Achievement Their Party silver.png|80px]] || [[File:Achievement Their Party gold.png|80px]] || 1 || Generic
+|-
+| Occupation || You deploy an occupation. || [[File:Achievement Occupation black.png|80px]] || [[File:Achievement Occupation silver.png|80px]] || [[File:Achievement Occupation gold.png|80px]] || 3 || Generic
+|-
+| Occupied || An opponent deploys an occupation. || [[File:Achievement Occupied black.png|80px]] || [[File:Achievement Occupied silver.png|80px]] || [[File:Achievement Occupied gold.png|80px]] || 1 || Generic
+|-
+| [[I'm With You Too]] || [[That's One]], [[Count Me In]], and [[I'm With You Too]] are all on table for you. || [[File:Achievement I'm With You Too black.png|80px]] || [[File:Achievement I'm With You Too silver.png|80px]] || [[File:Achievement I'm With You Too gold.png|80px]] || 5 || Generic
+|-
+| Their Chain || An opponent has [[That's One]], [[Count Me In]], and [[I'm With You Too]] all on table. || [[File:Achievement Their Chain black.png|80px]] || [[File:Achievement Their Chain silver.png|80px]] || [[File:Achievement Their Chain gold.png|80px]] || 1 || Generic
+|-
+| Shields Up || You play a defensive shield. || [[File:Achievement Shields Up black.png|80px]] || [[File:Achievement Shields Up silver.png|80px]] || [[File:Achievement Shields Up gold.png|80px]] || 1 || Generic
+|-
+| Majority || You are in a senate majority. || [[File:Achievement Majority black.png|80px]] || [[File:Achievement Majority silver.png|80px]] || [[File:Achievement Majority gold.png|80px]] || 3 || Generic
+|-
+| Their Majority || An opponent is in a senate majority. || [[File:Achievement Their Majority black.png|80px]] || [[File:Achievement Their Majority silver.png|80px]] || [[File:Achievement Their Majority gold.png|80px]] || 1 || Generic
+|-
+| The Council || You have 6 Jedi Knights and Jedi Masters on table. || [[File:Achievement The Council black.png|80px]] || [[File:Achievement The Council silver.png|80px]] || [[File:Achievement The Council gold.png|80px]] || 5 || Generic
+|-
+| Their Council || An opponent has 6 Jedi Knights and Jedi Masters on table. || [[File:Achievement Their Council black.png|80px]] || [[File:Achievement Their Council silver.png|80px]] || [[File:Achievement Their Council gold.png|80px]] || 1 || Generic
+|-
+| This Deal Is Getting Worse All the Time || [[Dark Deal]] is deployed on [[Bespin: Cloud City]]. || [[File:Achievement This Deal Is Getting Worse All the Time black.png|80px]] || [[File:Achievement This Deal Is Getting Worse All the Time silver.png|80px]] || [[File:Achievement This Deal Is Getting Worse All the Time gold.png|80px]] || 1 || Light Side
+|-
+| Here Goes Nothing || You occupy four [[Bespin]] locations and [[Dark Deal]] is canceled. || [[File:Achievement Here Goes Nothing black.png|80px]] || [[File:Achievement Here Goes Nothing silver.png|80px]] || [[File:Achievement Here Goes Nothing gold.png|80px]] || 5 || Light Side
+|-
+| [[This Deal Is Getting Worse All The Time / Pray I Don't Alter It Any Further|Pray I Don't Alter It Any Further]] || You deploy [[Dark Deal]] on [[Bespin: Cloud City]]. || [[File:Achievement Pray I Don't Alter It Any Further black.png|80px]] || [[File:Achievement Pray I Don't Alter It Any Further silver.png|80px]] || [[File:Achievement Pray I Don't Alter It Any Further gold.png|80px]] || 5 || Dark Side
+|-
+| Bring My Shuttle || Your [[Dark Deal]] is canceled. || [[File:Achievement Bring My Shuttle black.png|80px]] || [[File:Achievement Bring My Shuttle silver.png|80px]] || [[File:Achievement Bring My Shuttle gold.png|80px]] || 1 || Dark Side
+|}
+
+== Objectives ==
+
+An objective flips, or its test is completed.
+
+{| class="wikitable"
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
+|-
+| [[Size Matters Not]] || You complete [[Jedi Test]] #5. || [[File:Achievement Size Matters Not black.png|80px]] || [[File:Achievement Size Matters Not silver.png|80px]] || [[File:Achievement Size Matters Not gold.png|80px]] || 5 || Light Side
+|-
+| [[Dantooine Base Operations / More Dangerous Than You Realize|More Dangerous Than You Realize]] || Your [[Dantooine Base Operations / More Dangerous Than You Realize|Dantooine Base Operations]] flips. || [[File:Achievement More Dangerous Than You Realize black.png|80px]] || [[File:Achievement More Dangerous Than You Realize silver.png|80px]] || [[File:Achievement More Dangerous Than You Realize gold.png|80px]] || 5 || Light Side
+|-
+| [[Hidden Base / Systems Will Slip Through Your Fingers|Systems Will Slip Through Your Fingers]] || Your [[Hidden Base / Systems Will Slip Through Your Fingers|Hidden Base]] flips. || [[File:Achievement Systems Will Slip Through Your Fingers black.png|80px]] || [[File:Achievement Systems Will Slip Through Your Fingers silver.png|80px]] || [[File:Achievement Systems Will Slip Through Your Fingers gold.png|80px]] || 5 || Light Side
+|-
+| [[Local Uprising / Liberation|Liberation]] || Your [[Local Uprising / Liberation|Local Uprising]] flips. || [[File:Achievement Liberation black.png|80px]] || [[File:Achievement Liberation silver.png|80px]] || [[File:Achievement Liberation gold.png|80px]] || 5 || Light Side
+|-
+| [[Mind What You Have Learned / Save You It Can|Save You It Can]] || Your [[Mind What You Have Learned / Save You It Can|Mind What You Have Learned]] flips. || [[File:Achievement Save You It Can black.png|80px]] || [[File:Achievement Save You It Can silver.png|80px]] || [[File:Achievement Save You It Can gold.png|80px]] || 5 || Light Side
+|-
+| [[Rescue The Princess / Sometimes I Amaze Even Myself|Sometimes I Amaze Even Myself]] || Your [[Rescue The Princess / Sometimes I Amaze Even Myself|Rescue The Princess]] flips. || [[File:Achievement Sometimes I Amaze Even Myself black.png|80px]] || [[File:Achievement Sometimes I Amaze Even Myself silver.png|80px]] || [[File:Achievement Sometimes I Amaze Even Myself gold.png|80px]] || 5 || Light Side
+|-
+| [[Rebel Strike Team / Garrison Destroyed|Garrison Destroyed]] || Your [[Rebel Strike Team / Garrison Destroyed|Rebel Strike Team]] flips. || [[File:Achievement Garrison Destroyed black.png|80px]] || [[File:Achievement Garrison Destroyed silver.png|80px]] || [[File:Achievement Garrison Destroyed gold.png|80px]] || 5 || Light Side
+|-
+| [[Quiet Mining Colony / Independent Operation|Independent Operation]] || Your [[Quiet Mining Colony / Independent Operation|Quiet Mining Colony]] flips. || [[File:Achievement Independent Operation black.png|80px]] || [[File:Achievement Independent Operation silver.png|80px]] || [[File:Achievement Independent Operation gold.png|80px]] || 5 || Light Side
+|-
+| [[You Can Either Profit By This... / Or Be Destroyed|Or Be Destroyed]] || Your [[You Can Either Profit By This... / Or Be Destroyed|You Can Either Profit By This]] flips. || [[File:Achievement Or Be Destroyed black.png|80px]] || [[File:Achievement Or Be Destroyed silver.png|80px]] || [[File:Achievement Or Be Destroyed gold.png|80px]] || 5 || Light Side
+|-
+| I Am A Jedi || You complete [[You Must Confront Vader]]. || [[File:Achievement I Am A Jedi black.png|80px]] || [[File:Achievement I Am A Jedi silver.png|80px]] || [[File:Achievement I Am A Jedi gold.png|80px]] || 5 || Light Side
+|-
+| [[There Is Good In Him / I Can Save Him|I Can Save Him]] || Your [[There Is Good In Him / I Can Save Him|There Is Good In Him]] flips. || [[File:Achievement I Can Save Him black.png|80px]] || [[File:Achievement I Can Save Him silver.png|80px]] || [[File:Achievement I Can Save Him gold.png|80px]] || 5 || Light Side
+|-
+| [[Massassi Base Operations / One In A Million|One In A Million]] || Your [[Massassi Base Operations / One In A Million|Massassi Base Operations]] flips. || [[File:Achievement One In A Million black.png|80px]] || [[File:Achievement One In A Million silver.png|80px]] || [[File:Achievement One In A Million gold.png|80px]] || 5 || Light Side
+|-
+| [[Agents In The Court / No Love For The Empire|No Love For The Empire]] || Your [[Agents In The Court / No Love For The Empire|Agents In The Court]] flips. || [[File:Achievement No Love For The Empire black.png|80px]] || [[File:Achievement No Love For The Empire silver.png|80px]] || [[File:Achievement No Love For The Empire gold.png|80px]] || 5 || Light Side
+|-
+| [[Watch Your Step / This Place Can Be A Little Rough|This Place Can Be A Little Rough]] || Your [[Watch Your Step / This Place Can Be A Little Rough|Watch Your Step]] flips. || [[File:Achievement This Place Can Be A Little Rough black.png|80px]] || [[File:Achievement This Place Can Be A Little Rough silver.png|80px]] || [[File:Achievement This Place Can Be A Little Rough gold.png|80px]] || 5 || Light Side
+|-
+| [[Plead My Case To The Senate / Sanity And Compassion|Sanity And Compassion]] || Your [[Plead My Case To The Senate / Sanity And Compassion|Plead My Case To The Senate]] flips. || [[File:Achievement Sanity And Compassion black.png|80px]] || [[File:Achievement Sanity And Compassion silver.png|80px]] || [[File:Achievement Sanity And Compassion gold.png|80px]] || 5 || Light Side
+|-
+| [[The Hyperdrive Generator's Gone / We'll Need A New One|We'll Need A New One]] || Your [[The Hyperdrive Generator's Gone / We'll Need A New One|The Hyperdrive Generator's Gone]] flips. || [[File:Achievement We'll Need A New One black.png|80px]] || [[File:Achievement We'll Need A New One silver.png|80px]] || [[File:Achievement We'll Need A New One gold.png|80px]] || 5 || Light Side
+|-
+| [[We'll Handle This / Duel Of The Fates|Duel Of The Fates]] || Your [[We'll Handle This / Duel Of The Fates|We'll Handle This]] flips. || [[File:Achievement Duel Of The Fates black.png|80px]] || [[File:Achievement Duel Of The Fates silver.png|80px]] || [[File:Achievement Duel Of The Fates gold.png|80px]] || 5 || Light Side
+|-
+| [[We Have A Plan / They Will Be Lost And Confused|They Will Be Lost And Confused]] || Your [[We Have A Plan / They Will Be Lost And Confused|We Have A Plan]] flips. || [[File:Achievement They Will Be Lost And Confused black.png|80px]] || [[File:Achievement They Will Be Lost And Confused silver.png|80px]] || [[File:Achievement They Will Be Lost And Confused gold.png|80px]] || 5 || Light Side
+|-
+| Must Not Become a Jedi || Your opponent completes [[Jedi Test]] #5. || [[File:Achievement Must Not Become a Jedi black.png|80px]] || [[File:Achievement Must Not Become a Jedi silver.png|80px]] || [[File:Achievement Must Not Become a Jedi gold.png|80px]] || 1 || Dark Side
+|-
+| [[Carbon Chamber Testing / My Favorite Decoration|Carbon Chamber Testing]] || Your [[Carbon Chamber Testing / My Favorite Decoration|Carbon Chamber Testing]] flips. || [[File:Achievement Carbon Chamber Testing black.png|80px]] || [[File:Achievement Carbon Chamber Testing silver.png|80px]] || [[File:Achievement Carbon Chamber Testing gold.png|80px]] || 5 || Dark Side
+|-
+| [[Hunt Down And Destroy The Jedi / Their Fire Has Gone Out Of The Universe|Hunt Down And Destroy The Jedi]] || Your [[Hunt Down And Destroy The Jedi / Their Fire Has Gone Out Of The Universe|Hunt Down And Destroy The Jedi]] flips. || [[File:Achievement Hunt Down And Destroy The Jedi black.png|80px]] || [[File:Achievement Hunt Down And Destroy The Jedi silver.png|80px]] || [[File:Achievement Hunt Down And Destroy The Jedi gold.png|80px]] || 5 || Dark Side
+|-
+| [[Imperial Occupation / Imperial Control|Imperial Occupation]] || Your [[Imperial Occupation / Imperial Control|Imperial Occupation]] flips. || [[File:Achievement Imperial Occupation black.png|80px]] || [[File:Achievement Imperial Occupation silver.png|80px]] || [[File:Achievement Imperial Occupation gold.png|80px]] || 5 || Dark Side
+|-
+| [[ISB Operations / Empire's Sinister Agents|ISB Operations]] || Your [[ISB Operations / Empire's Sinister Agents|ISB Operations]] flips. || [[File:Achievement ISB Operations black.png|80px]] || [[File:Achievement ISB Operations silver.png|80px]] || [[File:Achievement ISB Operations gold.png|80px]] || 5 || Dark Side
+|-
+| [[Ralltiir Operations / In The Hands Of The Empire|Ralltiir Operations]] || Your [[Ralltiir Operations / In The Hands Of The Empire|Ralltiir Operations]] flips. || [[File:Achievement Ralltiir Operations black.png|80px]] || [[File:Achievement Ralltiir Operations silver.png|80px]] || [[File:Achievement Ralltiir Operations gold.png|80px]] || 5 || Dark Side
+|-
+| [[Endor Operations / Imperial Outpost|Endor Operations]] || Your [[Endor Operations / Imperial Outpost|Endor Operations]] flips. || [[File:Achievement Endor Operations black.png|80px]] || [[File:Achievement Endor Operations silver.png|80px]] || [[File:Achievement Endor Operations gold.png|80px]] || 5 || Dark Side
+|-
+| [[This Deal Is Getting Worse All The Time / Pray I Don't Alter It Any Further|This Deal Is Getting Worse All The Time]] || Your [[This Deal Is Getting Worse All The Time / Pray I Don't Alter It Any Further|This Deal Is Getting Worse All The Time]] flips. || [[File:Achievement This Deal Is Getting Worse All The Time black.png|80px]] || [[File:Achievement This Deal Is Getting Worse All The Time silver.png|80px]] || [[File:Achievement This Deal Is Getting Worse All The Time gold.png|80px]] || 5 || Dark Side
+|-
+| [[Court Of The Vile Gangster / I Shall Enjoy Watching You Die|Court Of The Vile Gangster]] || Your [[Court Of The Vile Gangster / I Shall Enjoy Watching You Die|Court Of The Vile Gangster]] flips. || [[File:Achievement Court Of The Vile Gangster black.png|80px]] || [[File:Achievement Court Of The Vile Gangster silver.png|80px]] || [[File:Achievement Court Of The Vile Gangster gold.png|80px]] || 5 || Dark Side
+|-
+| [[Young Fool]] || Opponent completes [[You Must Confront Vader]]. || [[File:Achievement Young Fool black.png|80px]] || [[File:Achievement Young Fool silver.png|80px]] || [[File:Achievement Young Fool gold.png|80px]] || 1 || Dark Side
+|-
+| [[Bring Him Before Me / Take Your Father's Place|Take Your Father's Place]] || Your [[Bring Him Before Me / Take Your Father's Place|Bring Him Before Me]] flips. || [[File:Achievement Take Your Father's Place black.png|80px]] || [[File:Achievement Take Your Father's Place silver.png|80px]] || [[File:Achievement Take Your Father's Place gold.png|80px]] || 5 || Dark Side
+|-
+| [[Set Your Course For Alderaan / The Ultimate Power In The Universe|The Ultimate Power In The Universe]] || Your [[Set Your Course For Alderaan / The Ultimate Power In The Universe|Set Your Course For Alderaan]] flips. || [[File:Achievement The Ultimate Power In The Universe black.png|80px]] || [[File:Achievement The Ultimate Power In The Universe silver.png|80px]] || [[File:Achievement The Ultimate Power In The Universe gold.png|80px]] || 5 || Dark Side
+|-
+| [[My Kind Of Scum / Fearless And Inventive|Fearless And Inventive]] || Your [[My Kind Of Scum / Fearless And Inventive|My Kind Of Scum]] flips. || [[File:Achievement Fearless And Inventive black.png|80px]] || [[File:Achievement Fearless And Inventive silver.png|80px]] || [[File:Achievement Fearless And Inventive gold.png|80px]] || 5 || Dark Side
+|-
+| [[Agents Of Black Sun / Vengeance Of The Dark Prince|Vengeance Of The Dark Prince]] || Your [[Agents Of Black Sun / Vengeance Of The Dark Prince|Agents Of Black Sun]] flips. || [[File:Achievement Vengeance Of The Dark Prince black.png|80px]] || [[File:Achievement Vengeance Of The Dark Prince silver.png|80px]] || [[File:Achievement Vengeance Of The Dark Prince gold.png|80px]] || 5 || Dark Side
+|-
+| [[My Lord, Is That Legal? / I Will Make It Legal|I Will Make It Legal]] || Your [[My Lord, Is That Legal? / I Will Make It Legal|My Lord, Is That Legal?]] flips. || [[File:Achievement I Will Make It Legal black.png|80px]] || [[File:Achievement I Will Make It Legal silver.png|80px]] || [[File:Achievement I Will Make It Legal gold.png|80px]] || 5 || Dark Side
+|-
+| [[No Money, No Parts, No Deal! / You're A Slave?|You're A Slave?]] || Your [[No Money, No Parts, No Deal! / You're A Slave?|No Money, No Parts, No Deal!]] flips. || [[File:Achievement You're A Slave black.png|80px]] || [[File:Achievement You're A Slave silver.png|80px]] || [[File:Achievement You're A Slave gold.png|80px]] || 5 || Dark Side
+|-
+| [[Let Them Make The First Move / At Last We Will Have Revenge|At Last We Will Have Revenge]] || Your [[Let Them Make The First Move / At Last We Will Have Revenge|Let Them Make The First Move]] flips. || [[File:Achievement At Last We Will Have Revenge black.png|80px]] || [[File:Achievement At Last We Will Have Revenge silver.png|80px]] || [[File:Achievement At Last We Will Have Revenge gold.png|80px]] || 5 || Dark Side
+|-
+| [[Invasion / In Complete Control|In Complete Control]] || Your [[Invasion / In Complete Control|Invasion]] flips. || [[File:Achievement In Complete Control black.png|80px]] || [[File:Achievement In Complete Control silver.png|80px]] || [[File:Achievement In Complete Control gold.png|80px]] || 5 || Dark Side
+|}
+
+== Game ==
+
+How the game ends.
+
+{| class="wikitable"
+! Name !! Description !! Black !! Silver !! Gold !! Points !! Side
+|-
+| She'll Hold Together || You win the game with only 1 Life Force. ||  ||  ||  || 5 || Generic
+|-
+| That Is Why You Fail || You lose the game to an opponent with only 1 Life Force. ||  ||  ||  || 1 || Generic
+|}

@@ -22,3 +22,13 @@ Removed from the page in an earlier revision; kept for reference:
 * "Narrative tip: PC remade Virtual cards to look nicer for this Remaster / Re-edit wave — launch-vs-remaster framing matches Virtual Set 1: Legacy Legacy sheet treatment. Do not invent symbol meanings beyond the PDF ICON KEY / cover (see Virtual card icons)."
 * Provenance list: the res.starwarsccg.org copy (https://res.starwarsccg.org/legacyblocks/VirtualCards12.pdf) is now in the "ia" ref.
 [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 18:29, 15 October 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 (#1521 batch 3) ==
+'''Build notes.''' Audit under swccg-guild/work#1532 (batch 3 of swccg-guild/work#1521, the follow-up to the #363 pilot), applying the launch rule in swccg-guild/work#364 (Players Committee printings lead with the latest version in their era; every historical version kept).
+* Card list: 22 rows showed the January 2007 slip (side-margin design credit) and its remaster but linked the August 2008 reissue; slips viewed (for example Anakin's Lightsaber (V) and Mara Jade, The Emperor's Hand (V), whose January slip has deploy 6). The rows now link the Original (January 2007) article that carries those images; the 2008 reissue articles are unchanged and listed under Versions. Later printings thumbnails link the latest errata card they show.
+* Game text: 21 cells used card-list expansions where the slips print [Pilot], ▲/▼ and the icons; they now equal the slips and their articles. The lead now says the text is given as the slips print it.
+* Mara Jade, The Emperor's Hand (V) (Original) gains the set sheet's slip image and its remaster in Info.
+* Family pages: landspeed 1 added to character articles that left it blank (rules default; the families' other versions show 1); publisher added where Info had none; card-ID routes (<code>Card:&lt;id&gt;</code>) created for every GEMP id with a GEMP class that had no route, and four routes that pointed at another version now land on the article carrying the id.
+* Decklists: 2005–2008 decklists that linked a Virtual Block or post-2014 article, or a superseded Original slip, now link the version of this set's card in use in the event year. Same-year changes (for example Mara Jade, The Emperor's Hand (V), whose 2008 slip changed deploy 6 to 5 on 21 March 2008, and I'm With You Too (V), revised 17 September 2007) need event dates and are left for swccg-guild/work#9.
+* '''Missing data:''' Info release dates still missing on some versions are listed in the audit table (swccg-guild/work#597); GEMP ids without a GEMP class are listed for swccg-guild/work#225.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 11:47, 8 December 2026 (UTC)
