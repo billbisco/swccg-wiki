@@ -1,5 +1,5 @@
 <includeonly>{{Hatnote|{{{1}}}}}</includeonly><noinclude>
-'''Also titled''' draws the short hatnote at the top of a card article that points to the other, different cards with the same game title. It uses the site's [[Template:Hatnote]] style.
+'''Also titled''' draws the short hatnote at the top of a card article that points to the other, different cards with the same game title ([https://github.com/swccg-guild/work/issues/1498 swccg-guild/work#1498]). It uses the site's [[Template:Hatnote]] style.
 
 * [[Template:Card]] shows it on every card article through <code><nowiki>{{Also titled/data|page={{FULLPAGENAME}}}}</nowiki></code>. Set <code>also_titled=no</code> on a card to hide it.
 * [[Template:Also titled/data]] picks the bucket <code>Template:Also titled/data/</code>''first letter'', which maps each article to its hatnote. The buckets are generated from card data; do not edit them by hand.
