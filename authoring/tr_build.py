@@ -370,15 +370,15 @@ def catalog_decktech(ds: list[dict], current: str) -> str:
     return body
 
 
-TR_HUB = """'''Tournament reports''' are players' own accounts of Star Wars CCG tournaments: who they played, what decks they met, and how they finished. They were posted on deck sites, fan sites and forums, and later recorded as videos. On this wiki each report has its own article, with the original text reproduced verbatim and uncensored, and its results are added to the event's page and the author's page.
+TR_HUB = """'''Tournament reports''' are players' own accounts of Star Wars CCG tournaments: who they played, what decks they met, and how they finished. They were posted on deck sites, fan sites and forums, and later recorded as videos. On this wiki each report has its own article, and its results are added to the event's page and the author's page.
 
 == How report articles are organized ==
 
-* '''One article per report''', titled ''<Author> <Report title> (tournament report)''. A report whose own title is crude is titled by author and event instead; the original title stays inside the article.
-* '''Report info''' gives the author, publication, event, date, finish and record; '''Games''' lists each game the author describes; '''Original report''' is the report as published.
+* '''One article per report''', titled ''<Author> <Report title> (tournament report)''. A report whose own title is crude is titled by author and event instead, and the posted title is not repeated inside the article.
+* '''Report info''' gives the author, publication, event, date, finish and record; '''Games''' lists each game the author describes; '''Original report''' is the report text.
 * The author's person page gets a '''Tournament reports''' section, and the event's page lists the reports written about it.
 * Results taken only from a report are marked as such. When a report disagrees with Decipher's records (for example on the city of an event), the wiki follows Decipher's record and notes the discrepancy.
-* A few reports have short passages removed (sexual remarks about minors, a private address). Each removal is marked in the text and explained in a ''Note on this copy''; the archive link leads to the original.
+* Every DeckTech report article carries the same note pointing to the full original in the DeckTech archive, and the Sources links to the archived originals stay.
 * Every report article is in [[:Category:Tournament reports]] and in a category for its source.
 
 == Sources ==
