@@ -95,9 +95,28 @@ def page_title(d: dict) -> str:
     return t
 
 
+def shown_title(d: dict) -> str:
+    # Title shown in the article (citation, Original report line, Sources link text).
+
+    # swccg-guild/work#1596: a withheld (crude) posted title is not repeated anywhere on the page;
+    # the neutral label "DeckTech report {id}" is used instead.
+    if d.get("title_display"):
+        return d["title_display"]
+    if d.get("withhold_title"):
+        return f"DeckTech report {str(d['id']).lstrip('d')}"
+    return d["posted_title"]
+
+
+def decktech_original_note(d: dict) -> str:
+    # Generic archive note on every DeckTech tournament report (#1596), placed above == Sources ==.
+    if d.get("hide_url"):
+        return "{{DeckTech original|kind=tournament report}}"
+    return f"{{{{DeckTech original|skilton={d['url']}|kind=tournament report}}}}"
+
+
 def ref(d: dict) -> str:
     src = SOURCES[d["source"]][1]
-    return (f'<ref name="tr-{d["id"]}">[{d["url"]} {d["posted_title"]}], {src} ({d["byline"]}, '
+    return (f'<ref name="tr-{d["id"]}">[{d["url"]} {shown_title(d)}], {src} ({d["byline"]}, '
             f'{long_date(d["date"])}). Preservation copy: [{d["mirror"]} GitHub Pages].</ref>')
 
 
@@ -149,15 +168,14 @@ def article(d: dict) -> str:
     src = SOURCES[d["source"]][1]
     lead = (f"'''{page_title(d)}''' is the tournament report {whol} posted on {src} on {long_date(d['date'])} "
             f"about {event_text(d)}.{ref(d)}")
-    if d.get("title_display"):
-        lead += " Its posted title is not shown on this wiki (see the note on this copy)."
-    elif d.get("withhold_title"):
-        lead += f" It was posted as ''{d['title']}''; that title is not used as the page title."  # original titles go through
+    # swccg-guild/work#1596 content pass: no lead sentence pointing to a withheld posted title.
     if d.get("summary"):
         lead += " " + d["summary"]
     info = [f"* '''Author:''' {whol}" + (f" (byline: {d['byline']})" if who and d['byline'] != who else "")]
     info.append(f"* '''Published:''' {long_date(d['date'])} ({src})")
-    info.append(f"* '''Report title:''' ''{d['title']}''" + (" (neutral title; the posted title is not shown)" if d.get("title_display") else ""))
+    if not d.get("withhold_title") or d.get("title_display"):
+        # A withheld (crude) posted title is not shown (#1596 R2).
+        info.append(f"* '''Report title:''' ''{d['title']}''")
     info.append(f"* '''Event:''' {event_text(d)}")
     if d.get("event_date"):
         info.append(f"* '''Event date:''' {event_long(d)}")
@@ -196,17 +214,16 @@ def article(d: dict) -> str:
         out += [f"* {x['text']}" + (f" (see [[{x['event']}]])" if x.get("event") else "") for x in ds_]
         out += [""]
     body = d["body"]
-    for r in d.get("redactions") or []:  # passages not reproduced; each marked in place
+    for r in d.get("redactions") or []:
+        # swccg-guild/work#1596 (AC6): removed passages leave no marker and no "Note on this copy";
+        # the generic {{DeckTech original}} note above == Sources == points to the full original.
         if r["text"] not in body:
-            raise SystemExit(f"{d['_key']}: redaction text not found: {r['text'][:60]!r}")
-        body = body.replace(r["text"], f"[… removed: {r['label']} …]")
-    if d.get("redactions") or d.get("title_display"):
-        out += ["== Note on this copy ==", "",
-                "Parts of this report are not reproduced on this wiki: " + d["redaction_note"].rstrip(".") + ". "
-                "Each removed passage is marked in the text below. Everything else is verbatim; the full original is in the "
-                "DeckTech archive (see Sources).", ""]
+            raise SystemExit(f"{d['_key']}: redaction text not found in body")
+        body = body.replace(r["text"], "")
+    body = re.sub(r"[ \t]+\n", "\n", body)
+    body = re.sub(r"\n{3,}", "\n\n", body)
     out += ["== Original report ==", "",
-            f"'''{d['posted_title']}'''",
+            f"'''{shown_title(d)}'''",
             f"* '''Author:''' {d['byline']}",
             f"* '''Published:''' {d['date']}",
             "",
@@ -223,9 +240,10 @@ def article(d: dict) -> str:
             see.append(f"[[{x['deck_page']}]]")
     year = (d.get("event_date") or iso(d["date"]))[:4]
     out += ["== See also ==", "", *[f"* {s}" for s in see], "",
+            *([decktech_original_note(d), ""] if d["source"] == "decktech" else []),
             "== Sources ==", "",
-            f"* [{d['url']} {d['posted_title']}], stephenskilton.com",
-            f"* [{d['mirror']} {d['posted_title']}] (GitHub Pages)", "",
+            f"* [{d['url']} {shown_title(d)}], stephenskilton.com",
+            f"* [{d['mirror']} {shown_title(d)}] (GitHub Pages)", "",
             "== References ==", "<references />", "",
             "[[Category:Tournament reports]]",
             f"[[Category:{SOURCES[d['source']][2]}]]",
@@ -318,7 +336,7 @@ def catalog_decktech(ds: list[dict], current: str) -> str:
     for d in sorted(ds, key=lambda x: (iso(x["date"]), x["id"])):
         who = person(d)
         rows.append(f"|-\n| data-sort-value=\"{iso(d['date'])}\" | {long_date(d['date'])} || {event_text(d)} || "
-                    f"[[{page_title(d)}|{d['title']}]] || "
+                    f"[[{page_title(d)}|{shown_title(d) if d.get('withhold_title') and not d.get('title_display') else d['title']}]] || "
                     f"{'[[' + who + ']]' if who else d['byline']} || {cell(d.get('author_finish'))}")
     table = ('{| class="wikitable sortable"\n|-\n! Posted !! Event !! Report !! Author !! Finish\n'
              + "\n".join(rows) + "\n|}")
@@ -418,7 +436,9 @@ def main() -> None:
     if len(set(t.lower() for t in titles)) != len(titles):
         raise SystemExit(f"duplicate report titles: {titles}")
     for d in ds:
-        emit(page_title(d), article(d))
+        rt = page_title(d)
+        # Safety guard (#1596 R10): a live report was cleaned by hand; never overwrite it with a rebuild.
+        emit(rt, b.cleaned_live_guard(rt, article(d), b.live_text(rt)))
     import tr_world as W
     log: list[str] = []
     cache: dict[str, str | None] = {}
@@ -561,8 +581,10 @@ def main() -> None:
     keys_now = {d["_key"] for d in every}
     every += [d for d in ds if d["_key"] not in keys_now]
     cur = b.live_text("DeckTech tournament reports") or ""
-    emit("DeckTech tournament reports", catalog_decktech([d for d in every if d["source"] == "decktech"], cur))
-    emit("Tournament reports", tr_hub(every))
+    # Safety guard (#1596): the catalogs were cleaned by hand in the content pass; keep the live text.
+    emit("DeckTech tournament reports", b.cleaned_live_guard(
+        "DeckTech tournament reports", catalog_decktech([d for d in every if d["source"] == "decktech"], cur), cur or None))
+    emit("Tournament reports", b.cleaned_live_guard("Tournament reports", tr_hub(every), b.live_text("Tournament reports")))
     emit("Category:Tournament reports",
          "Articles for individual Star Wars CCG tournament reports. See [[Tournament reports]].\n\n[[Category:Tournaments]]\n")
     emit("Category:DeckTech tournament reports",

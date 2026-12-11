@@ -6732,8 +6732,81 @@ def dab_fix_links(body: str) -> str:
     return _CL.sub(fix, body)
 
 
+_OLD_LEAD = re.compile(r" The published title is not used as the page title; it (?:is kept|appears) in the original post below\.")
+
+
+def _live_text(title: str) -> str | None:
+    """Current live wikitext of a wiki.swccg.com page, or None if the page does not exist."""
+    import json
+    import urllib.parse
+    import urllib.request
+    q = urllib.parse.urlencode({"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                                "titles": title, "format": "json", "formatversion": "2"})
+    req = urllib.request.Request("https://swccg.com/wiki/api.php?" + q,
+                                 headers={"User-Agent": "swccg-wiki-authoring/1.0 (https://github.com/billbisco/swccg-wiki)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        page = json.loads(r.read().decode("utf-8"))["query"]["pages"][0]
+    if "revisions" not in page:
+        return None
+    return page["revisions"][0]["slots"]["main"]["content"]
+
+
+def content_pass_deck_page(title: str, body: str) -> str:
+    """Apply the swccg-guild/work#1596 content-pass conventions to a generated DeckTech deck page.
+
+    - No "The published title is not used as the page title..." lead sentence.
+    - On a page whose published title is withheld (generic "{Player} LS/DS" title), the posted title is
+      not repeated in the Deck info "Published title" line, the bold title line of == Original post ==,
+      or the link text of the citation and Sources links (neutral label "DeckTech post {id}").
+    - The generic {{DeckTech original}} note goes once, directly above == Sources ==.
+    Posted prose itself is reviewed by hand in the content pass; the live-page guard in write_page()
+    keeps a rebuild from replacing a page that was already cleaned.
+    """
+    # A withheld published title leaves the generic page title "{Player} LS/DS" (or "{Event} {Player} LS/DS").
+    body = _OLD_LEAD.sub("", body)
+    m = re.search(r"decktech\.net/starwarsccg/deck/(\d+)", body)
+    pid = m.group(1) if m else None
+    # A withheld published title leaves a generic title ending in LS/DS that does not contain the posted title.
+    withheld = False
+    if re.search(r" (?:LS|DS)$", title):
+        om = re.search(r"== Original post ==\n\n'''.*?'''\n", body)
+        posted = om.group(0).split("\n\n", 1)[1].strip()[3:-3] if om else ""
+        norm = lambda x: re.sub(r"\W+", " ", x).strip().casefold()
+        withheld = not posted or norm(posted) not in norm(title)
+    if withheld and pid:
+        body = re.sub(r"^\* '''Published title:''' .*\n", "", body, count=1, flags=re.M)
+        body = re.sub(r"(== Original post ==\n\n)'''.*?'''\n",
+                      lambda mm: mm.group(1) + "'''" + f"DeckTech post {pid}'''\n", body, count=1)
+        label = f"DeckTech post {pid}"
+        body = re.sub(r"(\[https?://(?:www\.)?decktech\.net/starwarsccg/deck/" + pid + r"/? )([^\]]+)(\])",
+                      lambda mm: mm.group(1) + label + mm.group(3), body)
+        body = re.sub(r"(\[https?://(?:www\.)?(?:stephenskilton\.com|stevetotheizz0\.github\.io)/decktech_archives/" + pid + r"/? )([^\]]+)(\])",
+                      lambda mm: mm.group(1) + label + mm.group(3), body)
+        body = re.sub(r"(\[https?://web\.archive\.org/web/\d+[^ \]]*" + pid + r"[^ \]]* )([^\]]+)(\])",
+                      lambda mm: mm.group(1) + label + mm.group(3), body)
+    if "{{DeckTech original" not in body and "\n== Sources ==" in body and pid:
+        wb = WAYBACK.get(("live", int(pid)))
+        note = "{{DeckTech original" + (f"|wayback={wb}" if wb else "") + f"|skilton={skilton_deck(int(pid))}|kind=deck post}}}}"
+        i = body.find("\n== Sources ==")
+        body = body[:i].rstrip("\n") + "\n\n" + note + "\n" + body[i:]
+    return body
+
+
 def write_page(title: str, body: str) -> Path:
     PAGES.mkdir(exist_ok=True)
+    if "== Original post ==" in body:
+        # DeckTech deck page: apply the swccg-guild/work#1596 content-pass conventions and never
+        # overwrite a live deck page that was already cleaned.
+        body = content_pass_deck_page(title, body)
+        live = _live_text(title)
+        if live is not None and live != body:
+            import os
+            if os.environ.get("DECKTECH_REBUILD_LIVE") == "1":
+                print("WARN", title, "is already live; rebuilding it because DECKTECH_REBUILD_LIVE=1 (check it against the live page)")
+            else:
+                print("GUARD", title, "is already live; kept the live text instead of the rebuild "
+                      "(swccg-guild/work#1596: a rebuild could bring back cleaned text)")
+                body = live
     path = PAGES / slug_file(title)
     if not body.endswith("\n"):
         body += "\n"
@@ -12144,7 +12217,7 @@ def bowman_ds_page() -> str:
     start = wiki_card("Bring Him Before Me / Take Your Father's Place", "DARK")
     published = "BHBM - Bastard He Bit Me - Well that’s cuz you won"
     desc = "Classic Ghetto BMBM Deck with tons of battle damage potential."
-    return f"""'''{BOWMAN_DS_TITLE}''' is the [[Dark]] constructed list [[Geoff Bowman]] posted on DeckTech. The published title is not used as the page title; it is kept in the original post below.{post_ref("dt-23847", 23847, published, 'Geoff "GG BLADE" Bowman, 9 June 2002')}
+    return f"""'''{BOWMAN_DS_TITLE}''' is the [[Dark]] constructed list [[Geoff Bowman]] posted on DeckTech.{post_ref("dt-23847", 23847, published, 'Geoff "GG BLADE" Bowman, 9 June 2002')}
 
 == Deck info ==
 * '''Player:''' [[Geoff Bowman]]
@@ -14197,7 +14270,7 @@ def hayward_ls_page() -> str:
         "NON-EP1...AKA NO EPISODE 1 CARDS...AKA NO CARDS WITH AN EPISODE 1 "
         "ICON...other than that a rebel strike team deck"
     )
-    return f"""'''{HAYWARD_LS_TITLE}''' is the [[Light]] constructed list [[Taylor Hayward]] posted on DeckTech. The published title is not used as the page title; it is kept in the original post below.{post_ref("dt-23334", 23334, published, 'Taylor "JediMaster10" Hayward, 13 May 2002')}
+    return f"""'''{HAYWARD_LS_TITLE}''' is the [[Light]] constructed list [[Taylor Hayward]] posted on DeckTech.{post_ref("dt-23334", 23334, published, 'Taylor "JediMaster10" Hayward, 13 May 2002')}
 
 == Deck info ==
 * '''Player:''' [[Taylor Hayward]]
@@ -15839,7 +15912,7 @@ def casey_merry_stub() -> str:
 def silva_ds_page() -> str:
     start = wiki_card("You May Start Your Landing", "DARK")
     desc = "Walkers...the unbeatable style."
-    return f"""'''{SILVA_DS_TITLE}''' is the [[Dark]] constructed list [[Darryll Silva]] posted on DeckTech. The published title is not used as the page title; it appears in the original post below.{post_ref("dt-22701", 22701, "DeckTech post 22701", 'Darryll "217" Silva, 9 April 2002')}
+    return f"""'''{SILVA_DS_TITLE}''' is the [[Dark]] constructed list [[Darryll Silva]] posted on DeckTech.{post_ref("dt-22701", 22701, "DeckTech post 22701", 'Darryll "217" Silva, 9 April 2002')}
 
 == Deck info ==
 * '''Player:''' [[Darryll Silva]]

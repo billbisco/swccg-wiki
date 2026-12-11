@@ -1,6 +1,6 @@
 # Brief: finish tournament-report data files (SWCCG wiki)
 
-Every tournament report gets its own wiki article (with the report text verbatim and uncensored), and its results feed the tournament (hub) pages and player pages. You finish the data file; I build, apply and edit hubs. You do NOT build, apply, commit or push, and you only touch the `tournament-reports/<source>/<id>.json` files you are assigned.
+Every tournament report gets its own wiki article (report text as published, cleaned under the DeckTech content pass rules of swccg-guild/work#1596; see the end of this brief), and its results feed the tournament (hub) pages and player pages. You finish the data file; I build, apply and edit hubs. You do NOT build, apply, commit or push, and you only touch the `tournament-reports/<source>/<id>.json` files you are assigned.
 
 Working dir: `/home/claude/swccg-wiki/authoring`. Python 3. Live page check: `python3 -c "import decktech_batch as b; print(b.live_text('Page Title') is not None)"` (prints the wikitext with `print(b.live_text(...))`).
 
@@ -8,11 +8,11 @@ Working dir: `/home/claude/swccg-wiki/authoring`. Python 3. Live page check: `py
 `tournament-reports/decktech/<id>.json` already holds the fetched report: `posted_title` (the archive only keeps a URL slug), `byline`, `date` (posted), `body` (verbatim text). Read the whole body.
 
 ## Never change
-`body`, `byline`, `posted_title`, `url`, `mirror`, `date`. The body is published verbatim: no censoring, no typo fixes, no trimming.
+`body`, `byline`, `posted_title`, `url`, `mirror`, `date`. Keep `body` as fetched here; the wiki page built from it follows the DeckTech content pass rules (swccg-guild/work#1596, see the end of this brief): crude passages are removed cleanly with no marker.
 
 ## Fields you add (exact keys)
 - `title`: readable report title. The archive URL slug lost punctuation ("rochester-ny-7-31-99"); rebuild it from the slug words only, restoring obvious capitals, apostrophes and dates ("Rochester NY 7-31-99", "Sokol's DCon 2000 Report"). Don't add words. No `# < > [ ] { } |` and no "/" (write dates with "-"). If the slug words are crude, still use them here but set `withhold_title: true` (see below).
-- `withhold_title`: true only when the title is crude (swearing or euphemisms for it such as "Mofo", sexual or drug jokes, slurs, jokes about real tragedies). The page is then titled by author + event. The text inside the article stays uncensored.
+- `withhold_title`: true only when the title is crude (swearing or euphemisms for it such as "Mofo", sexual or drug jokes, slurs, jokes about real tragedies). The page is then titled by author + event. Since the content pass (swccg-guild/work#1596) the crude posted title is not shown anywhere in the article or the catalog; the builder uses the neutral label `DeckTech report {id}`.
 - `author`: real name "First Last" (title case) from the byline; a prank or handle-only byline is credited by the handle. `author_page`: "existing" | "new" | "none" (none only when there is no name or handle). `author_link`: set only when the person page has a different title (e.g. accents); never a redirect.
 - `event`: the wiki hub title for the event the report covers, e.g. "2000 Milford Grand Slam", "2001 New York State Championship", "1999 Decipher World Championship". Check [[List of SWCCG tournaments]] (`b.live_text("List of SWCCG tournaments")`) and the live hub. If no hub exists, propose a name in the house style `<year> <Place> <Event type>` and set `event_status: "new"`; existing hub → "existing"; an unnamed local / store event still gets a name (see "Every event is named" below) and its description in `event_desc` (e.g. "a sanctioned tournament in Rochester, New York").
 - `event_date`: ISO date (or "2000-04" / "2000") of the event, from the report (not the posting date). `event_site`: city/state/country as stated, or null. `event_type`: "Grand Slam" | "State Championship" | "Regional" | "DPC" | "World Championship" | "Local" | … as stated. `players`: number of players if stated, else null.
@@ -62,16 +62,25 @@ For each id: title, author (+page status), event (+status), event date, author f
 - Several events in one city and month: every new one gets its day in the name; one already built keeps its live name (renaming a built event breaks links), so don't ask for a rename.
 - Two reports with the same author and title (a weekly "Mirkwood Deadbody Style"): set `page_title` to "<Author> <Title> (<day month year>)" on each.
 - An unnamed opponent is `null` (put the report's words, e.g. "some guy", in the game note), never a name string; lowercase phrases are not names. (Batch 16 created a "Some guy" page by mistake.)
-- Players who were minors are players like anyone else. Name and link them as usual; age remarks stay in the verbatim text only. The one exception is unchanged: reports that sexualize children are not published.
+- Players who were minors are players like anyone else. Name and link them as usual; age remarks stay in the report text only. The one exception is unchanged: reports that sexualize children are not published.
 - A name that the wiki has as a disambiguation page ("Paul Feldman"): map it to the right person or leave player_page false; never link the disambiguation page.
 - Hearsay ("he won, I heard") and hedged finishes ("5th or 6th (I think)") are not recorded as results or hub winners; put them in notes.
 - When a hub already links a person under one of several pages for him (Michael Dalton / Michael L. Dalton / Mike Dalton), use the page the byline matches and say in notes that the hub uses another; I merge the hub rows by hand (a second "1st" row appeared on 2001 New Jersey State Championship).
 - A handle-only byline with no name in the report (". \"Ulaire Fred\" .") is credited by the handle: `author` = the handle, `author_page` "none". `author` must never be null (the builder refuses it).
 - A city inferred from other events at the same store is not a city: name the event by state ("April 2001 Georgia tournament").
-- **No content holds.** Reports are historical records and are published verbatim and uncensored, whatever they say about anyone. The only change ever made is the wiki *page title*: a crude report title is not used as the page title (`withhold_title: true`), but the original title is still shown in the article and the catalog. Never set `skip` for content.
+- ~~**No content holds.** Reports are historical records and are published verbatim and uncensored, whatever they say about anyone.~~ Superseded by the DeckTech content pass (swccg-guild/work#1596, December 2026): see the end of this brief. A crude report title is not used as the page title (`withhold_title: true`) and is no longer shown in the article or the catalog. Never set `skip` for content.
 
 ## Redactions and loose tournaments
 
-- Reports are published verbatim. The only passages left out are sexual remarks about minors and private addresses: list them in `redactions` [{text (exact body substring), label}] with a general `redaction_note`; the builder marks each cut in place and adds a "Note on this copy". A private posted title gets `title_display` + `withhold_title`; a private archive slug gets `hide_url` (links go to the archive index).
+- Reports are published verbatim. The only passages left out are sexual remarks about minors and private addresses: list them in `redactions` [{text (exact body substring), label}] with a general `redaction_note`; the builder removes each passage cleanly, with no marker and no "Note on this copy" (swccg-guild/work#1596). A private posted title gets `title_display` + `withhold_title`; a private archive slug gets `hide_url` (links go to the archive index).
 - "Tournament" is used loosely: casual sessions, points nights, house games and follow-up notes all get articles tied to an event (a note attaches to the event of the report it follows).
 - Posts with no article (reposts, failed postings, empty entries, other games, non-play posts) are listed at [[DeckTech posts without report articles]] with archive links.
+
+## 2026-12 DeckTech content pass (swccg-guild/work#1596; overrides the older "verbatim and uncensored" rules)
+- The shared rules are in `billbisco/ai-team-skills`: `shared/swccg-wiki/decktech-content-pass.md`. DeckTech tournament reports get the same pass as deck pages.
+- **Crude titles and crude posted text are removed cleanly, with no marker at the spot.** Nothing is masked or reworded in place. This covers crude report titles, profanity and crude language (including casual or idiomatic crude phrases), sexual remarks, slurs, drug jokes, violence against people, and suggestive card nicknames in titles and prose.
+- A crude report title is renamed to `{Author} {Event} (tournament report)`, with no redirect. On a renamed report the old title is not repeated in the lead, the `Report title` line, the bold title line of `== Original report ==`, or the link text of the citation and Sources links (those use `DeckTech report {id}`). There is no "It was posted as…" lead sentence.
+- The old `== Note on this copy ==` sections and `[… removed …]` markers are gone. Every DeckTech tournament report carries the generic note `{{DeckTech original|skilton=...|kind=tournament report}}` once, directly above `== Sources ==`.
+- Author, date, event, results, games and the Sources links to the archived originals stay. No report is deleted.
+- `tr_build.py` follows these conventions for new reports. If a report article or catalog is already live, it keeps the live text and prints `GUARD ...` instead of rebuilding it, because a rebuild from the data file could bring back cleaned text. Do not set `DECKTECH_REBUILD_LIVE=1` unless the rebuilt text has been checked against the live page by hand.
+- Never quote crude text in tickets, comments, commit messages, notes or evidence; identify a report by its DeckTech id.

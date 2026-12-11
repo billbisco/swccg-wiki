@@ -461,6 +461,38 @@ def plink(d: dict) -> str:
     return f"[[{d['player']}]]"
 
 
+def decktech_original_note(d: dict) -> str:
+    """Generic archive note on every DeckTech deck page (swccg-guild/work#1596), placed above == Sources ==."""
+    pid = d["id"]
+    wb = gd.WAYBACK.get(("live", pid))
+    parts = ["{{DeckTech original"]
+    if wb:
+        parts.append(f"|wayback={wb}")
+    parts.append(f"|skilton={gd.skilton_deck(pid)}")
+    parts.append("|kind=deck post}}")
+    return "".join(parts)
+
+
+def cleaned_live_guard(title: str, built: str, live: str | None) -> str:
+    """Safety guard (swccg-guild/work#1596 R10): never overwrite a live DeckTech page with a rebuild.
+
+    Live DeckTech deck pages and tournament reports were cleaned by hand in the #1596 content pass.
+    A rebuild from the archived post would bring back removed text, so when the page already exists
+    on the wiki the live text is kept and a warning is printed. Set DECKTECH_REBUILD_LIVE=1 only
+    after checking the rebuilt text against the live page by hand.
+    """
+    if live is None:
+        return built
+    import os
+    if os.environ.get("DECKTECH_REBUILD_LIVE") == "1":
+        print(f"WARN {title}: live page exists; rebuilding it because DECKTECH_REBUILD_LIVE=1 (check it against the live page)")
+        return built
+    why = " (live page carries the #1596 generic note)" if "{{DeckTech original" in live else ""
+    print(f"GUARD {title}: already live{why}; kept the live text instead of the rebuild "
+          "(swccg-guild/work#1596: a rebuild could bring back cleaned text)")
+    return live
+
+
 def deck_page(d: dict) -> str:
     side_u = d["side"].upper()
     t, pid, lbl = dest_title(d), d["id"], label(d)
@@ -473,8 +505,7 @@ def deck_page(d: dict) -> str:
     intro += "."
     if d.get("player_note"):
         intro += " " + d["player_note"]
-    if not d.get("use_published_title"):
-        intro += " The published title is not used as the page title; it appears in the original post below."
+    # swccg-guild/work#1596 content pass: no "published title is not used as the page title" lead sentence.
     info = [f"* '''Player:''' {plink(d)}"]
     if d.get("kind") == "tournament":
         info += [f"* '''Event:''' [[{d['event']}]]", f"* '''Finish:''' {d['finish']}"]
@@ -511,6 +542,11 @@ def deck_page(d: dict) -> str:
     note = f"\n{d['shields_note']}\n" if d.get("shields_note") and (shield_era or d.get("shields")) else ""
     see = ([] if d.get("player_page") == "none" else [f"* {plink(d)}"]) + ([f"* [[{d['event']}]]"] if d.get("event") else []) + [
         "* [[DeckTech decks]]", "* [[Decklists]]", f"* [[{d['format']}]]"]
+    original = gd.formatted_original_post(pid, description=d.get("description", ""))
+    if not d.get("use_published_title"):
+        # Renamed page: the posted title is not repeated as the bold line of == Original post ==.
+        original = re.sub(r"(== Original post ==\n\n)'''.*?'''\n",
+                          lambda m: m.group(1) + f"'''DeckTech post {pid}'''\n", original, count=1)
     return f"""{intro}{gd.post_ref(f"dt-{pid}", pid, lbl, byline)}
 
 == Deck info ==
@@ -520,11 +556,13 @@ def deck_page(d: dict) -> str:
 
 {gd.table_from_rows(rows_of(d), side_u)}
 {shields}{note}{unknown_note(d)}
-{gd.formatted_original_post(pid, description=d.get("description", ""))}
+{original}
 
 == See also ==
 
 {chr(10).join(see)}
+
+{decktech_original_note(d)}
 
 == Sources ==
 
@@ -847,7 +885,8 @@ def cmd_build(batch: str, ids: list[str]) -> None:
         qty = sum(int(r[0]) for r in d["cards"])
         print(f"{d['id']} {dest_title(d)} qty={qty}")
         gd.print_lookups(rows_of(d), d["side"].upper())
-        emit(dest_title(d), deck_page(d))
+        dt = dest_title(d)
+        emit(dt, cleaned_live_guard(dt, deck_page(d), live_text(dt)))
         if d.get("player_page") == "none":
             continue
         pname = d.get("player_link") or d["player"]  # the person page itself, never a redirect to it
