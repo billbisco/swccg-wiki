@@ -214,7 +214,7 @@ def push_dump(repo: Path, attempts: int = 5, retry_seconds: float = 3) -> dict:
     staged = checked(repo, "diff", "--cached", "--name-only", "-z").stdout
     if any(not path.startswith("pages/") for path in staged.split("\0") if path):
         raise SyncError("Unrelated staged changes; refusing to commit them")
-    checked(repo, "add", "--", "pages")
+    checked(repo, "add", "-A", "--", "pages")  # stage deletions too (#1625 follow-up)
     changed = git(repo, "diff", "--cached", "--quiet")
     if changed.returncode == 0:
         print("No wikitext changes", flush=True)
