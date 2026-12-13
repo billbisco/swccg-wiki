@@ -257,6 +257,48 @@ class Control:
             self.state.update(probe_url=None,probe_accepted=False,next_attempt=self.clock()+self.MIN_PAUSE,reason='canary source limited')
         self.save()
 
+    AUTH_RECHECK_S = 6 * 60 * 60
+
+    def auth_recheck_due(self) -> bool:
+        """auth_blocked may make one authenticated status check per 6 hours.
+
+        The last check time is persisted, so timer runs cannot multiply it. A
+        shared cooldown (provider hold, Retry-After carried into next_attempt)
+        and a longer Retry-After from an earlier recheck both hold it back.
+        """
+        s = self.state
+        if s["mode"] != "auth_blocked" or not self.credential:
+            return False
+        now = self.clock()
+        if s.get("next_attempt", 0) > now:
+            return False
+        last = s.get("auth_recheck_at", 0)
+        if not isinstance(last, (int, float)) or not math.isfinite(last):
+            last = 0
+        not_before = s.get("auth_recheck_not_before", 0)
+        if not isinstance(not_before, (int, float)) or not math.isfinite(not_before):
+            not_before = 0
+        return now >= max(last + self.AUTH_RECHECK_S, not_before)
+
+    def auth_recheck_started(self) -> None:
+        self.state["auth_recheck_at"] = self.clock()
+        self.save()
+
+    def auth_recheck_accepted(self) -> None:
+        """Status check returned 200: allow the existing one-canary recovery."""
+        self.state.update(mode="half_open", next_attempt=0,
+                          reason="authenticated status recheck accepted; one verified canary required")
+        self.state.pop("auth_recheck_not_before", None)
+        self.save()
+
+    def auth_recheck_rejected(self, status, retry_after=None) -> None:
+        """Still rejected or no answer: stay auth_blocked; record status and Retry-After."""
+        self.state["auth_recheck_status"] = status
+        wait = retry_seconds(retry_after, self.clock())
+        if wait > 0:
+            self.state["auth_recheck_not_before"] = self.clock() + wait
+        self.save()
+
     def authentication_failed(self):
         self.pace_signals.append({"kind": "auth", "event": "http_auth", "status": 401})
         accepted = self.accepted_probe()
