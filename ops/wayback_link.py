@@ -121,6 +121,48 @@ def live_link_re(kind: str, num: str) -> re.Pattern:
                       r"(?:(?!p=)[^\s\]|<}])*(?<![\w])t=" + num + r"(?!\d)(?:(?!p=)[^\s\]|<}])*(?=[\s\]|<}]|$)")
 
 
+# ---------------------------------------------------------------- stale preservation lines (#1625 follow-up)
+# On a rename, blur or re-upload the File page keeps the old "exact original" lines; they point at the
+# old title or at the pre-blur bytes, so they are replaced instead of a second line being appended.
+_IA_LINE_RE = re.compile(r"^.*archive\.org copy of this exact original.*$\n?", re.M)
+_ORIG_LINE_RE = re.compile(r"^.*Wayback copy of this exact original.*$\n?", re.M)
+_CAPTURE_RE = re.compile(r"web\.archive\.org/web/(\d{14})[a-z_]*/(\S+?)(?=[\s\]])")
+
+
+def _norm_url(u: str) -> str:
+    u = re.sub(r"^https?://(?:www\.)?", "", urllib.parse.unquote(u or "")).replace(" ", "_")
+    return u.replace("wiki.swccg.com/images/", "swccg.com/wiki/images/")
+
+
+def strip_stale_ia_lines(text: str, item: str, name: str) -> str:
+    """Drop archive.org item lines that do not link this exact item file."""
+    keep = {IA.download_url(item, name), "%s/%s/%s" % (IA.DOWNLOAD, item, name)}
+    return _IA_LINE_RE.sub(lambda m: m.group(0) if any(k in m.group(0) for k in keep) else "", text)
+
+
+def strip_stale_original_lines(text: str, original: str, not_before: str | None = None) -> str:
+    """Drop Wayback "exact original" lines whose capture is of another URL (old title) or older
+    than the current file version (not_before = 14-digit UTC timestamp, e.g. a pre-blur capture)."""
+    want = _norm_url(original)
+
+    def keep(m):
+        c = _CAPTURE_RE.search(m.group(0))
+        if not c:
+            return m.group(0)
+        if _norm_url(c.group(2)) != want or (not_before and c.group(1) < not_before):
+            return ""
+        return m.group(0)
+    return _ORIG_LINE_RE.sub(keep, text)
+
+
+def denied_title(title: str) -> bool:
+    """File title on the archive.org removal denylist (removed photos): never link it."""
+    try:
+        return (title[5:] if title.startswith("File:") else title).replace(" ", "_") in IA.load_denylist()[1]
+    except Exception:  # noqa - no denylist readable: behave as before
+        return False
+
+
 def has_capture_of(text: str, original: str) -> bool:
     """True if text already links any Wayback capture of this original URL."""
     tail = re.sub(r"^https?://(?:www\.)?", "", original)
@@ -131,11 +173,16 @@ def has_capture_of(text: str, original: str) -> bool:
     return False
 
 
-def add_original_line(text: str, capture: str, original: str) -> str | None:
-    """File page: add the Preservation line. None = already there."""
-    if capture in text or has_capture_of(text, original):
-        return None
-    return _put_preservation_line(text, ORIGINAL_LINE % capture)
+def add_original_line(text: str, capture: str, original: str, not_before: str | None = None) -> str | None:
+    """File page: add the Preservation line. None = already there. Stale lines (other title, or a
+    capture older than the current version) are removed; a pre-current capture is never added."""
+    clean = strip_stale_original_lines(text, original, not_before)
+    m = re.search(r"/web/(\d{14})", capture)
+    if not_before and m and m.group(1) < not_before:
+        return clean if clean != text else None
+    if capture in clean or has_capture_of(clean, original):
+        return clean if clean != text else None
+    return _put_preservation_line(clean, ORIGINAL_LINE % capture)
 
 
 def ia_title(item: str, name: str) -> str | None:
@@ -154,10 +201,12 @@ def has_ia_copy(text: str, item: str, name: str) -> bool:
 
 
 def add_ia_line(text: str, item: str, name: str) -> str | None:
-    """File page: add the archive.org item line to == Preservation ==. None = already there."""
-    if has_ia_copy(text, item, name):
-        return None
-    return _put_preservation_line(text, IA_LINE % IA.download_url(item, name))
+    """File page: add the archive.org item line to == Preservation ==. None = already there.
+    Lines linking another item file (old title / old version) are replaced, never kept beside it."""
+    clean = strip_stale_ia_lines(text, item, name)
+    if has_ia_copy(clean, item, name):
+        return clean if clean != text else None
+    return _put_preservation_line(clean, IA_LINE % IA.download_url(item, name))
 
 
 def plan_ia_jobs(verified: dict) -> list[dict]:
@@ -165,7 +214,7 @@ def plan_ia_jobs(verified: dict) -> list[dict]:
     jobs = []
     for _key, r in sorted(verified.items()):
         t = ia_title(r["item"], r["name"])
-        if t:
+        if t and not denied_title(t):
             jobs.append({"title": t, "item": r["item"], "name": r["name"], "sha1": r["sha1"].lower(),
                          "key": "ia|%s|%s" % (t, r["sha1"].lower())})
     return jobs
@@ -346,6 +395,15 @@ class Wiki:
         rev = pg["revisions"][0]
         return rev["slots"]["main"]["content"], rev["timestamp"], cur
 
+    def file_timestamp(self, title: str) -> str | None:
+        """14-digit UTC timestamp of the current file version, or None."""
+        p = self.call({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "timestamp"})
+        for pg in p.get("query", {}).get("pages", []):
+            ii = pg.get("imageinfo") or []
+            if ii and ii[0].get("timestamp"):
+                return re.sub(r"\D", "", ii[0]["timestamp"])[:14]
+        return None
+
     def sha1s(self, titles: list[str]) -> dict:
         """{title as asked: hex SHA-1 of the current file, or None if missing}; up to 50 titles."""
         p = self.call({"action": "query", "titles": "|".join(titles[:50]), "prop": "imageinfo",
@@ -445,8 +503,12 @@ def _link_wayback(repo: Path, state: dict, get_wiki, *, seconds: float, limit: i
             if text is None:
                 res = "missing"
             else:
-                if j["kind"] == "original":
-                    new = add_original_line(text, j["capture"], j["url"])
+                if j["kind"] == "original" and denied_title(j["title"]):
+                    new = text  # removed photo: never link it (#1625 follow-up)
+                elif j["kind"] == "original":
+                    ft = getattr(wiki, "file_timestamp", None)
+                    nb = ft(j["title"]) if ft and j["title"].startswith("File:") else None
+                    new = add_original_line(text, j["capture"], j["url"], nb)
                     new = new if new is not None else text
                 else:
                     new, _n = add_preserved_copy(text, j["keys"], j["capture"], j["url"])

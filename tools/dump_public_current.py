@@ -287,6 +287,23 @@ class Exporter:
             raise ExportError("Generated output path follows a redirected repository directory")
         return path
 
+    def prune_deleted(self, live_ids):
+        """Remove numeric page files whose page id left the closing inventory (deleted or
+        hidden on the wiki), so deleted pages do not linger at the tip (#1625 follow-up)."""
+        if not live_ids:
+            raise ExportError("Empty closing inventory; refusing to prune")
+        removed = 0
+        for folder in ("pages/by-id", "pages/public-current/payloads"):
+            base = self.root / folder
+            if not base.is_dir():
+                continue
+            for path in base.glob("*.wiki"):
+                if path.stem.isdigit() and int(path.stem) not in live_ids:
+                    path.unlink()
+                    removed += 1
+        print(f"Pruned {removed} page files no longer in the public inventory", flush=True)
+        return removed
+
     def emit(self):
         records, closing, aliases = self.records(), self.closing_rows(), self.aliases()
         if not closing.keys() <= records.keys():
@@ -342,6 +359,7 @@ class Exporter:
                     "namespace_metadata": metadata,
                     "index_sha256": hashlib.sha256(index_data).hexdigest(), "completed_at": utcnow()}
         atomic(self.output_path("pages/public-current/manifest.json"), json_bytes(manifest))
+        self.prune_deleted(set(closing))
         self.state["phase"] = "complete"
         self.save()
         print(f"Completed exact public export: {len(index)} pages, {len(closing)} inventory IDs, {len(excluded)} explicitly excluded, {total_bytes} bytes", flush=True)

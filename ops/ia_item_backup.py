@@ -44,6 +44,47 @@ IMAGES = Path("/mnt/HC_Volume_107153504/wiki_images")
 SNAPSHOTS = Path("/opt/swccg-res/snapshots")
 SKIP_DIRS = {"thumb", "temp", "lockdir", "deleted", "transcoded"}
 SKIP_FILES = {"DELETED-after-wayback.log", ".htaccess", "README"}
+# Removed / pre-blur originals that must never be (re)uploaded and must be deleted from our items
+# (#1625 follow-up). Root-only, never committed: "sha1<TAB>name" per line (either column may be empty).
+DENYLIST = Path(os.environ.get("IA_DENYLIST", "/etc/swccg-ops/ia-removal-denylist.tsv"))
+PRUNE_MAX = int(os.environ.get("IA_PRUNE_MAX", "300"))
+
+
+def load_denylist(path: Path | None = None) -> tuple[set, set]:
+    """(sha1s, file names) that must not be on archive.org. Names are bare MediaWiki names
+    (underscores); an images/archive/ copy "<ts>!Name" matches Name."""
+    sha, names = set(), set()
+    f = path or DENYLIST
+    try:
+        lines = f.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return sha, names
+    for ln in lines:
+        if not ln.strip() or ln.lstrip().startswith("#"):
+            continue
+        cols = ln.split("\t")
+        h = cols[0].strip().lower()
+        if re.fullmatch(r"[0-9a-f]{40}", h):
+            sha.add(h)
+        if len(cols) > 1 and cols[1].strip():
+            names.add(cols[1].strip().replace(" ", "_"))
+    return sha, names
+
+
+def bare_name(name: str) -> str:
+    base = name.rsplit("/", 1)[-1]
+    return base.split("!", 1)[1] if "!" in base else base
+
+
+def denied(name: str, sha1hex: str | None, deny: tuple[set, set]) -> bool:
+    return bool((sha1hex and sha1hex.lower() in deny[0]) or bare_name(name) in deny[1])
+
+
+def local_path(item: str, name: str) -> Path | None:
+    if item == "swccg-wiki-images-archive":
+        return IMAGES / "archive" / name
+    m = re.match(r"^swccg-wiki-images-([0-9a-f])$", item)
+    return IMAGES / m.group(1) / name if m else None
 
 
 def items_for(group: str) -> dict[str, tuple[Path, str, str]]:
@@ -251,6 +292,89 @@ def put(auth: str, item: str, name: str, path: Path, md5hex: str, meta: dict, fi
     raise Stop("archive.org S3 kept refusing; stopping this run")
 
 
+def delete(auth: str, item: str, name: str) -> bool:
+    """IA S3 DELETE of one file and its derivatives. True when gone (404 counts as gone)."""
+    url = f"{S3}/{item}/{urllib.parse.quote(name)}"
+    h = {"x-archive-cascade-delete": "1", "x-archive-keep-old-version": "0"}
+    wait = 30
+    for attempt in range(4):
+        try:
+            with request("DELETE", url, auth, None, h, timeout=120) as r:
+                r.read()
+            return True
+        except urllib.error.HTTPError as e:
+            body = e.read()[:300].decode("utf-8", "replace")
+            if e.code == 404:
+                return True
+            if e.code == 429:
+                raise Stop(f"429 from archive.org S3: {body[:120]}")
+            if e.code in (503, 500) or "SlowDown" in body:
+                ra = e.headers.get("Retry-After")
+                time.sleep(max(wait, int(ra) if ra and ra.isdigit() else 0)); wait *= 2
+                continue
+            raise RuntimeError(f"HTTP {e.code}: {body[:160]}")
+        except OSError:
+            time.sleep(wait); wait *= 2
+    raise Stop("archive.org S3 kept refusing deletes; stopping this run")
+
+
+def purge_ledger(auth: str, led: dict, deny: tuple[set, set], prune_missing: bool, dry_run: bool) -> dict:
+    """Delete from our image items (a) every ledger copy on the denylist and (b) with prune_missing,
+    copies whose file is gone from disk (deleted or renamed on the wiki). Ledger-based, so cheap."""
+    st: dict = {}
+    todo = []
+    for key, r in list(led.items()):
+        item, name = r.get("item", ""), r.get("name", "")
+        if not item.startswith("swccg-wiki-images-"):
+            continue
+        if denied(name, r.get("sha1"), deny):
+            todo.append((key, "denylist"))
+        elif prune_missing:
+            lp = local_path(item, name)
+            if lp is not None and not lp.exists():
+                todo.append((key, "missing"))
+    missing = sum(1 for _, why in todo if why == "missing")
+    if missing and (not IMAGES.is_dir() or not any(IMAGES.iterdir()) or missing > PRUNE_MAX):
+        print("IA-PRUNE refused", missing, "missing files (images volume unmounted or over IA_PRUNE_MAX",
+              PRUNE_MAX, "); denylist deletes still run", flush=True)
+        todo = [t for t in todo if t[1] == "denylist"]
+    for key, why in todo:
+        r = led[key]
+        if dry_run:
+            st["would_delete_" + why] = st.get("would_delete_" + why, 0) + 1; continue
+        try:
+            delete(auth, r["item"], r["name"])
+        except RuntimeError as e:
+            print("IA-DEL-ERR", why, str(e)[:120], flush=True); st["delete_errors"] = st.get("delete_errors", 0) + 1; continue
+        led.pop(key, None)
+        st["deleted_" + why] = st.get("deleted_" + why, 0) + 1
+        time.sleep(GAP_S)
+    return st
+
+
+def purge_metadata(auth: str, deny: tuple[set, set], dry_run: bool) -> dict:
+    """Full sweep: read every image item's public file list and delete each denylisted file,
+    including copies the ledger does not know about."""
+    st: dict = {}
+    for item in items_for("images"):
+        with request("GET", f"{META}/{item}/files", timeout=120) as r:
+            files = json.loads(r.read() or b"{}").get("result") or []
+        for f in files:
+            name = f.get("name") or ""
+            if f.get("source") != "original" or name.startswith(item + "_") or name.startswith("history/"):
+                if not (f.get("sha1") or "").lower() in deny[0]:
+                    continue
+            if not denied(name, f.get("sha1"), deny):
+                continue
+            if dry_run:
+                st["would_delete"] = st.get("would_delete", 0) + 1; continue
+            delete(auth, item, name)
+            st["deleted"] = st.get("deleted", 0) + 1
+            time.sleep(GAP_S)
+        time.sleep(2)
+    return st
+
+
 def verify(led: dict, items: list[str]) -> dict:
     """One metadata request per item: mark files whose stored SHA-1 matches."""
     stats = {}
@@ -284,16 +408,34 @@ def main() -> int:
                     help="parallel uploads (archive.org's SlowDown / task-queue limit still stop the run)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--purge-denylist", action="store_true",
+                    help="read every image item's metadata and delete denylisted files (full sweep)")
+    ap.add_argument("--prune-missing", action="store_true",
+                    help="with --group images: also delete copies of files deleted or renamed on the wiki")
     a = ap.parse_args()
     led = load_ledger()
     rej = load_rejected()
-    if a.verify_only or not a.group:
+    if a.verify_only or (not a.group and not a.purge_denylist):
         items = sorted({r["item"] for r in led.values() if not r.get("verified")})
         st = verify(led, items); save_ledger(led)
         print("IA-VERIFY", json.dumps(st, sort_keys=True), flush=True)
         return 0
     auth = keys()
+    deny = load_denylist()
+    if a.purge_denylist:
+        st = purge_metadata(auth, deny, a.dry_run)
+        pl = purge_ledger(auth, led, deny, False, a.dry_run)
+        if not a.dry_run:
+            save_ledger(led)
+        print("IA-PURGE", json.dumps({**st, **pl}, sort_keys=True), "denylist", len(deny[0]), len(deny[1]), flush=True)
+        return 0
     deadline = time.monotonic() + a.minutes * 60
+    if a.group == "images":
+        pst = purge_ledger(auth, led, deny, a.prune_missing, a.dry_run)
+        if pst:
+            if not a.dry_run:
+                save_ledger(led)
+            print("IA-PURGE", json.dumps(pst, sort_keys=True), flush=True)
     stop = threading.Event()
     lock = threading.Lock()
     stats: dict = {}
@@ -354,7 +496,11 @@ def main() -> int:
                 bad = rej.get(key)
                 if bad and bad.get("size") == st.st_size and bad.get("mtime") == int(st.st_mtime):
                     bump("skipped_rejected"); continue
+                if a.group == "images" and bare_name(name) in deny[1]:
+                    bump("skipped_denylist"); continue
                 md5hex, sha1hex = hashes(p)
+                if a.group == "images" and sha1hex in deny[0]:
+                    bump("skipped_denylist"); continue
                 if row and row.get("sha1") == sha1hex:
                     with lock:
                         row.update(size=st.st_size, mtime=int(st.st_mtime))
