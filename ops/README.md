@@ -37,8 +37,14 @@ programs that ignore this owner; those clients must enqueue work here.
 
 * A rejected credential pauses authenticated submissions; the worker never
   automatically retries anonymously. Subsequent timer starts make no Archive.org
-  request with the same rejected credential. An authorized credential change
-  allows one recovery canary. The opaque credential fingerprint stays only in
+  request with the same rejected credential, except one authenticated
+  user-status check at most every 6 hours (last check time persisted in the
+  control file as `auth_recheck_at`; shared cooldowns and a longer
+  `Retry-After` hold it back). HTTP 200 moves to half_open, so the existing
+  one verified canary then returns to healthy. 401, 403 or no answer stays
+  blocked. An authorized credential change also allows one recovery canary.
+  Each check logs one `AUTH-RECHECK` line, never the keys (swccg-guild/work#407,
+  13 Dec 2026). The opaque credential fingerprint stays only in
   the private control file, never health, Git, logs or reports.
 * Provider throttling, service failures and transport errors open a persistent
   circuit. `Retry-After` is honored; otherwise the conservative starting pause is

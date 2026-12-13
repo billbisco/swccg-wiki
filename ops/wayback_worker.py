@@ -2036,6 +2036,36 @@ def submit_pushback(ex: BaseException) -> bool:
     return "timed out" in msg
 
 
+def auth_status_recheck(control) -> None:
+    """While auth_blocked, ask the authenticated user-status endpoint at most
+    once per 6 hours. HTTP 200 moves to half_open (one verified canary, then
+    healthy). 401/403 or any other answer stays blocked. Never submits and
+    never falls back to anonymous saves. Bypasses archive_response so a 401
+    here does not re-open the repair incident."""
+    if not AUTH or not control.auth_recheck_due():
+        return
+    control.auth_recheck_started()
+    req = urllib.request.Request(
+        "https://web.archive.org/save/status/user?_t=" + str(int(time.time())),
+        headers={"User-Agent": UA, "Accept": "application/json", "Authorization": AUTH})
+    status, retry_after = None, None
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            status = resp.status
+            retry_after = resp.headers.get("Retry-After")
+    except urllib.error.HTTPError as error:
+        status = error.code
+        retry_after = (error.headers or {}).get("Retry-After")
+    except Exception as error:  # transport failure: stay blocked, never fail the run
+        status = "error:" + type(error).__name__
+    if status == 200:
+        control.auth_recheck_accepted()
+        print("AUTH-RECHECK user-status HTTP 200; auth_blocked -> half_open; one verified canary required", flush=True)
+    else:
+        control.auth_recheck_rejected(status, retry_after)
+        print(f"AUTH-RECHECK user-status {status}; stays auth_blocked; next check in at least 6 h", flush=True)
+
+
 def cdx_hold_cooldown(control) -> None:
     """A refusal seen by the exact-URL CDX pass (wayback_cdx_settle) is the same
     web.archive.org refusing this IP: carry its hold into the shared cooldown so
@@ -2118,6 +2148,7 @@ def run(repo: Path, minutes: float, *, native_object_ids=None) -> None:
                 control.stale_jobs = reliability.initialize_stale(sys.modules[__name__],control.directory,control.done,control.clock())
             try:
                 cdx_hold_cooldown(control)
+                auth_status_recheck(control)
                 control.begin()
                 ACTIVE_CONTROL = control
                 if native_object_ids is None:
