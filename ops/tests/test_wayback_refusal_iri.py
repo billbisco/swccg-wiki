@@ -1,4 +1,7 @@
 """#1375: refused connections end a step cleanly; non-ASCII URLs never crash a run."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import hashlib
 import io
 import json

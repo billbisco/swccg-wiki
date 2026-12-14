@@ -101,6 +101,11 @@ Offline regressions run with fixture credentials and loopback-only sockets:
 python3 ops/tests/run_offline.py --temp-root /path/to/isolated/test-temp
 ```
 
+A plain `python3 -m unittest discover -s ops/tests` is equally offline: every worker test
+module imports `ops/tests/offline_guard.py` first (fixture credentials, never the server keys file;
+loopback-only sockets; synthetic account status). It is safe to run on the VPS: it never reaches
+archive.org or reads the live control directory.
+
 This lock protects the archive owner, not another service's Git index. The
 installer historically points the nightly backup and archive jobs at the same
 checkout; deployments must verify their working-copy isolation/coordination

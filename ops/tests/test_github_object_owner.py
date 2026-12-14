@@ -1,4 +1,7 @@
 """GitHub commit/blob pages verified by git object, not HTML bytes (#1377)."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import hashlib
 import io
 import sys
