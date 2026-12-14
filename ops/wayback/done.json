@@ -109303,17 +109303,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/p1427614.html": {
-  "capture": "https://web.archive.org/web/20261125033101/https://swccg.com/snapshots/forum/p1427614.html",
-  "dead_capture": "https://web.archive.org/web/20261125033101/https://swccg.com/snapshots/forum/p1427614.html",
+  "capture": "https://web.archive.org/web/20261214005229/https://swccg.com/snapshots/forum/p1427614.html",
   "job_id": "spn2-2a75da9a52ea3e0ff629357a8c495eafe2a3d52f",
-  "last": "2026-12-13T23:57:47Z",
+  "last": "2026-12-14T00:59:59Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-14T00:27:47Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2026-12-14T00:59:59Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/p1427665.html": {
@@ -109741,17 +109739,16 @@
  },
  "https://swccg.com/snapshots/forum/p1436654.html": {
   "capture": "https://web.archive.org/web/20261125040559/https://swccg.com/snapshots/forum/p1436654.html",
+  "dead_capture": "https://web.archive.org/web/20261125040559/https://swccg.com/snapshots/forum/p1436654.html",
   "job_id": "spn2-1cfa55b005fad774ca6dd263dd40a5c5a7215eb3",
-  "last": "2026-12-04T13:25:00Z",
-  "status": "verified",
-  "tries": 1,
+  "last": "2026-12-14T00:32:15Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-04T13:24:50Z",
-   "capture_id": "https://web.archive.org/web/20261125040559id_/https://swccg.com/snapshots/forum/p1436654.html",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "S5SBPS7BVBS7ESEQLWGLLTFF6RUZAMAZ"
+   "at": "2026-12-14T01:02:15Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/forum/p1436761.html": {
@@ -166887,25 +166884,15 @@
   }
  },
  "https://swccg.com/snapshots/scomp/a-real-hero.html": {
-  "capture": "https://web.archive.org/web/20261020215123/https://swccg.com/snapshots/scomp/a-real-hero.html",
-  "dead_capture": "https://web.archive.org/web/20261020215123/https://swccg.com/snapshots/scomp/a-real-hero.html",
+  "capture": "https://web.archive.org/web/20261214005509/https://swccg.com/snapshots/scomp/a-real-hero.html",
   "job_id": "spn2-916bddddd2608ab86abe3e0ba1bcc0677a09ba53",
-  "last": "2026-12-08T14:49:53Z",
+  "last": "2026-12-14T01:00:03Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "resnapshot": "2026-10-27T01:20:24Z",
-  "resnapshot_of": "https://scomp.starwarsccg.org/?s=A%20Real%20Hero",
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-10-27T01:26:06Z",
-   "method": "strict",
-   "reason": "route C re-snapshot; re-saving"
+   "at": "2026-12-14T01:00:03Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/scomp/a-remote-planet-v.html": {
@@ -166952,24 +166939,15 @@
   }
  },
  "https://swccg.com/snapshots/scomp/a-tragedy-has-occurred.html": {
-  "capture": "https://web.archive.org/web/20261020215255/https://swccg.com/snapshots/scomp/a-tragedy-has-occurred.html",
-  "dead_capture": "https://web.archive.org/web/20261020215255/https://swccg.com/snapshots/scomp/a-tragedy-has-occurred.html",
-  "last": "2026-12-08T14:49:53Z",
+  "capture": "https://web.archive.org/web/20261214005742/https://swccg.com/snapshots/scomp/a-tragedy-has-occurred.html",
+  "job_id": "spn2-5ede4d5d3151be1a416945fff3cdb97753f86ac9",
+  "last": "2026-12-14T01:00:06Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "resnapshot": "2026-10-27T01:22:03Z",
-  "resnapshot_of": "https://scomp.starwarsccg.org/?s=A%20Tragedy%20Has%20Occurred",
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-10-27T01:26:06Z",
-   "method": "strict",
-   "reason": "route C re-snapshot; re-saving"
+   "at": "2026-12-14T01:00:06Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/scomp/a-useless-gesture.html": {
