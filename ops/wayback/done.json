@@ -234786,12 +234786,16 @@
  "https://swccg.com/wiki/images/a/a4/Open_EOps_Romano_DS_2015_SDGP.txt": {
   "capture": "https://web.archive.org/web/20261204061736/https://swccg.com/wiki/images/a/a4/Open_EOps_Romano_DS_2015_SDGP.txt",
   "job_id": "spn2-2514a21b7a0868ea90665ff2e1b4a921df9ec25a",
-  "last": "2026-12-04T06:23:19Z",
-  "status": "ok",
+  "last": "2026-12-14T10:27:28Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:23:19Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-14T10:24:55Z",
+   "capture_id": "https://web.archive.org/web/20261204061736id_/https://swccg.com/wiki/images/a/a4/Open_EOps_Romano_DS_2015_SDGP.txt",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "XY7RZ623LLLP77Q52X62SG43OJRIE4RO"
   }
  },
  "https://swccg.com/wiki/images/a/a4/Open_QMC_Wallin_LS_2015_Worlds.txt": {
@@ -271657,14 +271661,17 @@
  "https://www.stephenskilton.com/decktech_archives/10233/": {
   "capture": "https://web.archive.org/web/20261214015854/https://www.stephenskilton.com/decktech_archives/10233/",
   "job_id": "spn2-0912536ab335e4cc0e5f9453bf3cc112a4578841",
-  "last": "2026-12-14T02:04:13Z",
-  "status": "unverified",
+  "last": "2026-12-14T10:27:29Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-14T02:04:13Z",
+   "at": "2026-12-14T10:16:22Z",
+   "bytes": 11740,
    "capture_id": "https://web.archive.org/web/20261214015854id_/https://www.stephenskilton.com/decktech_archives/10233/",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "db23b0abc7c876b2a0a110d5edcc8d0b19e4a837e265d0b597528d5007fc7ec2"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/10245/": {
@@ -272642,6 +272649,51 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "674682d69312050700a74f25185ece2e5f7b439b71c4ab928256224b45c9b2e8"
+  }
+ },
+ "https://www.stephenskilton.com/decktech_archives/13028/": {
+  "capture": "https://web.archive.org/web/20261214102837/https://www.stephenskilton.com/decktech_archives/13028/",
+  "job_id": "spn2-2e20ea4bf0a05e2dee520d04230ccf9527f80d3c",
+  "last": "2026-12-14T10:36:31Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-14T10:36:31Z",
+   "bytes": 11802,
+   "capture_id": "https://web.archive.org/web/20261214102837id_/https://www.stephenskilton.com/decktech_archives/13028/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3b4785d1e79d67ccfe66970adc0de9f72fec2d466d446f83944322f39135d36c"
+  }
+ },
+ "https://www.stephenskilton.com/decktech_archives/13091/": {
+  "capture": "https://web.archive.org/web/20261214103111/https://www.stephenskilton.com/decktech_archives/13091/",
+  "job_id": "spn2-58cc3761d4fbba724db1356b3e015698e507d9ed",
+  "last": "2026-12-14T10:36:52Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-14T10:36:52Z",
+   "bytes": 12455,
+   "capture_id": "https://web.archive.org/web/20261214103111id_/https://www.stephenskilton.com/decktech_archives/13091/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ede7dbcb4019457c9c6de39fc691f988db52f4c32724189ba4e924156ab23983"
+  }
+ },
+ "https://www.stephenskilton.com/decktech_archives/13107/": {
+  "capture": "https://web.archive.org/web/20261214103352/https://www.stephenskilton.com/decktech_archives/13107/",
+  "job_id": "spn2-8314cbbaf464a4767bf9dfa8b385f30bbabf9220",
+  "last": "2026-12-14T10:37:09Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-14T10:37:09Z",
+   "bytes": 11063,
+   "capture_id": "https://web.archive.org/web/20261214103352id_/https://www.stephenskilton.com/decktech_archives/13107/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "544090409eb6b30b311eef81165c22a779828ea3bdecfa83965e937bf3aab30d"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/1317/": {
