@@ -109304,17 +109304,16 @@
  },
  "https://swccg.com/snapshots/forum/p1427614.html": {
   "capture": "https://web.archive.org/web/20261125033101/https://swccg.com/snapshots/forum/p1427614.html",
+  "dead_capture": "https://web.archive.org/web/20261125033101/https://swccg.com/snapshots/forum/p1427614.html",
   "job_id": "spn2-2a75da9a52ea3e0ff629357a8c495eafe2a3d52f",
-  "last": "2026-12-04T13:25:00Z",
-  "status": "verified",
-  "tries": 1,
+  "last": "2026-12-13T23:57:47Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-04T13:24:50Z",
-   "capture_id": "https://web.archive.org/web/20261125033101id_/https://swccg.com/snapshots/forum/p1427614.html",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "BGG57KVO4EJBSE624KFONYTI2337R6KI"
+   "at": "2026-12-14T00:27:47Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/forum/p1427665.html": {
@@ -166765,25 +166764,15 @@
   }
  },
  "https://swccg.com/snapshots/scomp/a-good-friend.html": {
-  "capture": "https://web.archive.org/web/20261020214916/https://swccg.com/snapshots/scomp/a-good-friend.html",
-  "dead_capture": "https://web.archive.org/web/20261020214916/https://swccg.com/snapshots/scomp/a-good-friend.html",
+  "capture": "https://web.archive.org/web/20261214001924/https://swccg.com/snapshots/scomp/a-good-friend.html",
   "job_id": "spn2-47dcdbfe26af8dcaaeac9467116eb5571c259ea6",
-  "last": "2026-12-08T14:49:53Z",
+  "last": "2026-12-14T00:26:43Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "resnapshot": "2026-10-27T01:17:10Z",
-  "resnapshot_of": "https://scomp.starwarsccg.org/?s=A%20Good%20Friend",
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-10-27T01:26:06Z",
-   "method": "strict",
-   "reason": "route C re-snapshot; re-saving"
+   "at": "2026-12-14T00:26:43Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/scomp/a-jedi-s-concentration.html": {
@@ -166814,24 +166803,15 @@
   }
  },
  "https://swccg.com/snapshots/scomp/a-jedi-s-patience.html": {
-  "capture": "https://web.archive.org/web/20261020215107/https://swccg.com/snapshots/scomp/a-jedi-s-patience.html",
-  "dead_capture": "https://web.archive.org/web/20261020215107/https://swccg.com/snapshots/scomp/a-jedi-s-patience.html",
-  "last": "2026-12-08T14:49:53Z",
+  "capture": "https://web.archive.org/web/20261214002309/https://swccg.com/snapshots/scomp/a-jedi-s-patience.html",
+  "job_id": "spn2-3c26d4debeeb509d44df4224dd55708f513f55e0",
+  "last": "2026-12-14T00:26:47Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "resnapshot": "2026-10-27T01:17:59Z",
-  "resnapshot_of": "https://scomp.starwarsccg.org/?s=A%20Jedi%27s%20Patience",
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-10-27T01:26:06Z",
-   "method": "strict",
-   "reason": "route C re-snapshot; re-saving"
+   "at": "2026-12-14T00:26:47Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/scomp/a-jedi-s-strength.html": {
@@ -166865,24 +166845,15 @@
   }
  },
  "https://swccg.com/snapshots/scomp/a-million-voices-crying-out.html": {
-  "capture": "https://web.archive.org/web/20261020215031/https://swccg.com/snapshots/scomp/a-million-voices-crying-out.html",
-  "dead_capture": "https://web.archive.org/web/20261020215031/https://swccg.com/snapshots/scomp/a-million-voices-crying-out.html",
-  "last": "2026-12-08T14:49:53Z",
+  "capture": "https://web.archive.org/web/20261214002517/https://swccg.com/snapshots/scomp/a-million-voices-crying-out.html",
+  "job_id": "spn2-d256e48325aa02ac65d5b7d0bf115fd4ac88ac0f",
+  "last": "2026-12-14T00:26:50Z",
   "recapture": true,
-  "reopened": {
-   "at": "2026-12-08T15:19:53Z",
-   "reason": "dead capture needs a fresh one",
-   "ticket": 1530,
-   "was": "settled"
-  },
-  "resnapshot": "2026-10-27T01:18:49Z",
-  "resnapshot_of": "https://scomp.starwarsccg.org/?s=A%20Million%20Voices%20Crying%20Out",
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-10-27T01:26:06Z",
-   "method": "strict",
-   "reason": "route C re-snapshot; re-saving"
+   "at": "2026-12-14T00:26:50Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/scomp/a-new-secret-base.html": {
