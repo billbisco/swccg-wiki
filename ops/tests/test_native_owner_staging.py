@@ -1,4 +1,7 @@
 """Native maintenance never becomes a second saver or an HTML approximation."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import copy
 import hashlib
 import io
@@ -28,6 +31,12 @@ class NativeStagingTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        # The owner refuses to stage with less than 50 GiB free; do not depend
+        # on the disk of the machine running the tests (a 4 GiB tmpfs, a small VPS).
+        disk = patch("preservation_owner.shutil.disk_usage",
+                     return_value=SimpleNamespace(free=100 * 1024 ** 3))
+        disk.start()
+        self.addCleanup(disk.stop)
         self.registry = self.root / "control" / "registry"
         self.payload = XML
         self.request = fixture(ready=False)
