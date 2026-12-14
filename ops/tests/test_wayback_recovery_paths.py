@@ -1,4 +1,7 @@
 """Worker-level availability failures and old accepted-canary restarts."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import io
 import json
 import sys

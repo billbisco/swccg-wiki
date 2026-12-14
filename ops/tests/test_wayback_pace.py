@@ -1,4 +1,7 @@
 """Self-tuning submit pace and adaptive promotion (#1375). No network."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import contextlib
 import io
 import json

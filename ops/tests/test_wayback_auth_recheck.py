@@ -1,4 +1,7 @@
 """Blocked saver rechecks archive.org at most once per 6 h and recovers on 200."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import io
 import sys
 import tempfile

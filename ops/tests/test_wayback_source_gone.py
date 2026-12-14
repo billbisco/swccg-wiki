@@ -1,4 +1,7 @@
 """Captures of outside sources that can no longer be compared with the live page (#1518). No network."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import json
 import socket
 import sys

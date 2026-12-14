@@ -1,4 +1,7 @@
 """Offline tests for ops/wayback_link.py (Story swccg-guild/work#1320). No network, no DB."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import offline_guard  # noqa: F401  hermetic: fixture keys, loopback-only sockets
 import json
 import sys
 import tempfile
