@@ -2408,11 +2408,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20051013.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215185609/http://forfeitzero.comicgenesis.com/comics/20051013.gif",
   "job_id": "spn2-e54b9610b127e71fd507df6c02a6555f0bca873c",
-  "last": "2026-12-15T18:56:09Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T19:19:49Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T19:19:49Z",
+   "capture_id": "https://web.archive.org/web/20261215185609id_/http://forfeitzero.comicgenesis.com/comics/20051013.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102084025 (no capture at 20261215185609)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20051018.gif": {
   "capture": "https://web.archive.org/web/20261102140502/http://forfeitzero.comicgenesis.com/comics/20051018.gif",
@@ -231564,6 +231570,21 @@
    "sha256": "04962f3b42920453a9ad5f2c16dcc271acd51823749878a9d7b9ffed455008b0"
   }
  },
+ "https://swccg.com/wiki/images/9/90/Hoth-D-trample-hires.webp": {
+  "capture": "https://web.archive.org/web/20261215191956/https://swccg.com/wiki/images/9/90/Hoth-D-trample-hires.webp",
+  "job_id": "spn2-d138c36248bf24abe4fe41c617fb3447d74ec435",
+  "last": "2026-12-15T19:22:43Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T19:22:43Z",
+   "bytes": 1002240,
+   "capture_id": "https://web.archive.org/web/20261215191956id_/https://swccg.com/wiki/images/9/90/Hoth-D-trample-hires.webp",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8abc9e3a5f7393301d17ab33f3954b6107a9bcd85ef640c48a3091e52da1c1da"
+  }
+ },
  "https://swccg.com/wiki/images/9/90/Hoth-D-walloffire-errata-hires.webp": {
   "capture": "https://web.archive.org/web/20261126200222/https://swccg.com/wiki/images/9/90/Hoth-D-walloffire-errata-hires.webp",
   "job_id": "spn2-df28d1aa8b7a6b166302af51e7aae36d06e6fe9d",
@@ -293355,6 +293376,7 @@
    "capture_id": "https://web.archive.org/web/20261214185125id_/https://www.stephenskilton.com/decktech_archives/9709/",
    "index": "pending",
    "method": "sha256",
+   "rechecked": "2026-12-15T19:22:56Z",
    "sha256": "74afdb3b9497982c2af47cce080aa62efeebdf04d34c89b9de29313bb04c949a"
   }
  },
@@ -307225,11 +307247,19 @@
   }
  },
  "https://www.youtube.com/watch?v=lA-8Wy_MT6Q": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215185928/https://www.youtube.com/watch?v=lA-8Wy_MT6Q",
   "job_id": "spn2-1d4ba455a137fda89d204de2fa01d34f9abcf3d4",
-  "last": "2026-12-15T18:58:46Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T19:19:29Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T19:19:29Z",
+   "capture_id": "https://web.archive.org/web/20261215185928id_/https://www.youtube.com/watch?v=lA-8Wy_MT6Q",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 12% (< 85%)",
+   "text_match": 0.122
+  }
  },
  "https://www.youtube.com/watch?v=lAp-hFexO_I": {
   "capture": "https://web.archive.org/web/20261021185353/https://www.youtube.com/watch?v=lAp-hFexO_I",
