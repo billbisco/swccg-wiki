@@ -1823,11 +1823,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040308.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215052623/http://forfeitzero.comicgenesis.com/comics/20040308.gif",
   "job_id": "spn2-2b8337de368d49bca0b989a9f8eb9a1b561c14a2",
-  "last": "2026-12-15T05:26:23Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T05:50:07Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T05:50:07Z",
+   "capture_id": "https://web.archive.org/web/20261215052623id_/http://forfeitzero.comicgenesis.com/comics/20040308.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101212329 (no capture at 20261215052623)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040310.gif": {
   "capture": "https://web.archive.org/web/20261103000612/http://forfeitzero.comicgenesis.com/comics/20040310.gif",
@@ -235645,6 +235651,21 @@
    "sha1_b32": "BKKC47Z4SYIZ56EFDRQPAPEDPRYG2FUG"
   }
  },
+ "https://swccg.com/wiki/images/a/a6/ANH-D-tractorbeam.gif": {
+  "capture": "https://web.archive.org/web/20261215055015/https://swccg.com/wiki/images/a/a6/ANH-D-tractorbeam.gif",
+  "job_id": "spn2-13baf94260317efe5713b8136db2f8c5cf7405dc",
+  "last": "2026-12-15T05:52:55Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T05:52:55Z",
+   "bytes": 96084,
+   "capture_id": "https://web.archive.org/web/20261215055015id_/https://swccg.com/wiki/images/a/a6/ANH-D-tractorbeam.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "86aa8ef145244b4d57f94f5474bae3e6e27c4950b7df91bb70230e59541b2978"
+  }
+ },
  "https://swccg.com/wiki/images/a/a6/Holotable-OVS3-Tarkin-v17.gif": {
   "capture": "https://web.archive.org/web/20261201093232/https://swccg.com/wiki/images/a/a6/Holotable-OVS3-Tarkin-v17.gif",
   "job_id": "spn2-f2b5c55aef2fb3b54924bbbdfc6a1c20dbcdb107",
@@ -300843,11 +300864,19 @@
   }
  },
  "https://www.youtube.com/watch?v=LlyWWU2a8MM": {
-  "capture": "https://web.archive.org/web/20261015174958/https://www.youtube.com/watch?v=LlyWWU2a8MM",
+  "capture": "https://web.archive.org/web/20261215052856/https://www.youtube.com/watch?v=LlyWWU2a8MM",
   "job_id": "spn2-ab3959f476f7bcdec78d8668d9248de0bc77f38c",
-  "last": "2026-12-15T05:28:56Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T05:49:48Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T05:49:47Z",
+   "capture_id": "https://web.archive.org/web/20261215052856id_/https://www.youtube.com/watch?v=LlyWWU2a8MM",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 12% (< 85%)",
+   "text_match": 0.122
+  }
  },
  "https://www.youtube.com/watch?v=LngN46YcDXI": {
   "capture": "https://web.archive.org/web/20261015183930/https://www.youtube.com/watch?v=LngN46YcDXI",
