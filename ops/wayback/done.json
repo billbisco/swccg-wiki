@@ -1851,11 +1851,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040312.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215055725/http://forfeitzero.comicgenesis.com/comics/20040312.gif",
   "job_id": "spn2-223228835845a1e895fc4fcf256fcad5589bcc0d",
-  "last": "2026-12-15T05:57:25Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T06:19:44Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T06:19:44Z",
+   "capture_id": "https://web.archive.org/web/20261215055725id_/http://forfeitzero.comicgenesis.com/comics/20040312.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101212348 (no capture at 20261215055725)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040317.gif": {
   "capture": "https://web.archive.org/web/20261103004444/http://forfeitzero.comicgenesis.com/comics/20040317.gif",
@@ -243425,6 +243431,21 @@
    "sha1_b32": "5C7BU7ZJW63DTMISOLCBWENUTAHV74PJ"
   }
  },
+ "https://swccg.com/wiki/images/c/cd/Hoth-L-hothechomedlab-hires.webp": {
+  "capture": "https://web.archive.org/web/20261215061952/https://swccg.com/wiki/images/c/cd/Hoth-L-hothechomedlab-hires.webp",
+  "job_id": "spn2-c32dbb8f1fdba2bbbea17ced618d706b6c165276",
+  "last": "2026-12-15T06:22:36Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T06:22:36Z",
+   "bytes": 1131434,
+   "capture_id": "https://web.archive.org/web/20261215061952id_/https://swccg.com/wiki/images/c/cd/Hoth-L-hothechomedlab-hires.webp",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "535bd512fc7d7ab78715e896950301a67dd9219614b1f72d45627cab3a85eaa1"
+  }
+ },
  "https://swccg.com/wiki/images/c/cd/Joe_Alread_magazine_article.jpg": {
   "capture": "https://web.archive.org/web/20261127051014/https://swccg.com/wiki/images/c/cd/Joe_Alread_magazine_article.jpg",
   "job_id": "spn2-3f3c47d5c96fc158e7e7c5fa7866b9ae8a638dc6",
@@ -300872,11 +300893,19 @@
   }
  },
  "https://www.youtube.com/watch?v=LngN46YcDXI": {
-  "capture": "https://web.archive.org/web/20261015183930/https://www.youtube.com/watch?v=LngN46YcDXI",
+  "capture": "https://web.archive.org/web/20261215055957/https://www.youtube.com/watch?v=LngN46YcDXI",
   "job_id": "spn2-cd7da50e056e74737724d961f9e20933ad72a71f",
-  "last": "2026-12-15T05:59:57Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T06:19:24Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T06:19:24Z",
+   "capture_id": "https://web.archive.org/web/20261215055957id_/https://www.youtube.com/watch?v=LngN46YcDXI",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 13% (< 85%)",
+   "text_match": 0.132
+  }
  },
  "https://www.youtube.com/watch?v=LoZ3_kMO6JE": {
   "capture": "https://web.archive.org/web/20261015191602/https://www.youtube.com/watch?v=LoZ3_kMO6JE",
