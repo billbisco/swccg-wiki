@@ -2284,11 +2284,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20050313.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215155213/http://forfeitzero.comicgenesis.com/comics/20050313.gif",
   "job_id": "spn2-3cfd726aff6fc808dc9fd95997b5527d1168522f",
-  "last": "2026-12-15T15:52:13Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T16:16:16Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T16:16:16Z",
+   "capture_id": "https://web.archive.org/web/20261215155213id_/http://forfeitzero.comicgenesis.com/comics/20050313.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101213524 (no capture at 20261215155213)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20050410.gif": {
   "capture": "",
@@ -233261,6 +233267,21 @@
    "sha1_b32": "LFWFZNE3NV7GU6UV5MEWNMMBFNSOHBUC"
   }
  },
+ "https://swccg.com/wiki/images/9/99/JPSD-L-landowithvibroax-PC-Errata-2019-disc-card-changes.png": {
+  "capture": "https://web.archive.org/web/20261215161624/https://swccg.com/wiki/images/9/99/JPSD-L-landowithvibroax-PC-Errata-2019-disc-card-changes.png",
+  "job_id": "spn2-a5140082d6948d2bc1666a27fa7a0687cb3b21dd",
+  "last": "2026-12-15T16:19:07Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T16:19:07Z",
+   "bytes": 811348,
+   "capture_id": "https://web.archive.org/web/20261215161624id_/https://swccg.com/wiki/images/9/99/JPSD-L-landowithvibroax-PC-Errata-2019-disc-card-changes.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8a3dde6d5aa0b02b4c9dbf817f07839a491d44e64d2ca505df077fb505a01449"
+  }
+ },
  "https://swccg.com/wiki/images/9/99/Open_Combat_Readiness_%28V%29_Smolarek_DS.txt": {
   "capture": "https://web.archive.org/web/20261204031811/https://swccg.com/wiki/images/9/99/Open_Combat_Readiness_%28V%29_Smolarek_DS.txt",
   "job_id": "spn2-62aac06e7249b719daf498b401c29217482839ff",
@@ -292638,8 +292659,9 @@
    "at": "2026-12-14T15:48:44Z",
    "bytes": 9303,
    "capture_id": "https://web.archive.org/web/20261214154323id_/https://www.stephenskilton.com/decktech_archives/7266/",
-   "index": "pending",
+   "index": "cdx",
    "method": "sha256",
+   "rechecked": "2026-12-15T16:19:18Z",
    "sha256": "59a25c85fba56be5cfbb5ad87643cb90c53bb51e1589b7d0c11012c0a01c4f70"
   }
  },
@@ -306353,11 +306375,19 @@
   }
  },
  "https://www.youtube.com/watch?v=hT1ZvdscXa8": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215155450/https://www.youtube.com/watch?v=hT1ZvdscXa8",
   "job_id": "spn2-ab93ccb938727d37e8ca484e6094748a4bfecb19",
-  "last": "2026-12-15T15:54:50Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T16:15:55Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T16:15:55Z",
+   "capture_id": "https://web.archive.org/web/20261215155450id_/https://www.youtube.com/watch?v=hT1ZvdscXa8",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 5% (< 85%)",
+   "text_match": 0.053
+  }
  },
  "https://www.youtube.com/watch?v=hYFUvhQYR3M": {
   "capture": "https://web.archive.org/web/20261023031909/https://www.youtube.com/watch?v=hYFUvhQYR3M",
