@@ -11,6 +11,10 @@ CLI, local files:    wiki_lint.py page1.wiki page2.wiki ...          (exit 1 if 
 CLI, live pages:     wiki_lint.py --live --titles titles.txt         (after a run: parse API + tracking categories)
 """
 import json, re, sys, urllib.parse, urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from email_check import email_flags  # noqa: E402  #1659: personal/possibly-live email addresses
 
 REF_DEF = re.compile(r'<ref\s+name\s*=\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s/>]+))\s*>(.*?)</ref\s*>', re.S | re.I)
 
@@ -72,7 +76,7 @@ def dup_args(text):
 
 
 def lint(text):
-    return dup_refs(text) + dup_args(text)
+    return dup_refs(text) + dup_args(text) + email_flags(text)
 
 
 # ---------- after a run: ask the wiki ----------

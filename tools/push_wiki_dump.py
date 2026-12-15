@@ -18,6 +18,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "authoring"))
+from email_check import scan_tree, scan_files, report  # noqa: E402  #1659 pre-push email check
+
 
 class SyncError(RuntimeError):
     pass
@@ -211,6 +214,9 @@ def push_dump(repo: Path, attempts: int = 5, retry_seconds: float = 3) -> dict:
         raise ValueError("retry_seconds cannot be negative")
     # Only this ephemeral workflow clone is supported. Refuse to sweep an
     # unrelated staged change into the generated backup commit.
+    # #1659: refuse to commit/push a dump whose page text carries a personal or possibly-live email address.
+    if not report(scan_tree(repo), "dump push"):
+        raise SyncError("Email check failed; no commit or push performed")
     staged = checked(repo, "diff", "--cached", "--name-only", "-z").stdout
     if any(not path.startswith("pages/") for path in staged.split("\0") if path):
         raise SyncError("Unrelated staged changes; refusing to commit them")

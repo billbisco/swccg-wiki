@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dump_live import INDEX, dump_from_tsv, load_tsv, write_index, _merge_index  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "authoring"))
+from email_check import scan_files, report  # noqa: E402  #1659 pre-push email check
+
 _SECRET_RES = [
     re.compile(r"(?i)(authorization:\s*(?:bearer|basic|token)\s+)\S+"),
     re.compile(r"(?i)(extraheader=)[^'\"\s]+(?:\s+[^'\"\s]+)*"),
@@ -124,6 +127,9 @@ def main() -> int:
     if missing:
         print("MISSING " + "; ".join(missing), file=sys.stderr)
         return 2
+    # #1659: refuse to commit/push page text that carries a personal or possibly-live email address.
+    if not report(scan_files(ROOT / rel for _, rel in written), "delta sync"):
+        return 4
     rels = sorted({rel for _, rel in written} | {"pages/INDEX.tsv"})
     for rel in rels:
         git(["add", "--", rel])

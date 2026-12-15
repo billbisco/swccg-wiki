@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wiki_lint import lint, live  # #1484: refuse pages with reused ref names or duplicate template args
+from email_check import email_flags  # #1659: refuse page text with a personal or possibly-live email address
 
 API = "https://swccg.com/wiki/api.php"
 UA = "swccg-wiki-dest/1.0 (Holocron Claude; https://github.com/billbisco/swccg-wiki)"
@@ -69,6 +70,9 @@ class Wiki:
         return self._open(urllib.request.Request(API, urllib.parse.urlencode(q).encode("utf-8")))
 
     def edit(self, title: str, text: str, summary: str) -> str:
+        problems = email_flags(text)
+        if problems:  # #1659: never save a personal or possibly-live email address
+            return "ERROR email: refusing to save: " + "; ".join(problems)[:200]
         for wait in (0, 20, 40, 60, 60, 60):  # the wiki rate-limits edits per account; wait it out
             time.sleep(wait)
             d = self.post(action="edit", title=title, text=text, summary=summary, bot="1",
@@ -121,6 +125,9 @@ class Wiki:
         Pass review=False when the uploaded original must be verified and registered
         before the caller runs its publication gate and explicitly reviews the File.
         """
+        problems = email_flags(text)
+        if problems:  # #1659: never save a file description with a personal or possibly-live email address
+            return "ERROR email: refusing to upload: " + "; ".join(problems)[:200]
         p = self.get(action="query", titles="File:" + filename)["query"]["pages"][0]
         if not p.get("missing"):
             return "ERROR exists: refusing to overwrite"
