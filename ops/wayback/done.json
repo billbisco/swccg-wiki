@@ -1961,11 +1961,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040506.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215082831/http://forfeitzero.comicgenesis.com/comics/20040506.gif",
   "job_id": "spn2-6bc1678f4a853f6995ed8d92f79cab83c56c6a08",
-  "last": "2026-12-15T08:28:31Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T08:52:14Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T08:52:14Z",
+   "capture_id": "https://web.archive.org/web/20261215082831id_/http://forfeitzero.comicgenesis.com/comics/20040506.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101212533 (no capture at 20261215082831)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040607.gif": {
   "capture": "",
@@ -207635,6 +207641,21 @@
    "sha1_b32": "Y2ACYPJE2PMVBLRVOSJFOBMFGSZPEWHO"
   }
  },
+ "https://swccg.com/wiki/images/2/20/V3-D-commandernemet.gif": {
+  "capture": "https://web.archive.org/web/20261215085222/https://swccg.com/wiki/images/2/20/V3-D-commandernemet.gif",
+  "job_id": "spn2-fbab7e2f8c15c26690ee762fd350c0a40ae1e93d",
+  "last": "2026-12-15T08:55:04Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T08:55:04Z",
+   "bytes": 353778,
+   "capture_id": "https://web.archive.org/web/20261215085222id_/https://swccg.com/wiki/images/2/20/V3-D-commandernemet.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "873d78a242cc8e4fa254a53ebe0bb26221fcb27d794ab25251ed8f7188d19202"
+  }
+ },
  "https://swccg.com/wiki/images/2/20/V4-D-finalizer.gif": {
   "capture": "https://web.archive.org/web/20261128211130/https://swccg.com/wiki/images/2/20/V4-D-finalizer.gif",
   "job_id": "spn2-4fea11c15cf7102fa4675ca007f60e0977715570",
@@ -303294,11 +303315,19 @@
   }
  },
  "https://www.youtube.com/watch?v=VIFtQSA1H1Q": {
-  "capture": "https://web.archive.org/web/20261015185307/https://www.youtube.com/watch?v=VIFtQSA1H1Q",
+  "capture": "https://web.archive.org/web/20261215083108/https://www.youtube.com/watch?v=VIFtQSA1H1Q",
   "job_id": "spn2-fbeabbb175be985f86cdaa59872bd6da49dcfbc1",
-  "last": "2026-12-15T08:31:08Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T08:51:55Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T08:51:54Z",
+   "capture_id": "https://web.archive.org/web/20261215083108id_/https://www.youtube.com/watch?v=VIFtQSA1H1Q",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 14% (< 85%)",
+   "text_match": 0.139
+  }
  },
  "https://www.youtube.com/watch?v=VJ5diraFf-w": {
   "capture": "https://web.archive.org/web/20261021175412/https://www.youtube.com/watch?v=VJ5diraFf-w",
