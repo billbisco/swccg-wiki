@@ -2000,11 +2000,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040615.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215102009/http://forfeitzero.comicgenesis.com/comics/20040615.gif",
   "job_id": "spn2-074aa276c7d1332314aea3f3bcffffe3e11c3c55",
-  "last": "2026-12-15T10:20:08Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T10:43:26Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T10:43:26Z",
+   "capture_id": "https://web.archive.org/web/20261215102009id_/http://forfeitzero.comicgenesis.com/comics/20040615.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101213230 (no capture at 20261215102009)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040711.gif": {
   "capture": "",
@@ -231271,6 +231277,21 @@
    "sha1_b32": "XZL6JZJBUKRGWUXYGUFI7KOYMHL7FUTJ"
   }
  },
+ "https://swccg.com/wiki/images/8/8f/Kal-Falnl-Cndros-PC-Errata-stamp-crop.png": {
+  "capture": "https://web.archive.org/web/20261215104329/https://swccg.com/wiki/images/8/8f/Kal-Falnl-Cndros-PC-Errata-stamp-crop.png",
+  "job_id": "spn2-8e5af937839a89879830c001e3d62265234b4758",
+  "last": "2026-12-15T10:46:11Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T10:46:11Z",
+   "bytes": 28790,
+   "capture_id": "https://web.archive.org/web/20261215104329id_/https://swccg.com/wiki/images/8/8f/Kal-Falnl-Cndros-PC-Errata-stamp-crop.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "883662b9b3837c325b1c05cfa04c444d902302b9a8c3e8ffd0bada017665ea89"
+  }
+ },
  "https://swccg.com/wiki/images/8/8f/Open_AOBS_Phillips_DS_2016_EGP.txt": {
   "capture": "https://web.archive.org/web/20261204071507/https://swccg.com/wiki/images/8/8f/Open_AOBS_Phillips_DS_2016_EGP.txt",
   "job_id": "spn2-5bc26c7144ce6d00fd268353911f471bbd6e1d7a",
@@ -303824,11 +303845,19 @@
   }
  },
  "https://www.youtube.com/watch?v=XDJgIXb9FY4": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215102246/https://www.youtube.com/watch?v=XDJgIXb9FY4",
   "job_id": "spn2-f4e4e5b4224060e128ed06a5e519c6dc0daecaa2",
-  "last": "2026-12-15T10:22:46Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T10:43:22Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T10:43:22Z",
+   "capture_id": "https://web.archive.org/web/20261215102246id_/https://www.youtube.com/watch?v=XDJgIXb9FY4",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 12% (< 85%)",
+   "text_match": 0.125
+  }
  },
  "https://www.youtube.com/watch?v=XKavdL-9Dp0": {
   "capture": "https://web.archive.org/web/20261023012545/https://www.youtube.com/watch?v=XKavdL-9Dp0",
