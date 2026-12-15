@@ -2827,11 +2827,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/d/20030905.html": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215205311/http://forfeitzero.comicgenesis.com/d/20030905.html",
   "job_id": "spn2-1850990373598b1a40f3b7f24928564780251535",
-  "last": "2026-12-15T20:53:07Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T21:17:01Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T21:17:01Z",
+   "capture_id": "https://web.archive.org/web/20261215205311id_/http://forfeitzero.comicgenesis.com/d/20030905.html",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101205016 (no capture at 20261215205311)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/d/20030908.html": {
   "capture": "https://web.archive.org/web/20261101205513/http://forfeitzero.comicgenesis.com/d/20030908.html",
@@ -213912,6 +213918,21 @@
    "sha1_b32": "IKK5NXTJO7BS4Z4X4C25EHRDMPL3YJRW"
   }
  },
+ "https://swccg.com/wiki/images/3/3d/Tiree-Errata-stamp-crop.png": {
+  "capture": "https://web.archive.org/web/20261215211712/https://swccg.com/wiki/images/3/3d/Tiree-Errata-stamp-crop.png",
+  "job_id": "spn2-1e781ef870bd763940fa4c5f43bfe73fa41ab2ef",
+  "last": "2026-12-15T21:19:49Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T21:19:49Z",
+   "bytes": 4386,
+   "capture_id": "https://web.archive.org/web/20261215211712id_/https://swccg.com/wiki/images/3/3d/Tiree-Errata-stamp-crop.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8af9d3e871b0149bd338a027744cbebbc932e05f7154e6f59e1ce100f8e26135"
+  }
+ },
  "https://swccg.com/wiki/images/3/3e/1_June_2003_Columbia_Heights_tournament_game_4_Charlie_Arlandson_vs_Jason_Jenkins.jpg": {
   "capture": "https://web.archive.org/web/20261129022621/https://swccg.com/wiki/images/3/3e/1_June_2003_Columbia_Heights_tournament_game_4_Charlie_Arlandson_vs_Jason_Jenkins.jpg",
   "job_id": "spn2-aab823a80eda6a25c78be1d9e31a985724ede0cf",
@@ -307790,11 +307811,19 @@
   }
  },
  "https://www.youtube.com/watch?v=mZb9VaIj9Ko": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215205701/https://www.youtube.com/watch?v=mZb9VaIj9Ko",
   "job_id": "spn2-591f8e7b5c82e14bdb4a37e5f080c9ecb62de01b",
-  "last": "2026-12-15T20:55:45Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T21:16:43Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T21:16:43Z",
+   "capture_id": "https://web.archive.org/web/20261215205701id_/https://www.youtube.com/watch?v=mZb9VaIj9Ko",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 15% (< 85%)",
+   "text_match": 0.152
+  }
  },
  "https://www.youtube.com/watch?v=mZiF5zF37fw": {
   "capture": "https://web.archive.org/web/20261015053706/https://www.youtube.com/watch?v=mZiF5zF37fw",
