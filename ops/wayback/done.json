@@ -2468,11 +2468,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/d/20030525.html": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215192727/http://forfeitzero.comicgenesis.com/d/20030525.html",
   "job_id": "spn2-b735d92426cbd8663dcde7eb392bf8be6beb2665",
-  "last": "2026-12-15T19:27:25Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T19:49:10Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T19:49:10Z",
+   "capture_id": "https://web.archive.org/web/20261215192727id_/http://forfeitzero.comicgenesis.com/d/20030525.html",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102073526 (no capture at 20261215192727)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/d/20030526.html": {
   "capture": "",
@@ -209637,6 +209643,21 @@
    "sha1_b32": "LHTN6QRD3TOK6CLOS6TNEOTM4OOBZ6RD"
   }
  },
+ "https://swccg.com/wiki/images/2/2a/ANH-D-tractorbeam-decipher-archive.gif": {
+  "capture": "https://web.archive.org/web/20261215194917/https://swccg.com/wiki/images/2/2a/ANH-D-tractorbeam-decipher-archive.gif",
+  "job_id": "spn2-6fcd256d7212877a5fb8a4c30f69fca3fb8212dc",
+  "last": "2026-12-15T19:51:59Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T19:51:59Z",
+   "bytes": 76089,
+   "capture_id": "https://web.archive.org/web/20261215194917id_/https://swccg.com/wiki/images/2/2a/ANH-D-tractorbeam-decipher-archive.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8abdf1b8ac749dec0931aef2b665a5e25ac3dc7d2181148944db4b07eb5458a6"
+  }
+ },
  "https://swccg.com/wiki/images/2/2a/ANH-L-corellia.gif": {
   "capture": "https://web.archive.org/web/20261203104938/https://swccg.com/wiki/images/2/2a/ANH-L-corellia.gif",
   "job_id": "spn2-150fd0dae9511396c71df43566776c690d11e5e5",
@@ -307345,11 +307366,19 @@
   }
  },
  "https://www.youtube.com/watch?v=lEORVHLKboo": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215193034/https://www.youtube.com/watch?v=lEORVHLKboo",
   "job_id": "spn2-82e40fc606027db5ab694b089c280b735f1a3256",
-  "last": "2026-12-15T19:30:00Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T19:48:50Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T19:48:50Z",
+   "capture_id": "https://web.archive.org/web/20261215193034id_/https://www.youtube.com/watch?v=lEORVHLKboo",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 14% (< 85%)",
+   "text_match": 0.139
+  }
  },
  "https://www.youtube.com/watch?v=lIvoOnqly2E": {
   "capture": "https://web.archive.org/web/20261015195220/https://www.youtube.com/watch?v=lIvoOnqly2E",
