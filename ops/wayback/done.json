@@ -1948,11 +1948,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040419a.jpg": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215080013/http://forfeitzero.comicgenesis.com/comics/20040419a.jpg",
   "job_id": "spn2-a96d4e2c68074e085804914dcbfa73721778a8cd",
-  "last": "2026-12-15T07:59:47Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T08:21:20Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T08:21:20Z",
+   "capture_id": "https://web.archive.org/web/20261215080013id_/http://forfeitzero.comicgenesis.com/comics/20040419a.jpg",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101213219 (no capture at 20261215080013)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20040506.gif": {
   "capture": "",
@@ -254136,6 +254142,21 @@
    "sha256": "8554e5d2d627e50ae7f41ae0aa5dd2e08871a74a40e276f364056e22f0a0747c"
   }
  },
+ "https://swccg.com/wiki/images/f/fe/Holotable-OVS15-Lando-Calrissian-v17.gif": {
+  "capture": "https://web.archive.org/web/20261215082129/https://swccg.com/wiki/images/f/fe/Holotable-OVS15-Lando-Calrissian-v17.gif",
+  "job_id": "spn2-99baceb0ea5cd73697b158777424579b23b8cc8c",
+  "last": "2026-12-15T08:24:12Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T08:24:12Z",
+   "bytes": 105968,
+   "capture_id": "https://web.archive.org/web/20261215082129id_/https://swccg.com/wiki/images/f/fe/Holotable-OVS15-Lando-Calrissian-v17.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8732abbb5fda9f19f81d1260bc1c0181f0e39b81a2f6acdeea62e62669932269"
+  }
+ },
  "https://swccg.com/wiki/images/f/fe/Holotable-OVS2-Luke-s-Back-v17.gif": {
   "capture": "https://web.archive.org/web/20261201171640/https://swccg.com/wiki/images/f/fe/Holotable-OVS2-Luke-s-Back-v17.gif",
   "job_id": "spn2-b80830eec61858a11c7b704d9d5e4fab191f83ee",
@@ -302747,11 +302768,19 @@
   }
  },
  "https://www.youtube.com/watch?v=StsagCOITCA": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215080226/https://www.youtube.com/watch?v=StsagCOITCA",
   "job_id": "spn2-be4d753021c791df05de2e93cc215dfe72faea64",
-  "last": "2026-12-15T08:02:26Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T08:20:59Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T08:20:59Z",
+   "capture_id": "https://web.archive.org/web/20261215080226id_/https://www.youtube.com/watch?v=StsagCOITCA",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 15% (< 85%)",
+   "text_match": 0.152
+  }
  },
  "https://www.youtube.com/watch?v=SuiSGxtUuaY": {
   "capture": "https://web.archive.org/web/20261009020411/https://www.youtube.com/watch?v=SuiSGxtUuaY",
