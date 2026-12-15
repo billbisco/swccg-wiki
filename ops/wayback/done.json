@@ -2245,11 +2245,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20050105.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215142327/http://forfeitzero.comicgenesis.com/comics/20050105.gif",
   "job_id": "spn2-6eec61dc2df149f1192de8d430cefcf8ae397255",
-  "last": "2026-12-15T14:23:27Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T14:45:07Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T14:45:07Z",
+   "capture_id": "https://web.archive.org/web/20261215142327id_/http://forfeitzero.comicgenesis.com/comics/20050105.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101213451 (no capture at 20261215142327)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/comics/20050107.gif": {
   "capture": "",
@@ -253049,6 +253055,21 @@
    "sha1_b32": "PWEOSJ5RMZJ42D2NIN57Z7YNHXOJB4IU"
   }
  },
+ "https://swccg.com/wiki/images/f/f8/Holotable-OVS15-Rebel-Cell-Situation-Room-v17.gif": {
+  "capture": "https://web.archive.org/web/20261215144524/https://swccg.com/wiki/images/f/f8/Holotable-OVS15-Rebel-Cell-Situation-Room-v17.gif",
+  "job_id": "spn2-e1001d6968e45dc5174fb0e3208f45bb940a663f",
+  "last": "2026-12-15T14:48:01Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T14:48:01Z",
+   "bytes": 116102,
+   "capture_id": "https://web.archive.org/web/20261215144524id_/https://swccg.com/wiki/images/f/f8/Holotable-OVS15-Rebel-Cell-Situation-Room-v17.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "89ba4446e807bfd938cf8efcf6372a512289f3ea76f75511cfc3a8e56a5bbf69"
+  }
+ },
  "https://swccg.com/wiki/images/f/f8/Hoth-L-k3pokaythreepio-errata-hires.webp": {
   "capture": "https://web.archive.org/web/20261130234437/https://swccg.com/wiki/images/f/f8/Hoth-L-k3pokaythreepio-errata-hires.webp",
   "job_id": "spn2-eb29f25993aaa3e8df17c6bbbc5a977db24ac42c",
@@ -305748,11 +305769,19 @@
   }
  },
  "https://www.youtube.com/watch?v=erwbsDzqYu0": {
-  "capture": "https://web.archive.org/web/20261015191800/https://www.youtube.com/watch?v=erwbsDzqYu0",
+  "capture": "https://web.archive.org/web/20261215142604/https://www.youtube.com/watch?v=erwbsDzqYu0",
   "job_id": "spn2-3b00694ac0f22ba8aaf8eb3c91de7608f4bb7d63",
-  "last": "2026-12-15T14:26:04Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T14:44:47Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T14:44:47Z",
+   "capture_id": "https://web.archive.org/web/20261215142604id_/https://www.youtube.com/watch?v=erwbsDzqYu0",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 14% (< 85%)",
+   "text_match": 0.139
+  }
  },
  "https://www.youtube.com/watch?v=f2trKRaDYYM": {
   "capture": "https://web.archive.org/web/20261015191816/https://www.youtube.com/watch?v=f2trKRaDYYM",
