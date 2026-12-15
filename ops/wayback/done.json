@@ -4696,11 +4696,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/20030528esp.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215231731/http://forfeitzero.comicgenesis.com/images/20030528esp.gif",
   "job_id": "spn2-eb83fbd0214612e864e82c8b1c450b7fd5be7239",
-  "last": "2026-12-15T23:17:31Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T23:39:20Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T23:39:20Z",
+   "capture_id": "https://web.archive.org/web/20261215231731id_/http://forfeitzero.comicgenesis.com/images/20030528esp.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101224630 (no capture at 20261215231731)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/20030529esp.gif": {
   "capture": "https://web.archive.org/web/20261103000802/http://forfeitzero.comicgenesis.com/images/20030529esp.gif",
@@ -155842,18 +155848,28 @@
   "capture": "",
   "job_id": "spn2-4120a2ee62589a196e12041238cf1e80e046adf4",
   "last": "2026-10-22T02:50:41Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-15T23:38:38Z",
+   "by": "https://swccg.com/snapshots/pc/2025-04-retro-gemp-match-play-championship-premiere-to-dsii-may-to-july-2025.html",
+   "reason": "superseded snapshot: file gone, the same page without -bf is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://swccg.com/snapshots/pc/2025-04-retro-gemp-match-play-championship-premiere-to-dsii-may-to-july-2025.html": {
   "capture": "https://web.archive.org/web/20261020232324/https://swccg.com/snapshots/pc/2025-04-retro-gemp-match-play-championship-premiere-to-dsii-may-to-july-2025.html",
-  "last": "2026-10-21T03:12:52Z",
-  "status": "unverified",
+  "last": "2026-12-15T23:38:09Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-21T15:21:29Z",
-   "error": "source HTTP 404",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-15T23:16:41Z",
+   "capture_id": "https://web.archive.org/web/20261020232324id_/https://swccg.com/snapshots/pc/2025-04-retro-gemp-match-play-championship-premiere-to-dsii-may-to-july-2025.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 0.907
   },
   "verify_tries": 3
  },
@@ -229812,6 +229828,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "8cf1208749a1d8aa6c5e2196e5f41745af58a4153150ed59bd68a14355424fdc"
+  }
+ },
+ "https://swccg.com/wiki/images/8/86/Hoth-L-surfacedefensecannon.gif": {
+  "capture": "https://web.archive.org/web/20261215233928/https://swccg.com/wiki/images/8/86/Hoth-L-surfacedefensecannon.gif",
+  "job_id": "spn2-6e1ab7b400b426e18e73ac664f11b58b544bc9e8",
+  "last": "2026-12-15T23:42:08Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T23:42:08Z",
+   "bytes": 113994,
+   "capture_id": "https://web.archive.org/web/20261215233928id_/https://swccg.com/wiki/images/8/86/Hoth-L-surfacedefensecannon.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8b1ddb00bdeb23c99e9793354ff20a8f1991234849d3d7d37c7465ed823cf301"
   }
  },
  "https://swccg.com/wiki/images/8/86/Open_Combat_Readiness_%28V%29_Lingrell_D_2.txt": {
@@ -308235,11 +308266,16 @@
   }
  },
  "https://www.youtube.com/watch?v=oCRvk-OUGKI": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261215232008/https://www.youtube.com/watch?v=oCRvk-OUGKI",
   "job_id": "spn2-d58ca50f96a945057115f372296c978fd32102b4",
-  "last": "2026-12-15T23:20:08Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-15T23:39:01Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T23:39:01Z",
+   "error": "source HTTP 429"
+  },
+  "verify_tries": 1
  },
  "https://www.youtube.com/watch?v=oDR3IRuAbhI": {
   "capture": "https://web.archive.org/web/20261011220324/https://www.youtube.com/watch?v=oDR3IRuAbhI",
