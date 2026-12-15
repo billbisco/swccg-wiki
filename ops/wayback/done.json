@@ -2340,17 +2340,10 @@
  },
  "http://forfeitzero.comicgenesis.com/comics/20050606.gif": {
   "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261101224405/http://forfeitzero.comicgenesis.com/comics/20050606.gif",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "job_id": "spn2-a450ad98988aa69fe0a1b70c72b5534bf00dfc99",
+  "last": "2026-12-15T17:23:41Z",
+  "status": "pending",
+  "tries": 1
  },
  "http://forfeitzero.comicgenesis.com/comics/20050705.gif": {
   "capture": "",
@@ -306759,11 +306752,19 @@
   }
  },
  "https://www.youtube.com/watch?v=j1_T5spnreI": {
-  "capture": "",
-  "error": "no job_id: This host has been already captured 250 times today by your user account. Please try again tomorrow. Please e",
-  "last": "2026-10-15T22:38:10Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261120171924/https://www.youtube.com/watch?v=j1_T5spnreI",
+  "last": "2026-12-15T17:26:19Z",
+  "note": "already archived within 30d",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-15T17:26:37Z",
+   "capture_id": "https://web.archive.org/web/20261120171924id_/https://www.youtube.com/watch?v=j1_T5spnreI",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 12% (< 85%)",
+   "text_match": 0.122
+  }
  },
  "https://www.youtube.com/watch?v=j5MXdb5EVWI": {
   "capture": "https://web.archive.org/web/20261026022535/https://www.youtube.com/watch?v=j5MXdb5EVWI",
