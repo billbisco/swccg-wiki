@@ -188,7 +188,7 @@ class EmailCheck(unittest.TestCase):
         self.assertEqual(kinds(L.email_flags("[mailto:someone@hotmail.com Mail]")), ["EMAIL"])
 
     def test_allowed_addresses(self):
-        self.assertEqual(L.email_flags("Write to rules@starwarsccg.org or support@decipher.com."), [])
+        self.assertEqual(L.email_flags("Write to DCustServe@decipher.com or ceo@decipher.com."), [])
         self.assertEqual(L.email_flags("Kept: old@isp.net <!-- email-ok: defunct club address -->"), [])
 
     def test_not_emails(self):

@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wiki_api_apply import Wiki  # noqa: E402
+from email_check import email_flags  # noqa: E402  #1659
 
 d = Path(sys.argv[1]); summary = sys.argv[2]
 base = json.loads((d / "base_revids.json").read_text(encoding="utf-8"))
@@ -39,6 +40,11 @@ log = open(d / "applied.jsonl", "a", encoding="utf-8")
 for title, rel in rows:
     if title in already_done: continue
     text = (d / Path(rel).name).read_text(encoding="utf-8")
+    problems = email_flags(text)
+    if problems:  # #1659: never save a personal or possibly-live email address
+        print(f"{title} -> REFUSED {'; '.join(problems)}", flush=True)
+        log.write(json.dumps(dict(title=title, result="REFUSED email check", newrevid=None, base=None), ensure_ascii=False) + "\n"); log.flush()
+        continue
     rev = int(base.get(title, 0) or 0)
     p = dict(action="edit", title=title, text=text, summary=summary, bot="1", token=w.csrf, maxlag="5")
     if rev:

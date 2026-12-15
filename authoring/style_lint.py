@@ -38,7 +38,8 @@ Information only (printed, never counted as a flag, never changes the exit code)
 Talk pages (Chief, 2026-10-20): signed comments by other accounts are their authors' words. The
   banned-word and hedge checks skip any comment whose signature is not the bot's own
   (Comlink Cursor); the bot's comments, unsigned text and the other checks still apply.
-  EMAIL    personal email addresses (decipher.com addresses and lines marked "email-ok" pass).
+  EMAIL    personal or possibly-live email addresses, plain, mailto: or obfuscated. Only the exact kept
+           organizational addresses pass, or a line marked "<!-- email-ok: reason -->" with a non-empty reason.
   REF      a <ref> with no URL and no source text.
   HEADING  a == Sources == section on a page that is not a deck, event, card, set-table or tournament-report page
            and carries no <!-- whole-source --> marker (a page that transcribes one source whole).
@@ -374,22 +375,10 @@ def archive_flags(text, talk=False):
     return out
 
 
-# Personal email addresses. Decipher corporate addresses and Players Committee role
-# addresses (rules@starwarsccg.org, ...) are organisational, not personal.
-EMAIL_RX = re.compile(r"(?<![\w.%+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@(?:[A-Za-z0-9-]+\.)+([A-Za-z]{2,})\b")
-EMAIL_OK_DOMAINS = re.compile(r"@(?:[\w-]+\.)*decipher\.com$|^(?:rules|design|marketing|multimedia|communications|"
-                              r"webmaster|info|tournaments|events|gemp|errata|ocs|leagues?)@(?:www\.)?starwarsccg\.org$", re.I)
-FILE_EXT = {"png", "jpg", "jpeg", "gif", "svg", "webp", "pdf", "txt", "htm", "html", "tif", "tiff", "bmp", "zip", "wiki"}
-
-def email_flags(text):
-    out = []
-    for line in re.sub(r"<!--(?!\s*email-ok).*?-->", " ", text, flags=re.S).splitlines():
-        if re.search(r"email-ok", line, re.I): continue
-        scan = re.sub(r"https?://[^\s\[\]|<>\"]+", " ", line, flags=re.I)
-        for m in EMAIL_RX.finditer(scan):
-            if m.group(1).lower() in FILE_EXT or EMAIL_OK_DOMAINS.search(m.group(0)): continue
-            out.append(f"EMAIL    personal email address on the page: {m.group(0)}")
-    return out
+# Personal email addresses (swccg-guild/work#1659). The shared check in email_check.py flags every
+# address except the exact allowlist of kept organizational addresses; see that module for the rule.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from email_check import email_flags, ALLOWED_ADDRESSES  # noqa: E402,F401
 
 
 def ref_flags(text):

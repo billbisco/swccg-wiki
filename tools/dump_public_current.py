@@ -22,6 +22,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "authoring"))
+from email_check import scan_tree, scan_files, report  # noqa: E402  #1659 pre-push email check
+
 API = "https://wiki.swccg.com/api.php"
 MAX_FILE = 95 * 1024 * 1024
 RESERVE = 1024 * 1024 * 1024
@@ -394,6 +397,9 @@ def main():
     except (ExportError, OSError, ValueError) as exc:
         print(f"Public export incomplete: {exc}", file=sys.stderr)
         return 1
+    # #1659: exported page text must not carry a personal or possibly-live email address.
+    if not report(scan_tree(args.root), "public export"):
+        return 4
     return 0
 
 
