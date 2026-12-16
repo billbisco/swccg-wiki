@@ -5448,11 +5448,19 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r1_c1.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216144102/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r1_c1.gif",
   "job_id": "spn2-2e860e18a97e3d7817c3634d56dac3f9141341da",
-  "last": "2026-12-16T14:41:01Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T15:05:15Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T15:05:15Z",
+   "bytes": 104,
+   "capture_id": "https://web.archive.org/web/20261216144102id_/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r1_c1.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cb59da23df059f81a8b1e18ba8130f830f74d3d80135a50e87c8810714415280"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r1_c4.gif": {
   "capture": "",
@@ -221723,12 +221731,16 @@
  "https://swccg.com/wiki/images/6/60/Open_EOps_Giannetti_DS_2015_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204055546/https://swccg.com/wiki/images/6/60/Open_EOps_Giannetti_DS_2015_MPC.txt",
   "job_id": "spn2-b5313dade61fd4227a7a6dabba9ec238d74d01e3",
-  "last": "2026-12-04T06:00:25Z",
-  "status": "ok",
+  "last": "2026-12-16T15:04:09Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:00:25Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-16T14:46:30Z",
+   "capture_id": "https://web.archive.org/web/20261204055546id_/https://swccg.com/wiki/images/6/60/Open_EOps_Giannetti_DS_2015_MPC.txt",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/6/61/2017_Coruscant_Regionals_Joe_Pinto_LS_decklist.jpg": {
@@ -249140,6 +249152,21 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "FNHYJ6T6AQ3NOK5XVTHYOQFF2LNUW7YI"
+  }
+ },
+ "https://swccg.com/wiki/images/e/e3/V0-L-altercoruscant.gif": {
+  "capture": "https://web.archive.org/web/20261216150525/https://swccg.com/wiki/images/e/e3/V0-L-altercoruscant.gif",
+  "job_id": "spn2-e3a5d53d6e7feba99f0fe44df0bdfe12d096f305",
+  "last": "2026-12-16T15:08:07Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T15:08:07Z",
+   "bytes": 391745,
+   "capture_id": "https://web.archive.org/web/20261216150525id_/https://swccg.com/wiki/images/e/e3/V0-L-altercoruscant.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8e5b586dc0cd026a6f79e25451907eea51fff9321d16e817add48a777b8184df"
   }
  },
  "https://swccg.com/wiki/images/e/e4/1_June_2003_Columbia_Heights_tournament_game_3_Jason_Jenkins_vs_Peter_Davis.jpg": {
@@ -310641,11 +310668,19 @@
   }
  },
  "https://www.youtube.com/watch?v=wh3VXL-S0Kw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216144338/https://www.youtube.com/watch?v=wh3VXL-S0Kw",
   "job_id": "spn2-de7fbdf54c731f4b1f380fd0ae8c6aa51b7156e8",
-  "last": "2026-12-16T14:43:38Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T15:04:54Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T15:04:54Z",
+   "capture_id": "https://web.archive.org/web/20261216144338id_/https://www.youtube.com/watch?v=wh3VXL-S0Kw",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 16% (< 85%)",
+   "text_match": 0.156
+  }
  },
  "https://www.youtube.com/watch?v=wlwWvl1F-1s": {
   "capture": "",
