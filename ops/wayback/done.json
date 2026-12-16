@@ -4889,11 +4889,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/machall_banner.jpg": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216034317/http://forfeitzero.comicgenesis.com/images/machall_banner.jpg",
   "job_id": "spn2-f9ac2f4ecf02d994d4fdbb95cbbce69fe1813a8b",
-  "last": "2026-12-16T03:43:00Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T04:07:02Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T04:07:02Z",
+   "capture_id": "https://web.archive.org/web/20261216034317id_/http://forfeitzero.comicgenesis.com/images/machall_banner.jpg",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102140631 (no capture at 20261216034317)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/mct.jpg": {
   "capture": "https://web.archive.org/web/20261102085442/http://forfeitzero.comicgenesis.com/images/mct.jpg",
@@ -226108,6 +226114,21 @@
    "sha1_b32": "A5M7U54BKYSOS553JD2276AYAWY6SM57"
   }
  },
+ "https://swccg.com/wiki/images/7/74/Icon-set-VS5-Modern.png": {
+  "capture": "https://web.archive.org/web/20261125190954/https://swccg.com/wiki/images/7/74/Icon-set-VS5-Modern.png",
+  "last": "2026-12-16T04:07:10Z",
+  "note": "already archived within 30d",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T04:07:23Z",
+   "bytes": 7657,
+   "capture_id": "https://web.archive.org/web/20261125190954id_/https://swccg.com/wiki/images/7/74/Icon-set-VS5-Modern.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8c1e8403707ffc7717f50c1ac350fe69b3c46f6a8f5aa635ce1f44f876e9fa59"
+  }
+ },
  "https://swccg.com/wiki/images/7/74/Open_Combat_Readiness_French_DS_2015.txt": {
   "capture": "https://web.archive.org/web/20261204015650/https://swccg.com/wiki/images/7/74/Open_Combat_Readiness_French_DS_2015.txt",
   "job_id": "spn2-57e80fe383a1e39254e30bec04152b67514be4f9",
@@ -309311,11 +309332,19 @@
   }
  },
  "https://www.youtube.com/watch?v=sHatFZhCVyo": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216034629/https://www.youtube.com/watch?v=sHatFZhCVyo",
   "job_id": "spn2-6ab317604afa6cd2142493639b5ce0b706985e79",
-  "last": "2026-12-16T03:45:36Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T04:06:45Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T04:06:45Z",
+   "capture_id": "https://web.archive.org/web/20261216034629id_/https://www.youtube.com/watch?v=sHatFZhCVyo",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 14% (< 85%)",
+   "text_match": 0.143
+  }
  },
  "https://www.youtube.com/watch?v=sLH9-M_Zbl0": {
   "capture": "https://web.archive.org/web/20261016003700/https://www.youtube.com/watch?v=sLH9-M_Zbl0",
