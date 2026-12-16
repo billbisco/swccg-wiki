@@ -4932,11 +4932,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/mike_cake.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216043508/http://forfeitzero.comicgenesis.com/images/mike_cake.gif",
   "job_id": "spn2-5b146d995ee01bc87d82df0e911f8d54d44ea857",
-  "last": "2026-12-16T04:35:09Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T04:59:04Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T04:59:04Z",
+   "capture_id": "https://web.archive.org/web/20261216043508id_/http://forfeitzero.comicgenesis.com/images/mike_cake.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261101212439 (no capture at 20261216043508)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/mike_dance.gif": {
   "capture": "",
@@ -238806,6 +238812,21 @@
    "sha1_b32": "2TPCC7GO4QV5767YUBYYWQHFHYE43VL2"
   }
  },
+ "https://swccg.com/wiki/images/b/b3/Hoth-D-frozendinner.gif": {
+  "capture": "https://web.archive.org/web/20261216045911/https://swccg.com/wiki/images/b/b3/Hoth-D-frozendinner.gif",
+  "job_id": "spn2-3bca3884a1c216ee5bb0c2ab183714d6f77c3695",
+  "last": "2026-12-16T05:01:55Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T05:01:55Z",
+   "bytes": 295204,
+   "capture_id": "https://web.archive.org/web/20261216045911id_/https://swccg.com/wiki/images/b/b3/Hoth-D-frozendinner.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8c465d4a3ddad6d4be81ab465f7599f7007167c661c5c6ae61209f35d05e9ca1"
+  }
+ },
  "https://swccg.com/wiki/images/b/b3/Hoth-D-stalker-hires.webp": {
   "capture": "https://web.archive.org/web/20261201170906/https://swccg.com/wiki/images/b/b3/Hoth-D-stalker-hires.webp",
   "job_id": "spn2-e771845c3fe85e0c64e9a09ada63cf800abf6288",
@@ -309370,11 +309391,19 @@
   }
  },
  "https://www.youtube.com/watch?v=sQojFUpdLp8": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216043746/https://www.youtube.com/watch?v=sQojFUpdLp8",
   "job_id": "spn2-f9a56064e264c41f638b808383128b95c69bd212",
-  "last": "2026-12-16T04:37:46Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T04:58:46Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T04:58:46Z",
+   "capture_id": "https://web.archive.org/web/20261216043746id_/https://www.youtube.com/watch?v=sQojFUpdLp8",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 14% (< 85%)",
+   "text_match": 0.143
+  }
  },
  "https://www.youtube.com/watch?v=sSnHqjVg07U": {
   "capture": "https://web.archive.org/web/20261023040716/https://www.youtube.com/watch?v=sSnHqjVg07U",
