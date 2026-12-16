@@ -5773,11 +5773,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c6.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216201426/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c6.gif",
   "job_id": "spn2-d91d4a839809346f4f57e70414408307463a6871",
-  "last": "2026-12-16T20:14:26Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T20:38:34Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T20:38:34Z",
+   "capture_id": "https://web.archive.org/web/20261216201426id_/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c6.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102140645 (no capture at 20261216201426)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r5_c7.gif": {
   "capture": "",
@@ -82877,14 +82883,17 @@
  "https://res.starwarsccg.org/cards/VirtualAlternateImage-Dark/large/generalgrievousholo_ai.gif": {
   "capture": "https://web.archive.org/web/20261208040502/https://res.starwarsccg.org/cards/VirtualAlternateImage-Dark/large/generalgrievousholo_ai.gif",
   "job_id": "spn2-1e13a428ffd672d73308ae25dcf919d9245e8bde",
-  "last": "2026-12-08T04:12:09Z",
-  "status": "unverified",
+  "last": "2026-12-16T20:37:15Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T04:12:09Z",
+   "at": "2026-12-16T20:16:29Z",
+   "bytes": 335192,
    "capture_id": "https://web.archive.org/web/20261208040502id_/https://res.starwarsccg.org/cards/VirtualAlternateImage-Dark/large/generalgrievousholo_ai.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261009022336 (no capture at 20261208040502)"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "d6d5073830667cdd08fa9d5494a8295b11b42b7fa3761133ec064311494986ad"
   }
  },
  "https://res.starwarsccg.org/cards/legacy/VirtualBlock1-Dark/large/prophetess.gif": {
@@ -202071,6 +202080,21 @@
    "sha1_b32": "CXOW26HFHP2CG2A52OVRTNIAVFPJ2DJH"
   }
  },
+ "https://swccg.com/wiki/images/0/04/Holotable-OVS3-Ket-Maliss-v17.gif": {
+  "capture": "https://web.archive.org/web/20261216203844/https://swccg.com/wiki/images/0/04/Holotable-OVS3-Ket-Maliss-v17.gif",
+  "job_id": "spn2-1e806d67672a561d38cca9dd19fd70f0970d9009",
+  "last": "2026-12-16T20:41:22Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T20:41:22Z",
+   "bytes": 86479,
+   "capture_id": "https://web.archive.org/web/20261216203844id_/https://swccg.com/wiki/images/0/04/Holotable-OVS3-Ket-Maliss-v17.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8f844930070003eee62632680d7ff7d8c34fd3d2ad845ee8839a81dfa556e6f5"
+  }
+ },
  "https://swccg.com/wiki/images/0/04/Holotable-OVS6-Boba-Fett-v17.gif": {
   "capture": "https://web.archive.org/web/20261201154250/https://swccg.com/wiki/images/0/04/Holotable-OVS6-Boba-Fett-v17.gif",
   "job_id": "spn2-2d51f76db4b5109ad796bda04ac5423d006d0506",
@@ -311424,11 +311448,19 @@
   }
  },
  "https://www.youtube.com/watch?v=zd_7eGxZmX4": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216201704/https://www.youtube.com/watch?v=zd_7eGxZmX4",
   "job_id": "spn2-49c7847a84d0d42400396d2d2961ce84d88c3191",
-  "last": "2026-12-16T20:17:04Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T20:38:11Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T20:38:11Z",
+   "capture_id": "https://web.archive.org/web/20261216201704id_/https://www.youtube.com/watch?v=zd_7eGxZmX4",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 20% (< 85%)",
+   "text_match": 0.2
+  }
  },
  "https://www.youtube.com/watch?v=zge-74jH1tk": {
   "capture": "https://web.archive.org/web/20261016014537/https://www.youtube.com/watch?v=zge-74jH1tk",
