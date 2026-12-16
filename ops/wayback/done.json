@@ -4834,11 +4834,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/gpn_banner.jpg": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216021231/http://forfeitzero.comicgenesis.com/images/gpn_banner.jpg",
   "job_id": "spn2-14c826cef63b324d98d111b1ccd2c5ed93ce47cd",
-  "last": "2026-12-16T02:12:31Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T02:34:04Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T02:34:04Z",
+   "capture_id": "https://web.archive.org/web/20261216021231id_/http://forfeitzero.comicgenesis.com/images/gpn_banner.jpg",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102140631 (no capture at 20261216021231)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/homestarbanner.gif": {
   "capture": "",
@@ -238946,6 +238952,21 @@
    "sha1_b32": "KOLH7NP45VZWFAN5GSPZ4TG6LZMV66BF"
   }
  },
+ "https://swccg.com/wiki/images/b/b4/Hoth-L-anakinslightsaber-decipher-archive.gif": {
+  "capture": "https://web.archive.org/web/20261216023411/https://swccg.com/wiki/images/b/b4/Hoth-L-anakinslightsaber-decipher-archive.gif",
+  "job_id": "spn2-301d2cb7f200596b5f8aa75c93e1e3fdf7fd8c0e",
+  "last": "2026-12-16T02:36:52Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T02:36:52Z",
+   "bytes": 156193,
+   "capture_id": "https://web.archive.org/web/20261216023411id_/https://swccg.com/wiki/images/b/b4/Hoth-L-anakinslightsaber-decipher-archive.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8c0b33e8d40174589b9a1e9d5f13c199b557c38f7cbc122161e8162ab11aa4f1"
+  }
+ },
  "https://swccg.com/wiki/images/b/b4/Open_CCT_Bansal_DS_2015_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204043421/https://swccg.com/wiki/images/b/b4/Open_CCT_Bansal_DS_2015_MPC.txt",
   "job_id": "spn2-bd128b16cf6a94aafb2a76251faa638d5fa78cb8",
@@ -309105,11 +309126,19 @@
   }
  },
  "https://www.youtube.com/watch?v=rWlvhB2LNd8": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216021556/https://www.youtube.com/watch?v=rWlvhB2LNd8",
   "job_id": "spn2-ceea0ea089643080737bfb69c3a8b7cef95dd056",
-  "last": "2026-12-16T02:15:12Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T02:33:50Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T02:33:50Z",
+   "capture_id": "https://web.archive.org/web/20261216021556id_/https://www.youtube.com/watch?v=rWlvhB2LNd8",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 13% (< 85%)",
+   "text_match": 0.128
+  }
  },
  "https://www.youtube.com/watch?v=r_0AQBqPKII": {
   "capture": "https://web.archive.org/web/20261016002811/https://www.youtube.com/watch?v=r_0AQBqPKII",
