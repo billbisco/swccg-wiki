@@ -4847,11 +4847,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/homestarbanner.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216024103/http://forfeitzero.comicgenesis.com/images/homestarbanner.gif",
   "job_id": "spn2-74a8d706fc873535cac6b699481d24261497f5c2",
-  "last": "2026-12-16T02:41:04Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T03:05:23Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T03:05:23Z",
+   "capture_id": "https://web.archive.org/web/20261216024103id_/http://forfeitzero.comicgenesis.com/images/homestarbanner.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102140631 (no capture at 20261216024103)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/last_day.png": {
   "capture": "https://web.archive.org/web/20261102082047/http://forfeitzero.comicgenesis.com/images/last_day.png",
@@ -243154,6 +243160,21 @@
    "sha1_b32": "WFLPPZRVNX3NW5ZNJSKSOWUVBPDWZORG"
   }
  },
+ "https://swccg.com/wiki/images/c/c9/Justin_Desai_Holotheatre.jpg": {
+  "capture": "https://web.archive.org/web/20261216030530/https://swccg.com/wiki/images/c/c9/Justin_Desai_Holotheatre.jpg",
+  "job_id": "spn2-19ca9b3412fc1759e5482e008a32a4df821fc07b",
+  "last": "2026-12-16T03:08:06Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T03:08:06Z",
+   "bytes": 118029,
+   "capture_id": "https://web.archive.org/web/20261216030530id_/https://swccg.com/wiki/images/c/c9/Justin_Desai_Holotheatre.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8c0ba27b2c0a1063a5508783018dd0c1bf5b4bca844fe0e3a79a20a5f50e3d64"
+  }
+ },
  "https://swccg.com/wiki/images/c/c9/Open_Combat_Preparedness_Consoli_LS_2015.txt": {
   "capture": "https://web.archive.org/web/20261204062425/https://swccg.com/wiki/images/c/c9/Open_Combat_Preparedness_Consoli_LS_2015.txt",
   "job_id": "spn2-9c09c0ec4ed493b861f95a4652fb51059d755f4c",
@@ -309179,11 +309200,19 @@
   }
  },
  "https://www.youtube.com/watch?v=ropEbMxYKXs": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216024341/https://www.youtube.com/watch?v=ropEbMxYKXs",
   "job_id": "spn2-caf245dc875f3c490b46b7cd5f57bb04cccc4925",
-  "last": "2026-12-16T02:43:41Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T03:05:03Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T03:05:03Z",
+   "capture_id": "https://web.archive.org/web/20261216024341id_/https://www.youtube.com/watch?v=ropEbMxYKXs",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 6% (< 85%)",
+   "text_match": 0.057
+  }
  },
  "https://www.youtube.com/watch?v=rr0EfB0kPpw": {
   "capture": "https://web.archive.org/web/20261016011735/https://www.youtube.com/watch?v=rr0EfB0kPpw",
