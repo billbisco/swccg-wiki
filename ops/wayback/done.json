@@ -5522,11 +5522,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c12.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216164253/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c12.gif",
   "job_id": "spn2-7ce0b7e3855b1cc7a2c5c4128f489c4797d44713",
-  "last": "2026-12-16T16:42:13Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T17:06:39Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T17:06:39Z",
+   "capture_id": "https://web.archive.org/web/20261216164253id_/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c12.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102140645 (no capture at 20261216164253)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c12_f10.gif": {
   "capture": "https://web.archive.org/web/20261101230229/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c12_f10.gif",
@@ -21942,14 +21948,17 @@
  "http://www.decktech.net/starwarsccg/deck/14047": {
   "capture": "https://web.archive.org/web/20261208023057/https://www.decktech.net/starwarsccg/deck/14047/",
   "job_id": "spn2-5a9e0c654923c278903320aa625410655c9b5ffa",
-  "last": "2026-12-08T02:36:10Z",
-  "status": "unverified",
+  "last": "2026-12-16T17:05:29Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T02:36:10Z",
+   "at": "2026-12-16T16:46:28Z",
+   "bytes": 15744,
    "capture_id": "https://web.archive.org/web/20261208023057id_/https://www.decktech.net/starwarsccg/deck/14047/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018044107 (no capture at 20261208023057)"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "46cc6e10b725d0d9d40698de2ee7080b9852db4036bb96ebcfc45b9a43eacc1d"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/14050": {
@@ -238171,6 +238180,21 @@
    "sha1_b32": "GPVA5RCJ7ROFTLJDNNO7GHP6H4SFQI2U"
   }
  },
+ "https://swccg.com/wiki/images/a/ae/V4-D-generalhux_ai.gif": {
+  "capture": "https://web.archive.org/web/20261216170648/https://swccg.com/wiki/images/a/ae/V4-D-generalhux_ai.gif",
+  "job_id": "spn2-da319f1156f6f01af95cd0049224e3b9d9c97264",
+  "last": "2026-12-16T17:09:29Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T17:09:29Z",
+   "bytes": 318362,
+   "capture_id": "https://web.archive.org/web/20261216170648id_/https://swccg.com/wiki/images/a/ae/V4-D-generalhux_ai.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8ecdb13cb5ad00eecc479101537bb4efa85063daa8669d5b27b5cd366c80aac8"
+  }
+ },
  "https://swccg.com/wiki/images/a/ae/V4-L-chewiewithbowcaster.gif": {
   "capture": "https://web.archive.org/web/20261201091119/https://swccg.com/wiki/images/a/ae/V4-L-chewiewithbowcaster.gif",
   "job_id": "spn2-a7b98afd5fb92363d6eca656341892b0c694b38f",
@@ -310846,11 +310870,19 @@
   }
  },
  "https://www.youtube.com/watch?v=xEBlWpFqlZo": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216164528/https://www.youtube.com/watch?v=xEBlWpFqlZo",
   "job_id": "spn2-cd3813d51a2140564ce29fcf0bdbc55de4f874db",
-  "last": "2026-12-16T16:44:51Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T17:06:19Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T17:06:19Z",
+   "capture_id": "https://web.archive.org/web/20261216164528id_/https://www.youtube.com/watch?v=xEBlWpFqlZo",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 6% (< 85%)",
+   "text_match": 0.061
+  }
  },
  "https://www.youtube.com/watch?v=xFqYok-3lvA": {
   "capture": "https://web.archive.org/web/20230625183845/https://www.youtube.com/watch?v=xFqYok-3lvA",
