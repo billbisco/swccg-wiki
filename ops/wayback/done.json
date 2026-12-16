@@ -5906,11 +5906,17 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r9_c1.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216233059/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r9_c1.gif",
   "job_id": "spn2-cefeaf3615265e45a5d41358420e279bf0fa127e",
-  "last": "2026-12-16T23:30:58Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T23:49:17Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T23:49:17Z",
+   "capture_id": "https://web.archive.org/web/20261216233059id_/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r9_c1.gif",
+   "method": "strict",
+   "reason": "redirects to another capture 20261102140645 (no capture at 20261216233059)"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/spacer.gif": {
   "capture": "",
@@ -255391,6 +255397,21 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "OQBRVGZ3MBB6ONB4BNHFESNLQXAVVNIQ"
+  }
+ },
+ "https://swccg.com/wiki/images/f/fe/Holotable-OVS3-Reserve-Pilot-v17.gif": {
+  "capture": "https://web.archive.org/web/20261216234926/https://swccg.com/wiki/images/f/fe/Holotable-OVS3-Reserve-Pilot-v17.gif",
+  "job_id": "spn2-ee425556ac23050d96c2f342b25b7ea612d4b8a3",
+  "last": "2026-12-16T23:52:16Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T23:52:16Z",
+   "bytes": 90704,
+   "capture_id": "https://web.archive.org/web/20261216234926id_/https://swccg.com/wiki/images/f/fe/Holotable-OVS3-Reserve-Pilot-v17.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "9057f2e576d9f5ace216d35dd5c7a600903e4fdb29028366b00c9faeb10d3033"
   }
  },
  "https://swccg.com/wiki/images/f/fe/Holotable-OVS4-Hoth-Echo-Med-Lab-v17.gif": {
