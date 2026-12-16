@@ -5492,11 +5492,19 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r2_c4.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216154128/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r2_c4.gif",
   "job_id": "spn2-d09e52b35a453dd7fd7b759f6977278aeb476c1e",
-  "last": "2026-12-16T15:41:28Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T16:03:23Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T16:03:23Z",
+   "bytes": 104,
+   "capture_id": "https://web.archive.org/web/20261216154128id_/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r2_c4.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "da307a924794fcd829aae8a948ee313045b5a4937932067a42c957818b23297d"
+  }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r3_c1.gif": {
   "capture": "",
@@ -229899,14 +229907,17 @@
  "https://swccg.com/wiki/images/8/85/Dagobah-Revised-D-executor-physical-photo.png": {
   "capture": "https://web.archive.org/web/20261122180605/https://swccg.com/wiki/images/8/85/Dagobah-Revised-D-executor-physical-photo.png",
   "job_id": "spn2-eddd247778b88ecc9bd1f361d1627d43ff3f0c9d",
-  "last": "2026-11-22T18:07:07Z",
-  "status": "unverified",
+  "last": "2026-12-16T16:02:09Z",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2026-11-22T18:07:07Z",
+   "at": "2026-12-16T15:46:27Z",
+   "bytes": 285826,
    "capture_id": "https://web.archive.org/web/20261122180605id_/https://swccg.com/wiki/images/8/85/Dagobah-Revised-D-executor-physical-photo.png",
-   "method": "strict",
-   "reason": "redirects to another capture 20261121000623 (no capture at 20261122180605)"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "6c174e827b147e7790066ee225557259268ca73fdfe3eecd0bfdc7c7b55f4dd4"
   }
  },
  "https://swccg.com/wiki/images/8/85/Emergency-Deployment-Original-stamp-crop.png": {
@@ -230273,12 +230284,16 @@
  "https://swccg.com/wiki/images/8/87/Open_Deal_Olson_DS_2015_MPC.txt": {
   "capture": "https://web.archive.org/web/20261204062940/https://swccg.com/wiki/images/8/87/Open_Deal_Olson_DS_2015_MPC.txt",
   "job_id": "spn2-fbf230d74be40cfd57375ddd16edca544841a1f5",
-  "last": "2026-12-04T06:35:10Z",
-  "status": "ok",
+  "last": "2026-12-16T16:02:09Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:35:10Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-16T15:46:43Z",
+   "capture_id": "https://web.archive.org/web/20261204062940id_/https://swccg.com/wiki/images/8/87/Open_Deal_Olson_DS_2015_MPC.txt",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/8/87/Open_Diplomatic_Mission_To_Alderaan_Culv.txt": {
@@ -253827,6 +253842,21 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "OF7D33FFKPFRLSCQZ5EV7AMV34L6O42W"
+  }
+ },
+ "https://swccg.com/wiki/images/f/f8/Hoth-L-zevsenesca-errata-hires.webp": {
+  "capture": "https://web.archive.org/web/20261216160338/https://swccg.com/wiki/images/f/f8/Hoth-L-zevsenesca-errata-hires.webp",
+  "job_id": "spn2-0dedff7d61265cc4068d1ab080f6dee38d8f4530",
+  "last": "2026-12-16T16:06:15Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T16:06:15Z",
+   "bytes": 1130700,
+   "capture_id": "https://web.archive.org/web/20261216160338id_/https://swccg.com/wiki/images/f/f8/Hoth-L-zevsenesca-errata-hires.webp",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8eb11d54a35c1e3d9c2e41ad7220cf5cc97e795824ecde7461ee0930c68acced"
   }
  },
  "https://swccg.com/wiki/images/f/f8/Open_Combat_Readiness_%28V%29_Smith_DS_2016.txt": {
@@ -310743,11 +310773,19 @@
   }
  },
  "https://www.youtube.com/watch?v=wrpqVKTjpQU": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261216154404/https://www.youtube.com/watch?v=wrpqVKTjpQU",
   "job_id": "spn2-5bbe39827973457b3b38ff18a08206aab821cdfb",
-  "last": "2026-12-16T15:44:04Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-16T16:03:01Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-16T16:03:01Z",
+   "capture_id": "https://web.archive.org/web/20261216154404id_/https://www.youtube.com/watch?v=wrpqVKTjpQU",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 15% (< 85%)",
+   "text_match": 0.152
+  }
  },
  "https://www.youtube.com/watch?v=wyu_Zz0FAFg": {
   "capture": "https://web.archive.org/web/20261016001920/https://www.youtube.com/watch?v=wyu_Zz0FAFg",
