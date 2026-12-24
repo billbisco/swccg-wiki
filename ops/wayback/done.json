@@ -6335,18 +6335,19 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/10019": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261018125622/https://www.decktech.net/starwarsccg/deck/10019/",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261224184456/https://www.decktech.net/starwarsccg/deck/10019/",
+  "job_id": "spn2-fde4417bd8db142482039ee47866ef1068836026",
+  "last": "2026-12-24T18:50:36Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T18:50:36Z",
+   "bytes": 21224,
+   "capture_id": "https://web.archive.org/web/20261224184456id_/https://www.decktech.net/starwarsccg/deck/10019/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "e7eb1a7ce0f96c7827ca6dc2df61201ea8960181a3bda19254e580a7ab6ee31f"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/1002": {
   "capture": "https://web.archive.org/web/20261018223903/https://www.decktech.net/starwarsccg/deck/1002/",
@@ -317959,10 +317960,10 @@
  },
  "https://x.com/swccg/status/1327598657764356098": {
   "capture": "",
-  "error": "HTTP Error 401: UNAUTHORIZED",
-  "last": "2026-11-13T22:50:34Z",
-  "status": "failed",
-  "tries": 6
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:blocked-url]",
+  "last": "2026-12-24T18:47:21Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://x.com/swccg/status/1327607833836331009": {
   "capture": "https://web.archive.org/web/20261008202646/https://x.com/swccg/status/1327607833836331009",
@@ -318518,11 +318519,19 @@
   }
  },
  "https://youtu.be/wdT3-tS-So8": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 654 hours, 18 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-11-05T06:05:54Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261224184226/https://www.youtube.com/watch?v=wdT3-tS-So8&feature=youtu.be",
+  "job_id": "spn2-7f4a02414fad650cc5a2f94aae730bdb91716899",
+  "last": "2026-12-24T18:50:14Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T18:50:14Z",
+   "capture_id": "https://web.archive.org/web/20261224184226id_/https://www.youtube.com/watch?v=wdT3-tS-So8&feature=youtu.be",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 9% (< 85%)",
+   "text_match": 0.087
+  }
  },
  "https://youtu.be/xR72a7lhST8": {
   "capture": "https://web.archive.org/web/20261105024314/https://www.youtube.com/watch?v=xR72a7lhST8&feature=youtu.be",
