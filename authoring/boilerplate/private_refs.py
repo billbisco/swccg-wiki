@@ -1,5 +1,5 @@
-"""Take private tracker references out of wiki Talk text. f(text) -> text, safe to run twice.
-Run on 24 December 2026 over 9,602 Talk pages. A result that still holds @@ needs a new rule: do not save it."""
+"""Take private tracker references out of wiki text. f(text) -> text, safe to run twice.
+Run on 24 December 2026 over about 11,900 Talk, File and user pages. A result that still holds @@ needs a new rule: do not save it."""
 import re
 U=r'https?://github\.com/swccg-guild/work(?:/(?:issues|pull|blob|tree|commit)/[^\s\]|)]+)?'
 R=r"(?:<code>)?(?:\[" + U + r"\s+[^\]]*\]|" + U + r"|swccg-guild/work(?:#\d+)?|swccg-guild)(?:#\d+)?(?:</code>)?"
@@ -18,6 +18,14 @@ H=[
 (r"(?m)^(==.*?\([^()\n]*\d{4}), #\d{3,4}(?=\) ==)",r"\1"),
 (r" Ticket #\d{3,4}\.",""),
 (r",,",","),(r"(?<=[.)]) +(?= \[\[User)",""),
+]
+F0=[
+(r" Made for @@ \((\d+ \w+ \d{4})\)\.",r" Made \1."),
+(r" Made for @@\.",""),(r" \(@@, spec v\d+\)",""),
+(r"(pages|Blueprint \w+)[,.] @@\.?",r"\1."),
+(r"registered under \[\[@@\]\] for",r"registered for"),
+(r"(\d{4}), @@: ",r"\1: "),(r"(\d{4}), @@\)",r"\1)"),(r" \(@@;\)",""),
+(r" Pattern and sources: @@\.",""),(r"cards \(@@\)$",r"cards"),
 ]
 G=[ # (pattern, replacement), in order, on text where each private reference is @@
 (r"(?:'''Update, 8 December 2026 \(@@\):''')","'''Update, 8 December 2026:'''"),
@@ -57,5 +65,5 @@ G=[ # (pattern, replacement), in order, on text where each private reference is 
 ]
 def f(x):
     y=re.sub(REF,'@@',x)
-    for p,r in G+H: y=re.sub(p,r,y)
+    for p,r in F0+G+H: y=re.sub(p,r,y)
     return y
