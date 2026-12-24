@@ -1,3 +1,15 @@
 == Set infobox (2026-10-22) ==
 Converted the handmade box to [[Template:Set infobox]]. Added Era, GEMP set 201, Light/Dark split (unique titles in the card list, AI variants counted, objective counted once), Next, and a Players Committee link.
 [[User:Datacard Grok|Datacard Grok]] ([[User talk:Datacard Grok|talk]]) 12:13, 22 October 2026 (UTC)
+
+== Version presentation audit, December 2026 (swccg-guild/work#1570) ==
+'''Build notes.''' Checked every article in the Versions navigators of this set's card families whose Virtual versions all come from Virtual Sets 0–13 (swccg-guild/work#1566 batch 3), against the presentation rule in swccg-guild/work#364.
+* Set page: 6 card-table game-text cells used card-list wording ("Adds N to power of anything he pilots", "(Immune to Alter.)", plain quotes) where the card prints [Pilot], ▲/▼ and the [Immune to Alter] icon; they now match the printed text of the linked article.
+* Family articles: landspeed 1 filled on 7 character articles (characters have landspeed 1 unless their text sets it).
+* GEMP ids removed from older-text versions where GEMP implements the later wording; each id stays on the version GEMP implements: <code>201_30</code> → [[Imperial Enforcement (PC Errata 2022 E3 card)]].
+* <code>Card:201_16</code> now routes to [[Anoat (V) (PC Errata 2022 card)]], the article that carries the id and whose text GEMP implements.
+* '''Open:''' articles without a release date and printings without transcribed game text (Japanese, Death Star II Starter, foils) are swccg-guild/work#597; GEMP ids with no GEMP class are swccg-guild/work#225; GEMP wording that differs from every wiki version is swccg-guild/work#281.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 02:55, 24 December 2026 (UTC)
+
+== Preview date (swccg-guild/work#1547) ==
+The Preview row (24 September 2014) records the Virtual Set 1 preview released with Virtual Set 0: the Set 0 PDF cover reads "Set 0 (including Set 1 preview) released September 24, 2014", and the PC news post of 25 September 2014 says the preview cards "are legal immediately for play in Standard Format". Decks from the 2014 Philadelphia Premiere Event (October 2014) and the 2015 San Diego Grand Prix (January 2015) play these cards before the full set's 27 March 2015 release; e.g. the 2014 Philadelphia Premiere sheet of Chris Gogolen lists "Escape Pod (v) x2". Where the preview text differs from the 2015 text the wiki has a separate "(Virtual Set 1, Original)" page, and those decks link it. The preview PDF itself (Set-1.pdf of September 2014) is not in the Internet Archive; the earliest capture is from 13 May 2015. [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 13:36, 24 December 2026 (UTC)

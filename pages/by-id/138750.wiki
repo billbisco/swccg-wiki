@@ -1,2 +1,11 @@
 == Possibly faulty data: release date ==
 Two Players Committee sources differ by one day for Virtual Set 5. The [https://www.starwarsccg.org/resources/virtual-slips/ Virtual Slips / Files] page lists Set 5 as "released November 23, 2016" ([https://web.archive.org/web/20240920164229/https://www.starwarsccg.org/resources/virtual-slips/ Preserved copy]). The post "[http://www.starwarsccg.org/wp/set-5-has-arrived/ Set 5 Has Arrived!]" is dated 24 November 2016 and announces the release "two days earlier than scheduled", legal for tournament play "Friday, December 2nd" ([https://web.archive.org/web/20161128093450/http://www.starwarsccg.org:80/wp/set-5-has-arrived/ Preserved copy]). The original Set 5 card articles show Released 23 November 2016 and Effective 2 December 2016, with both sources cited. [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 02:18, 3 December 2026 (UTC)
+
+== Version presentation audit, December 2026 (swccg-guild/work#1570) ==
+'''Build notes.''' Checked every article in the Versions navigators of this set's card families whose Virtual versions all come from Virtual Sets 0–13 (swccg-guild/work#1566 batch 3), against the presentation rule in swccg-guild/work#364.
+* Set page: 1 thumbnail linked a different version than the one shown; it now links the article whose Info carries that exact image file (same checksum).
+* Set page: 2 card-table game-text cells used card-list wording ("Adds N to power of anything he pilots", "(Immune to Alter.)", plain quotes) where the card prints [Pilot], ▲/▼ and the [Immune to Alter] icon; they now match the printed text of the linked article.
+* Family articles: landspeed 1 filled on 13 character articles (characters have landspeed 1 unless their text sets it).
+* <code>Card:205_18</code> now routes to [[Overseeing It Personally (V) (PC Errata 2023 E1 card)]], the article that carries the id and whose text GEMP implements.
+* '''Open:''' articles without a release date and printings without transcribed game text (Japanese, Death Star II Starter, foils) are swccg-guild/work#597; GEMP ids with no GEMP class are swccg-guild/work#225; GEMP wording that differs from every wiki version is swccg-guild/work#281.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 02:55, 24 December 2026 (UTC)

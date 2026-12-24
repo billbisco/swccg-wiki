@@ -1,0 +1,175 @@
+== How the species pages are made (Holocron Claude, 24 December 2026) ==
+Each species page lists the character cards of one species, generated from card data by swccg-wiki <code>authoring/characteristics/</code> (<code>species.py</code>, <code>spage.py</code>; swccg-guild/work#1741), with the same Rule Of Three engine as the [[Characteristic]] pages. The species words are the 118 species GEMP defines (<code>Species</code> enum in billbisco/swccg-gemp). A species word is a proper noun, so it is matched with its capital letter (plural and possessive allowed).
+* The word in a character's title, or game text saying the card is one, counts.
+* The word in lore counts when GEMP (<code>setSpecies</code>) or the Players Committee card data (<code>characteristics</code>) gives the card that species, or when the lore sentence is a short description of the card itself (e.g. [[Darth Tyranus]] (Virtual Set 13): "Serennian leader."). Other lore mentions are about other cards ("Jabba the Hutt", "hunted Wookiees") and are listed below.
+* Phrases that are not the species are blanked first: "Corellian corvette / Engineering / freighter / system / Run …", "Mandalorian armor / helmet / Wars".
+* Cards that GEMP or the Players Committee data give a species without the printed word are not listed (the rule needs the word on the card); they are listed below.
+
+== Per species ==
+=== Alderaanian ===
+* Not listed: [[Leia Organa]]. GEMP 1_17, 202_1 and Players Committee data 1_17, 202_1 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Princess Leia]]. GEMP 201_5, 5_7 and Players Committee data 201_5, 5_7 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Princess Leia Organa]]. GEMP 1108_15, 1230_78, 6_32 and Players Committee data 6_32 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Princess Organa]]. GEMP 7_35 and Players Committee data 7_35 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Daughter Of Skywalker]]. GEMP 1261_63, 8_8 and Players Committee data 200_9, 8_8 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Tycho Celchu]]. GEMP 1273_29, 205_3, 9_30 and Players Committee data 205_3, 9_30 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Leia (Jedi Pack)]]. GEMP 102_3, 1103_12, 200_18 and Players Committee data 102_3, 200_18 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Leia With Blaster Rifle]]. GEMP 108_2 and Players Committee data 108_2 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Boushh]]. GEMP 110_1, 1292_6, 223_32 and Players Committee data 110_1, 223_32 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Leia, Rebel Princess]]. GEMP 13_29 and Players Committee data 13_29 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[General Leia Organa]]. GEMP 207_5 and Players Committee data 207_5 give it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Senator Leia Organa (V) (Virtual Set 16: Revenge Of The Sith) (Original)]]. GEMP 1116_3, 1240_72 gives it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Leia, Optimistic Leader]]. GEMP 1261_69 gives it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Bail Organa, Father Of Rebellion]]. GEMP 1272_14 gives it this species, but its title, lore and game text do not print "Alderaanian".
+* Not listed: [[Princess Leia, Lost Scion]]. GEMP 1271_34 gives it this species, but its title, lore and game text do not print "Alderaanian".
+
+=== Aqualish ===
+* Left out: [[Chyler]]. Lore: “Placed several ISB agents and Aqualish in the Cloud City miner’s guild.”
+
+=== Bith ===
+* Left out: [[Clak'dor VII Operative]]. Lore: “Brought food supplies and medicine to the Bith, securing their loyalty to the Rebellion.”
+
+=== Bothan ===
+* Left out: [[Rebel Commander]]. Lore: “Leader of resistance in Bothan space.; Developed strong ties to Bothan spynet.”
+* Left out: [[EG-4 (Eegee-Four)]]. Lore: “Donated to the Alliance by the Bothan underground.”
+* Left out: [[Bothawui Operative]]. Lore: “Gran pacifists responsible for maintaining contact with the Bothans.; Some are stationed on the Bothan homeworld to help monitor sensitive information.”
+* Left out: [[Dresselian Commando]]. Lore: “Dresselians combat their homeworld’s subjugation with supplies provided by Bothans.”
+* Left out: [[Orrimaarko]]. Lore: “Worked tirelessly to combat the subjugation of his homeworld before Bothans brought him into contact with the Alliance.”
+* Left out: [[Karie Neth]]. Lore: “Replaced Bothan pilot lost during secret mission ordered by Rebel command staff.”
+* Left out: [[General Bob Hudsol]]. Lore: “Leader of resistance in Bothan space.; Developed strong ties to Bothan spynet.”
+
+=== Chorinian ===
+No card qualifies, so there is no page.
+* Not listed: [[Beilert Valance]]. GEMP 224_10 gives it this species, but its title, lore and game text do not print "Chorinian".
+
+=== Corellian ===
+* Not listed: [[Captain Han Solo]]. GEMP 225_38, 5_1 and Players Committee data 225_38, 5_1 give it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Commander Wedge Antilles (First Anthology)]]. GEMP 1272_16, 205_1, 7_12 and Players Committee data 205_1, 7_12 give it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Lieutenant Grond]]. Players Committee data 8_102 gives it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Sergeant Tarl]]. GEMP 221_30, 8_114 and Players Committee data 221_30, 8_114 give it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Han With Heavy Blaster Pistol]]. GEMP 108_1 and Players Committee data 108_1 give it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Dash Rendar]]. GEMP 10_6, 1107_2, 210_12 and Players Committee data 10_6, 210_12 give it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Solo]]. GEMP 204_11 and Players Committee data 204_11 give it this species, but its title, lore and game text do not print "Corellian".
+* Not listed: [[Han Solo, Optimistic General]]. GEMP 215_11 and Players Committee data 215_11 give it this species, but its title, lore and game text do not print "Corellian".
+
+=== Ewok ===
+* Left out: [[Yuzzum]]. Lore: “Native to Endor, Yuzzum compete with Ewoks for food and resources.”
+* Left out: [[Daughter Of Skywalker]]. Lore: “Negotiated an alliance with the Ewoks.; Leia found out the truth about her father from Luke in the Ewok village.”
+* Left out: [[Major Marquand]]. Lore: “Directed a counterattack against the Ewoks on Endor.”
+* Left out: [[Threepio (Endor)]]. Lore: “Worshiped by the Ewoks.”
+
+=== Florn Lamproid ===
+* Not listed: [[Dice Ibegon]]. GEMP 1_7, 207_4 gives it this species, but its title, lore and game text do not print "Florn Lamproid".
+
+=== Gamorrean ===
+* Left out: [[Garon Nas Tal]]. Lore: “Hired by Jabba to train his Gamorrean guards.”
+* Not listed: [[Thok & Thug]]. GEMP 1261_18, 13_92 and Players Committee data 13_92 give it this species, but its title, lore and game text do not print "Gamorrean".
+
+=== Geonosian ===
+No card qualifies, so there is no page.
+
+=== Gungan ===
+* Left out: [[OOM-9]]. Lore: “Officer battle droid who acted as a unit leader in the attack against the Gungans.; Required advice from the Droid Control Ship in order to defeat the Gungan energy shield.”
+* Not listed: [[Jar Jar (Reflections Gold)]]. GEMP 15_8 gives it this species, but its title, lore and game text do not print "Gungan".
+
+=== Hutt ===
+* Left out: [[Garindan]]. Lore: “Works for Jabba the Hutt or the highest bidder.”
+* Left out: [[Kabe]]. Lore: “Once robbed Jabba the Hutt’s dwelling in Mos Eisley.”
+* Left out: [[Danz Borin]]. Lore: “Maintains a residence on Nar Shaddaa, the spaceport moon of the Hutt homeworld.”
+* Left out: [[Mosep]]. Lore: “Inside contacts allow him to disrupt the cash flow of the Hutt’s enemies.”
+* Left out: [[4-LOM]]. Lore: “Convinced Jabba the Hutt to upgrade its armor and weaponry.”
+* Left out: [[Boba Fett (Cloud City)]]. Lore: “Collected bounties on Solo from both the Empire and Jabba the Hutt.”
+* Left out: [[Captain Han Solo]]. Lore: “Intends to leave the Alliance to pay off Jabba the Hutt.”
+* Left out: [[Herat]]. Lore: “Agreed to fan the Hutt in return for his cooperation to help usurp Kalit.”
+* Left out: [[Klatooinian Revolutionary]]. Lore: “Some Klatooinians escaped enslavement by Hutt organizations.; Hate all Hutts.”
+* Left out: [[Nysad]]. Lore: “Stands guard over the sail barge during the Hutt’s many trips to Mos Eisley.”
+* Left out: [[Tamtel Skreej]]. Lore: “Lando Calrissian posed as a guard for Jabba in order to spy on the Hutt.”
+* Left out: [[Tessek]]. Lore: “Plotting to kill Jabba and free the Hutt’s captives.”
+* Left out: [[Joh Yowza]]. Lore: “Jabba likes his performance, even though the Hutt despises Yuzzum.”
+* Left out: [[Nal Hutta Operative]]. Lore: “Strong-armed H’nemthe thugs working for the Hutts.”
+* Left out: [[Ord Mantell Operative]]. Lore: “Many Aqualish draft and maintain bounty hunting contracts for the Empire, the Hutts or anyone with credits.”
+* Left out: [[Umpass-stay]]. Lore: “Klatooinian born into slavery to Desilijic Hutt clan on Shawti.”
+* Left out: [[4-LOM With Concussion Rifle]]. Lore: “The Hutt often teams 4-LOM with other hired killers.”
+* Left out: [[Dengar With Blaster Carbine]]. Lore: “Has worked many times for Jabba the Hutt.”
+* Left out: [[Dr. Evazan & •Ponda Baba]]. Lore: “Gained the rights to Han Solo’s old smuggling routes from Jabba the Hutt.”
+* Left out: [[Watto]]. Lore: “Won Shmi and Anakin in a Podrace bet with Gardulla the Hutt.”
+* Left out: [[Chokk]]. Lore: “Klatooinian bodyguard currently in the paid service of Jabba the Hutt.”
+* Left out: [[Thok & Thug]]. Lore: “Jabba the Hutt knew that having a big, strong, dumb guard was good, but having lots of them is better.”
+* Left out: [[Han Solo, Courageous Smuggler]]. Lore: “Han’s smuggling adventures in Corporate Sector and Hutt Space put him in many tight scrapes.”
+* Left out: [[Ket Maliss, Shadow Killer]]. Lore: “Highly valued by Jabba the Hutt and other gangsters.”
+* Not listed: [[Jabba Desilijic Tiure]]. GEMP 13_71 and Players Committee data 13_71 give it this species, but its title, lore and game text do not print "Hutt".
+
+=== Ishi Tib ===
+* Left out: [[Tibrin Operative]]. Lore: “To disrupt the enslavement of the Ishi Tib by the Empire, some Rodian hunters were sent to harass Imperial troop movements on Tibrin.”
+
+=== Jawa ===
+* Left out: [[LIN-V8K (Elleyein-Veeatekay)]]. Lore: “LIN-V8K was refurbished by Jawas.”
+* Left out: [[WED-9-M1 'Bantha' Droid]]. Lore: “Unique treadwell droid cobbled together by Jawas.”
+* Left out: [[Reegesk]]. Lore: “Regularly trades with Jawas.”
+* Left out: [[Dodo Bodonawieedo]]. Lore: “Jawas and stole ronto steaks as a child.”
+* Left out: [[Droid Merchant]]. Lore: “Buys droids from Jawas and sells them to the Alliance.”
+* Left out: [[Fixer (V) (Virtual Set 15: Galactic Frontier) (Original)]]. Lore: “Buys droids from Jawas and sells them to the Alliance.”
+* Not listed: [[Thedit]]. GEMP 7_45 and Players Committee data 7_45 give it this species, but its title, lore and game text do not print "Jawa".
+
+=== Kerkoiden ===
+No card qualifies, so there is no page.
+
+=== Kitonak ===
+* Left out: [[Kirdo III Operative]]. Lore: “These traders have extensive experience with the Kitonak.”
+
+=== Mon Calamari ===
+* Left out: [[DS-61-4]]. Lore: “Survived assaults against several dissenter worlds including Ralltiir and Mon Calamari.”
+* Left out: [[Quarren]]. Lore: “Quarren share their watery homeworld with the Mon Calamari.”
+* Left out: [[Tessek]]. Lore: “Escaped Mon Calamari after its subjugation by the Empire.”
+* Left out: [[DS-181-4]]. Lore: “Earned promotion to Fel’s squadron by scoring 12 kills at Mon Calamari.”
+* Left out: [[Tikkes]]. Lore: “Quarren senator elected by the people of Mon Calamari.”
+
+=== Neimoidian ===
+* Left out: [[TC-14]]. Lore: “Trade-Federation-owned protocol droid used by the Neimoidians to distract the Jedi until a plan could be conceived to deal with them.”
+
+=== Nikto ===
+* Left out: [[Weequay Skiff Master]]. Lore: “Dislike the Nikto guards at Jabba’s palace.”
+
+=== Ortolan ===
+* Left out: [[Rystall]]. Lore: “Raised by Ortolans.”
+
+=== Quarren ===
+* Not listed: [[Tessek]]. GEMP 6_44 gives it this species, but its title, lore and game text do not print "Quarren".
+
+=== Rodian ===
+* Left out: [[Nal Hutta Operative]]. Lore: “Work alongside Rodians and other unscrupulous aliens.”
+
+=== Sakiyan ===
+* Left out: [[Tawss Khaa]]. Lore: “Trained in the ways of a Sakiyan hunter.”
+
+=== Toydarian ===
+* Left out: [[Gardulla The Hutt]]. Lore: “Gardulla was the former owner of Shmi and Anakin Skywalker before she lost them in a bet to the Toydarian junk dealer, Watto.; Well-known as a gambler and a gangster, Gardulla was the former owner of Shmi and Anakin Skywalker before she lost them in a bet to the Toydarian junk dealer, Watto.; Well-k”
+* Not listed: [[Watto, Junk Dealer (Reflections Gold)]]. GEMP 15_168 gives it this species, but its title, lore and game text do not print "Toydarian".
+
+=== Trandoshan ===
+* Left out: [[Kashyyyk Operative (Dark)]]. Lore: “The Empire and Trandoshans pay a high price for that kind of information.”
+
+=== Tusken Raider ===
+* Left out: [[R'kik D'nec, Hero Of The Dune Sea]]. Lore: “A tribe of Tusken Raiders, a herd of angry banthas, a raging Krayt Dragon and R’kik.”
+* Left out: [[Taym Dren-garen]]. Lore: “Keeps the Tusken Raiders well supplied so they can keep the local authorities distracted from Jabba’s activities.; Keeps the Tusken Raiders well supplied so they can keep local authorities distracted from Jabba's activities.”
+* Left out: [[Weequay Hunter]]. Lore: “Tusken Raiders tend not to appreciate this.”
+* Left out: [[Thedit]]. Lore: “Keeps a watchful eye for krayt dragons, Tusken Raiders, and Wittin’s bandits.”
+
+=== Ugnaught ===
+* Left out: [[Cloud City Engineer]]. Lore: “One of the few humans respected by the city’s Ugnaughts.”
+* Left out: [[Anoat Operative (Dark)]]. Lore: “Independent mercenaries operating out of Anoat work with some of the locals, such as Ugnaughts.”
+
+=== Weequay ===
+* Left out: [[Nikto]]. Lore: “Compete with Weequay to prove themselves the stronger species.”
+
+=== Wookiee ===
+* Left out: [[Trandoshan]]. Lore: “Hate Wookiees.”
+* Left out: [[Kashyyyk Operative]]. Lore: “Following the subjugation of Kashyyyk by the Empire, the Alliance hired merchants to 'purchase' Wookiee slaves to be freed.”
+* Left out: [[Kashyyyk Operative (Dark)]]. Lore: “Hunters who track down escaped Wookiee slaves and report on their location.”
+* Left out: [[TK-420 (Reflections Gold)]]. Lore: “Despises races such as the Wookiees and Calamarians.”
+* Not listed: [[Chewbacca (Reflections Gold)]]. GEMP 15_3 gives it this species, but its title, lore and game text do not print "Wookiee".
+
+=== Yuzzum ===
+* Left out: [[Corporal Avarik]]. Lore: “Monitors Yuzzum activity.”
+
+Holocron Claude 13:02, 24 December 2026 (UTC)
