@@ -57,6 +57,7 @@ IA_SUMMARY = "#1375: add verified archive.org item copy"
 IA_MAX = int(os.environ.get("SWCCG_LINK_IA_MAX", "150"))
 # 90 s keeps worker (12 min) + Wayback links (90 s) + item copies near the timer (#1375 review).
 IA_SECONDS = float(os.environ.get("SWCCG_LINK_IA_SECONDS", "90"))
+IA_MIN_PROGRESS = 3  # pages per run even when the budget is gone (#1359 E)
 IA_LINE = ("archive.org copy of this exact original (SHA-1 checked by archive.org): "
            "[%s Internet Archive item].")
 IA_DONE = {"edited", "already"}
@@ -155,12 +156,18 @@ def strip_stale_original_lines(text: str, original: str, not_before: str | None 
     return _ORIG_LINE_RE.sub(keep, text)
 
 
-def denied_title(title: str) -> bool:
-    """File title on the archive.org removal denylist (removed photos): never link it."""
+def denied_names() -> set:
+    """Bare file names on the archive.org removal denylist; empty when unreadable."""
     try:
-        return (title[5:] if title.startswith("File:") else title).replace(" ", "_") in IA.load_denylist()[1]
+        return IA.load_denylist()[1]
     except Exception:  # noqa - no denylist readable: behave as before
-        return False
+        return set()
+
+
+def denied_title(title: str, names: set | None = None) -> bool:
+    """File title on the archive.org removal denylist (removed photos): never link it."""
+    names = denied_names() if names is None else names
+    return (title[5:] if title.startswith("File:") else title).replace(" ", "_") in names
 
 
 def has_capture_of(text: str, original: str) -> bool:
@@ -212,9 +219,12 @@ def add_ia_line(text: str, item: str, name: str) -> str | None:
 def plan_ia_jobs(verified: dict) -> list[dict]:
     """One job per verified current-file ledger row (old versions and snapshots: backup only)."""
     jobs = []
+    # #1359 E: read the denylist once. Re-reading it for each of 55,000 rows took
+    # ~107 s, more than the phase's 90 s budget, so no run ever made an edit.
+    names = denied_names()
     for _key, r in sorted(verified.items()):
         t = ia_title(r["item"], r["name"])
-        if t and not denied_title(t):
+        if t and not denied_title(t, names):
             jobs.append({"title": t, "item": r["item"], "name": r["name"], "sha1": r["sha1"].lower(),
                          "key": "ia|%s|%s" % (t, r["sha1"].lower())})
     return jobs
@@ -579,9 +589,18 @@ def link_ia(state: dict, get_wiki, *, seconds: float, limit: int, dry_run: bool 
               "sha-mismatch": 0, "error": 0, "dry": 0}
     print("WAYBACK-LINK ia plan", json.dumps({k: counts[k] for k in ("jobs", "todo")}), flush=True)
     edits = 0
+    planned_s = time.time() - t0
+    if planned_s > seconds / 2:
+        print(f"WAYBACK-LINK-SLOW-PLAN ia plan took {planned_s:.0f}s of {seconds:.0f}s", flush=True)
+    # #1359 E: every run makes some progress: at least IA_MIN_PROGRESS pages are
+    # handled even when planning used the budget (each costs a few seconds).
+    handled = 0
 
     def out_of_budget() -> bool:
-        return time.time() - t0 > seconds or edits >= limit
+        if edits >= limit:
+            return True
+        # No budget at all (the unit is out of time) still means no work.
+        return time.time() - t0 > seconds and (seconds <= 0 or handled >= min(IA_MIN_PROGRESS, limit))
 
     for i in range(0, len(todo), 50):
         if out_of_budget():
@@ -621,6 +640,7 @@ def link_ia(state: dict, get_wiki, *, seconds: float, limit: int, dry_run: bool 
                 res = "exception"
                 print("WAYBACK-LINK-ERR ia", j["title"], type(ex).__name__, str(ex)[:120], flush=True)
             counts[res if res in counts else "error"] += 1
+            handled += 1
             if not dry_run:
                 state[j["key"]] = res
     if not dry_run:

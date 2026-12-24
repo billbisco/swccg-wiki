@@ -38,6 +38,8 @@ def install():
     # Set before wayback_worker is imported: it reads the credentials at import.
     os.environ["IA_S3_ACCESS"] = FIXTURE_ACCESS
     os.environ["IA_S3_SECRET"] = FIXTURE_SECRET
+    # The stall alarm (#1359 G) shells out to the phone notifier; never from tests.
+    os.environ["WAYBACK_ALERT_NOTIFY"] = "/nonexistent/swccg-ntfy-send"
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     create_connection, connect = socket.create_connection, socket.socket.connect
 

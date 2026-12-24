@@ -113,6 +113,46 @@ separately. Do not infer that this change serializes unrelated backup writers.
 
 Rollback of the verify change: `/opt/swccg-backups/wayback-worker-<date>/rollback.sh` on the VPS (pins the previous worker with a systemd drop-in and maps verified/unverified back to ok), or revert the merge commit on GitHub.
 
+## Archive Droid stall guards (24 Dec 2026, swccg-guild/work#1359)
+
+From 15 to 24 Dec one URL (`x.com/Khalman`) opened the provider-wide circuit on
+almost every healthy run: ~80% of runs ended in cooldown, promotion sat at
+`cap=0`, and verified captures fell to ~30 a day. The worker now guards against
+each part of that:
+
+- **Per-URL pushback.** An unknown "limit" answer to one submit while the account
+  still shows free sessions and captures, or a repeat 5xx/limit from a URL that
+  already met pushback in the last 7 days, holds only that URL (1, 2, 4, then 7
+  days; journal `PER-URL-LIMIT`). A second unknown limit in the same run, any 429
+  and account limits still open the circuit. Every refused attempt is written to
+  the row (`tries`, `last`), so it is not "stale" again on the next run. The
+  provider's short `status_ext` code is logged with the event.
+- **Canaries.** Half-open probes prefer swccg.com pages and snapshots over raw
+  `/wiki/images/` and raw GitHub files. A canary whose own capture comes back
+  retry/unverified is inconclusive: another source is tried after 2 minutes, up
+  to 3 in a row, before the 15-minute wait.
+- **Priority lane.** Up to 200 approved objects that nothing has promoted yet get
+  room in the owner cohort: tickets listed in
+  `<control>/registry/priority-tickets.json` (`{"schema_version": 1, "tickets": [1565]}`)
+  first, then approvals older than 7 days (`WAYBACK_PRIORITY_AGE_DAYS`). Up to 5
+  of them per healthy run (`WAYBACK_PRIORITY_PER_RUN`) are staged and queued even
+  when the queue buffer holds ordinary promotion at 0 (journal
+  `promotion: ... priority=N/M staged=K`). The buffer counts only URLs the walk may
+  submit (not banned or held by a per-URL limit).
+- **File-page item linker.** The denylist is read once per plan (re-reading it for
+  each of 55,000 rows took ~107 s, more than the 90 s budget), and each run handles
+  at least 3 pages while it has any budget.
+- **Stall alarm.** At the end of every run `wayback_health_alert.py` sends a phone
+  alert through `/usr/local/sbin/swccg-ntfy-send` (the #1264 down-alert channel)
+  when fewer than 30 captures were verified in 24 h while work waits
+  (`WAYBACK_ALERT_VERIFIED_MIN`), more than 60% of runs in 6 h ended paused
+  (`WAYBACK_ALERT_COOLDOWN_PCT`), one URL met 3+ circuit openings in 6 h, or
+  priority work waited 24 h with nothing promoted. Each alert repeats at most every
+  12 h and sends a "cleared" note. State: `<control>/alert-history.json`.
+- **Stop one bad URL by hand:** drop a settle request in `<control>/settle-inbox/`
+  (`{"schema": 1, "ticket": N, "updates": {url: {"reason": ..., "evidence": ...}}}`);
+  never edit `queue.txt` or `done.json`.
+
 ## GEMP VPS: always bound `docker logs` (Approved 2026-12-08, #1495)
 
 On 6 Dec and 8 Dec 2026 a `docker logs` client that never finished (left behind by an agent's orphaned `bash -c ... | cut` pipeline) made `dockerd` spin one CPU core at 100% for hours ([#1495](https://github.com/swccg-guild/work/issues/1495)).

@@ -94,6 +94,12 @@ def promote_seconds() -> float:
     return _env_float("WAYBACK_PROMOTE_SECONDS", 150.0, 1.0)
 
 
+def priority_per_run() -> int:
+    """Approved jobs the priority lane may stage and promote per run even when the
+    queue buffer is full (#1359 D): launch-critical tickets and starved approvals."""
+    return _env_int("WAYBACK_PRIORITY_PER_RUN", 5, 0)
+
+
 def finish_checks() -> int:
     return _env_int("WAYBACK_FINISH_CHECKS", 6, 0)
 

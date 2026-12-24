@@ -58,6 +58,15 @@ SCAN_INTERVAL_S = 3600          # full registry scan at most hourly
 MIN_SCAN_SECONDS_LEFT = 540     # never spend the end of a run scanning
 _ISSUE = re.compile(r"^https://github\.com/swccg-guild/work/issues/(\d{1,6})/?$")
 _NUMBER = re.compile(r"^#?(\d{1,6})$")
+# Priority lane (#1359 D, 24 Dec 2026). The bounded first-approved-first window
+# filled with 2,234 older jobs that were already queued, submitted or waiting
+# for attention, so 47 approved #1565 snapshots never entered the owner's
+# cohort. Up to PRIORITY_RESERVE approved objects that nothing has promoted yet
+# get their own room: launch-critical tickets first (registry
+# priority-tickets.json), then approvals older than PRIORITY_AGE_DAYS.
+PRIORITY_NAME = "priority-tickets.json"
+PRIORITY_RESERVE = 200
+PRIORITY_AGE_DAYS = 7.0
 _OID = re.compile(r"^[0-9a-f]{64}$")
 # Representations whose missing stage the existing owner performs and checks
 # itself (OwnerAdapter._stage); see the module docstring.
@@ -277,6 +286,67 @@ def window(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap
     return out
 
 
+def priority_tickets(registry: Path) -> set[int]:
+    """Launch-critical work tickets: registry/priority-tickets.json
+    {"schema_version": 1, "tickets": [1565, ...]}. Missing or invalid: none."""
+    try:
+        data = json.loads((Path(registry) / PRIORITY_NAME).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(data.get("tickets"), list):
+        return set()
+    return {n for n in (ticket_number(t) for t in data["tickets"][:200]) if n is not None}
+
+
+def _approved_epoch(rec: dict) -> float | None:
+    try:
+        return datetime.fromisoformat(str(rec.get("at")).replace("Z", "+00:00")).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def priority(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap: int,
+             tickets: set[int], now: float, older_than_s: float, skip=None) -> list[str]:
+    """Approved objects with no owner job yet, in lane order (#1359 D).
+
+    Launch-critical tickets first, then approvals older than older_than_s
+    (oldest first). An object with any owner event (queued, submitted,
+    needs_attention, verified ...) already has an owner continuation and stays
+    in the ordinary window. Each candidate is re-checked with decide()."""
+    registry = Path(registry)
+    if cap <= 0:
+        return []
+    first, aged = [], []
+    for oid, rec in approved.items():
+        if len(first) >= cap:
+            break
+        if oid in explicit:
+            continue
+        job = str(rec.get("job_id") or "")
+        sha = job.split(":", 1)[1] if job.startswith("payload:") else ""
+        if not re.fullmatch(r"[0-9a-f]{64}", sha) or (registry / "owner-jobs" / (sha + ".json")).exists():
+            continue
+        urgent = ticket_number(rec.get("ticket")) in tickets
+        if not urgent:
+            if len(aged) >= cap:
+                continue
+            at = _approved_epoch(rec)
+            if at is None or now - at < older_than_s:
+                continue
+        url = str((rec.get("source") or {}).get("url") or "")
+        if skip is not None and url and skip(url):
+            continue
+        (first if urgent else aged).append((oid, sha))
+    out = []
+    for oid, sha in first + aged:
+        if len(out) >= cap:
+            break
+        request = _latest(registry / "requests" / sha / oid)
+        if request is not None and decide(registry, oid, request)[0] == "approve":
+            out.append(oid)
+    return out
+
+
 def apply(registry: Path, explicit: set[str], *, seconds_left: float, now: float | None = None,
           force_scan: bool = False, skip=None) -> dict:
     """Record new policy approvals (hourly scan) and return this run's bounded window."""
@@ -306,8 +376,16 @@ def apply(registry: Path, explicit: set[str], *, seconds_left: float, now: float
                  "no_ticket": flagged["no_ticket"]}
         atomic_json(state_path, state)
         scanned = True
-    cap = MAX_ALLOWED - len(set(explicit))
-    win = window(registry, approved, set(explicit), cap=cap, skip=skip)
+    tickets = priority_tickets(registry)
+    try:
+        age_days = float(os.environ.get("WAYBACK_PRIORITY_AGE_DAYS") or PRIORITY_AGE_DAYS)
+    except ValueError:
+        age_days = PRIORITY_AGE_DAYS
+    room = MAX_ALLOWED - len(set(explicit))
+    lane = priority(registry, approved, set(explicit), cap=min(PRIORITY_RESERVE, max(0, room)),
+                    tickets=tickets, now=now, older_than_s=age_days * 86400, skip=skip)
+    cap = room - len(lane)
+    win = window(registry, approved, set(explicit) | set(lane), cap=cap, skip=skip) | set(lane)
     return {"window": win, "new": len(new), "new_by_ticket": dict(Counter(r["ticket"] for r in new)),
             "approved_total": len(approved), "no_ticket": state.get("no_ticket"),
-            "scanned": scanned, "cap": cap}
+            "scanned": scanned, "cap": cap, "priority": lane, "priority_tickets": sorted(tickets)}

@@ -571,6 +571,37 @@ class OwnerTests(unittest.TestCase):
 
 
     # --- #1375: batched queue appends and separate promotion / finish limits ---
+    # #1359 D (24 Dec 2026): launch-critical/starved approvals promote even at cap 0.
+    def _ids(self, n):
+        out = []
+        for i in range(n):
+            request = self.add_distinct(i)
+            out.append((registration_object_id(request["subject"], request["source"]), request))
+        return out
+
+    def test_lane_promotes_priority_jobs_when_the_buffer_holds_promotion_at_zero(self):
+        rows = self._ids(4)
+        priority = [rows[3][0], rows[1][0]]
+        adapter = self.adapter(limit=0, priority=priority, priority_limit=5)
+        self.assertEqual(2, adapter.prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual(2, adapter.priority_attempted)
+        queued = (self.repo / self.worker.QUEUE).read_text().split()
+        # In lane order, and nothing outside the lane.
+        self.assertEqual([rows[3][1]["source"]["url"], rows[1][1]["source"]["url"]], queued)
+
+    def test_lane_is_bounded_and_does_not_use_the_ordinary_cap(self):
+        rows = self._ids(5)
+        adapter = self.adapter(limit=1, priority=[r[0] for r in rows[:4]], priority_limit=2)
+        self.assertEqual(3, adapter.prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual(2, adapter.priority_attempted)
+
+    def test_lane_closed_while_half_open(self):
+        rows = self._ids(3)
+        self.control.state.update(mode="half_open", next_attempt=0, probe_url=None)
+        adapter = self.adapter(limit=0, priority=[r[0] for r in rows], priority_limit=5)
+        self.assertEqual(0, adapter.prepare(time.monotonic() + 300)["prepared"])
+        self.assertEqual(0, adapter.priority_limit)
+
     def add_distinct(self, i):
         payload = b"distinct exact payload %d" % i
         sha = hashlib.sha256(payload).hexdigest()

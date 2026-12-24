@@ -78,6 +78,16 @@ class Control:
     # per run with the self-tuned gap (wayback_pace); WAYBACK_GAP_S only seeds it.
     SUBMISSION_GAP = env_positive_int("WAYBACK_GAP_S", 10)
     PROBE_DEADLINE = 24 * 60 * 60
+    # #1359 (24 Dec 2026): a canary whose own capture comes back retry/unverified
+    # says nothing about archive.org as a whole. Try another source soon, up to
+    # INCONCLUSIVE_MAX times in a row, before the ordinary MIN_PAUSE wait.
+    INCONCLUSIVE_PAUSE = env_positive_int("WAYBACK_INCONCLUSIVE_PAUSE_S", 120)
+    INCONCLUSIVE_MAX = 3
+    # Per-URL pushback memory (#1359): one URL may open the provider-wide circuit
+    # at most once per PUSHBACK_WINDOW; after that its own row backs off instead.
+    PUSHBACK_WINDOW = 7 * 24 * 60 * 60
+    URL_BACKOFF_MAX = 7 * 24 * 60 * 60
+    OPENINGS_KEEP = 24 * 60 * 60
 
     def __init__(self, directory: Path, credential: str | None, clock=time.time):
         self.directory = Path(directory)
@@ -92,6 +102,8 @@ class Control:
         # Provider pushback seen this run, read by wayback_pace (#1375). Only
         # observes the existing pauses below; never changes their behavior.
         self.pace_signals: list[dict] = []
+        # The URL whose submission is in flight; circuit openings record it (#1359 G).
+        self.current_url: str | None = None
 
     def __enter__(self):
         self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -223,6 +235,7 @@ class Control:
             self.state["probe_started_at"] = self.clock()
             self.state["probe_accepted"] = False
             self.state["probe_previous_capture"] = self.done.get(url,{}).get('capture') or None
+        self.current_url = url
         self.state["last_submission_attempt_at"] = timestamp(self.clock())
         self.state["next_submission_at"] = self.clock() + self.SUBMISSION_GAP
         self.save()
@@ -246,16 +259,54 @@ class Control:
         keys=[hashlib.sha256(x.encode()).hexdigest() for x in (url, urlsplit(url).hostname or '')]
         return not any(limits.get(k,0)>self.clock() for k in keys)
 
-    def defer_source(self,url,event,retry_after=None):
+    def defer_source(self,url,event,retry_after=None,delay=None):
         scope=(urlsplit(url).hostname or '') if event=='target_host_limit' else url
         key=hashlib.sha256(scope.encode()).hexdigest()
         limits={k:v for k,v in self.state.get('source_limits',{}).items() if v>self.clock()}
-        delay=86400 if event in {'url_daily_limit','target_redirects'} else self.MIN_PAUSE
+        if delay is None:
+            delay=86400 if event in {'url_daily_limit','target_redirects','url_limit'} else self.MIN_PAUSE
         limits[key]=max(limits.get(key,0),self.clock()+max(delay,retry_seconds(retry_after,self.clock())))
         self.state.update(source_limits=limits,provider_event=event)
         if self.state.get('mode')=='half_open':
-            self.state.update(probe_url=None,probe_accepted=False,next_attempt=self.clock()+self.MIN_PAUSE,reason='canary source limited')
+            # A limit on the canary's own source is inconclusive about the provider (#1359 C).
+            self._inconclusive_canary('canary source limited')
+            self.state.update(probe_accepted=False)
         self.save()
+
+    def _inconclusive_canary(self, reason):
+        n = self.state.get('inconclusive_canaries', 0) + 1
+        short = n <= self.INCONCLUSIVE_MAX
+        self.state.update(probe_url=None, inconclusive_canaries=n,
+                          next_attempt=self.clock() + (self.INCONCLUSIVE_PAUSE if short else self.MIN_PAUSE),
+                          reason=(reason + '; trying another source') if short else
+                                 'canary unverified; next bounded probe deferred')
+
+    @staticmethod
+    def _url_key(url):
+        return hashlib.sha256((url or '').encode()).hexdigest()
+
+    def url_pushbacks(self, url):
+        """Pushbacks this exact URL met within PUSHBACK_WINDOW (#1359 B)."""
+        row = (self.state.get('url_pushbacks') or {}).get(self._url_key(url)) or {}
+        if self.clock() - row.get('at', 0) > self.PUSHBACK_WINDOW:
+            return 0
+        return int(row.get('n', 0))
+
+    def note_url_pushback(self, url, event):
+        rows = {k: v for k, v in (self.state.get('url_pushbacks') or {}).items()
+                if self.clock() - v.get('at', 0) <= self.PUSHBACK_WINDOW}
+        key = self._url_key(url)
+        n = self.url_pushbacks(url) + 1
+        rows[key] = {'n': n, 'at': self.clock(), 'event': event}
+        if len(rows) > 500:
+            rows = dict(sorted(rows.items(), key=lambda kv: kv[1]['at'])[-500:])
+        self.state['url_pushbacks'] = rows
+        self.save()
+        return n
+
+    def url_backoff(self, earlier):
+        """1, 2, 4 ... days for a URL that keeps meeting pushback, at most URL_BACKOFF_MAX."""
+        return min(self.URL_BACKOFF_MAX, 86400 * 2 ** max(0, min(int(earlier), 6)))
 
     AUTH_RECHECK_S = 6 * 60 * 60
 
@@ -315,6 +366,12 @@ class Control:
                                   ("http_throttled" if status == 429 else "http_unavailable"),
                                   "retry_after": bool(retry_after)})
         count = self.state["failure_count"] + 1
+        # #1359 G: keep a day of circuit openings with the URL that met them.
+        openings = [o for o in self.state.get("circuit_openings", [])
+                    if isinstance(o, dict) and self.clock() - o.get("at", 0) <= self.OPENINGS_KEEP][-199:]
+        openings.append({"at": self.clock(), "url": self.current_url,
+                         "event": event or ("http_throttled" if status == 429 else "http_unavailable")})
+        self.state["circuit_openings"] = openings
         delay = min(self.MAX_PAUSE, self.MIN_PAUSE * 2 ** min(count - 1, 7))
         delay = max(delay, retry_seconds(retry_after, self.clock()))
         self.state.update(mode="open", failure_count=count,
@@ -387,13 +444,17 @@ class Control:
             if (entry.get("status") == "verified" and entry.get('capture') and self.state.get('probe_accepted') is not False
                     and (not self.state.get('probe_previous_capture') or entry.get('capture')!=self.state.get('probe_previous_capture'))):
                 self.state.update(mode="healthy", failure_count=0, next_attempt=0,
-                                  probe_url=None, reason="verified recovery canary")
+                                  probe_url=None, reason="verified recovery canary", inconclusive_canaries=0)
                 repair = self.directory / "repair.json"
                 if repair.exists():
                     data = json.loads(repair.read_text(encoding="utf-8"))
                     data.update(status="recovered", recovered_at=timestamp(self.clock()))
                     atomic_json(repair, data)
-            elif self.state["mode"] == "half_open" and entry.get("status") in {"retry", "failed", "unverified", "verified"}:
+            elif self.state["mode"] == "half_open" and entry.get("status") in {"retry", "unverified"}:
+                # #1359 C: this source's own capture did not confirm. That is
+                # inconclusive about archive.org; probe with another source soon.
+                self._inconclusive_canary("canary inconclusive")
+            elif self.state["mode"] == "half_open" and entry.get("status") in {"failed", "verified"}:
                 # A source-specific rejection does not certify provider recovery.
                 self.state.update(probe_url=None, next_attempt=self.clock() + self.MIN_PAUSE,
                                   reason="canary unverified; next bounded probe deferred")
@@ -426,5 +487,8 @@ class Control:
         health['account_capacity']=self.state.get('account_capacity')
         health['capacity_checked_at']=timestamp(self.state.get('capacity_checked_at'))
         health['source_limits_active']=sum(v>self.clock() for v in self.state.get('source_limits',{}).values())
+        health['circuit_openings_24h']=sum(1 for o in self.state.get('circuit_openings',[])
+                                           if isinstance(o,dict) and self.clock()-o.get('at',0)<=self.OPENINGS_KEEP)
+        health['inconclusive_canaries']=self.state.get('inconclusive_canaries',0)
         atomic_json(self.directory / "health.json", health)
         return health
