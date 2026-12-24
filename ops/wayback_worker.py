@@ -350,6 +350,9 @@ def limit_code(payload) -> str:
 
 # #1359 B: pushback that can be one URL's own problem rather than archive.org's.
 URL_SCOPED_EVENTS = frozenset({"unknown_limit", "http_unavailable"})
+# A per-URL limit does not use up one of the run's submits, up to this many
+# a run (the extra Save Page Now requests stay bounded).
+SCOPED_EXTRA_PER_RUN = 3
 CAPACITY_FRESH_S = 600
 
 
@@ -1875,6 +1878,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     submitted: list[str] = []
     save_attempts = 0
     run_unknown = 0  # unknown "limit" answers this run (#1359 B)
+    scoped_extra = 0  # per-URL limits that did not use up the allowance (#1359)
     if stats is not None:
         # Spread the allowance over the time actually left for submits. This is
         # only our own spacing; provider cooldowns raise Paused before a submit.
@@ -1973,6 +1977,8 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             done[url] = changed[url] = e
             control.checkpoint(done, control.initial_done)
             control.defer_source(url,ex.event,ex.retry_after)
+            if scoped_extra < SCOPED_EXTRA_PER_RUN:
+                save_attempts -= 1; scoped_extra += 1  # one URL's limit does not use the run's allowance
             if control.state.get('mode')=='half_open':break
             time.sleep(gap); continue
         except Throttled as ex:
@@ -1996,6 +2002,8 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
                 delay = control.url_backoff(earlier)
                 print("PER-URL-LIMIT", url, "|", reason, f"| next try in {delay // 3600} h", flush=True)
                 control.defer_source(url, "url_limit", ex.retry_after, delay=delay)
+                if scoped_extra < SCOPED_EXTRA_PER_RUN:
+                    save_attempts -= 1; scoped_extra += 1
                 if control.state.get('mode')=='half_open':break
                 errors_in_row = 0
                 time.sleep(gap); continue

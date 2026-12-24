@@ -154,9 +154,14 @@ class ReviewFixes(Env):
         self.assertIn("timeout or unclassified", reason)
 
     def test_scoped_limit_holds_without_raising(self):
-        new, reason, _ = pace.decide(12, submits=12, signals=[], refusals=0, outcome="completed", scoped=2)
+        # Neutral: holds when the limited submits left the allowance unused ...
+        new, reason, _ = pace.decide(12, submits=12, signals=[], refusals=0, outcome="completed", scoped=2,
+                                     accepted=10)
         self.assertEqual(12, new)
         self.assertIn("per-source limit", reason)
+        # ... and no longer blocks a raise when the full allowance was accepted (#1359).
+        self.assertEqual(14, pace.decide(12, submits=14, signals=[], refusals=0, outcome="completed",
+                                         scoped=2, accepted=12)[0])
 
     def test_full_allowance_counts_only_accepted_submits(self):
         self.assertEqual(12, pace.decide(12, submits=12, signals=[], refusals=0, outcome="completed",

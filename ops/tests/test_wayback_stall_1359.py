@@ -188,6 +188,34 @@ class PerUrlLimit(Loop):
         self.assertEqual("", W.limit_code({"message": "limit"}))
 
 
+class PaceAfterPerUrlLimit(Loop):
+    """#1359: one per-URL limit a run kept the pace at its floor for 9 days."""
+
+    def test_per_url_limit_neither_uses_the_allowance_nor_blocks_a_raise(self):
+        urls = [KHALMAN] + [f"https://res.starwarsccg.org/r{i}" for i in range(4)]
+        self.queue(urls, allowance=4)
+        def submit(url):
+            if url == KHALMAN:
+                raise W.ScopedLimit("url_daily_limit")
+            return {"job_id": "spn2-" + url[-1]}
+        W.spn2_submit = submit
+        self.run_quiet()
+        pace = json.loads((self.cdir / "pace-state.json").read_text())
+        self.assertEqual(4, pace["last_run"]["accepted"])
+        self.assertGreater(pace["allowance"], 4)
+
+    def test_decide_still_holds_when_the_allowance_was_not_used(self):
+        import wayback_pace as P
+        new, reason, _ = P.decide(4, submits=4, signals=[], refusals=0, outcome="completed", scoped=1, accepted=3)
+        self.assertEqual(4, new)
+        self.assertIn("neutral", reason)
+        new, _, _ = P.decide(4, submits=5, signals=[], refusals=0, outcome="completed", scoped=1, accepted=4)
+        self.assertGreater(new, 4)
+        new, _, _ = P.decide(4, submits=4, signals=[{"kind": "capacity", "reason": "account_sessions"}],
+                             refusals=0, outcome="completed", scoped=1, accepted=4)
+        self.assertEqual(4, new)  # capacity holds are unchanged
+
+
 class Canary(unittest.TestCase):
     """#1359 C."""
 
