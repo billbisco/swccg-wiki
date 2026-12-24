@@ -3,6 +3,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen import *
+from plain import plain
 AR = ('<ref name="ar2023">[https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Players Committee Advanced Rulebook] (2023), '
       'Appendix D, Identifying Cards: Game Text (p. 176), Characteristics and the list of characteristics (pp. 177–178), '
       'Characteristics – The Rule Of Three (p. 178). Preserved copy: [https://web.archive.org/web/20261008192915/https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Internet Archive]. '
@@ -48,6 +49,6 @@ def page(word):
     for key, full in [('{AR}', AR), ('{GL}', GL), ('{BOLD}', BOLD)] + list(EXTRA.items()):   # first use carries the full ref, later uses the short form
         name = re.search(r'name="([^"]+)"', full).group(1)
         txt = txt.replace(key, full, 1).replace(key, f'<ref name="{name}" />')
-    return txt
+    return plain(word[0].upper() + word[1:], txt)
 if __name__ == '__main__':
     print(page(sys.argv[1]))

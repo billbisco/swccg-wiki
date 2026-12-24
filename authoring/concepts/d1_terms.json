@@ -1,0 +1,777 @@
+{
+ "terms": [
+  {
+   "term": "Force drain",
+   "re": "Force [Dd]rain(?:s|ed|ing)?",
+   "to": "Force drain",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 1599
+  },
+  {
+   "term": "lightsaber combat",
+   "re": "lightsaber combat",
+   "to": "Lightsaber combat",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 62
+  },
+  {
+   "term": "battle destiny",
+   "re": "battle destin(?:y|ies)(?: draws?)?",
+   "to": "Battle destiny",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 2105
+  },
+  {
+   "term": "weapon destiny",
+   "re": "weapon destin(?:y|ies)(?: draws?)?",
+   "to": "Weapon destiny",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 626
+  },
+  {
+   "term": "race destiny",
+   "re": "race destin(?:y|ies)",
+   "to": "Race destiny",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 21
+  },
+  {
+   "term": "immune to attrition",
+   "re": "(?:immune|immunity) to attrition",
+   "to": "Immunity to attrition",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 1815
+  },
+  {
+   "term": "attrition",
+   "re": "attrition",
+   "to": "Attrition",
+   "not_after": "",
+   "not_before": "[Ii]mm(?:une|unity) to (?:the )?",
+   "cap": true,
+   "n": 658
+  },
+  {
+   "term": "battle damage",
+   "re": "battle damage",
+   "to": "Battle damage",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 175
+  },
+  {
+   "term": "forfeit",
+   "re": "forfeit(?:s|ed|ing)?",
+   "to": "Forfeit",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 1683
+  },
+  {
+   "term": "defense value",
+   "re": "defense values?",
+   "to": "Defense value",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 1142
+  },
+  {
+   "term": "react",
+   "re": "react(?:s|ed|ing)?",
+   "to": "React",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article"
+   ],
+   "n": 712
+  },
+  {
+   "term": "undercover",
+   "re": "undercover(?: sp(?:y|ies))?",
+   "to": "Undercover (status)",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 73
+  },
+  {
+   "term": "captive",
+   "re": "captives?",
+   "to": "Captive",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 550
+  },
+  {
+   "term": "capture",
+   "re": "captur(?:e|es|ed|ing)",
+   "to": "Captive",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 550
+  },
+  {
+   "term": "imprison",
+   "re": "imprison(?:s|ed|ing)?",
+   "to": "Captive",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 550
+  },
+  {
+   "term": "frozen",
+   "re": "frozen(?= captive)|(?<=is )frozen|unfrozen",
+   "to": "Captive",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 550
+  },
+  {
+   "term": "escort",
+   "re": "escort(?:s|ed|ing)?",
+   "to": "Escort",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 120
+  },
+  {
+   "term": "missing",
+   "re": "missing",
+   "to": "Missing",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 85
+  },
+  {
+   "term": "battleground",
+   "re": "battlegrounds?",
+   "to": "Battleground",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 1138
+  },
+  {
+   "term": "Reserve Deck",
+   "re": "Reserve [Dd]ecks?",
+   "to": "Reserve Deck",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 1533
+  },
+  {
+   "term": "Force Pile",
+   "re": "Force [Pp]iles?",
+   "to": "Force Pile",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 368
+  },
+  {
+   "term": "Used Pile",
+   "re": "Used [Pp]iles?",
+   "to": "Used Pile",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 1253
+  },
+  {
+   "term": "Lost Pile",
+   "re": "Lost [Pp]iles?",
+   "to": "Lost Pile",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 899
+  },
+  {
+   "term": "Life Force",
+   "re": "Life Force",
+   "to": "Life Force",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 75
+  },
+  {
+   "term": "retrieve",
+   "re": "retriev(?:e|es|ed|ing|al)",
+   "to": "Force retrieval",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "notes"
+   ],
+   "n": 1036
+  },
+  {
+   "term": "relocate",
+   "re": "relocat(?:e|es|ed|ing|ion)",
+   "to": "Relocating",
+   "not_after": "\\s*a card from",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article"
+   ],
+   "n": 424
+  },
+  {
+   "term": "docking bay transit",
+   "re": "docking bay transit",
+   "to": "Docking bay transit",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 101
+  },
+  {
+   "term": "Force generation",
+   "re": "Force generation",
+   "to": "Force generation",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 256
+  },
+  {
+   "term": "persona",
+   "re": "personas?(?! non)",
+   "to": "Persona",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 172
+  },
+  {
+   "term": "occupy",
+   "re": "occup(?:y|ies|ied|ying)",
+   "to": "Occupy",
+   "not_after": "\\s*(?:\\w+ )?(?:capacity|slot)",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 756
+  },
+  {
+   "term": "control",
+   "re": "controls?|controlled",
+   "to": "Control of a location",
+   "not_after": "\\s*it, until|\\s*(?:phases?|cards?|room|of|ship)\\b|\\s*(?:\\w+ ){0,3}by an? (?:\\W*Restraining|\\x00)",
+   "not_before": "",
+   "cap": false,
+   "article_re": "(?<=location )control|(?<=locations they )control|(?<=locations you )control|control(?= a location)",
+   "skip": [
+    "notes"
+   ],
+   "n": 898
+  },
+  {
+   "term": "out of play",
+   "re": "out of play",
+   "to": "Out of play",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 549
+  },
+  {
+   "term": "duel",
+   "re": "duel(?:s|ing|ed)?",
+   "to": "Duel",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "article_re": "dueling",
+   "n": 203
+  },
+  {
+   "term": "excluded from battle",
+   "re": "excluded from (?:the |that |this )?battle",
+   "to": "Excluded from battle",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 91
+  },
+  {
+   "term": "politics",
+   "re": "politics|political agendas?|agendas?",
+   "to": "Politics",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 143
+  },
+  {
+   "term": "sabacc",
+   "re": "sabacc",
+   "to": "Sabacc",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 18
+  },
+  {
+   "term": "parsec",
+   "re": "parsecs?",
+   "to": "Parsec",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 67
+  },
+  {
+   "term": "converted",
+   "re": "convert(?:s|ed|ing)?",
+   "to": "Converting",
+   "not_after": "\\s*opponent[’\\']s Lando",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 119
+  },
+  {
+   "term": "rotate",
+   "re": "rotat(?:e|es|ed|ing)",
+   "to": "Rotating",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 10
+  },
+  {
+   "term": "cross over",
+   "re": "cross(?:es|ed|ing)? over|cross(?:es|ed)? to (?:the )?(?:Dark|Light) Side",
+   "to": "Crossing over",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 18
+  },
+  {
+   "term": "probe",
+   "re": "prob(?:e|es|ed|ing)",
+   "to": "Probing",
+   "not_after": "\\s*droids?",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 12
+  },
+  {
+   "term": "suspended",
+   "re": "suspend(?:s|ed|ing)?",
+   "to": "Suspended",
+   "not_after": "\\s*a battle\\b",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 257
+  },
+  {
+   "term": "stolen",
+   "re": "stolen|steal(?:s|ing)?",
+   "to": "Stealing",
+   "not_after": "[’\\']? (?:‘|\\')?(?:armor|plans|necklace)",
+   "not_before": "",
+   "cap": true,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 250
+  },
+  {
+   "term": "blown away",
+   "re": "blown away",
+   "to": "Blown away (concept)",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 77
+  },
+  {
+   "term": "collapsed",
+   "re": "collapsed?",
+   "to": "Collapsed",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 5
+  },
+  {
+   "term": "ferocity",
+   "re": "ferocity",
+   "to": "Ferocity",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 40
+  },
+  {
+   "term": "deploy cost",
+   "re": "deploy costs?",
+   "to": "Deploy cost",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 203
+  },
+  {
+   "term": "cumulatively",
+   "re": "cumulative(?:ly)?",
+   "to": "Cumulative",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 96
+  },
+  {
+   "term": "adjacent",
+   "re": "adjacent",
+   "to": "Adjacent",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 401
+  },
+  {
+   "term": "simultaneously",
+   "re": "simultaneous(?:ly)?",
+   "to": "Simultaneous deployment",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "near": "(?:deploy|exchang)[^:;]*␟|␟\\W*(?:\\w+\\W+)?deploy",
+   "skip": [
+    "notes"
+   ],
+   "n": 103
+  },
+  {
+   "term": "mobile",
+   "re": "mobile (?:system|site|location)s?",
+   "to": "Mobile",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 90
+  },
+  {
+   "term": "Scomp link",
+   "re": "[Ss]comp [Ll]inks?",
+   "to": "Scomp Link",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 77
+  },
+  {
+   "term": "permanent weapon",
+   "re": "permanent weapons?",
+   "to": "Permanent Weapon",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 245
+  },
+  {
+   "term": "permanent pilot",
+   "re": "permanent pilots?",
+   "to": "Permanent Pilot",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 657
+  },
+  {
+   "term": "matching pilot",
+   "re": "matching pilots?|matching starships?",
+   "to": "Matching pilot",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 100
+  },
+  {
+   "term": "matching weapon",
+   "re": "matching (?:character )?weapons?",
+   "to": "Matching weapon",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 64
+  },
+  {
+   "term": "activate phase",
+   "re": "activate phases?",
+   "to": "Phase#Activate phase",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 30
+  },
+  {
+   "term": "control phase",
+   "re": "control phases?",
+   "to": "Phase#Control phase",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 1110
+  },
+  {
+   "term": "deploy phase",
+   "re": "deploy phases?",
+   "to": "Phase#Deploy phase",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 588
+  },
+  {
+   "term": "battle phase",
+   "re": "battle phases?",
+   "to": "Phase#Battle phase",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 53
+  },
+  {
+   "term": "move phase",
+   "re": "move phases?",
+   "to": "Phase#Move phase",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 443
+  },
+  {
+   "term": "draw phase",
+   "re": "draw phases?",
+   "to": "Phase#Draw phase",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 129
+  },
+  {
+   "term": "nighttime",
+   "re": "nighttime conditions?|nighttime",
+   "to": "Nighttime conditions",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 30
+  },
+  {
+   "term": "hidden base",
+   "re": "hidden base",
+   "to": "Hidden Base (concept)",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 0
+  },
+  {
+   "term": "asteroid sector",
+   "re": "asteroid sectors?",
+   "to": "Asteroid sector",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 59
+  },
+  {
+   "term": "cloud sector",
+   "re": "cloud sectors?",
+   "to": "Cloud sector",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 85
+  },
+  {
+   "term": "combat card",
+   "re": "combat cards?",
+   "to": "Combat card",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 46
+  },
+  {
+   "term": "crashed",
+   "re": "crash(?:es|ed)?",
+   "to": "Crashed",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 39
+  },
+  {
+   "term": "disarmed",
+   "re": "disarm(?:s|ed|ing)?",
+   "to": "Disarmed (status)",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 15
+  },
+  {
+   "term": "concealed",
+   "re": "concealed",
+   "to": "Concealed",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "skip": [
+    "article",
+    "notes"
+   ],
+   "n": 4
+  },
+  {
+   "term": "Force-attuned",
+   "re": "Force-attuned",
+   "to": "Force-attuned",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 2
+  },
+  {
+   "term": "Force-sensitive",
+   "re": "Force-sensitive",
+   "to": "Force-sensitive",
+   "not_after": "",
+   "not_before": "",
+   "cap": false,
+   "n": 0
+  },
+  {
+   "term": "landspeed",
+   "re": "landspeed",
+   "to": "Landspeed",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 309
+  },
+  {
+   "term": "hyperspeed",
+   "re": "hyperspeed",
+   "to": "Hyperspeed",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 273
+  },
+  {
+   "term": "maneuver",
+   "re": "maneuver",
+   "to": "Maneuver",
+   "not_after": "",
+   "not_before": "",
+   "cap": true,
+   "n": 660
+  },
+  {
+   "term": "armor",
+   "re": "armor",
+   "to": "Armor",
+   "not_after": "",
+   "not_before": "[Ss]teal [‘\\']",
+   "cap": true,
+   "skip": [
+    "article"
+   ],
+   "n": 223
+  }
+ ]
+}

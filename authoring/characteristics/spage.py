@@ -3,6 +3,7 @@ import sys, os, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from species import *
 from page import AR, GL, BOLD, EXTRA
+from plain import plain
 EX = json.load(open(os.path.join(os.path.dirname(DATA), 'exist.json')))
 def ptitle(w): return w + ' (species)'
 def plural(w):
@@ -39,7 +40,7 @@ def spage(w, rs):
             table(w, rs), '',
             '== See also ==', '* [[Species]]\n* [[Characteristic]]', '',
             '== References ==', '<references />', '', '[[Category:Species]]']
-    return subst('\n'.join(out))
+    return plain(ptitle(w), subst('\n'.join(out)))
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
     idx = {}; talk = []

@@ -28,6 +28,8 @@ Citation checks (SWCCG Wiki:Style guide):
            on the page, including a Wayback capture of swccg.com/snapshots/forum/tNNNNN.html for a
            forum.starwarsccg.org viewtopic.php?t=NNNNN link, and of swccg.com/snapshots/pc/<slug>.html
            for a www.starwarsccg.org URL whose last path segment is <slug>.
+  METHOD   a sentence about the wiki's own method ("so it is its own version", "The image here is", "It is known from X's
+           tournament report"); state the fact and leave the source to the <ref> (swccg-guild/work#1754).
 Information only (printed, never counted as a flag, never changes the exit code):
   QUOTES   a straight ' or " in |game_text= or |lore= of a {{Card}} page (swccg-guild/work#1382, the project's
            Option B: game text and lore keep apostrophes and quote marks exactly as the card prints them,
@@ -599,6 +601,23 @@ def mask_foreign_comments(text):
         start = i + 1
     return "\n".join(lines)
 
+# Sentences about the wiki's own method that bots repeated on hundreds of pages (swccg-guild/work#1754).
+METHOD = [r"so it is its own version", r"is a version of its own", r"listed as its own version", r"versions? rulings?\b",
+          r"nothing else is edited", r"pixels unchanged", r"uploaded unchanged", r"slip cut unchanged",
+          r"Each version below is", r"The image here is", r"wiki's existing image", r"slip-and-composite",
+          r"It is known from [^.\n]*report", r"Results below come from", r"Players' own reports from this event",
+          r"according to [^.\n]{3,60}'s tournament report", r"Each line is one card:", r"the wiki keeps the other record",
+          r"Quantities are as printed on the source page", r"Lines the transcription could not identify"]
+
+def method_flags(text):
+    """METHOD: a sentence that explains how the wiki was made instead of stating a fact."""
+    t = re.sub(r"<!--.*?-->|<ref[^>/]*>.*?</ref>|<blockquote>.*?</blockquote>", "", text, flags=re.S).split("== Original post")[0]
+    out = []
+    for p in METHOD:
+        for m in re.finditer(p, t):
+            out.append("METHOD   " + " ".join(t[max(0, m.start()-40):m.end()+40].split()))
+    return out
+
 def photographer_flags(text, title):
     """A blank Photographer line is not allowed. Omit the field when unknown."""
     if not title or not norm_title(title).startswith("file:"):
@@ -642,6 +661,7 @@ def lint(text, title=None, cats=None):
             flags.append(f"BANNED   '{wd.strip()}': …{ctx}…")
     flags += service_flags(text, title)
     flags += photographer_flags(text, title)
+    if title != "SWCCG Wiki:Style guide" and not talk: flags += method_flags(text)
     if not archive_exempt(title): flags += archive_flags(text, talk=talk)
     flags += email_flags(text)
     flags += ref_flags(text)
