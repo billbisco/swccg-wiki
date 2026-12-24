@@ -196841,6 +196841,21 @@
    "sha256": "d8a570b6636aae6a7484bd569408731eedf3dabbc0ef0f6715e31b2efa65e222"
   }
  },
+ "https://swccg.com/wiki/File:2025_European_Championship_16_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261224103940/https://swccg.com/wiki/File:2025_European_Championship_16_edited.jpg",
+  "job_id": "spn2-c32311a2aa5d9e18392630f305428d65bb591fad",
+  "last": "2026-12-24T10:41:54Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T10:41:54Z",
+   "bytes": 28918,
+   "capture_id": "https://web.archive.org/web/20261224103940id_/https://swccg.com/wiki/File:2025_European_Championship_16_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ab96c79a76494b54e4aaca27250eed4890a56966e6d0121dfbcc17397de79d32"
+  }
+ },
  "https://swccg.com/wiki/File:2025_European_Championship_17.jpg": {
   "capture": "https://web.archive.org/web/20261126112432/https://swccg.com/wiki/File:2025_European_Championship_17.jpg",
   "job_id": "spn2-442dd8417aad500698b8b9752fa3c2afc8fbfef6",
@@ -317056,7 +317071,15 @@
   "capture": "",
   "error": "HTTP Error 401: UNAUTHORIZED",
   "last": "2026-11-13T22:49:51Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-24T10:38:46Z",
+   "by": "settle-inbox",
+   "evidence": "CDX x.com/Khalman: 20250823210727 200 45295 (https://web.archive.org/web/20250823210727/https://x.com/Khalman); twitter.com/Khalman: 20211222021706 200 116758",
+   "reason": "x.com profile behind a login wall: Save Page Now answered HTTP 401 six times (to 2026-11-13), then a per-URL limit/503 that opened the provider-wide circuit about 95% of cooldowns 20-24 Dec (#1359 analysis 24 Dec). An existing Wayback capture is listed (route A); a new cite needs route C.",
+   "ticket": 1359,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://x.com/StarWarsCCG/status/2088719772792062057": {
