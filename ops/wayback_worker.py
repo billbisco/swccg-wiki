@@ -90,6 +90,7 @@ import failed_capture_recovery as recovery  # noqa: E402
 import wayback_reliability as reliability  # noqa: E402
 import wayback_pace as pace  # noqa: E402
 import wayback_problems as problems  # noqa: E402
+import wayback_health_alert as health_alert  # noqa: E402
 
 UA = "swccg-wiki-preservation/1.0 (https://github.com/billbisco/swccg-wiki; wayback queue)"
 QUEUE = "ops/wayback/queue.txt"
@@ -109,7 +110,8 @@ FAILED_RETRY_AGE = timedelta(days=7)          # failed on a transient error, ret
 # 401: the 14 Nov credential outage (fixed; a new 401 still sets auth_blocked before
 # any save). Host limit and "same snapshot" are per-day archive.org answers. (#1340)
 TRANSIENT_ERRORS = ("stalled spn2", "connection refused", "errno 111", "timed out", "429", "503", "502",
-                    "http error 401", "host has been already captured", "same snapshot had been made")
+                    "http error 401", "host has been already captured", "same snapshot had been made",
+                    "archive.org pushback", "per-url limit")
 BANNED_HOSTS = {"forum.starwarsccg.org", "www.starwarsccg.org", "starwarsccg.org"}
 SNAPSHOT_HOSTS = {"swccg.com", "www.swccg.com"}
 WIKI_API = "https://wiki.swccg.com/api.php"
@@ -336,6 +338,78 @@ def _json(req: urllib.request.Request) -> dict:
         raise
 
 
+_CODE = re.compile(r"^[a-z0-9:._-]{1,60}$")
+
+
+def limit_code(payload) -> str:
+    """' [status_ext]' when SPN2 gave a short machine code; never message text or URLs."""
+    code = payload.get("status_ext") if isinstance(payload, dict) else None
+    code = code.strip().lower() if isinstance(code, str) else ""
+    return f" [{code}]" if _CODE.match(code) else ""
+
+
+# #1359 B: pushback that can be one URL's own problem rather than archive.org's.
+URL_SCOPED_EVENTS = frozenset({"unknown_limit", "http_unavailable"})
+CAPACITY_FRESH_S = 600
+
+
+def capacity_free(control) -> bool:
+    """The account check made just before this submit still showed free sessions and captures."""
+    cap = control.state.get("account_capacity") or {}
+    try:
+        fresh = 0 <= control.clock() - float(control.state.get("capacity_checked_at") or 0) <= CAPACITY_FRESH_S
+    except (TypeError, ValueError):
+        return False
+    if not fresh or not isinstance(cap.get("available"), int) or cap["available"] <= 0:
+        return False
+    if isinstance(cap.get("daily_captures"), int) and isinstance(cap.get("daily_captures_limit"), int):
+        return cap["daily_captures"] < cap["daily_captures_limit"]
+    return True
+
+
+def url_scoped(control, url: str, ex: "Throttled", run_unknown: int) -> tuple[str | None, int]:
+    """(reason, earlier pushbacks) when this pushback is held against url alone (#1359 B).
+
+    * An unknown "limit" answer to one submit while the account still has free
+      sessions and captures is that URL's limit, not the provider's; a second
+      one in the same run on another URL does open the circuit.
+    * A URL that already met provider pushback within Control.PUSHBACK_WINDOW
+      (unknown limit or HTTP 5xx) backs off on its own row instead of opening
+      the circuit again. One bad URL can open the circuit at most once a week.
+    HTTP 429 and account session/daily limits always stay provider-wide.
+    """
+    event = ex.event or ("http_throttled" if ex.status == 429 else "http_unavailable")
+    if event not in URL_SCOPED_EVENTS:
+        return None, 0
+    earlier = control.url_pushbacks(url)
+    control.note_url_pushback(url, event)
+    if earlier:
+        return f"{event}: this URL met {earlier} earlier pushback(s) within 7 days", earlier
+    if event == "unknown_limit" and run_unknown == 0 and capacity_free(control):
+        return "unknown_limit while the account showed free sessions and captures", 0
+    return None, earlier
+
+
+def attempt_entry(e: dict | None, tries: int, error: str) -> dict:
+    """The row after a refused attempt: tries and last always move on (#1359 B)."""
+    return {"capture": (e or {}).get("capture", ""), "status": "retry" if tries < MAX_TRIES else "failed",
+            "tries": tries, "last": iso(now()), "error": error[:120]}
+
+
+def canary_rank(url: str) -> int:
+    """Half-open canary preference (#1359 C): swccg.com pages and snapshots confirm
+    reliably; raw upload and raw GitHub files fail to confirm about half the time."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return 3
+    host, path = (parts.hostname or "").lower(), parts.path
+    raw = path.startswith("/wiki/images/") or host == "raw.githubusercontent.com"
+    if host in SNAPSHOT_HOSTS and not raw:
+        return 0
+    return 2 if raw else 1
+
+
 def spn2_submit(url: str, force: bool = False) -> dict:
     data = urllib.parse.urlencode({"url": url, "if_not_archived_within": "1m" if force else "30d"}).encode()
     req = urllib.request.Request("https://web.archive.org/save", data=data, method="POST", headers={
@@ -350,7 +424,10 @@ def spn2_submit(url: str, force: bool = False) -> dict:
         event=reliability.classify(j)
         retry_after=j.get('_response_retry_after')
         if event in {'url_daily_limit','target_host_limit','target_redirects'}:raise ScopedLimit(event,retry_after)
-        if event:raise Throttled(event,retry_after=retry_after,event=event)
+        if event:
+            # #1359: keep only the provider's short status code, so the next
+            # unknown message can be identified in the journal.
+            raise Throttled(event+limit_code(j),retry_after=retry_after,event=event)
         recent='same snapshot had been made' in str(j.get('message','')).lower()
         raise RuntimeError('no job_id: already archived' if recent else 'no job_id: unclassified response')
     return j
@@ -1655,9 +1732,12 @@ def ticket_policy_window(control: Control, explicit: set[str], deadline: float) 
         print(f"policy-approval error: {type(error).__name__}", flush=True)
         return set()
     tickets = ",".join(f"#{t}:{n}" for t, n in sorted(result["new_by_ticket"].items())) or "-"
+    priority = list(result.get("priority") or [])
+    control.priority_objects = priority
     print(f"policy-approval: scanned={result['scanned']} new={result['new']} tickets={tickets} "
           f"approved_total={result['approved_total']} no_ticket={result['no_ticket']} "
-          f"window={len(result['window'])} cap={result['cap']}", flush=True)
+          f"window={len(result['window'])} cap={result['cap']} priority={len(priority)} "
+          f"priority_tickets={','.join(map(str, sorted(result.get('priority_tickets') or []))) or '-'}", flush=True)
     return set(result["window"])
 
 
@@ -1700,16 +1780,24 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             allowed = allowed | ticket_policy_window(control, allowed, deadline)
             # Adaptive promotion (#1375): top queue.txt up to ~6 h of untried work.
             covered_now = item_copy_covered(ia_covered_keys())
-            buffer = pace.untried_buffer(urls, done, skip=lambda url: own_wiki_url(url) and covered_now(url))
+            # #1359 D: count only URLs this run's walk may submit (not banned,
+            # withdrawn or held by a per-URL limit).
+            def unreachable(url, covered_now=covered_now):
+                return ((own_wiki_url(url) and covered_now(url)) or banned(url) or
+                        (isinstance(control, Control) and not control.source_allowed(url)))
+            buffer = pace.untried_buffer(urls, done, skip=unreachable)
             target = pace.target_buffer(submit_limit, stats["plan"])
             cap = pace.promotion_cap(buffer, target)
             seconds = min(pace.promote_seconds(), max(0.0, deadline - 60 - time.monotonic()))
             promotion = control.pace_promotion = {"target_buffer": target, "buffer_before": buffer,
                                                   "promoted": 0, "cap": cap, "seconds": 0.0}
             print(f"promotion: buffer={buffer} target={target} cap={cap} budget_s={seconds:.0f}", flush=True)
+            priority = [oid for oid in getattr(control, "priority_objects", []) if oid in allowed]
+            promotion["priority_waiting"] = len(priority)
             adapter = OwnerAdapter(sys.modules[__name__], repo, control, allowed, limit=cap,
                                    finish_limit=pace.finish_checks(), prepare_seconds=seconds,
-                                   observe_max=pace.owner_observe_max())
+                                   observe_max=pace.owner_observe_max(),
+                                   priority=priority, priority_limit=pace.priority_per_run())
         else:
             adapter = OwnerAdapter(sys.modules[__name__], repo, control, allowed, limit=len(allowed))
         control.registry_adapter = adapter
@@ -1723,8 +1811,12 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             promotion["promoted"] = prepared.get("prepared", 0)
             promotion["adopted"] = getattr(adapter, "prepare_adopted", 0)
             promotion["skipped_item_copy"] = getattr(adapter, "promotion_skipped_item_copy", 0)
+            promotion["priority_promoted"] = getattr(adapter, "priority_attempted", 0)
+            promotion["staged"] = getattr(adapter, "staged_count", 0)
             print(f"promotion: promoted={promotion['promoted']} adopted={promotion['adopted']} "
-                  f"skipped_item_copy={promotion['skipped_item_copy']}", flush=True)
+                  f"skipped_item_copy={promotion['skipped_item_copy']} "
+                  f"priority={promotion['priority_promoted']}/{promotion['priority_waiting']} "
+                  f"staged={promotion['staged']}", flush=True)
         done.update(prepared["ledger_updates"])
         changed.update(prepared["ledger_updates"])
         registry_recovered(control, "prepare")
@@ -1782,6 +1874,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     # 2. save what is new or due a retry
     submitted: list[str] = []
     save_attempts = 0
+    run_unknown = 0  # unknown "limit" answers this run (#1359 B)
     if stats is not None:
         # Spread the allowance over the time actually left for submits. This is
         # only our own spacing; provider cooldowns raise Paused before a submit.
@@ -1796,7 +1889,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     # A half-open probe should prefer an already requested, uncomplicated source
     # with no previous failed or pending receipt, not an arbitrary historic retry.
     if isinstance(control,Control) and control.state.get('mode')=='half_open':
-        urls=sorted(urls,key=lambda u:(u in done,not u.startswith('https://swccg.com/')))
+        urls=sorted(urls,key=lambda u:(u in done,canary_rank(u)))
     elif scope is None:
         # #1515: transient failures that left queue.txt get their retry round too.
         try:
@@ -1874,12 +1967,38 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         except ScopedLimit as ex:
             if stats is not None:
                 stats["scoped"] += 1  # neutral for pace: holds, never raises (#1375 review)
+            # #1359 B: the attempt is recorded on the row, so it is not "stale" again next run.
+            e = attempt_entry(e, tries, f"per-url limit ({ex.event})")
+            e.update(registry_epoch)
+            done[url] = changed[url] = e
+            control.checkpoint(done, control.initial_done)
             control.defer_source(url,ex.event,ex.retry_after)
             if control.state.get('mode')=='half_open':break
             time.sleep(gap); continue
         except Throttled as ex:
-            if ex.event=='account_sessions':control.capacity_wait(ex.event,ex.retry_after)
-            control.provider_failed(ex.status, ex.retry_after, ex.event)
+            if ex.event=='account_sessions':
+                control.capacity_wait(ex.event,ex.retry_after)
+                control.provider_failed(ex.status, ex.retry_after, ex.event)
+            # #1359 B: record the attempt before any pause. Before this the
+            # exception skipped the ledger, the row stayed "stale" and the same
+            # URL opened the provider circuit on every healthy run (x.com/Khalman).
+            e = attempt_entry(e, tries, f"archive.org pushback ({ex.event or ex.status}): {str(ex)[:80]}")
+            e.update(registry_epoch)
+            done[url] = changed[url] = e
+            control.checkpoint(done, control.initial_done)
+            reason, earlier = url_scoped(control, url, ex, run_unknown) if isinstance(control, Control) else (None, 0)
+            if not reason:
+                control.provider_failed(ex.status, ex.retry_after, ex.event)  # raises Paused
+            else:
+                run_unknown += ex.event == "unknown_limit"
+                if stats is not None:
+                    stats["scoped"] += 1  # neutral for pace, like ScopedLimit
+                delay = control.url_backoff(earlier)
+                print("PER-URL-LIMIT", url, "|", reason, f"| next try in {delay // 3600} h", flush=True)
+                control.defer_source(url, "url_limit", ex.retry_after, delay=delay)
+                if control.state.get('mode')=='half_open':break
+                errors_in_row = 0
+                time.sleep(gap); continue
         except Exception as ex:  # noqa: BLE001
             print("ERROR", url, str(ex)[:120], flush=True)
             is_refused = refused(ex) or "connection refused" in str(ex).lower()
@@ -2214,6 +2333,11 @@ def run(repo: Path, minutes: float, *, native_object_ids=None) -> None:
                     finish_pace(control, outcome)
                 health = control.health(control.done, outcome, recovery_counts=recovery.health(getattr(control, 'failed_recovery', None), control.done), stale_counts=reliability.stale_counts(getattr(control,'stale_jobs',None),control.done))
                 print("WAYBACK-HEALTH", json.dumps(health, sort_keys=True), flush=True)
+                if native_object_ids is None:
+                    counts = health.get("ledger_status_counts") or {}
+                    health_alert.check(control.directory, control.done, control.state, outcome=outcome,
+                                       promotion=getattr(control, "pace_promotion", None),
+                                       work_waiting=any(counts.get(k) for k in ("pending", "retry", "ok", "unverified")))
                 if finish_error is not None and primary_completed and not isinstance(finish_error, Paused):
                     raise finish_error
     except Busy:

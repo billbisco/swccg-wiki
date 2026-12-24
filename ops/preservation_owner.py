@@ -92,7 +92,8 @@ class OwnerAdapter:
     def __init__(self, worker, repository: Path, control, allowed_objects: set[str], *,
                  work=DEFAULT_WORK,
                  stage_budget=PUBLIC_STAGE_BUDGET, limit=2, readback=independent_receipt,
-                 finish_limit=None, prepare_seconds=None, observe_max=None):
+                 finish_limit=None, prepare_seconds=None, observe_max=None,
+                 priority=None, priority_limit=0):
         # limit: promotion attempts per prepare() (the worker sizes it from the
         # queue buffer, #1375). finish_limit: verification checks per finish();
         # it defaults to limit so a bare adapter keeps its historic behavior.
@@ -130,6 +131,14 @@ class OwnerAdapter:
         self.observe_skipped = 0
         self.finish_checked = 0
         self._last_observe_at = None
+        # #1359 D: priority lane. Objects listed in `priority` (in lane order) may
+        # use up to priority_limit promotion attempts per run on top of `limit`,
+        # so launch-critical and starved approvals are staged and queued even
+        # while the queue buffer holds ordinary promotion at 0.
+        self.priority = [oid for oid in (priority or []) if oid in self.allowed]
+        self.priority_limit = max(0, int(priority_limit or 0))
+        self.priority_attempted = 0
+        self.staged_count = 0
 
     def healthy(self):
         return self.control.state.get("mode") == "healthy"
@@ -594,6 +603,7 @@ class OwnerAdapter:
             # Canary window: one never-submitted job only, no archive.org observation.
             self.limit = min(self.limit, 1)
             self.canary_only = True
+            self.priority_limit = 0  # the canary stays one fresh job
         cursor_path = self.registry / "owner-prepare-cursor.json"
         cursor = json.loads(cursor_path.read_text(encoding="utf-8")).get("after", "") if cursor_path.exists() else ""
         stop_at = deadline - 60
@@ -640,110 +650,129 @@ class OwnerAdapter:
         groups = self._groups()
         ordered = [(key, value) for key, value in groups.items() if key > cursor] + [(key, value) for key, value in groups.items() if key <= cursor]
         ordered = self._outside_first(ordered)
+        rank = {oid: i for i, oid in enumerate(self.priority)}
+        if rank and self.priority_limit:
+            # Priority groups first, in lane order; the rest keep their order.
+            urgent = sorted((g for g in ordered if rank.keys() & set(g[1]["objects"])),
+                            key=lambda g: min(rank[o] for o in g[1]["objects"] if o in rank))
+            seen = {id(g) for g in urgent}
+            ordered = urgent + [g for g in ordered if id(g) not in seen]
         for job, group in ordered:
-            if attempted >= self.limit or time.monotonic() > stop_at or not self._may_prepare():
+            if time.monotonic() > stop_at or not self._may_prepare():
                 break
-            entry, object_ids = group["entry"], group["objects"]
-            request = entry["request"]
-            source, job = request["source"], registration_job_id(request["source"])
+            lane = bool(rank) and self.priority_attempted < self.priority_limit and \
+                bool(rank.keys() & set(group["objects"]))
+            if not lane and attempted >= self.limit:
+                break
+            before = attempted
             try:
-                existing = load_event(self.registry, source)
-            except Exception as error:
-                attempted += 1
-                atomic_json(cursor_path, {"after": job})
-                self._attention(entry, object_ids, job, error)
-                continue
-            if self.canary_only and (existing or self.control.done.get(source["url"])):
-                continue  # a canary is a fresh job; leave everything else to healthy runs
-            if existing and existing["state"] in {"queued", "submitted", "verified"}:
-                if existing["approved_object_ids"] != object_ids:
-                    store_event(self.registry, dict(existing, approved_object_ids=object_ids))
-                if (existing["state"] == "queued" and source["url"] not in self.control.done and
-                        source["url"] not in self._queue_present()):
-                    # Queued receipt whose URL is in neither queue.txt nor the ledger
-                    # (184 such on 7 Dec): nothing would ever submit it (#1359).
+                entry, object_ids = group["entry"], group["objects"]
+                request = entry["request"]
+                source, job = request["source"], registration_job_id(request["source"])
+                try:
+                    existing = load_event(self.registry, source)
+                except Exception as error:
                     attempted += 1
                     atomic_json(cursor_path, {"after": job})
-                    try:
-                        if not self._check_public(source):
-                            raise ValueError("queued source no longer matches its exact payload")
-                        self._enqueue(source["url"])
-                    except Exception as error:
-                        self._attention(entry, object_ids, job, error)
+                    self._attention(entry, object_ids, job, error)
                     continue
-                if existing["state"] == "queued":
-                    try:
-                        delta = self._queued_epoch_delta(existing, source, self.control.done.get(source["url"], {}))
-                        if delta:
-                            attempted += 1
-                            atomic_json(cursor_path, {"after": job})
+                if self.canary_only and (existing or self.control.done.get(source["url"])):
+                    continue  # a canary is a fresh job; leave everything else to healthy runs
+                if existing and existing["state"] in {"queued", "submitted", "verified"}:
+                    if existing["approved_object_ids"] != object_ids:
+                        store_event(self.registry, dict(existing, approved_object_ids=object_ids))
+                    if (existing["state"] == "queued" and source["url"] not in self.control.done and
+                            source["url"] not in self._queue_present()):
+                        # Queued receipt whose URL is in neither queue.txt nor the ledger
+                        # (184 such on 7 Dec): nothing would ever submit it (#1359).
+                        attempted += 1
+                        atomic_json(cursor_path, {"after": job})
+                        try:
                             if not self._check_public(source):
-                                raise ValueError("queued epoch source no longer matches its exact payload")
-                            self._enqueue(source["url"], delta=delta)
-                    except Exception as error:
-                        self._attention(entry, object_ids, job, error)
-                continue
-            legacy = self.control.done.get(source["url"], {})
-            if (legacy and self.prepare_adopted < ADOPT_MAX and object_state(request) == "ready" and
-                    self._adopt_worker_proof([entry], legacy, object_ids)):
-                self.prepare_adopted += 1  # already preserved: no queue slot, no archive.org request
-                continue
-            observe = self._needs_observe(legacy)
-            if observe and not self._observe_available():
-                # Needs archive.org beyond this run's observation budget (or
-                # during a cooldown): skip it without using the promotion cap,
-                # so fresh never-captured jobs still fill it (#1375 review).
-                self.observe_skipped += 1
-                continue
-            if not observe:
-                attempted += 1
-            atomic_json(cursor_path, {"after": job})
-            try:
-                if object_state(request) == "awaiting_stage":
-                    if not self._stage(entry, deadline, batch_staged_bytes=batch_staged_bytes):
+                                raise ValueError("queued source no longer matches its exact payload")
+                            self._enqueue(source["url"])
+                        except Exception as error:
+                            self._attention(entry, object_ids, job, error)
                         continue
-                    batch_staged_bytes += self.last_stage_bytes
-                if not self._check_public(source):
-                    raise ValueError("public capture target does not match its registered exact payload")
-                # An existing accepted legacy job remains owned by the worker;
-                # do not reset or duplicate it just to manufacture registry progress.
-                if legacy.get("job_id") and legacy.get("status") == "pending":
-                    self._observe([entry], legacy, deadline, object_ids)
+                    if existing["state"] == "queued":
+                        try:
+                            delta = self._queued_epoch_delta(existing, source, self.control.done.get(source["url"], {}))
+                            if delta:
+                                attempted += 1
+                                atomic_json(cursor_path, {"after": job})
+                                if not self._check_public(source):
+                                    raise ValueError("queued epoch source no longer matches its exact payload")
+                                self._enqueue(source["url"], delta=delta)
+                        except Exception as error:
+                            self._attention(entry, object_ids, job, error)
                     continue
-                if legacy.get("capture") and legacy.get("status") in {"verified", "ok", "unverified", "failed", "retry"}:
-                    outcome = self._observe([entry], legacy, deadline, object_ids)
-                    if outcome == "different_payload":
-                        if self._epoch_applied(source, legacy):
-                            store_event(self.registry, self._event([entry], "needs_attention",
-                                "applied version epoch still has different capture bytes; preserve retries for owned repair",
-                                approved_object_ids=object_ids, superseded_worker_receipt=legacy,
-                                accepted_job_id=legacy.get("job_id"),
-                                continuation="review the existing epoch/provider result; do not reset this payload's retry budget"))
+                legacy = self.control.done.get(source["url"], {})
+                if (legacy and self.prepare_adopted < ADOPT_MAX and object_state(request) == "ready" and
+                        self._adopt_worker_proof([entry], legacy, object_ids)):
+                    self.prepare_adopted += 1  # already preserved: no queue slot, no archive.org request
+                    continue
+                observe = self._needs_observe(legacy)
+                if observe and not self._observe_available():
+                    # Needs archive.org beyond this run's observation budget (or
+                    # during a cooldown): skip it without using the promotion cap,
+                    # so fresh never-captured jobs still fill it (#1375 review).
+                    self.observe_skipped += 1
+                    continue
+                if not observe:
+                    attempted += 1
+                atomic_json(cursor_path, {"after": job})
+                try:
+                    if object_state(request) == "awaiting_stage":
+                        if not self._stage(entry, deadline, batch_staged_bytes=batch_staged_bytes):
                             continue
-                        # Preserve the complete prior URL receipt durably before
-                        # asking the worker to retry this new exact payload.
-                        event = self._event([entry], "queued", "different historical payload retained; current exact version queued for an owned retry",
-                                           approved_object_ids=object_ids,
-                                           superseded_worker_receipt=legacy,
-                                           superseded_capture_raw=self.last_capture_observation,
-                                           queue_receipt={"queued": True, "url": source["url"], "job_id": job})
-                        self._enqueue(source["url"], event=event, delta=self._retry_delta(source, legacy))
-                    elif outcome != "verified":
-                        store_event(self.registry, self._event([entry], "capture_check_pending",
-                                    "existing capture cannot yet establish this exact version; preserve its receipt and retry verification", approved_object_ids=object_ids))
-                    continue
-                if legacy.get("status") == "failed":
-                    store_event(self.registry, self._event([entry], "needs_attention",
-                                "existing URL exhausted its retries without a usable exact-version capture; preserve receipt and request owned repair",
-                                approved_object_ids=object_ids, superseded_worker_receipt=legacy,
-                                continuation="existing owner reviews the terminal URL receipt; do not silently reset retries for the same payload"))
-                    continue
-                event = self._event([entry], "queued", "exact public payload registered with the existing ordered URL queue",
-                                    approved_object_ids=object_ids,
-                                    queue_receipt={"queued": True, "url": source["url"], "job_id": job})
-                self._enqueue(source["url"], event=event)
-            except Exception as error:
-                self._attention(entry, object_ids, job, error)
+                        batch_staged_bytes += self.last_stage_bytes
+                        self.staged_count += 1
+                    if not self._check_public(source):
+                        raise ValueError("public capture target does not match its registered exact payload")
+                    # An existing accepted legacy job remains owned by the worker;
+                    # do not reset or duplicate it just to manufacture registry progress.
+                    if legacy.get("job_id") and legacy.get("status") == "pending":
+                        self._observe([entry], legacy, deadline, object_ids)
+                        continue
+                    if legacy.get("capture") and legacy.get("status") in {"verified", "ok", "unverified", "failed", "retry"}:
+                        outcome = self._observe([entry], legacy, deadline, object_ids)
+                        if outcome == "different_payload":
+                            if self._epoch_applied(source, legacy):
+                                store_event(self.registry, self._event([entry], "needs_attention",
+                                    "applied version epoch still has different capture bytes; preserve retries for owned repair",
+                                    approved_object_ids=object_ids, superseded_worker_receipt=legacy,
+                                    accepted_job_id=legacy.get("job_id"),
+                                    continuation="review the existing epoch/provider result; do not reset this payload's retry budget"))
+                                continue
+                            # Preserve the complete prior URL receipt durably before
+                            # asking the worker to retry this new exact payload.
+                            event = self._event([entry], "queued", "different historical payload retained; current exact version queued for an owned retry",
+                                               approved_object_ids=object_ids,
+                                               superseded_worker_receipt=legacy,
+                                               superseded_capture_raw=self.last_capture_observation,
+                                               queue_receipt={"queued": True, "url": source["url"], "job_id": job})
+                            self._enqueue(source["url"], event=event, delta=self._retry_delta(source, legacy))
+                        elif outcome != "verified":
+                            store_event(self.registry, self._event([entry], "capture_check_pending",
+                                        "existing capture cannot yet establish this exact version; preserve its receipt and retry verification", approved_object_ids=object_ids))
+                        continue
+                    if legacy.get("status") == "failed":
+                        store_event(self.registry, self._event([entry], "needs_attention",
+                                    "existing URL exhausted its retries without a usable exact-version capture; preserve receipt and request owned repair",
+                                    approved_object_ids=object_ids, superseded_worker_receipt=legacy,
+                                    continuation="existing owner reviews the terminal URL receipt; do not silently reset retries for the same payload"))
+                        continue
+                    event = self._event([entry], "queued", "exact public payload registered with the existing ordered URL queue",
+                                        approved_object_ids=object_ids,
+                                        queue_receipt={"queued": True, "url": source["url"], "job_id": job})
+                    self._enqueue(source["url"], event=event)
+                except Exception as error:
+                    self._attention(entry, object_ids, job, error)
+            finally:
+                if lane:
+                    # Lane attempts never use the ordinary (buffer-sized) cap.
+                    self.priority_attempted += attempted - before
+                    attempted = before
         return {"prepared": 0, "attempted": attempted, "observations": self.observations,
                 "archive_observations": self.observations_made, "observe_skipped": self.observe_skipped,
                 "ledger_updates": ledger_updates}
