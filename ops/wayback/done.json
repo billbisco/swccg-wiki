@@ -197888,6 +197888,21 @@
    "sha256": "0988206fb88e1d5e85eb3573595877f09e9b4cd46de6e9dfec9ed37c78eb3b8e"
   }
  },
+ "https://swccg.com/wiki/File:2025_Oregon_State_Championship_7_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261224182252/https://swccg.com/wiki/File:2025_Oregon_State_Championship_7_edited.jpg",
+  "job_id": "spn2-4f44bb892da9345cb99204b35eb07570ef8e1bfc",
+  "last": "2026-12-24T18:25:48Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T18:25:48Z",
+   "bytes": 28823,
+   "capture_id": "https://web.archive.org/web/20261224182252id_/https://swccg.com/wiki/File:2025_Oregon_State_Championship_7_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "09fb53dc59915b9bb882a6e5020392f7cf6ae592cc63c37194b115fa50789ec7"
+  }
+ },
  "https://swccg.com/wiki/File:2025_World_Championship_Barry_Alperstein_game_4_October.jpg": {
   "capture": "https://web.archive.org/web/20261125180413/https://swccg.com/wiki/File:2025_World_Championship_Barry_Alperstein_game_4_October.jpg",
   "job_id": "spn2-6378736d489d4526643dd858efa3210b0df26b55",
@@ -317988,13 +318003,16 @@
   "capture": "https://web.archive.org/web/20261224113519/https://www.youtube.com/watch?v=-SyXiG9vGZw&feature=youtu.be",
   "job_id": "spn2-c78d8b2f50059e38d5c28b4e34df3bb8f6869590",
   "last": "2026-12-24T11:40:46Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T13:01:32Z",
-   "error": "source HTTP 429"
-  },
-  "verify_tries": 2
+   "at": "2026-12-24T18:26:12Z",
+   "capture_id": "https://web.archive.org/web/20261224113519id_/https://www.youtube.com/watch?v=-SyXiG9vGZw&feature=youtu.be",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 6% (< 85%)",
+   "text_match": 0.059
+  }
  },
  "https://youtu.be/0TCp2WPWk3E": {
   "capture": "https://web.archive.org/web/20261105023311/https://www.youtube.com/watch?v=0TCp2WPWk3E&feature=youtu.be",
