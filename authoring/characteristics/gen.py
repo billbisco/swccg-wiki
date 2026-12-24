@@ -11,32 +11,46 @@ DEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'd
 def cfg(word):
     d = DEC.get(word, {})
     w = re.escape(word)
-    return dict(word=word, kw=d.get('gemp', word.upper().replace(' ', '_')),
-                rx=re.compile(r"\b" + w + r"(?:s|'s|s'|’s|s’)?\b", re.I),
-                self_gt=re.compile(r"^(?:" + w + r"|(?:[\w.'’•-]+ ){0,3}(?:is|are) (?:also )?(?:considered )?(?:to be )?(?:a |an )?" + w + r"s?)\.?$|^(?:he|she|it|this character) (?:is|may be treated as) (?:also )?(?:a |an )" + w + r"\b", re.I),
-                reject=d.get('reject', {}), accept=d.get('accept', {}), notes=d.get('notes', {}))
+    pat = d.get('rx') or (r"\b" + w + r"(?:s|'s|s'|’s|s’)?\b")       # per-word override (plurals like spies, thieves; guard/trooper families)
+    core = '(?:' + pat + ')'
+    g = d.get('gemp', word.upper().replace(' ', '_'))
+    return dict(word=word, kw=set([g] if isinstance(g, str) else g),
+                rx=re.compile(pat + ''.join('|' + a for a in d.get('also', [])), re.I),
+                self_gt=re.compile(r"^(?:" + core + r"|(?:[\w.'’•-]+ ){0,3}(?:is|are) (?:also )?(?:considered )?(?:to be )?(?:a |an )?" + core + r")\.?$|^(?:he|she|it|this character) (?:is|may be treated as) (?:also )?(?:a |an )" + core, re.I),
+                reject=d.get('reject', {}), accept=d.get('accept', {}), notes=d.get('notes', {}),
+                neg=re.compile('|'.join(d['neg']), re.I) if d.get('neg') else None,
+                reject_s=d.get('reject_sentence', {}), max_ability=d.get('max_ability'), types=d.get('types', ['Character']))
 def sentences(t): return [s.strip() for s in re.split(r'(?<!\bDr\.)(?<!\bMr\.)(?<!\bSgt\.)(?<=[.!?”"])\s+', t) if s.strip()]
+def _plain(s): return re.sub(r"''+", '', s)
+def hit(k, s):
+    '''the word in s, after blanking phrases that are not the characteristic (e.g. "Clone Wars", "in general")'''
+    if k['neg']: s = k['neg'].sub(' ', s)
+    return k['rx'].search(s)
 def evidence(c, k):
-    '''list of (field, sentence) on one page that give it the characteristic'''
+    '''list of (field, sentence) on one page that give it the characteristic; lore sentences keep their printed bold'''
     ev = []
-    if k['rx'].search(norm(c.get('title'))): ev.append(('title', norm(c.get('title'))))
-    for s in sentences(clean(c.get('lore'))):
-        if k['rx'].search(s): ev.append(('lore', s))
+    if k['max_ability']:
+        m = re.match(r'\s*(\d+)', c.get('ability') or '')
+        if m and int(m.group(1)) > k['max_ability']: return ev     # e.g. Padawan: printed ability 6 or more never counts
+    if hit(k, norm(c.get('title'))): ev.append(('title', norm(c.get('title'))))
+    for s in sentences(cleanb(c.get('lore'))):
+        p = _plain(s)
+        if hit(k, p) and not any(x in p for x in k['reject_s'].get(famkey(c), [])): ev.append(('lore', s))
     for s in sentences(clean(c.get('game_text'))):
-        if k['self_gt'].search(s): ev.append(('game text', s))
+        if k['self_gt'].search(k['neg'].sub(' ', s) if k['neg'] else s): ev.append(('game text', s))
     return ev
 def mentions(c, k):
-    return any(k['rx'].search(clean(c.get(f))) for f in ('title', 'lore', 'game_text'))
+    return any(hit(k, clean(c.get(f))) for f in ('title', 'lore', 'game_text'))
 def rows(word):
     k = cfg(word); out = []; review = []
     for fk, l in FAM.items():
-        if not any(c.get('type') == 'Character' for c in l): continue
+        if not any(c.get('type') in k['types'] for c in l): continue
         if not any(mentions(c, k) for c in l): continue
         head = l[0]
         rej = k['reject'].get(fk)
         bys = collections.OrderedDict()
         for c in l:
-            if c.get('type') != 'Character': continue
+            if c.get('type') not in k['types']: continue
             ev = evidence(c, k)
             if rej: ev = [e for e in ev if e[0] != 'lore']
             if fk in k['accept'] and not ev and mentions(c, k): ev = [('accepted', k['accept'][fk])]
@@ -57,10 +71,10 @@ def rows(word):
         for s in sets:
             for c, ev in bys.get(s, []):
                 for e in ev: evs.setdefault(e, []).append(c['page'])
-        allsets = sorted({c.get('set') for c in l if c.get('type') == 'Character' and (c.get('set') == hs or not REPRINT.search(c.get('set') or ''))}, key=setdate)
+        allsets = sorted({c.get('set') for c in l if c.get('type') in k['types'] and (c.get('set') == hs or not REPRINT.search(c.get('set') or ''))}, key=setdate)
         partial = [s for s in allsets if s not in sets]
         g_all = set().union(*[gids(c) for c in l])
-        g_yes = sorted(g for g in g_all if g in G and k['kw'] in (G[g]['kw'] + G[g].get('mod', [])))
+        g_yes = sorted(g for g in g_all if g in G and k['kw'] & set(G[g]['kw'] + G[g].get('mod', [])))
         p_yes = sorted(g for g in g_all if g in PJ and word.lower() in PJ[g][1])
         out.append(dict(fam=fk, head=head['page'], title=norm(head.get('title')).replace(' (V)', ''), side=head.get('side'),
                         ctype=head.get('subtype') or head.get('type'), sets=sets, partial=partial,

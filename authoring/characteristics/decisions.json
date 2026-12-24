@@ -5,5 +5,362 @@
   },
   "accept": {},
   "notes": {}
+ },
+ "accountant": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "admiral": {
+  "reject": {
+   "5D6-RA-7 (Fivedesix) (Premiere)": "lore names Admiral Motti, not this droid",
+   "Captain Needa (Dagobah)": "lore names Admiral Ozzel, who gave him his command",
+   "Talon Karrde": "lore names Grand Admiral Thrawn",
+   "Captain Gilad Pellaeon": "lore: he admires Grand Admiral Thrawn"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "assassin": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "Black Sun agent": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "bounty hunter": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "captain": {
+  "reject": {
+   "Chewie": "lore names Captain Han Solo",
+   "Commander Gherant (Dagobah)": "lore names Captain Piett",
+   "Commander Nemet (Dagobah)": "lore names Captain Needa",
+   "Warrant Officer M'Kae (Dagobah)": "lore names his ship's captain",
+   "Commander Merrejk": "lore: he poses as a freighter captain",
+   "Lieutenant Williams": "lore names Captain Madakor",
+   "#Saché": "lore names Captain Panaka",
+   "3B3-888 (Theed Palace)": "lore names Captain Tarpals",
+   "Admiral Pellaeon (Virtual Block 7)": "lore names Chimaera's captain",
+   "Young Skywalker (Virtual Set 22)": "lore quote names Captain Solo"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "clone": {
+  "reject": {},
+  "accept": {},
+  "notes": {},
+  "neg": [
+   "\\bClone Wars?\\b"
+  ],
+  "gemp": [
+   "CLONE_TROOPER"
+  ]
+ },
+ "commander": {
+  "reject": {
+   "Trooper Davin Felth (A New Hope)": "lore names his commander",
+   "Dack Ralter (Hoth)": "lore names Commander Skywalker",
+   "K-3PO (Kay-Threepio) (Hoth)": "lore names Commander Narra",
+   "Alderaan Operative (Special Edition)": "lore says many Alliance commanders are from Alderaan, not that Alderaan operatives are commanders",
+   "Corporal Drazin (Endor)": "lore names Commander Igar",
+   "Corporal Oberk (Endor)": "lore names his detachment's commander",
+   "Sergeant Wallen": "lore names Commander Igar",
+   "P-60 (Coruscant)": "lore names unit commander P-59",
+   "3B3-10": "lore names his regiment's commander",
+   "Elite Squadron Stormtrooper": "lore names Commander Igar"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "Crimson Dawn": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "gambler": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "gangster": {
+  "reject": {
+   "Jabba's Prize": "lore calls Jabba the vile gangster",
+   "Ket Maliss, Shadow Killer (Virtual Block 8)": "lore names Jabba and other gangsters"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "general": {
+  "reject": {
+   "Alderaan Operative (Special Edition)": "lore says many Alliance generals are from Alderaan, not that Alderaan operatives are generals",
+   "Colonel Feyn Gospic": "lore names General Dodonna",
+   "Major Palo Torshan (Special Edition)": "lore names General Dodonna",
+   "Commander Igar": "lore names General Veers",
+   "Corporal Delevar (Endor)": "lore names General Solo",
+   "Corporal Kensaric (Endor)": "lore names General Solo",
+   "Lieutenant Arnet (Endor)": "lore names General Veers",
+   "Lieutenant Page (Endor)": "lore names General Veers",
+   "Sergeant Brooks Carlson (Endor)": "lore names General Madine",
+   "Sergeant Bruckman (Endor)": "lore names General Solo",
+   "Sergeant Junkin (Endor)": "lore names General Madine",
+   "Colonel Cracken (Death Star II)": "lore names General Madine",
+   "Corporal Marmor (Death Star II)": "lore names General Madine",
+   "Green Leader (Death Star II)": "lore names General Calrissian",
+   "Lieutenant s'Too Vees (Death Star II)": "lore names General Calrissian",
+   "Major Panno (Death Star II)": "lore names General Madine",
+   "Corporal Beezer (Endor)": "lore names General Solo",
+   "Endor Commando Team (Virtual Set 3)": "lore names General Solo's strike team"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "guard": {
+  "reject": {
+   "Garon Nas Tal (Jabba's Palace)": "lore: he trains Jabba's Gamorrean guards",
+   "Lieutenant s'Too Vees (Death Star II)": "lore: he turned down a rear guard assignment",
+   "Tamtel Skreej": "lore: Lando posed as a guard (disguise; not a guard in the Players Committee card data)",
+   "Keder The Black": "lore: disguised as a Coruscant Guard",
+   "Elite Squadron Stormtrooper": "lore: selected to guard Endor (verb; not a guard in the Players Committee card data)",
+   "Major Hewex": "lore: assigned to guard the bunker (verb)",
+   "SSA-306 (Theed Palace)": "lore: assigned guard duty (not a guard in the Players Committee card data)",
+   "Weequay Skiff Master (Jabba's Palace)": "lore: they dislike the Nikto guards"
+  },
+  "accept": {},
+  "notes": {},
+  "rx": "\\b(?:body|magna)?guard(?:s|'s|s'|’s)?\\b",
+  "gemp": [
+   "BODYGUARD",
+   "CORUSCANT_GUARD",
+   "GUARD",
+   "IMPERIAL_TROOPER_GUARD",
+   "MAGNAGUARD",
+   "ROYAL_GUARD"
+  ]
+ },
+ "gunner": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "handmaiden": {
+  "reject": {
+   "Padmé Naberrie": "lore: Amidala posed as one of her handmaidens (not a handmaiden in the Players Committee card data)"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "Imperial Council member": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "Infantry battle droid": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "information broker": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "Inquisitor": {
+  "reject": {
+   "Leesub Sirln (Premiere)": "lore names High Inquisitor Tremayne"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "insurgent": {
+  "reject": {
+   "Navy Trooper (Endor)": "lore: trained to protect against insurgents"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "ISB Agent": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "Jedi Council member": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "leader": {
+  "reject": {
+   "Pops (Premiere)": "lore names Gold Leader",
+   "Tiree (A New Hope)": "lore names Gold Leader"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "mercenary": {
+  "reject": {
+   "Myo (Premiere)": "lore: mercenary-joining (joins mercenaries), not a mercenary",
+   "Lieutenant Sheckil (Cloud City)": "lore names his brother, a famous mercenary",
+   "Lyn Me (Special Edition)": "lore names the mercenary she loves",
+   "Boushh (Enhanced Jabba's Palace)": "lore: Leia wears a mercenary's armor",
+   "Chewbacca, Protector": "lore: posed as the mercenary Snoova"
+  },
+  "accept": {},
+  "notes": {},
+  "rx": "\\bmercenar(?:y|ies|y's|ies')\\b"
+ },
+ "miner": {
+  "reject": {
+   "Kebyc": "lore names the Miner's Guild he keeps accounts for",
+   "Chyler (Special Edition)": "lore names the miner's guild"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "musician": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "Padawan": {
+  "reject": {
+   "Qui-Gon Jinn": "lore names Obi-Wan as his Padawan learner; printed ability 7",
+   "Obi-Wan Kenobi, Jedi Knight": "printed ability 6 (a Padawan promoted to Jedi Knight)"
+  },
+  "accept": {},
+  "notes": {},
+  "max_ability": 5
+ },
+ "pirate": {
+  "reject": {
+   "R3-T2 (Arthree-Teetoo) (Special Edition)": "lore: escaped from pirates",
+   "Depa Billaba": "lore: rescued from space pirates"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "Resistance Agent": {
+  "reject": {},
+  "accept": {
+   "CB-23 (Virtual Set 23)": "game text: While with Kazuda, Poe, or Rey, gains Resistance Agent."
+  },
+  "notes": {
+   "CB-23 (Virtual Set 23)": "game text: “While with Kazuda, Poe, or Rey, gains Resistance Agent.” (conditional)"
+  }
+ },
+ "Royal Naboo Security": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "scavenger": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "scoundrel": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "scout": {
+  "reject": {},
+  "accept": {},
+  "notes": {},
+  "gemp": [
+   "SCOUT",
+   "BIKER_SCOUT"
+  ]
+ },
+ "senator": {
+  "reject": {
+   "#Mas Amedda": "lore names Senator Palpatine"
+  },
+  "accept": {},
+  "notes": {},
+  "also": [
+   "\\bmember of the Imperial Senate\\b"
+  ]
+ },
+ "slaver": {
+  "reject": {
+   "Kabe (Premiere)": "lore: abandoned by slavers",
+   "Nikto (Jabba's Palace)": "lore: sold to Jabba by slavers",
+   "Lobot (Dark)": "lore: son of a slaver",
+   "Lyn Me (Special Edition)": "lore: her village hired protection from slavers"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "spy": {
+  "reject": {
+   "Lt. Pol Treidum (A New Hope)": "lore: paranoid about Rebel spies",
+   "R-3PO (Ar-Threepio) (Hoth)": "lore: uncovers spies"
+  },
+  "accept": {
+   "Chewbacca, Protector": "game text: Deploys free to Coruscant and is a spy there."
+  },
+  "notes": {
+   "Chewbacca, Protector": "game text: “Deploys free to Coruscant and is a spy there.” (conditional)"
+  },
+  "rx": "\\bsp(?:y|ies|y's|ies')\\b"
+ },
+ "tax collector": {
+  "reject": {},
+  "accept": {},
+  "notes": {}
+ },
+ "thief": {
+  "reject": {},
+  "accept": {},
+  "notes": {},
+  "rx": "\\bthie(?:f|ves|f's|ves')\\b"
+ },
+ "Trade Federation": {
+  "reject": {
+   "#Gungan Warrior": "lore names the Trade Federation's occupation",
+   "#Mas Amedda": "lore: rumored to be on the Trade Federation's payroll",
+   "Queen Amidala, Ruler Of Naboo": "lore names the Trade Federation's control of Naboo",
+   "Senator Palpatine": "lore names Naboo's conflict with the Trade Federation",
+   "Lord Maul (Reflections III)": "lore: sent to assist the Trade Federation",
+   "Palpatine, Senator To Naboo (Reflections Gold)": "lore quote names the Trade Federation's oppression",
+   "Corporal Rushing": "lore: his family captured when the Trade Federation invaded",
+   "Darth Sidious (Theed Palace)": "lore: he manipulates the Trade Federation",
+   "#Lieutenant Chamberlyn": "lore: leads the movement against the Trade Federation",
+   "#Ric Olié, Bravo Leader": "lore: led the attack on the Trade Federation Droid Control Ship"
+  },
+  "accept": {},
+  "notes": {}
+ },
+ "trooper": {
+  "reject": {
+   "Het Nkik (A New Hope)": "lore names a stormtrooper assault",
+   "Ewok Sentry (Endor)": "lore: they watch for invading stormtroopers",
+   "Romba (Endor)": "lore: he defended his tribe against stormtroopers",
+   "Owen Lars & •Beru Lars": "lore: the farm was attacked by stormtroopers",
+   "Senator Organa (Reflections Gold)": "lore quote calls Luke a stormtrooper"
+  },
+  "accept": {},
+  "notes": {},
+  "rx": "\\w*trooper(?:s|'s|s'|’s)?\\b",
+  "gemp": [
+   "CLONE_TROOPER",
+   "CLOUD_CITY_TROOPER",
+   "DEATH_STAR_TROOPER",
+   "DEATH_TROOPER",
+   "ECHO_BASE_TROOPER",
+   "IMPERIAL_TROOPER_GUARD",
+   "SANDTROOPER",
+   "SNOWTROOPER",
+   "STORMTROOPER",
+   "TROOPER",
+   "BIKER_SCOUT"
+  ]
  }
 }

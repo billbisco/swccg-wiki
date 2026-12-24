@@ -29,7 +29,7 @@ for i in range(0, len(links), 50):
     probs += [('red link', p['title']) for p in rr['query']['pages'].values() if 'missing' in p]
 k = cfg(word)
 for fk, why in review:
-    lore_hit = any(k['rx'].search(clean(c.get('lore'))) for c in FAM[fk])
+    lore_hit = any(hit(k, clean(c.get('lore'))) for c in FAM[fk])
     if lore_hit and fk not in k['reject']: probs.append(('lore mentions the word but family not listed', fk))
 for p in probs: print(*p)
 print('rows', len(rs), '| problems', len(probs))
