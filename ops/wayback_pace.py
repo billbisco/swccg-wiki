@@ -207,8 +207,12 @@ def decide(allowance: int, *, submits: int, signals: list[dict], refusals: int,
     if verdict == "hold":
         what = ", ".join(sorted({s.get("reason") for s in signals if s.get("kind") == "capacity"}))
         if scoped and not what:
-            return allowance, f"per-source limit on {scoped} submit(s) is neutral; holding", rate_limited
-        return allowance, f"account capacity unavailable ({what}) is SPN2 concurrency, not a speed signal; holding", rate_limited
+            # #1359: a per-URL limit is neutral, so it neither raises nor blocks a raise.
+            # From 15 to 24 Dec a stale x.com row met one per run and the pace never left 3.
+            if not (outcome == "completed" and accepted >= allowance):
+                return allowance, f"per-source limit on {scoped} submit(s) is neutral; holding", rate_limited
+        else:
+            return allowance, f"account capacity unavailable ({what}) is SPN2 concurrency, not a speed signal; holding", rate_limited
     if outcome != "completed":
         return allowance, f"run {outcome} without provider pushback; holding", rate_limited
     if accepted < allowance:
