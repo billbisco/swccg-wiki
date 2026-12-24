@@ -16,3 +16,5 @@ Rules that cut or shorten sentences bots repeated on hundreds of wiki articles. 
 - The opening of each `|errata_history=` bullet, through its date and first ref, is read by `tools/navgen`: do not reword it.
 - A batch script that creates pages should run its output through the matching module.
 - `authoring/style_lint.py` flags the same sentences as `METHOD`.
+
+`private_refs.py` removes private tracker names and ticket numbers from Talk pages. Edit summaries must not carry them either.
