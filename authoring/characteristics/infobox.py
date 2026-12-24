@@ -1,4 +1,4 @@
-'''Infobox data for Template:Card: Species and Characteristic(s) rows on every version page (swccg-guild/work#1753).
+'''Infobox data for Template:Card: Species and Characteristic(s) rows on every version page.
   python3 infobox.py <outdir>   -> writes <outdir>/data.json, <outdir>/diff.json and one bucket file per first letter
 Families and judgments are those of the characteristic and species pages (gen.py rows, species.py srows); this script
 decides page by page: a page counts when its own title, lore or game text gives the word. A page with no lore field
@@ -95,7 +95,7 @@ def btext(b, d):
     for p in sorted(d): g.setdefault(d[p], []).append(p)
     o = [('|' + '\n|'.join(x.replace('=', '{{=}}') for x in ps) + '=' + r) for r, ps in sorted(g.items(), key=lambda x: x[1][0])]
     return (HEAD + '\n'.join(o) + "\n|#default=\n}}</includeonly><noinclude>\nSpecies and characteristics of the card pages whose title starts with " + b + ", for [[Template:Card characteristic/data]]. "
-            "Generated from card data by swccg-wiki <code>authoring/characteristics/infobox.py</code> (swccg-guild/work#1753); regenerate rather than edit by hand. When a card page is created or moved, add its title here.\n\n[[Category:Templates]]\n</noinclude>")
+            "Generated from card data by swccg-wiki <code>authoring/characteristics/infobox.py</code>; regenerate rather than edit by hand. When a card page is created or moved, add its title here.\n\n[[Category:Templates]]\n</noinclude>")
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
     chars, spec, why, diff = build()
