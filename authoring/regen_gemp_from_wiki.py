@@ -44,7 +44,8 @@ import gemp_map
 import gemp_outside as go
 import gemp_version as gv
 
-API = "https://wiki.swccg.com/api.php"
+# wiki.swccg.com/api.php answers 308; urllib does not re-send a POST across a 308, so use the canonical endpoint (#1486)
+API = "https://swccg.com/wiki/api.php"
 GEMP_LINE = re.compile(r"^\* '''GEMP Importable deck:''' \[\[Media:([^|\]]+?)\s*\|Download\]\].*$", re.M)
 
 

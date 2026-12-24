@@ -142,10 +142,12 @@ def classes() -> dict[str, dict]:
         s = open(p, encoding="utf-8", errors="replace").read()
         ext = re.search(r"extends\s+Card(\d+)_0*(\d+)(\w*)", s)
         t = re.search(r"^\s*\* Title: (.+)$", s, re.M)
+        tc = re.search(r"\bsuper\([^;]*?\bTitle\.(\w+)", s) if not t else None  # no "* Title:" header (Card1262_023)
         out[cid] = {"gt": " || ".join(_grab(s, "setGameText")), "ls": " ".join(_grab(s, "setLocationLightSideGameText")),
                     "ds": " ".join(_grab(s, "setLocationDarkSideGameText")),
                     "extends": f"{ext.group(1)}_{ext.group(2)}{ext.group(3)}" if ext else "",
-                    "title": t.group(1).strip() if t else "",
+                    "title": t.group(1).strip() if t else tc.group(1).replace("_", " ") if tc else "",
+                    "shield": bool(re.search(r"extends\s+AbstractDefensiveShield\b", s)),
                     "side": "Dark" if "/dark/" in p.replace(os.sep, "/") else "Light" if "/light/" in p.replace(os.sep, "/") else ""}
     return out
 
@@ -159,6 +161,12 @@ def class_of(cid: str | None) -> str | None:
         return cid
     t = gemp_map.alias_target(cid)
     return t if t in cl else None
+
+
+def is_shield_class(cid: str | None, depth: int = 0) -> bool:
+    """The class an id loads is a Defensive Shield (directly, or through the card class it extends)."""
+    c = classes().get(class_of(cid) or "")
+    return bool(c) and (c["shield"] or (depth < 3 and bool(c["extends"]) and is_shield_class(c["extends"], depth + 1)))
 
 
 def _resolved(cid: str, depth: int = 0) -> dict | None:
@@ -339,6 +347,9 @@ def pick(page_title: str, fields: dict[str, str], side: str, current: str | None
             if _in_target(b) and class_of(b):
                 stand = b
                 break
+    if (fields.get("type") or "").strip().lower() not in ("", "defensive shield"):
+        # an Effect / Interrupt in the deck never stands in as the same-title Defensive Shield (Drop! (V), #1486)
+        scored = [x for x in scored if not is_shield_class(x[1])]
     if not stand and scored:  # same line first, then the nearest Virtual line (AFFINITY)
         stand = best(scored)[1]
     if not stand:

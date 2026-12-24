@@ -130,3 +130,30 @@ def test_no_page_data_still_gets_stand_in_and_comment():
     xml, omitted, err = regen.build(text, {})
     assert not err and not omitted, (err, omitted)
     assert len(tags(xml)) == 2 and any(t + " played" in c for c in comments(xml))
+
+
+# Virtual Set 3 Effects (infobox fields, wiki 24 Dec 2026): GEMP has no class with this text, and the newest class of the
+# title is the Virtual Set 20 Defensive Shield, which must not land in the 60.
+SET3_TEXT = ("Deploy on table. While no card stacked here, may stack opponent's just-played Interrupt here. Opponent may use "
+             "3 Force to place an Interrupt here in Used Pile. Once per turn, may place a card from hand on bottom of Used "
+             "Pile. [Immune to Alter]")
+
+
+@pytest.mark.parametrize("title, side, shield", [("Drop!", "Dark", "220_2"), ("Thrown Back", "Light", "220_10")])
+def test_deck_effect_never_stands_in_as_the_same_title_shield(title, side, shield):
+    page = f"{title} (V) (Virtual Set 3)"
+    fields = {"title": f"{title} (V)", "side": side, "type": "Effect", "set": "Virtual Set 3",
+              "era": "[[Virtual Modern]]", "game_text": SET3_TEXT}
+    assert gv.is_shield_class(shield)
+    p = gv.pick(page, fields, side, shield)
+    assert p.card_id and not p.own and not gv.is_shield_class(p.card_id)
+    assert page in p.note
+    xml, omitted, err = regen.build(deck(side, [(1, page)]), {}, {page: (page, fields)})
+    assert not err and not omitted
+    assert tags(xml) == [("card", p.card_id)] and len(comments(xml)) == 1
+
+
+def test_shield_page_still_stands_in_as_a_shield():
+    fields = {"title": "Drop! (V)", "side": "Dark", "type": "Defensive Shield", "era": "[[Virtual Modern]]",
+              "game_text": "Plays on table. A text no class has."}
+    assert gv.is_shield_class(gv.pick("Drop! (V)", fields, "Dark", "220_2").card_id)
