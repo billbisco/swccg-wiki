@@ -85,11 +85,7 @@ for b in built:
     if d["description"]: sec.append(f"* '''Description:''' {safe(' '.join(d['description'].split()))}")
     if d["strategy"]:
         sec += ["", "=== Strategy ===", "", para(d["strategy"])]
-    if d["cards"]:
-        cards = d["cards"].replace("</nowiki>", "").strip()
-        sec += ["", "=== Original card list ===", "",
-                '{| class="wikitable mw-collapsible mw-collapsed" style="width:100%" data-expandtext="Show" data-collapsetext="Hide"',
-                "|+ As posted on DeckTech", "|-", '| <div style="white-space:pre-wrap"><nowiki>', cards, "</nowiki></div>", "|}"]
+    # The raw posted card list is not repeated on the page; Sources link it (work#1742).
     block = "\n".join(sec) + "\n\n"
     k = txt.find("== See also ==")
     txt = txt[:k] + block + txt[k:]

@@ -7895,11 +7895,8 @@ def wiki_strategy(text: str) -> str:
 
 
 def formatted_original_post(post_id: int, *, description: str = "") -> str:
-    """Readable original post: metadata + strategy, Cards collapsed by default."""
+    """Readable original post: metadata + strategy. The raw posted card list is not repeated; Sources link it (work#1742)."""
     p = split_dt_post(post_id)
-    cards = p["cards"]
-    if "</nowiki>" in cards:
-        cards = cards.replace("</nowiki>", "&lt;/nowiki&gt;")
     desc = f"* '''Description:''' {description}\n" if description else ""
     return (
         "== Original post ==\n\n"
@@ -7910,15 +7907,6 @@ def formatted_original_post(post_id: int, *, description: str = "") -> str:
         f"{desc}\n"
         "=== Strategy ===\n\n"
         f"{wiki_strategy(p['strategy'])}\n"
-        "=== Original card list ===\n\n"
-        '{| class="wikitable mw-collapsible mw-collapsed" style="width:100%" '
-        'data-expandtext="Show" data-collapsetext="Hide"\n'
-        "|+ As posted on DeckTech\n"
-        "|-\n"
-        '| <div style="white-space:pre-wrap"><nowiki>\n'
-        f"{cards}\n"
-        "</nowiki></div>\n"
-        "|}\n"
     )
 
 
