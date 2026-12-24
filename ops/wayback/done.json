@@ -81203,6 +81203,21 @@
    "sha256": "a79839cc91951cf7911bbf7a05a8591f0c43102169902837ceaf3097166d4c75"
   }
  },
+ "https://raw.githubusercontent.com/swccgpc/holotable/fba281da7873c693aa3b08139e44ccee3e2042b6/Images-HT/starwars/Virtual13-Dark/hires/visageoftheemperor.png": {
+  "capture": "https://web.archive.org/web/20261224114623/https://raw.githubusercontent.com/swccgpc/holotable/fba281da7873c693aa3b08139e44ccee3e2042b6/Images-HT/starwars/Virtual13-Dark/hires/visageoftheemperor.png",
+  "job_id": "spn2-85ec806aca32d830cb3c2be8fb0b5b4c9ace79bd",
+  "last": "2026-12-24T11:54:05Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T11:54:05Z",
+   "bytes": 304247,
+   "capture_id": "https://web.archive.org/web/20261224114623id_/https://raw.githubusercontent.com/swccgpc/holotable/fba281da7873c693aa3b08139e44ccee3e2042b6/Images-HT/starwars/Virtual13-Dark/hires/visageoftheemperor.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "03cbce53be444ea51f88aebafa40579eb568e9e066ea0d51ed0656318cb9c633"
+  }
+ },
  "https://raw.githubusercontent.com/swccgpc/holotable/fdfe14b7f81967a10e659a872abdeebecd8c5a25/Images-HT/starwars/Virtual4-Dark/large/f11dblasterrifle.gif": {
   "capture": "https://web.archive.org/web/20261208021848/https://raw.githubusercontent.com/swccgpc/holotable/fdfe14b7f81967a10e659a872abdeebecd8c5a25/Images-HT/starwars/Virtual4-Dark/large/f11dblasterrifle.gif",
   "job_id": "spn2-13e6e313a59d42449c0041fbdc202b20fc3cbfec",
@@ -317132,10 +317147,10 @@
  },
  "https://x.com/eltwigg/status/1352496974591889409": {
   "capture": "",
-  "error": "HTTP Error 401: UNAUTHORIZED",
-  "last": "2026-11-13T22:50:23Z",
-  "status": "failed",
-  "tries": 6
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:blocked-url]",
+  "last": "2026-12-24T11:48:52Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://x.com/swccg/status/1327598657764356098": {
   "capture": "",
@@ -317235,11 +317250,16 @@
   }
  },
  "https://youtu.be/7-8DF6xesa0": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 311 hours, 5 minutes ago. You can make new capture of this URL after 720 hour",
-  "last": "2026-10-21T22:52:25Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261224115123/https://www.youtube.com/watch?v=7-8DF6xesa0&feature=youtu.be",
+  "job_id": "spn2-c51f75ff67bf171efd8bfe6e0572e8bdf7b165da",
+  "last": "2026-12-24T11:54:34Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T11:54:34Z",
+   "error": "source HTTP 429"
+  },
+  "verify_tries": 1
  },
  "https://youtu.be/8KR2B4Nq7T4": {
   "capture": "",
