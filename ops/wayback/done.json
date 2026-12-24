@@ -73832,12 +73832,19 @@
   }
  },
  "https://live.staticflickr.com/2105/2174688988_784a2190fe_b.jpg": {
-  "capture": "",
-  "error": "please try again in ~10 min. crawling this host is paused because they notified us that they are overloaded right now. (",
+  "capture": "https://web.archive.org/web/20261224165846/https://live.staticflickr.com/2105/2174688988_784a2190fe_b.jpg",
   "job_id": "spn2-dd7b8f9acba2f7c6512254c1c1a7f33bdf9097e3",
-  "last": "2026-12-24T16:26:52Z",
-  "status": "retry",
-  "tries": 2
+  "last": "2026-12-24T17:05:17Z",
+  "status": "verified",
+  "tries": 3,
+  "verify": {
+   "at": "2026-12-24T17:05:17Z",
+   "bytes": 188934,
+   "capture_id": "https://web.archive.org/web/20261224165846id_/https://live.staticflickr.com/2105/2174688988_784a2190fe_b.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "9d16280c4554ce4d69cb2f8471afd735415c8ea23907e960616ea34722b5ba44"
+  }
  },
  "https://lotrtcgpc.net/about.html": {
   "capture": "https://web.archive.org/web/20261027094148/https://lotrtcgpc.net/about.html",
@@ -318120,25 +318127,49 @@
   }
  },
  "https://youtu.be/DZXrXrbDqFA": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 314 hours, 36 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-10-21T23:12:35Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261224165637/https://www.youtube.com/watch?v=DZXrXrbDqFA&feature=youtu.be",
+  "job_id": "spn2-b71d4de0495e20d8cd27856cef888e3b888a0a71",
+  "last": "2026-12-24T17:04:52Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T17:04:52Z",
+   "capture_id": "https://web.archive.org/web/20261224165637id_/https://www.youtube.com/watch?v=DZXrXrbDqFA&feature=youtu.be",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 5% (< 85%)",
+   "text_match": 0.05
+  }
  },
  "https://youtu.be/E1YQBFl0fes": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 311 hours, 25 minutes ago. You can make new capture of this URL after 720 hou",
-  "last": "2026-10-21T23:12:47Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261224170034/https://www.youtube.com/watch?v=E1YQBFl0fes&feature=youtu.be",
+  "job_id": "spn2-860d7cf358882a5f89ea140474ab8fcfb175b995",
+  "last": "2026-12-24T17:05:53Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T17:05:53Z",
+   "capture_id": "https://web.archive.org/web/20261224170034id_/https://www.youtube.com/watch?v=E1YQBFl0fes&feature=youtu.be",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 6% (< 85%)",
+   "text_match": 0.057
+  }
  },
  "https://youtu.be/G_RCjcBxt-0": {
-  "capture": "",
-  "error": "no job_id: The same snapshot had been made 347 hours, 2 minutes ago. You can make new capture of this URL after 720 hour",
-  "last": "2026-10-23T07:33:39Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261224170238/https://www.youtube.com/watch?v=G_RCjcBxt-0&feature=youtu.be",
+  "job_id": "spn2-b18a0d38f62c86e916642f8273f4e177774a80ae",
+  "last": "2026-12-24T17:06:20Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-24T17:06:20Z",
+   "capture_id": "https://web.archive.org/web/20261224170238id_/https://www.youtube.com/watch?v=G_RCjcBxt-0&feature=youtu.be",
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 5% (< 85%)",
+   "text_match": 0.051
+  }
  },
  "https://youtu.be/JIElEdC5hvE": {
   "capture": "",
