@@ -67,6 +67,11 @@ _NUMBER = re.compile(r"^#?(\d{1,6})$")
 PRIORITY_NAME = "priority-tickets.json"
 PRIORITY_RESERVE = 200
 PRIORITY_AGE_DAYS = 7.0
+# A launch-critical object whose last attempt failed (needs_attention) is tried
+# again once this old, one per run. Without this one failure put it back in the
+# ordinary window, which a full buffer holds at cap 0: three #1565 snapshots
+# failed minutes before the fix for their backup receipts and never came back.
+PRIORITY_RETRY_S = 24 * 3600
 _OID = re.compile(r"^[0-9a-f]{64}$")
 # Representations whose missing stage the existing owner performs and checks
 # itself (OwnerAdapter._stage); see the module docstring.
@@ -305,6 +310,21 @@ def _approved_epoch(rec: dict) -> float | None:
         return None
 
 
+def _attention_due(registry: Path, sha: str, now: float) -> bool:
+    """The payload's owner job is needs_attention and was last attempted PRIORITY_RETRY_S ago."""
+    pointer = registry / "owner-jobs" / (sha + ".json")
+    try:
+        if now - pointer.stat().st_mtime < PRIORITY_RETRY_S:
+            return False
+        digest = json.loads(pointer.read_text(encoding="utf-8"))["event_sha256"]
+        if not _OID.match(digest):
+            return False
+        event = json.loads((registry / "owner-events" / sha / (digest + ".json")).read_text(encoding="utf-8"))
+        return event.get("state") == "needs_attention"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def priority(registry: Path, approved: dict[str, dict], explicit: set[str], *, cap: int,
              tickets: set[int], now: float, older_than_s: float, skip=None) -> list[str]:
     """Approved objects with no owner job yet, in lane order (#1359 D).
@@ -312,32 +332,45 @@ def priority(registry: Path, approved: dict[str, dict], explicit: set[str], *, c
     Launch-critical tickets first, then approvals older than older_than_s
     (oldest first). An object with any owner event (queued, submitted,
     needs_attention, verified ...) already has an owner continuation and stays
-    in the ordinary window. Each candidate is re-checked with decide()."""
+    in the ordinary window, except that one launch-critical needs_attention
+    object per run leads the lane once PRIORITY_RETRY_S has passed since its
+    last attempt. Each candidate is re-checked with decide()."""
     registry = Path(registry)
     if cap <= 0:
         return []
-    first, aged = [], []
+    first, aged, due = [], [], []
     for oid, rec in approved.items():
-        if len(first) >= cap:
-            break
         if oid in explicit:
             continue
         job = str(rec.get("job_id") or "")
         sha = job.split(":", 1)[1] if job.startswith("payload:") else ""
-        if not re.fullmatch(r"[0-9a-f]{64}", sha) or (registry / "owner-jobs" / (sha + ".json")).exists():
+        if not re.fullmatch(r"[0-9a-f]{64}", sha):
             continue
         urgent = ticket_number(rec.get("ticket")) in tickets
+        if not urgent and len(aged) >= cap:
+            continue
+        if (registry / "owner-jobs" / (sha + ".json")).exists():
+            url = str((rec.get("source") or {}).get("url") or "")
+            if urgent and not (skip is not None and url and skip(url)) and _attention_due(registry, sha, now):
+                due.append((oid, sha))
+            continue
         if not urgent:
-            if len(aged) >= cap:
-                continue
             at = _approved_epoch(rec)
             if at is None or now - at < older_than_s:
                 continue
         url = str((rec.get("source") or {}).get("url") or "")
         if skip is not None and url and skip(url):
             continue
-        (first if urgent else aged).append((oid, sha))
+        if not urgent or len(first) < cap:
+            (first if urgent else aged).append((oid, sha))
     out = []
+    # Least recently attempted first, so one that keeps failing cannot hold the slot.
+    due.sort(key=lambda row: (registry / "owner-jobs" / (row[1] + ".json")).stat().st_mtime)
+    for oid, sha in due:
+        request = _latest(registry / "requests" / sha / oid)
+        if request is not None and decide(registry, oid, request)[0] == "approve":
+            out.append(oid)
+            break
     for oid, sha in first + aged:
         if len(out) >= cap:
             break
