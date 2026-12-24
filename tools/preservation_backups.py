@@ -172,6 +172,68 @@ def _backup_url(storage: dict, field: str = "path") -> str:
     return "https://raw.githubusercontent.com/" + owner_repo + "/" + commit + "/" + urllib.parse.quote(relative, safe="/")
 
 
+# Rewritten history (swccg-guild/work#1359, 24 Dec 2026): billbisco/swccg-wiki-files
+# was re-created on 10 Dec 2026 (#1616) and billbisco/swccg-wiki on 12 Dec, so
+# receipts pinned to an older commit get 404/422 although the same file is still
+# in the repository. When the pinned commit is gone, the newest commits that
+# touched the same path are tried; every caller still checks the exact bytes and
+# SHA-256 the receipt binds, so a relocated copy is accepted only if identical.
+RELOCATE_CANDIDATES = 5
+_RELOCATED: dict = {}
+
+
+def _gone(error: BaseException) -> bool:
+    import urllib.error
+    return isinstance(error, urllib.error.HTTPError) and error.code in (404, 410, 422)
+
+
+def _path_commits(storage: dict, field: str, fetch) -> list[str]:
+    owner_repo = storage["repository"].removeprefix("https://github.com/")
+    url = ("https://api.github.com/repos/" + owner_repo + "/commits?per_page=%d&path=" % RELOCATE_CANDIDATES +
+           urllib.parse.quote(storage[field], safe=""))
+    if fetch is _fetch:
+        request = urllib.request.Request(url, headers={"User-Agent": "SWCCG-Preservation-Recovery/1.0",
+                                                       "Accept": "application/vnd.github+json"})
+        opener = urllib.request.build_opener(_NoRedirect()).open(request, timeout=60)
+    else:
+        opener = fetch(url)
+    with opener as response:
+        rows = json.loads(response.read(1024 * 1024 + 1)[:1024 * 1024])
+    return [r["sha"] for r in rows if isinstance(r, dict) and isinstance(r.get("sha"), str)
+            and re.fullmatch(r"[0-9a-f]{40}", r["sha"]) and r["sha"] != storage.get("commit")]
+
+
+def _pinned_readback(storage: dict, field: str, expected_bytes: int, *, fetch, expected_sha256=None,
+                     **kwargs) -> tuple[str, object, dict]:
+    """_readback of the pinned commit; on a vanished commit, the same path at a
+    later commit with the identical SHA-256. Returns (sha, recovered, proof)."""
+    try:
+        sha, recovered = _readback(_backup_url(storage, field), expected_bytes, fetch=fetch, **kwargs)
+        return sha, recovered, {}
+    except Exception as error:  # noqa: BLE001 - only a vanished commit is relocated
+        if not _gone(error) or not expected_sha256:
+            raise
+        first = error
+    key = (storage.get("repository"), storage.get(field), storage.get("commit"))
+    candidates = ([_RELOCATED[key]] if key in _RELOCATED else []) + _path_commits(storage, field, fetch)
+    for commit in dict.fromkeys(candidates):
+        moved = dict(storage, commit=commit)
+        try:
+            sha, recovered = _readback(_backup_url(moved, field), expected_bytes, fetch=fetch, **kwargs)
+        except ValueError:
+            continue  # a different size at that commit
+        except Exception as error:  # noqa: BLE001
+            if _gone(error):
+                continue
+            raise
+        if sha == expected_sha256:
+            _RELOCATED[key] = commit
+            return sha, recovered, {"relocated_commit": commit, "pinned_commit_unavailable": storage.get("commit")}
+        if isinstance(recovered, Path):
+            recovered.unlink(missing_ok=True)
+    raise first
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         raise ValueError("independent backup URL redirected unexpectedly")
@@ -248,8 +310,9 @@ def independent_receipt(subject: dict, storage: dict, *, fetch=None, restore_to:
     if storage.get("container") is not None:
         sha, recovered, container_proof = _container_readback(subject, storage, fetch=fetch or _fetch, destination=restore_to)
     else:
-        sha, recovered = _readback(_backup_url(storage), subject["bytes"], fetch=fetch or _fetch,
-                                   destination=restore_to)
+        sha, recovered, container_proof = _pinned_readback(
+            storage, "path", subject["bytes"], fetch=fetch or _fetch, destination=restore_to,
+            expected_sha256=subject["content_sha256"])
     temporary = recovered if isinstance(recovered, Path) else None
     try:
         if sha != subject["content_sha256"]:
@@ -261,7 +324,10 @@ def independent_receipt(subject: dict, storage: dict, *, fetch=None, restore_to:
         if storage.get("metadata_path"):
             if type(storage.get("metadata_bytes")) is not int or storage["metadata_bytes"] > 1024 * 1024:
                 raise ValueError("exact bounded metadata byte count is required")
-            meta_sha, meta_raw = _readback(_backup_url(storage, "metadata_path"), storage["metadata_bytes"], fetch=fetch or _fetch, retain=True)
+            meta_sha, meta_raw, meta_proof = _pinned_readback(
+                storage, "metadata_path", storage["metadata_bytes"], fetch=fetch or _fetch, retain=True,
+                expected_sha256=storage.get("metadata_sha256"))
+            verification.update({"metadata_" + k: v for k, v in meta_proof.items()})
             metadata = json.loads(meta_raw)
             if metadata.get("subject") != subject:
                 raise ValueError("restored metadata does not bind the exact original version")
@@ -292,7 +358,8 @@ def _container_readback(subject: dict, storage: dict, *, fetch, destination: Pat
     artifact_hash = storage.get("artifact_sha256")
     if not isinstance(artifact_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", artifact_hash):
         raise ValueError("container artifact SHA-256 is required")
-    sha, compressed = _readback(_backup_url(storage), storage.get("artifact_bytes"), fetch=fetch, retain=True)
+    sha, compressed, relocation = _pinned_readback(storage, "path", storage.get("artifact_bytes"), fetch=fetch,
+                                                   retain=True, expected_sha256=artifact_hash)
     if sha != artifact_hash:
         raise ValueError("independent compressed container SHA-256 differs")
     with tarfile.open(fileobj=io.BytesIO(compressed), mode="r:xz") as archive:
@@ -320,5 +387,5 @@ def _container_readback(subject: dict, storage: dict, *, fetch, destination: Pat
         payload_sha, recovered = _readback("checked-container-member", subject["bytes"],
                                           fetch=lambda unused: payload, destination=destination)
     proof = {"restored_container_sha256": sha, "restored_container_bytes": len(compressed),
-             "container_member": member_name, "container_payload_tally": total}
+             "container_member": member_name, "container_payload_tally": total, **relocation}
     return payload_sha, recovered, proof

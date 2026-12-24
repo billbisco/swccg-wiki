@@ -208,5 +208,56 @@ class ContainerRestoreTests(unittest.TestCase):
         self.assertTrue(validate_backup_receipt(receipt, artifact.subject))
 
 
+class RewrittenHistoryTests(unittest.TestCase):
+    """#1359 (24 Dec 2026): swccg-wiki-files was re-created on 10 Dec, so a pinned
+    commit can vanish while the identical file stays at the same path."""
+    NEW = "b" * 40
+    fixture = ContainerRestoreTests.fixture
+
+    def history_fetch(self, compressed, new_payload=None):
+        import urllib.error
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if "/" + "a" * 40 + "/" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            if url.startswith("https://api.github.com/repos/billbisco/swccg-wiki-files/commits?"):
+                return io.BytesIO(json.dumps([{"sha": self.NEW}, {"sha": "a" * 40}]).encode())
+            if "/" + self.NEW + "/" in url:
+                return io.BytesIO(compressed if new_payload is None else new_payload)
+            raise AssertionError("unexpected fetch " + url)
+        return fetch, calls
+
+    def test_identical_file_at_a_later_commit_restores_and_says_so(self):
+        artifact, location, compressed = self.fixture()
+        fetch, calls = self.history_fetch(compressed)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "restored.wiki"
+            receipt = independent_receipt(artifact.subject, location, fetch=fetch, restore_to=target)
+            self.assertEqual(artifact.payload, target.read_bytes())
+        self.assertEqual([], validate_backup_receipt(receipt, artifact.subject))
+        self.assertEqual(self.NEW, receipt["verification"]["relocated_commit"])
+        self.assertEqual("a" * 40, receipt["verification"]["pinned_commit_unavailable"])
+        self.assertEqual("a" * 40, receipt["storage"]["commit"])  # the receipt itself is unchanged
+
+    def test_different_bytes_at_the_later_commit_are_never_accepted(self):
+        import urllib.error
+        artifact, location, compressed = self.fixture()
+        other = self.fixture([("page.wiki", b"other text"), ("MANIFEST.json", b"{}")])[2]
+        fetch, _ = self.history_fetch(compressed, new_payload=other)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "restored.wiki"
+            with self.assertRaises(urllib.error.HTTPError):
+                independent_receipt(artifact.subject, location, fetch=fetch, restore_to=target)
+            self.assertFalse(target.exists())
+
+    def test_other_errors_are_not_relocated(self):
+        artifact, location, compressed = self.fixture()
+        def fetch(url):
+            raise TimeoutError("slow")
+        with self.assertRaises(TimeoutError):
+            independent_receipt(artifact.subject, location, fetch=fetch)
+
+
 if __name__ == "__main__":
     unittest.main()
