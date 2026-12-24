@@ -408,17 +408,14 @@ def resolve_deck_card(title: str, side: str, article_ids: dict[str, str] | None 
 _QUAL = re.compile(r"\s*\((?!V\)|Dark\)|Light\))[^()]*(?:\([^()]*\)[^()]*)*\)")
 
 
-def stand_in(title: str, side: str, label: str = "") -> dict | None:
+def stand_in(title: str, side: str) -> dict | None:
     """Nearest current GEMP card of the same title for a linked version with no card page data and no GEMP card
-    (work#1486): "Imperial Decree (V) (Virtual Set 0, Original)" -> the current Imperial Decree (V);
-    then the printed label. Never drops "(V)" (a Virtual card is not its Decipher namesake). None when no card of that
-    title exists on this side."""
+    (work#1486): "Imperial Decree (V) (Virtual Set 0, Original)" -> the current Imperial Decree (V).
+    Never drops "(V)" (a Virtual card is not its Decipher namesake). None when no card of that title exists on this
+    side; the row's type heading is never tried ("Location" became Location, Location, Location; work#1761)."""
     import gemp_map
 
     t = title.replace("\u2022", "").strip()
     base = _QUAL.sub("", t).strip()
-    for c in dict.fromkeys(x for x in (base, (label or "").replace("\u2022", "").strip()) if x):
-        card = resolve_title(c, side)
-        if card and gemp_map.in_target(card["cardId"]):
-            return card
-    return None
+    card = resolve_title(base, side) if base else None
+    return card if card and gemp_map.in_target(card["cardId"]) else None

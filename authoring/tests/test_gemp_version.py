@@ -132,6 +132,16 @@ def test_no_page_data_still_gets_stand_in_and_comment():
     assert len(tags(xml)) == 2 and any(t + " played" in c for c in comments(xml))
 
 
+def test_type_heading_never_stands_in_for_a_card():
+    """1996 list line "Tat: Cantina" under a Location heading: no card has that title, so it is named as left out. The
+    heading itself used to resolve to Location, Location, Location (4_126) (work#1761)."""
+    text = deck("Dark", [(1, "Death Star Sentry"), (1, "Tat: Cantina")]).replace("'''Cards'''", "'''Location'''")
+    assert "'''Location'''" in text
+    xml, omitted, err = regen.build(text, {})
+    assert not err and omitted == ["Tat: Cantina"]
+    assert len(tags(xml)) == 1 and not comments(xml)
+
+
 # Virtual Set 3 Effects (infobox fields, wiki 24 Dec 2026): GEMP has no class with this text, and the newest class of the
 # title is the Virtual Set 20 Defensive Shield, which must not land in the 60.
 SET3_TEXT = ("Deploy on table. While no card stacked here, may stack opponent's just-played Interrupt here. Opponent may use "

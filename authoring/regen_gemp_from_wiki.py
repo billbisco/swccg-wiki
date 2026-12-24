@@ -212,7 +212,7 @@ def build(text: str, ids: dict[str, str] | None = None, pages: dict | None = Non
             wrong.append(t)  # a card of the other side, as posted: GEMP cannot hold it in this deck
             continue
         if (not card or not gemp_map.in_target(card["cardId"])) and not info:
-            card = go.stand_in(t, side, r.label)  # the version has no GEMP card; never leave it out
+            card = go.stand_in(t, side)  # the version has no GEMP card; never leave it out
             if card:
                 notes.append(f"{t} played: GEMP has no card for this version; {card['cardId']} "
                              f"({gemp_map.db_title(card['cardId']) or card['title']}) stands in")
