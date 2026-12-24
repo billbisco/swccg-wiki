@@ -9,8 +9,10 @@ down alerts, when:
 
 * verified_low:   fewer than WAYBACK_ALERT_VERIFIED_MIN captures were verified
                   in the last 24 h while work is waiting;
-* cooldown_share: more than WAYBACK_ALERT_COOLDOWN_PCT % of the runs in the
-                  last 6 h ended paused (needs at least 10 runs);
+* cooldown_share: more than WAYBACK_ALERT_COOLDOWN_PCT % of the last 6 h was
+                  spent in cooldown (needs at least 10 runs). Measured in time:
+                  a paused run ends in seconds and a working one takes 12
+                  minutes, so a run count called 100 minutes of cooldown 75%;
 * repeat_url:     one URL met 3 or more circuit openings in 6 h;
 * promotion_stuck: priority work waited for 24 h with nothing promoted.
 
@@ -34,6 +36,7 @@ HISTORY_KEEP_S = 48 * 3600
 ALERT_REPEAT_S = 12 * 3600
 WINDOW_S = 6 * 3600
 MIN_RUNS = 10
+GAP_MAX_S = 30 * 60
 REPEAT_URL_OPENINGS = 3
 PROMOTION_STUCK_S = 24 * 3600
 
@@ -86,6 +89,18 @@ def record_run(data: dict, *, now: float, outcome: str, promotion: dict | None) 
         data.pop("priority_waiting_since", None)
 
 
+def cooldown_time(runs: list[dict], now: float) -> tuple[float, float]:
+    """(paused, total) seconds in the window. Each gap between two run ends
+    belongs to the run that closes it; a gap over GAP_MAX_S counts as that much."""
+    ends = sorted((r for r in runs if now - r.get("at", 0) <= WINDOW_S), key=lambda r: r["at"])
+    paused = total = 0.0
+    for before, run in zip(ends, ends[1:]):
+        gap = min(GAP_MAX_S, run["at"] - before["at"])
+        total += gap
+        paused += gap if run.get("outcome") == "paused" else 0.0
+    return paused, total
+
+
 def evaluate(data: dict, done: dict, control_state: dict, *, now: float, limits: dict | None = None,
              work_waiting: bool = True) -> dict[str, str]:
     """key -> one-line finding for every alarm that holds now."""
@@ -101,10 +116,11 @@ def evaluate(data: dict, done: dict, control_state: dict, *, now: float, limits:
         found["verified_low"] = (f"only {verified} captures verified in the last 24 h "
                                  f"(alarm below {limits['verified_min']:.0f}) while work is waiting")
     recent = [r for r in data.get("runs", []) if now - r.get("at", 0) <= WINDOW_S]
-    paused = sum(1 for r in recent if r.get("outcome") == "paused")
-    if len(recent) >= MIN_RUNS and 100.0 * paused / len(recent) > limits["cooldown_pct"]:
-        found["cooldown_share"] = (f"{paused} of {len(recent)} runs in the last 6 h ended in cooldown "
-                                   f"(alarm above {limits['cooldown_pct']:.0f}%)")
+    paused, total = cooldown_time(recent, now)
+    if len(recent) >= MIN_RUNS and total and 100.0 * paused / total > limits["cooldown_pct"]:
+        found["cooldown_share"] = (f"{100.0 * paused / total:.0f}% of the last 6 h was spent in cooldown "
+                                   f"({paused / 60:.0f} of {total / 60:.0f} min, {len(recent)} runs; "
+                                   f"alarm above {limits['cooldown_pct']:.0f}%)")
     per_url = {}
     for o in control_state.get("circuit_openings", []) or []:
         if isinstance(o, dict) and now - o.get("at", 0) <= WINDOW_S and o.get("url"):

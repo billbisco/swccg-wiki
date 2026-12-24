@@ -320,6 +320,11 @@ def banned(url: str) -> bool:
     return host in BANNED_HOSTS
 
 
+def submit_request(req: urllib.request.Request) -> bool:
+    """The Save Page Now submit itself (POST /save), not a job or account status read."""
+    return req.get_method() == "POST" and urllib.parse.urlsplit(req.full_url).path == "/save"
+
+
 def _json(req: urllib.request.Request) -> dict:
     try:
         with urllib.request.urlopen(req, timeout=90) as resp:
@@ -329,7 +334,12 @@ def _json(req: urllib.request.Request) -> dict:
                 payload['_response_retry_after']=resp.headers.get('Retry-After')
             return payload
     except urllib.error.HTTPError as e:
-        archive_response(req.full_url, e.code, e.headers)
+        if not (e.code >= 500 and submit_request(req)):
+            archive_response(req.full_url, e.code, e.headers)
+        # For a 5xx on the submit, the save loop's Throttled handler records the attempt on the
+        # row and then opens the circuit, or holds a repeat offender alone. Opening it
+        # here raised Paused first and skipped both: youtu.be/fAovLhw4U5g opened the
+        # circuit twice within 25 min on 24 Dec 2026 (#1359).
         if e.code == 429 or e.code >= 500:
             raise Throttled(f"HTTP {e.code}", e.code, (e.headers or {}).get("Retry-After")) from e
         raise

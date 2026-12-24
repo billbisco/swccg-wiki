@@ -14,7 +14,8 @@ import unittest
 import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "ops"), str(ROOT / "tests")]
@@ -22,7 +23,7 @@ import wayback_worker as W  # noqa: E402
 import wayback_health_alert as A  # noqa: E402
 import wayback_link as L  # noqa: E402
 import preservation_policy as policy  # noqa: E402
-from wayback_control import Control  # noqa: E402
+from wayback_control import Control, Paused  # noqa: E402
 
 KHALMAN = "https://x.com/Khalman"
 
@@ -170,6 +171,81 @@ class PerUrlLimit(Loop):
         self.run_quiet()
         self.assertEqual("open", self.state()["mode"])
 
+    def http_submit(self, answers):
+        """The real spn2_submit over a stubbed urlopen: answers(url) is a job dict or an HTTP status."""
+        import io
+        import urllib.parse
+        W.spn2_submit = self.saved["spn2_submit"]
+        calls = []
+        def urlopen(req, timeout=None):
+            if req.get_method() != "POST" or not req.full_url.endswith("/save"):
+                raise AssertionError("only the submit is expected: " + req.full_url)
+            url = urllib.parse.parse_qs(req.data.decode())["url"][0]
+            calls.append(url)
+            answer = answers(url)
+            if isinstance(answer, int):
+                raise urllib.error.HTTPError(req.full_url, answer, "fixture", {}, io.BytesIO(b""))
+            response = io.BytesIO(json.dumps(answer).encode())
+            response.status, response.headers = 200, {}
+            return response
+        for p in (patch.object(W.urllib.request, "urlopen", urlopen),
+                  patch.object(W, "ensure_capacity", lambda control: None)):
+            p.start()
+            self.addCleanup(p.stop)
+        return calls
+
+    def reopen(self, url):
+        """Cooldown over, circuit healthy, and the URL due again."""
+        s = self.state()
+        s.update(mode="healthy", next_attempt=0, failure_count=0, next_submission_at=0)
+        (self.cdir / "control.json").write_text(json.dumps(s))
+        done = self.done()
+        done[url]["last"] = "2026-01-01T00:00:00Z"
+        (self.repo / W.DONE).write_text(json.dumps(done))
+
+    def test_real_http_503_on_submit_is_recorded_and_opens_the_circuit_once(self):
+        # 24 Dec 2026: archive_response() raised Paused inside _json, so the row was
+        # never written and the same URL opened the circuit again on the next run.
+        bad, other = "https://youtu.be/fAovLhw4U5g", "https://res.starwarsccg.org/ok"
+        self.queue([bad, other])
+        calls = self.http_submit(lambda url: 503 if url == bad else {"job_id": "spn2-ok"})
+        self.run_quiet()
+        s = self.state()
+        self.assertEqual(("open", 1, [bad]), (s["mode"], s["failure_count"], calls))
+        self.assertEqual(503, s["http_status"])
+        row = self.done()[bad]
+        self.assertEqual(("retry", 1), (row["status"], row["tries"]))
+        self.reopen(bad)
+        self.run_quiet()
+        s = self.state()
+        self.assertEqual([bad, other, bad], calls)
+        self.assertEqual("healthy", s["mode"])
+        self.assertEqual(1, len(s["circuit_openings"]))
+        with Control(self.cdir, W.AUTH) as c:
+            self.assertFalse(c.source_allowed(bad))
+
+    def test_real_http_429_on_submit_stays_provider_wide_every_time(self):
+        self.queue([KHALMAN])
+        self.http_submit(lambda url: 429)
+        self.run_quiet()
+        s = self.state()
+        s.update(mode="healthy", next_attempt=0, failure_count=0, next_submission_at=0)
+        (self.cdir / "control.json").write_text(json.dumps(s))
+        self.run_quiet()
+        s = self.state()
+        self.assertEqual("open", s["mode"])
+        self.assertEqual(2, len(s["circuit_openings"]))
+
+    def test_5xx_on_a_status_read_still_opens_the_circuit_directly(self):
+        control = SimpleNamespace(provider_failed=MagicMock(side_effect=Paused("x")))
+        req = W.urllib.request.Request("https://web.archive.org/save/status/user")
+        def urlopen(req, timeout=None):
+            raise urllib.error.HTTPError(req.full_url, 503, "fixture", {}, None)
+        with patch.object(W, "ACTIVE_CONTROL", control), patch.object(W.urllib.request, "urlopen", urlopen):
+            with self.assertRaises(Paused):
+                W._json(req)
+        control.provider_failed.assert_called_once()
+
     def test_khalman_stale_failed_row_is_no_longer_stale_after_the_attempt(self):
         old = {"capture": "", "error": "HTTP Error 401: UNAUTHORIZED", "last": "2026-11-13T22:49:51Z",
                "status": "failed", "tries": 6}
@@ -314,6 +390,49 @@ class Priority(unittest.TestCase):
         self.assertEqual([], policy.priority(self.registry, approved, set(), cap=10, tickets={410},
                                              now=now, older_than_s=0))
 
+    def add_payload(self, name, ticket):
+        """Like add(), but with its own payload, so each object has its own owner job."""
+        import hashlib
+        request = self.fixture(title=f"File:{name}.png", ready=True)
+        payload = name.encode()
+        sha, size = hashlib.sha256(payload).hexdigest(), len(payload)
+        receipt = request["backup_receipt"]
+        for subject in (request["subject"], receipt["subject"]):
+            subject.update(content_sha256=sha, bytes=size)
+        request["source"].update(sha256=sha, bytes=size)
+        receipt["storage"]["path"] = "preservation/objects/" + sha + ".bin"
+        receipt["verification"].update(restored_sha256=sha, restored_bytes=size)
+        request["approval_scope"]["ticket"] = ticket
+        return self.register(self.registry, request)["object_id"], request
+
+    def attention(self, request, oid, hours_ago):
+        from preservation_owner_receipts import store_event
+        from preservation_contracts import registration_job_id
+        from preservation_registry import SERVER_OWNER
+        source = request["source"]
+        store_event(self.registry, {"schema_version": 1, "job_id": registration_job_id(source),
+                                    "source_sha256": source["sha256"], "source_bytes": source["bytes"],
+                                    "approved_object_ids": [oid], "state": "needs_attention",
+                                    "reason": "HTTPError: HTTP Error 404: Not Found", "owner": SERVER_OWNER})
+        at = time.time() - hours_ago * 3600
+        os.utime(self.registry / "owner-jobs" / (source["sha256"] + ".json"), (at, at))
+
+    def test_failed_launch_critical_object_is_retried_daily_one_per_run(self):
+        rows = {}
+        for name, ticket, hours in (("a", 410, 30), ("b", 410, 50), ("recent", 410, 2), ("other", 382, 50)):
+            oid, request = self.add_payload(name, ticket)
+            rows[name] = oid
+            self.attention(request, oid, hours)
+        fresh, _ = self.add_payload("fresh", 410)
+        approved, now = self.approve_all({})
+        def lane():
+            return policy.priority(self.registry, approved, set(), cap=10, tickets={410},
+                                   now=now, older_than_s=7 * 86400)
+        self.assertEqual([rows["b"], fresh], lane())  # least recently attempted leads; never a recent failure
+        sha = approved[rows["b"]]["job_id"].split(":", 1)[1]
+        os.utime(self.registry / "owner-jobs" / (sha + ".json"))  # attempted again just now
+        self.assertEqual([rows["a"], fresh], lane())
+
     def test_apply_reserves_room_for_the_lane_inside_the_budget(self):
         ids = [self.add(f"File:a{i}.png", 382)[0] for i in range(4)]
         urgent, _ = self.add("File:launch.png", 1565)
@@ -371,6 +490,23 @@ class HealthAlarm(unittest.TestCase):
             A.check(self.dir, done, {}, outcome="completed", now=now + 100 * (i + 1), send=self.send)
         self.assertIn("Archive Droid: repeat url cleared", self.sent)
         self.assertIn("Archive Droid: cooldown share cleared", self.sent)
+
+    def test_cooldown_share_is_time_not_run_count(self):
+        now = 1_800_000_000.0
+        def active(cycle):
+            data, t, runs = {"runs": []}, now - 6 * 3600, []
+            while t < now:
+                for minutes, outcome in cycle:
+                    t += minutes * 60
+                    if t <= now:
+                        runs.append({"at": t, "outcome": outcome})
+            data["runs"] = runs
+            return "cooldown_share" in A.evaluate(data, {}, {}, now=now, work_waiting=False)
+        pause = [(1.2, "paused")] * 13
+        # 24 Dec evening: 4 working runs of 12 min, then a 15 min cooldown: 76% of runs, 25% of time.
+        self.assertFalse(active([(12, "completed")] * 4 + pause))
+        # 15-24 Dec: a 5 min canary run, then the next run reopened the circuit.
+        self.assertTrue(active([(5, "completed"), (2, "paused")] + pause))
 
     def test_verified_low_only_while_work_waits(self):
         now = 1_800_000_000.0

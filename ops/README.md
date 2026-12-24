@@ -125,7 +125,9 @@ each part of that:
   already met pushback in the last 7 days, holds only that URL (1, 2, 4, then 7
   days; journal `PER-URL-LIMIT`). A second unknown limit in the same run, any 429
   and account limits still open the circuit. Every refused attempt is written to
-  the row (`tries`, `last`), so it is not "stale" again on the next run. The
+  the row (`tries`, `last`), so it is not "stale" again on the next run. This also
+  covers an HTTP 5xx on the submit itself (until 24 Dec evening that opened
+  the circuit before the row was written). The
   provider's short `status_ext` code is logged with the event.
 - **Canaries.** Half-open probes prefer swccg.com pages and snapshots over raw
   `/wiki/images/` and raw GitHub files. A canary whose own capture comes back
@@ -137,7 +139,8 @@ each part of that:
   first, then approvals older than 7 days (`WAYBACK_PRIORITY_AGE_DAYS`). Up to 5
   of them per healthy run (`WAYBACK_PRIORITY_PER_RUN`) are staged and queued even
   when the queue buffer holds ordinary promotion at 0 (journal
-  `promotion: ... priority=N/M staged=K`). The buffer counts only URLs the walk may
+  `promotion: ... priority=N/M staged=K`). A launch-critical object whose attempt
+  failed (`needs_attention`) is tried again after 24 h, one per run. The buffer counts only URLs the walk may
   submit (not banned or held by a per-URL limit).
 - **File-page item linker.** The denylist is read once per plan (re-reading it for
   each of 55,000 rows took ~107 s, more than the 90 s budget), and each run handles
@@ -145,7 +148,7 @@ each part of that:
 - **Stall alarm.** At the end of every run `wayback_health_alert.py` sends a phone
   alert through `/usr/local/sbin/swccg-ntfy-send` (the #1264 down-alert channel)
   when fewer than 30 captures were verified in 24 h while work waits
-  (`WAYBACK_ALERT_VERIFIED_MIN`), more than 60% of runs in 6 h ended paused
+  (`WAYBACK_ALERT_VERIFIED_MIN`), more than 60% of the last 6 h was spent in cooldown
   (`WAYBACK_ALERT_COOLDOWN_PCT`), one URL met 3+ circuit openings in 6 h, or
   priority work waited 24 h with nothing promoted. Each alert repeats at most every
   12 h and sends a "cleared" note. State: `<control>/alert-history.json`.
