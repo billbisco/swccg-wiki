@@ -1,0 +1,1304 @@
+[
+{
+"re": "\\[\\[Kessel(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Run)",
+"to": "[[Kessel Run{{!}}\\g<s>\\g<t>]]",
+"target": "Kessel",
+"meaning": "part of a longer card title",
+"new": "Kessel Run"
+},
+{
+"re": "\\[\\[(?P<s>Kessel)\\]\\](?P<t> Run)",
+"to": "[[Kessel Run{{!}}\\g<s>\\g<t>]]",
+"target": "Kessel",
+"meaning": "part of a longer card title",
+"new": "Kessel Run"
+},
+{
+"re": "\\[\\[Dantooine(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Base Operations)",
+"to": "[[Dantooine Base Operations / More Dangerous Than You Realize{{!}}\\g<s>\\g<t>]]",
+"target": "Dantooine",
+"meaning": "part of a longer card title",
+"new": "Dantooine Base Operations / More Dangerous Than You Realize"
+},
+{
+"re": "\\[\\[(?P<s>Dantooine)\\]\\](?P<t> Base Operations)",
+"to": "[[Dantooine Base Operations / More Dangerous Than You Realize{{!}}\\g<s>\\g<t>]]",
+"target": "Dantooine",
+"meaning": "part of a longer card title",
+"new": "Dantooine Base Operations / More Dangerous Than You Realize"
+},
+{
+"re": "\\[\\[Death\\ Star(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Tractor Beam)",
+"to": "[[Death Star Tractor Beam{{!}}\\g<s>\\g<t>]]",
+"target": "Death Star",
+"meaning": "part of a longer card title",
+"new": "Death Star Tractor Beam"
+},
+{
+"re": "\\[\\[(?P<s>Death\\ Star)\\]\\](?P<t> Tractor Beam)",
+"to": "[[Death Star Tractor Beam{{!}}\\g<s>\\g<t>]]",
+"target": "Death Star",
+"meaning": "part of a longer card title",
+"new": "Death Star Tractor Beam"
+},
+{
+"re": "\\[\\[Kuat(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Drive Yards)",
+"to": "[[Kuat Drive Yards{{!}}\\g<s>\\g<t>]]",
+"target": "Kuat",
+"meaning": "part of a longer card title",
+"new": "Kuat Drive Yards"
+},
+{
+"re": "\\[\\[(?P<s>Kuat)\\]\\](?P<t> Drive Yards)",
+"to": "[[Kuat Drive Yards{{!}}\\g<s>\\g<t>]]",
+"target": "Kuat",
+"meaning": "part of a longer card title",
+"new": "Kuat Drive Yards"
+},
+{
+"re": "\\[\\[Jabba(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t>[’']s Space Cruiser)",
+"to": "[[Jabba's Space Cruiser{{!}}\\g<s>\\g<t>]]",
+"target": "Jabba",
+"meaning": "part of a longer card title",
+"new": "Jabba's Space Cruiser"
+},
+{
+"re": "\\[\\[(?P<s>Jabba)\\]\\](?P<t>[’']s Space Cruiser)",
+"to": "[[Jabba's Space Cruiser{{!}}\\g<s>\\g<t>]]",
+"target": "Jabba",
+"meaning": "part of a longer card title",
+"new": "Jabba's Space Cruiser"
+},
+{
+"re": "\\[\\[Jawa(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Camp)",
+"to": "[[Tatooine: Jawa Camp{{!}}\\g<s>\\g<t>]]",
+"target": "Jawa",
+"meaning": "part of a longer card title",
+"new": "Tatooine: Jawa Camp"
+},
+{
+"re": "\\[\\[(?P<s>Jawa)\\]\\](?P<t> Camp)",
+"to": "[[Tatooine: Jawa Camp{{!}}\\g<s>\\g<t>]]",
+"target": "Jawa",
+"meaning": "part of a longer card title",
+"new": "Tatooine: Jawa Camp"
+},
+{
+"re": "\\[\\[Boba(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Fett)",
+"to": "[[Boba Fett (persona){{!}}\\g<s>\\g<t>]]",
+"target": "Boba",
+"meaning": "persona",
+"new": "Boba Fett (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Boba)\\]\\](?P<t> Fett)",
+"to": "[[Boba Fett (persona){{!}}\\g<s>\\g<t>]]",
+"target": "Boba",
+"meaning": "persona",
+"new": "Boba Fett (persona)"
+},
+{
+"re": "\\[\\[Blaster(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> Rifle)",
+"to": "[[Blaster Rifle (V) (Virtual Block 9){{!}}\\g<s>\\g<t>]]",
+"target": "Blaster",
+"meaning": "part of a longer card title",
+"new": "Blaster Rifle (V) (Virtual Block 9)"
+},
+{
+"re": "\\[\\[(?P<s>Blaster)\\]\\](?P<t> Rifle)",
+"to": "[[Blaster Rifle (V) (Virtual Block 9){{!}}\\g<s>\\g<t>]]",
+"target": "Blaster",
+"meaning": "part of a longer card title",
+"new": "Blaster Rifle (V) (Virtual Block 9)"
+},
+{
+"re": "\\[\\[Bounty\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?P<t> hunters?)",
+"to": "[[Bounty hunter{{!}}\\g<s>\\g<t>]]",
+"target": "Bounty (V)",
+"meaning": "the characteristic bounty hunter, not the card Bounty",
+"new": "Bounty hunter"
+},
+{
+"re": "\\[\\[(?P<s>Bounty\\ \\(V\\))\\]\\](?P<t> hunters?)",
+"to": "[[Bounty hunter{{!}}\\g<s>\\g<t>]]",
+"target": "Bounty (V)",
+"meaning": "the characteristic bounty hunter, not the card Bounty",
+"new": "Bounty hunter"
+},
+{
+"re": "Blockade \\[\\[Flagship \\(V\\)(?:\\{\\{!\\}\\}|\\|)Flagship\\]\\]",
+"to": "[[Blockade Flagship (persona){{!}}Blockade Flagship]]",
+"target": "Flagship (V)",
+"meaning": "part of a longer name",
+"new": "Blockade Flagship (persona)"
+},
+{
+"re": "(?P<w>Wookiee?) \\[\\[Strangle\\]\\]",
+"to": "[[Wookiee Strangle{{!}}\\g<w> Strangle]]",
+"target": "Strangle",
+"meaning": "part of a longer card title",
+"new": "Wookiee Strangle"
+},
+{
+"re": "Echo \\[\\[Scarif: Command Center(?:\\{\\{!\\}\\}|\\|)Command Center\\]\\]",
+"to": "[[Hoth: Echo Command Center (War Room){{!}}Echo Command Center]]",
+"target": "Scarif: Command Center",
+"meaning": "part of a longer card title",
+"new": "Hoth: Echo Command Center (War Room)"
+},
+{
+"re": "Hidden \\[\\[Jakku: Landing Site(?:\\{\\{!\\}\\}|\\|)Landing Site\\]\\]",
+"to": "[[Rebel Cell - Hidden Landing Site{{!}}Hidden Landing Site]]",
+"target": "Jakku: Landing Site",
+"meaning": "part of a longer card title",
+"new": "Rebel Cell - Hidden Landing Site"
+},
+{
+"re": "\\[\\[Blaster(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "\\g<s>",
+"target": "Blaster",
+"meaning": "a kind of permanent weapon, not the card Blaster",
+"new": "(no link)"
+},
+{
+"re": "\\[\\[(?P<s>Blaster)\\]\\]",
+"to": "\\g<s>",
+"target": "Blaster",
+"meaning": "a kind of permanent weapon, not the card Blaster",
+"new": "(no link)"
+},
+{
+"re": "\\[\\[Victory(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?=''-class)",
+"to": "\\g<s>",
+"target": "Victory",
+"meaning": "a starship class, not the starship Victory",
+"new": "(no link)"
+},
+{
+"re": "\\[\\[(?P<s>Victory)\\]\\](?=''-class)",
+"to": "\\g<s>",
+"target": "Victory",
+"meaning": "a starship class, not the starship Victory",
+"new": "(no link)"
+},
+{
+"re": "\\[\\[Skywalkers(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?= are)",
+"to": "\\g<s>",
+"target": "Skywalkers",
+"meaning": "the Skywalker family, not the card Skywalkers",
+"new": "(no link)"
+},
+{
+"re": "\\[\\[(?P<s>Skywalkers)\\]\\](?= are)",
+"to": "\\g<s>",
+"target": "Skywalkers",
+"meaning": "the Skywalker family, not the card Skywalkers",
+"new": "(no link)"
+},
+{
+"re": "(?<=or a )\\[\\[Solo(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "\\g<s>",
+"target": "Solo",
+"meaning": "the Solo family, not the card Solo",
+"new": "(no link)"
+},
+{
+"re": "(?<=or a )\\[\\[(?P<s>Solo)\\]\\]",
+"to": "\\g<s>",
+"target": "Solo",
+"meaning": "the Solo family, not the card Solo",
+"new": "(no link)"
+},
+{
+"re": "\\[\\[Resistance(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Resistance (icon){{!}}\\g<s>]]",
+"target": "Resistance",
+"meaning": "the Resistance icon, not the Effect Resistance",
+"new": "Resistance (icon)"
+},
+{
+"re": "\\[\\[(?P<s>Resistance)\\]\\]",
+"to": "[[Resistance (icon){{!}}\\g<s>]]",
+"target": "Resistance",
+"meaning": "the Resistance icon, not the Effect Resistance",
+"new": "Resistance (icon)"
+},
+{
+"re": "(?<=with [‘'])\\[\\[Jawa(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?=[’'] in)",
+"to": "\\g<s>",
+"target": "Jawa",
+"meaning": "a word searched for in card titles",
+"new": "(no link)"
+},
+{
+"re": "(?<=with [‘'])\\[\\[(?P<s>Jawa)\\]\\](?=[’'] in)",
+"to": "\\g<s>",
+"target": "Jawa",
+"meaning": "a word searched for in card titles",
+"new": "(no link)"
+},
+{
+"re": "(?<=is now )\\[\\[Undercover\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=is now )\\[\\[(?P<s>Undercover\\ \\(V\\))\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=While )\\[\\[Undercover\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=While )\\[\\[(?P<s>Undercover\\ \\(V\\))\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=Unless )\\[\\[Undercover\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=Unless )\\[\\[(?P<s>Undercover\\ \\(V\\))\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=be )\\[\\[Undercover\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=be )\\[\\[(?P<s>Undercover\\ \\(V\\))\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "\\[\\[Undercover\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?= sp(?:y|ies))",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "\\[\\[(?P<s>Undercover\\ \\(V\\))\\]\\](?= sp(?:y|ies))",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover (V)",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=is now )\\[\\[Undercover(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=is now )\\[\\[(?P<s>Undercover)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=While )\\[\\[Undercover(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=While )\\[\\[(?P<s>Undercover)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=Unless )\\[\\[Undercover(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=Unless )\\[\\[(?P<s>Undercover)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=be )\\[\\[Undercover(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=be )\\[\\[(?P<s>Undercover)\\]\\]",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "\\[\\[Undercover(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\](?= sp(?:y|ies))",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "\\[\\[(?P<s>Undercover)\\]\\](?= sp(?:y|ies))",
+"to": "[[Undercover (status){{!}}\\g<s>]]",
+"target": "Undercover",
+"meaning": "the undercover status",
+"new": "Undercover (status)"
+},
+{
+"re": "(?<=not be )\\[\\[Disarmed(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Disarmed (status){{!}}\\g<s>]]",
+"target": "Disarmed",
+"meaning": "the Disarmed status",
+"new": "Disarmed (status)"
+},
+{
+"re": "(?<=not be )\\[\\[(?P<s>Disarmed)\\]\\]",
+"to": "[[Disarmed (status){{!}}\\g<s>]]",
+"target": "Disarmed",
+"meaning": "the Disarmed status",
+"new": "Disarmed (status)"
+},
+{
+"re": "(?<=or be )\\[\\[Disarmed(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Disarmed (status){{!}}\\g<s>]]",
+"target": "Disarmed",
+"meaning": "the Disarmed status",
+"new": "Disarmed (status)"
+},
+{
+"re": "(?<=or be )\\[\\[(?P<s>Disarmed)\\]\\]",
+"to": "[[Disarmed (status){{!}}\\g<s>]]",
+"target": "Disarmed",
+"meaning": "the Disarmed status",
+"new": "Disarmed (status)"
+},
+{
+"re": "(?<=Luke )\\[\\[Disarmed(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Disarmed (status){{!}}\\g<s>]]",
+"target": "Disarmed",
+"meaning": "the Disarmed status",
+"new": "Disarmed (status)"
+},
+{
+"re": "(?<=Luke )\\[\\[(?P<s>Disarmed)\\]\\]",
+"to": "[[Disarmed (status){{!}}\\g<s>]]",
+"target": "Disarmed",
+"meaning": "the Disarmed status",
+"new": "Disarmed (status)"
+},
+{
+"re": "\\[\\[Jawa(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Jawa (species){{!}}\\g<s>]]",
+"target": "Jawa",
+"meaning": "the species",
+"new": "Jawa (species)"
+},
+{
+"re": "\\[\\[(?P<s>Jawa)\\]\\]",
+"to": "[[Jawa (species){{!}}\\g<s>]]",
+"target": "Jawa",
+"meaning": "the species",
+"new": "Jawa (species)"
+},
+{
+"re": "\\[\\[Tusken\\ Raider(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Tusken Raider (species){{!}}\\g<s>]]",
+"target": "Tusken Raider",
+"meaning": "the species",
+"new": "Tusken Raider (species)"
+},
+{
+"re": "\\[\\[(?P<s>Tusken\\ Raider)\\]\\]",
+"to": "[[Tusken Raider (species){{!}}\\g<s>]]",
+"target": "Tusken Raider",
+"meaning": "the species",
+"new": "Tusken Raider (species)"
+},
+{
+"re": "\\[\\[Wookiee\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Wookiee (species){{!}}\\g<s>]]",
+"target": "Wookiee (V)",
+"meaning": "the species",
+"new": "Wookiee (species)"
+},
+{
+"re": "\\[\\[(?P<s>Wookiee\\ \\(V\\))\\]\\]",
+"to": "[[Wookiee (species){{!}}\\g<s>]]",
+"target": "Wookiee (V)",
+"meaning": "the species",
+"new": "Wookiee (species)"
+},
+{
+"re": "\\[\\[Corellian(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Corellian (species){{!}}\\g<s>]]",
+"target": "Corellian",
+"meaning": "the species",
+"new": "Corellian (species)"
+},
+{
+"re": "\\[\\[(?P<s>Corellian)\\]\\]",
+"to": "[[Corellian (species){{!}}\\g<s>]]",
+"target": "Corellian",
+"meaning": "the species",
+"new": "Corellian (species)"
+},
+{
+"re": "\\[\\[Mon\\ Calamari(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Mon Calamari (species){{!}}\\g<s>]]",
+"target": "Mon Calamari",
+"meaning": "the species",
+"new": "Mon Calamari (species)"
+},
+{
+"re": "\\[\\[(?P<s>Mon\\ Calamari)\\]\\]",
+"to": "[[Mon Calamari (species){{!}}\\g<s>]]",
+"target": "Mon Calamari",
+"meaning": "the species",
+"new": "Mon Calamari (species)"
+},
+{
+"re": "\\[\\[Trandoshan(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Trandoshan (species){{!}}\\g<s>]]",
+"target": "Trandoshan",
+"meaning": "the species",
+"new": "Trandoshan (species)"
+},
+{
+"re": "\\[\\[(?P<s>Trandoshan)\\]\\]",
+"to": "[[Trandoshan (species){{!}}\\g<s>]]",
+"target": "Trandoshan",
+"meaning": "the species",
+"new": "Trandoshan (species)"
+},
+{
+"re": "(?<!\\[)\\[\\[Coruscant\\ \\(V\\)\\ \\(Virtual\\ Block\\ 7\\)(?:\\{\\{!\\}\\}|\\|)Coruscant\\]\\]",
+"to": "[[Coruscant]]",
+"target": "Coruscant (V) (Virtual Block 7)",
+"meaning": "the system by name",
+"new": "Coruscant"
+},
+{
+"re": "(?<!\\[)\\[\\[Corellia\\ \\(V\\)\\ \\(Virtual\\ Block\\ 4\\)(?:\\{\\{!\\}\\}|\\|)Corellia\\]\\]",
+"to": "[[Corellia]]",
+"target": "Corellia (V) (Virtual Block 4)",
+"meaning": "the system by name",
+"new": "Corellia"
+},
+{
+"re": "(?<!\\[)\\[\\[Yavin\\ 4\\ \\(V\\)\\ \\(Virtual\\ Block\\ 7\\)(?:\\{\\{!\\}\\}|\\|)Yavin\\ 4\\]\\]",
+"to": "[[Yavin 4]]",
+"target": "Yavin 4 (V) (Virtual Block 7)",
+"meaning": "the system by name",
+"new": "Yavin 4"
+},
+{
+"re": "(?<!\\[)\\[\\[Kashyyyk\\ \\(V\\)\\ \\(PC\\ Errata\\ 2009\\ E\\ card\\)(?:\\{\\{!\\}\\}|\\|)Kashyyyk\\]\\]",
+"to": "[[Kashyyyk]]",
+"target": "Kashyyyk (V) (PC Errata 2009 E card)",
+"meaning": "the system by name",
+"new": "Kashyyyk"
+},
+{
+"re": "(?<!\\[)\\[\\[Tatooine\\ \\(expansion\\)(?:\\{\\{!\\}\\}|\\|)Tatooine\\]\\]",
+"to": "[[Tatooine]]",
+"target": "Tatooine (expansion)",
+"meaning": "the system by name",
+"new": "Tatooine"
+},
+{
+"re": "\\[\\[Scoundrel's\\ Luck\\ \\(PC\\ Errata\\ 2012\\ errata\\ post\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Scoundrel's Luck (Virtual Block 8){{!}}\\g<s>]]",
+"target": "Scoundrel's Luck (PC Errata 2012 errata post)",
+"meaning": "the card itself, not one errata edition",
+"new": "Scoundrel's Luck (Virtual Block 8)"
+},
+{
+"re": "\\[\\[(?P<s>Scoundrel's\\ Luck\\ \\(PC\\ Errata\\ 2012\\ errata\\ post\\))\\]\\]",
+"to": "[[Scoundrel's Luck (Virtual Block 8){{!}}\\g<s>]]",
+"target": "Scoundrel's Luck (PC Errata 2012 errata post)",
+"meaning": "the card itself, not one errata edition",
+"new": "Scoundrel's Luck (Virtual Block 8)"
+},
+{
+"re": "\\[\\[Coruscant:\\ Main\\ Power\\ Plant\\ \\(PC\\ Errata\\ 2011\\ errata\\ post\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Coruscant: Main Power Plant (Virtual Block 7){{!}}\\g<s>]]",
+"target": "Coruscant: Main Power Plant (PC Errata 2011 errata post)",
+"meaning": "the card itself, not one errata edition",
+"new": "Coruscant: Main Power Plant (Virtual Block 7)"
+},
+{
+"re": "\\[\\[(?P<s>Coruscant:\\ Main\\ Power\\ Plant\\ \\(PC\\ Errata\\ 2011\\ errata\\ post\\))\\]\\]",
+"to": "[[Coruscant: Main Power Plant (Virtual Block 7){{!}}\\g<s>]]",
+"target": "Coruscant: Main Power Plant (PC Errata 2011 errata post)",
+"meaning": "the card itself, not one errata edition",
+"new": "Coruscant: Main Power Plant (Virtual Block 7)"
+},
+{
+"re": "\\[\\[A\\ Stunning\\ Move\\ /\\ A\\ Valuable\\ Hostage\\ \\(V\\)\\ \\(Virtual\\ Block\\ 7\\)\\ \\(PC\\ Errata\\ 2013\\ Master\\ List\\ slip\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[A Stunning Move / A Valuable Hostage (V) (Virtual Block 7){{!}}\\g<s>]]",
+"target": "A Stunning Move / A Valuable Hostage (V) (Virtual Block 7) (PC Errata 2013 Master List slip)",
+"meaning": "the card itself, not one errata edition",
+"new": "A Stunning Move / A Valuable Hostage (V) (Virtual Block 7)"
+},
+{
+"re": "\\[\\[(?P<s>A\\ Stunning\\ Move\\ /\\ A\\ Valuable\\ Hostage\\ \\(V\\)\\ \\(Virtual\\ Block\\ 7\\)\\ \\(PC\\ Errata\\ 2013\\ Master\\ List\\ slip\\))\\]\\]",
+"to": "[[A Stunning Move / A Valuable Hostage (V) (Virtual Block 7){{!}}\\g<s>]]",
+"target": "A Stunning Move / A Valuable Hostage (V) (Virtual Block 7) (PC Errata 2013 Master List slip)",
+"meaning": "the card itself, not one errata edition",
+"new": "A Stunning Move / A Valuable Hostage (V) (Virtual Block 7)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[Luke\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Luke Skywalker (persona){{!}}\\g<s>]]",
+"target": "Luke (V)",
+"meaning": "the persona",
+"new": "Luke Skywalker (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[(?P<s>Luke\\ \\(V\\))\\]\\]",
+"to": "[[Luke Skywalker (persona){{!}}\\g<s>]]",
+"target": "Luke (V)",
+"meaning": "the persona",
+"new": "Luke Skywalker (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[Leia\\ \\(V\\)\\ \\(Virtual\\ Block\\ 1\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Leia Organa (persona){{!}}\\g<s>]]",
+"target": "Leia (V) (Virtual Block 1)",
+"meaning": "the persona",
+"new": "Leia Organa (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[(?P<s>Leia\\ \\(V\\)\\ \\(Virtual\\ Block\\ 1\\))\\]\\]",
+"to": "[[Leia Organa (persona){{!}}\\g<s>]]",
+"target": "Leia (V) (Virtual Block 1)",
+"meaning": "the persona",
+"new": "Leia Organa (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[Chewie\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Chewbacca (persona){{!}}\\g<s>]]",
+"target": "Chewie (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Chewbacca (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[(?P<s>Chewie\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\))\\]\\]",
+"to": "[[Chewbacca (persona){{!}}\\g<s>]]",
+"target": "Chewie (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Chewbacca (persona)"
+},
+{
+"re": "\\[\\[Chewie(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Chewbacca (persona){{!}}\\g<s>]]",
+"target": "Chewie",
+"meaning": "the persona",
+"new": "Chewbacca (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Chewie)\\]\\]",
+"to": "[[Chewbacca (persona){{!}}\\g<s>]]",
+"target": "Chewie",
+"meaning": "the persona",
+"new": "Chewbacca (persona)"
+},
+{
+"re": "\\[\\[Jabba(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Jabba the Hutt (persona){{!}}\\g<s>]]",
+"target": "Jabba",
+"meaning": "the persona",
+"new": "Jabba the Hutt (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Jabba)\\]\\]",
+"to": "[[Jabba the Hutt (persona){{!}}\\g<s>]]",
+"target": "Jabba",
+"meaning": "the persona",
+"new": "Jabba the Hutt (persona)"
+},
+{
+"re": "\\[\\[Maul(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Darth Maul (persona){{!}}\\g<s>]]",
+"target": "Maul",
+"meaning": "the persona",
+"new": "Darth Maul (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Maul)\\]\\]",
+"to": "[[Darth Maul (persona){{!}}\\g<s>]]",
+"target": "Maul",
+"meaning": "the persona",
+"new": "Darth Maul (persona)"
+},
+{
+"re": "\\[\\[Boba(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Boba Fett (persona){{!}}\\g<s>]]",
+"target": "Boba",
+"meaning": "the persona",
+"new": "Boba Fett (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Boba)\\]\\]",
+"to": "[[Boba Fett (persona){{!}}\\g<s>]]",
+"target": "Boba",
+"meaning": "the persona",
+"new": "Boba Fett (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[Boba\\ Fett\\ \\(Cloud\\ City\\)\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Boba Fett (persona){{!}}\\g<s>]]",
+"target": "Boba Fett (Cloud City) (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Boba Fett (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[(?P<s>Boba\\ Fett\\ \\(Cloud\\ City\\)\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\))\\]\\]",
+"to": "[[Boba Fett (persona){{!}}\\g<s>]]",
+"target": "Boba Fett (Cloud City) (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Boba Fett (persona)"
+},
+{
+"re": "\\[\\[Dash(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Dash Rendar (persona){{!}}\\g<s>]]",
+"target": "Dash",
+"meaning": "the persona",
+"new": "Dash Rendar (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Dash)\\]\\]",
+"to": "[[Dash Rendar (persona){{!}}\\g<s>]]",
+"target": "Dash",
+"meaning": "the persona",
+"new": "Dash Rendar (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 4\\] )\\[\\[Dash\\ Rendar\\ \\(V\\)\\ \\(Virtual\\ Block\\ 4\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Dash Rendar (persona){{!}}\\g<s>]]",
+"target": "Dash Rendar (V) (Virtual Block 4)",
+"meaning": "the persona",
+"new": "Dash Rendar (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 4\\] )\\[\\[(?P<s>Dash\\ Rendar\\ \\(V\\)\\ \\(Virtual\\ Block\\ 4\\))\\]\\]",
+"to": "[[Dash Rendar (persona){{!}}\\g<s>]]",
+"target": "Dash Rendar (V) (Virtual Block 4)",
+"meaning": "the persona",
+"new": "Dash Rendar (persona)"
+},
+{
+"re": "\\[\\[Motti(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Admiral Motti (persona){{!}}\\g<s>]]",
+"target": "Motti",
+"meaning": "the persona",
+"new": "Admiral Motti (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Motti)\\]\\]",
+"to": "[[Admiral Motti (persona){{!}}\\g<s>]]",
+"target": "Motti",
+"meaning": "the persona",
+"new": "Admiral Motti (persona)"
+},
+{
+"re": "\\[\\[Veers(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[General Veers (persona){{!}}\\g<s>]]",
+"target": "Veers",
+"meaning": "the persona",
+"new": "General Veers (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Veers)\\]\\]",
+"to": "[[General Veers (persona){{!}}\\g<s>]]",
+"target": "Veers",
+"meaning": "the persona",
+"new": "General Veers (persona)"
+},
+{
+"re": "\\[\\[Dutch(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Dutch (persona){{!}}\\g<s>]]",
+"target": "Dutch",
+"meaning": "the persona",
+"new": "Dutch (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Dutch)\\]\\]",
+"to": "[[Dutch (persona){{!}}\\g<s>]]",
+"target": "Dutch",
+"meaning": "the persona",
+"new": "Dutch (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[Yoda\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Yoda (persona){{!}}\\g<s>]]",
+"target": "Yoda (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Yoda (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[(?P<s>Yoda\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\))\\]\\]",
+"to": "[[Yoda (persona){{!}}\\g<s>]]",
+"target": "Yoda (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Yoda (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[Lobot\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Lobot (persona){{!}}\\g<s>]]",
+"target": "Lobot (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Lobot (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[(?P<s>Lobot\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\))\\]\\]",
+"to": "[[Lobot (persona){{!}}\\g<s>]]",
+"target": "Lobot (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Lobot (persona)"
+},
+{
+"re": "\\[\\[BoShek\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[BoShek (persona){{!}}\\g<s>]]",
+"target": "BoShek (V)",
+"meaning": "the persona",
+"new": "BoShek (persona)"
+},
+{
+"re": "\\[\\[(?P<s>BoShek\\ \\(V\\))\\]\\]",
+"to": "[[BoShek (persona){{!}}\\g<s>]]",
+"target": "BoShek (V)",
+"meaning": "the persona",
+"new": "BoShek (persona)"
+},
+{
+"re": "\\[\\[Mara\\ Jade(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Mara Jade (persona){{!}}\\g<s>]]",
+"target": "Mara Jade",
+"meaning": "the persona",
+"new": "Mara Jade (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Mara\\ Jade)\\]\\]",
+"to": "[[Mara Jade (persona){{!}}\\g<s>]]",
+"target": "Mara Jade",
+"meaning": "the persona",
+"new": "Mara Jade (persona)"
+},
+{
+"re": "\\[\\[Greedo(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Greedo (persona){{!}}\\g<s>]]",
+"target": "Greedo",
+"meaning": "the persona",
+"new": "Greedo (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Greedo)\\]\\]",
+"to": "[[Greedo (persona){{!}}\\g<s>]]",
+"target": "Greedo",
+"meaning": "the persona",
+"new": "Greedo (persona)"
+},
+{
+"re": "\\[\\[Bossk(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Bossk (persona){{!}}\\g<s>]]",
+"target": "Bossk",
+"meaning": "the persona",
+"new": "Bossk (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Bossk)\\]\\]",
+"to": "[[Bossk (persona){{!}}\\g<s>]]",
+"target": "Bossk",
+"meaning": "the persona",
+"new": "Bossk (persona)"
+},
+{
+"re": "\\[\\[IG\\-88(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[IG-88 (persona){{!}}\\g<s>]]",
+"target": "IG-88",
+"meaning": "the persona",
+"new": "IG-88 (persona)"
+},
+{
+"re": "\\[\\[(?P<s>IG\\-88)\\]\\]",
+"to": "[[IG-88 (persona){{!}}\\g<s>]]",
+"target": "IG-88",
+"meaning": "the persona",
+"new": "IG-88 (persona)"
+},
+{
+"re": "\\[\\[4\\-LOM(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[4-LOM (persona){{!}}\\g<s>]]",
+"target": "4-LOM",
+"meaning": "the persona",
+"new": "4-LOM (persona)"
+},
+{
+"re": "\\[\\[(?P<s>4\\-LOM)\\]\\]",
+"to": "[[4-LOM (persona){{!}}\\g<s>]]",
+"target": "4-LOM",
+"meaning": "the persona",
+"new": "4-LOM (persona)"
+},
+{
+"re": "\\[\\[Zuckuss(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Zuckuss (persona){{!}}\\g<s>]]",
+"target": "Zuckuss",
+"meaning": "the persona",
+"new": "Zuckuss (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Zuckuss)\\]\\]",
+"to": "[[Zuckuss (persona){{!}}\\g<s>]]",
+"target": "Zuckuss",
+"meaning": "the persona",
+"new": "Zuckuss (persona)"
+},
+{
+"re": "\\[\\[Dengar(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Dengar (persona){{!}}\\g<s>]]",
+"target": "Dengar",
+"meaning": "the persona",
+"new": "Dengar (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Dengar)\\]\\]",
+"to": "[[Dengar (persona){{!}}\\g<s>]]",
+"target": "Dengar",
+"meaning": "the persona",
+"new": "Dengar (persona)"
+},
+{
+"re": "\\[\\[C\\-3PO\\ \\(See\\-Threepio\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[C-3PO (persona){{!}}\\g<s>]]",
+"target": "C-3PO (See-Threepio)",
+"meaning": "the persona",
+"new": "C-3PO (persona)"
+},
+{
+"re": "\\[\\[(?P<s>C\\-3PO\\ \\(See\\-Threepio\\))\\]\\]",
+"to": "[[C-3PO (persona){{!}}\\g<s>]]",
+"target": "C-3PO (See-Threepio)",
+"meaning": "the persona",
+"new": "C-3PO (persona)"
+},
+{
+"re": "\\[\\[R2\\-D2\\ \\(Artoo\\-Detoo\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[R2-D2 (persona){{!}}\\g<s>]]",
+"target": "R2-D2 (Artoo-Detoo)",
+"meaning": "the persona",
+"new": "R2-D2 (persona)"
+},
+{
+"re": "\\[\\[(?P<s>R2\\-D2\\ \\(Artoo\\-Detoo\\))\\]\\]",
+"to": "[[R2-D2 (persona){{!}}\\g<s>]]",
+"target": "R2-D2 (Artoo-Detoo)",
+"meaning": "the persona",
+"new": "R2-D2 (persona)"
+},
+{
+"re": "\\[\\[Corran\\ Horn(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Corran Horn (persona){{!}}\\g<s>]]",
+"target": "Corran Horn",
+"meaning": "the persona",
+"new": "Corran Horn (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Corran\\ Horn)\\]\\]",
+"to": "[[Corran Horn (persona){{!}}\\g<s>]]",
+"target": "Corran Horn",
+"meaning": "the persona",
+"new": "Corran Horn (persona)"
+},
+{
+"re": "\\[\\[Dack\\ Ralter\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Dack Ralter (persona){{!}}\\g<s>]]",
+"target": "Dack Ralter (V)",
+"meaning": "the persona",
+"new": "Dack Ralter (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Dack\\ Ralter\\ \\(V\\))\\]\\]",
+"to": "[[Dack Ralter (persona){{!}}\\g<s>]]",
+"target": "Dack Ralter (V)",
+"meaning": "the persona",
+"new": "Dack Ralter (persona)"
+},
+{
+"re": "\\[\\[DS\\-61\\-2(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[DS-61-2 (persona){{!}}\\g<s>]]",
+"target": "DS-61-2",
+"meaning": "the persona",
+"new": "DS-61-2 (persona)"
+},
+{
+"re": "\\[\\[(?P<s>DS\\-61\\-2)\\]\\]",
+"to": "[[DS-61-2 (persona){{!}}\\g<s>]]",
+"target": "DS-61-2",
+"meaning": "the persona",
+"new": "DS-61-2 (persona)"
+},
+{
+"re": "\\[\\[DS\\-61\\-3(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[DS-61-3 (persona){{!}}\\g<s>]]",
+"target": "DS-61-3",
+"meaning": "the persona",
+"new": "DS-61-3 (persona)"
+},
+{
+"re": "\\[\\[(?P<s>DS\\-61\\-3)\\]\\]",
+"to": "[[DS-61-3 (persona){{!}}\\g<s>]]",
+"target": "DS-61-3",
+"meaning": "the persona",
+"new": "DS-61-3 (persona)"
+},
+{
+"re": "\\[\\[Dannik\\ Jerriko(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Dannik Jerriko (persona){{!}}\\g<s>]]",
+"target": "Dannik Jerriko",
+"meaning": "the persona",
+"new": "Dannik Jerriko (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Dannik\\ Jerriko)\\]\\]",
+"to": "[[Dannik Jerriko (persona){{!}}\\g<s>]]",
+"target": "Dannik Jerriko",
+"meaning": "the persona",
+"new": "Dannik Jerriko (persona)"
+},
+{
+"re": "\\[\\[Ketwol(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Ketwol (persona){{!}}\\g<s>]]",
+"target": "Ketwol",
+"meaning": "the persona",
+"new": "Ketwol (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Ketwol)\\]\\]",
+"to": "[[Ketwol (persona){{!}}\\g<s>]]",
+"target": "Ketwol",
+"meaning": "the persona",
+"new": "Ketwol (persona)"
+},
+{
+"re": "\\[\\[Mon\\ Mothma(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Mon Mothma (persona){{!}}\\g<s>]]",
+"target": "Mon Mothma",
+"meaning": "the persona",
+"new": "Mon Mothma (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Mon\\ Mothma)\\]\\]",
+"to": "[[Mon Mothma (persona){{!}}\\g<s>]]",
+"target": "Mon Mothma",
+"meaning": "the persona",
+"new": "Mon Mothma (persona)"
+},
+{
+"re": "\\[\\[Owen\\ Lars(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Owen Lars (persona){{!}}\\g<s>]]",
+"target": "Owen Lars",
+"meaning": "the persona",
+"new": "Owen Lars (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Owen\\ Lars)\\]\\]",
+"to": "[[Owen Lars (persona){{!}}\\g<s>]]",
+"target": "Owen Lars",
+"meaning": "the persona",
+"new": "Owen Lars (persona)"
+},
+{
+"re": "\\[\\[Owen\\ Lars\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Owen Lars (persona){{!}}\\g<s>]]",
+"target": "Owen Lars (V)",
+"meaning": "the persona",
+"new": "Owen Lars (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Owen\\ Lars\\ \\(V\\))\\]\\]",
+"to": "[[Owen Lars (persona){{!}}\\g<s>]]",
+"target": "Owen Lars (V)",
+"meaning": "the persona",
+"new": "Owen Lars (persona)"
+},
+{
+"re": "\\[\\[Rayc\\ Ryjerd\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Rayc Ryjerd (persona){{!}}\\g<s>]]",
+"target": "Rayc Ryjerd (V)",
+"meaning": "the persona",
+"new": "Rayc Ryjerd (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Rayc\\ Ryjerd\\ \\(V\\))\\]\\]",
+"to": "[[Rayc Ryjerd (persona){{!}}\\g<s>]]",
+"target": "Rayc Ryjerd (V)",
+"meaning": "the persona",
+"new": "Rayc Ryjerd (persona)"
+},
+{
+"re": "\\[\\[Sergeant\\ Doallyn\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Sergeant Doallyn (persona){{!}}\\g<s>]]",
+"target": "Sergeant Doallyn (V)",
+"meaning": "the persona",
+"new": "Sergeant Doallyn (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Sergeant\\ Doallyn\\ \\(V\\))\\]\\]",
+"to": "[[Sergeant Doallyn (persona){{!}}\\g<s>]]",
+"target": "Sergeant Doallyn (V)",
+"meaning": "the persona",
+"new": "Sergeant Doallyn (persona)"
+},
+{
+"re": "\\[\\[Watto\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Watto (persona){{!}}\\g<s>]]",
+"target": "Watto (V)",
+"meaning": "the persona",
+"new": "Watto (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Watto\\ \\(V\\))\\]\\]",
+"to": "[[Watto (persona){{!}}\\g<s>]]",
+"target": "Watto (V)",
+"meaning": "the persona",
+"new": "Watto (persona)"
+},
+{
+"re": "\\[\\[Wes\\ Janson\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Wes Janson (persona){{!}}\\g<s>]]",
+"target": "Wes Janson (V)",
+"meaning": "the persona",
+"new": "Wes Janson (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Wes\\ Janson\\ \\(V\\))\\]\\]",
+"to": "[[Wes Janson (persona){{!}}\\g<s>]]",
+"target": "Wes Janson (V)",
+"meaning": "the persona",
+"new": "Wes Janson (persona)"
+},
+{
+"re": "\\[\\[Green\\ Leader(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Green Leader (persona){{!}}\\g<s>]]",
+"target": "Green Leader",
+"meaning": "the persona",
+"new": "Green Leader (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Green\\ Leader)\\]\\]",
+"to": "[[Green Leader (persona){{!}}\\g<s>]]",
+"target": "Green Leader",
+"meaning": "the persona",
+"new": "Green Leader (persona)"
+},
+{
+"re": "\\[\\[Red\\ Leader\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Red Leader (persona){{!}}\\g<s>]]",
+"target": "Red Leader (V)",
+"meaning": "the persona",
+"new": "Red Leader (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Red\\ Leader\\ \\(V\\))\\]\\]",
+"to": "[[Red Leader (persona){{!}}\\g<s>]]",
+"target": "Red Leader (V)",
+"meaning": "the persona",
+"new": "Red Leader (persona)"
+},
+{
+"re": "\\[\\[Admiral\\ Ackbar(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Admiral Ackbar (persona){{!}}\\g<s>]]",
+"target": "Admiral Ackbar",
+"meaning": "the persona",
+"new": "Admiral Ackbar (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Admiral\\ Ackbar)\\]\\]",
+"to": "[[Admiral Ackbar (persona){{!}}\\g<s>]]",
+"target": "Admiral Ackbar",
+"meaning": "the persona",
+"new": "Admiral Ackbar (persona)"
+},
+{
+"re": "\\[\\[Aurra\\ Sing\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Aurra Sing (persona){{!}}\\g<s>]]",
+"target": "Aurra Sing (V)",
+"meaning": "the persona",
+"new": "Aurra Sing (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Aurra\\ Sing\\ \\(V\\))\\]\\]",
+"to": "[[Aurra Sing (persona){{!}}\\g<s>]]",
+"target": "Aurra Sing (V)",
+"meaning": "the persona",
+"new": "Aurra Sing (persona)"
+},
+{
+"re": "\\[\\[Ric\\ Olié(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Ric Olié (persona){{!}}\\g<s>]]",
+"target": "Ric Olié",
+"meaning": "the persona",
+"new": "Ric Olié (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Ric\\ Olié)\\]\\]",
+"to": "[[Ric Olié (persona){{!}}\\g<s>]]",
+"target": "Ric Olié",
+"meaning": "the persona",
+"new": "Ric Olié (persona)"
+},
+{
+"re": "\\[\\[Slave\\ I\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Slave I (persona){{!}}\\g<s>]]",
+"target": "Slave I (V)",
+"meaning": "the persona",
+"new": "Slave I (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Slave\\ I\\ \\(V\\))\\]\\]",
+"to": "[[Slave I (persona){{!}}\\g<s>]]",
+"target": "Slave I (V)",
+"meaning": "the persona",
+"new": "Slave I (persona)"
+},
+{
+"re": "\\[\\[Mist\\ Hunter\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Mist Hunter (persona){{!}}\\g<s>]]",
+"target": "Mist Hunter (V)",
+"meaning": "the persona",
+"new": "Mist Hunter (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Mist\\ Hunter\\ \\(V\\))\\]\\]",
+"to": "[[Mist Hunter (persona){{!}}\\g<s>]]",
+"target": "Mist Hunter (V)",
+"meaning": "the persona",
+"new": "Mist Hunter (persona)"
+},
+{
+"re": "\\[\\[IG\\-2000\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[IG-2000 (persona){{!}}\\g<s>]]",
+"target": "IG-2000 (V)",
+"meaning": "the persona",
+"new": "IG-2000 (persona)"
+},
+{
+"re": "\\[\\[(?P<s>IG\\-2000\\ \\(V\\))\\]\\]",
+"to": "[[IG-2000 (persona){{!}}\\g<s>]]",
+"target": "IG-2000 (V)",
+"meaning": "the persona",
+"new": "IG-2000 (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[Red\\ 5\\ \\(V\\)\\ \\(Virtual\\ Block\\ 1\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Red 5 (persona){{!}}\\g<s>]]",
+"target": "Red 5 (V) (Virtual Block 1)",
+"meaning": "the persona",
+"new": "Red 5 (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[(?P<s>Red\\ 5\\ \\(V\\)\\ \\(Virtual\\ Block\\ 1\\))\\]\\]",
+"to": "[[Red 5 (persona){{!}}\\g<s>]]",
+"target": "Red 5 (V) (Virtual Block 1)",
+"meaning": "the persona",
+"new": "Red 5 (persona)"
+},
+{
+"re": "\\[\\[Blockade\\ Flagship\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Blockade Flagship (persona){{!}}\\g<s>]]",
+"target": "Blockade Flagship (V)",
+"meaning": "the persona",
+"new": "Blockade Flagship (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Blockade\\ Flagship\\ \\(V\\))\\]\\]",
+"to": "[[Blockade Flagship (persona){{!}}\\g<s>]]",
+"target": "Blockade Flagship (V)",
+"meaning": "the persona",
+"new": "Blockade Flagship (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[Anakin's\\ Lightsaber\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Anakin's Lightsaber (persona){{!}}\\g<s>]]",
+"target": "Anakin's Lightsaber (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Anakin's Lightsaber (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 2\\] )\\[\\[(?P<s>Anakin's\\ Lightsaber\\ \\(V\\)\\ \\(Virtual\\ Block\\ 2\\))\\]\\]",
+"to": "[[Anakin's Lightsaber (persona){{!}}\\g<s>]]",
+"target": "Anakin's Lightsaber (V) (Virtual Block 2)",
+"meaning": "the persona",
+"new": "Anakin's Lightsaber (persona)"
+},
+{
+"re": "\\[\\[Mara\\ Jade's\\ Lightsaber\\ \\(V\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Mara Jade's Lightsaber (persona){{!}}\\g<s>]]",
+"target": "Mara Jade's Lightsaber (V)",
+"meaning": "the persona",
+"new": "Mara Jade's Lightsaber (persona)"
+},
+{
+"re": "\\[\\[(?P<s>Mara\\ Jade's\\ Lightsaber\\ \\(V\\))\\]\\]",
+"to": "[[Mara Jade's Lightsaber (persona){{!}}\\g<s>]]",
+"target": "Mara Jade's Lightsaber (V)",
+"meaning": "the persona",
+"new": "Mara Jade's Lightsaber (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[Han's\\ Heavy\\ Blaster\\ Pistol\\ \\(V\\)\\ \\(Virtual\\ Block\\ 1\\)(?:\\{\\{!\\}\\}|\\|)(?P<s>[^\\]]*)\\]\\]",
+"to": "[[Han's Heavy Blaster Pistol (persona){{!}}\\g<s>]]",
+"target": "Han's Heavy Blaster Pistol (V) (Virtual Block 1)",
+"meaning": "the persona",
+"new": "Han's Heavy Blaster Pistol (persona)"
+},
+{
+"re": "(?<!\\[Virtual Block 1\\] )\\[\\[(?P<s>Han's\\ Heavy\\ Blaster\\ Pistol\\ \\(V\\)\\ \\(Virtual\\ Block\\ 1\\))\\]\\]",
+"to": "[[Han's Heavy Blaster Pistol (persona){{!}}\\g<s>]]",
+"target": "Han's Heavy Blaster Pistol (V) (Virtual Block 1)",
+"meaning": "the persona",
+"new": "Han's Heavy Blaster Pistol (persona)"
+},
+{
+"re": "(?P<a>[“\"])Hidden Base(?P<b>[”\"] system)",
+"to": "\\g<a>[[Hidden Base (concept){{!}}Hidden Base]]\\g<b>",
+"target": "(no link)",
+"meaning": "the hidden planet, not the Objective",
+"new": "Hidden Base (concept)"
+}
+]
