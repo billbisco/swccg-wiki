@@ -35,7 +35,7 @@ def page(word):
     if t.get('grants'):
         out += ['== Cards that make a character ' + a + ' ==', t['grants'], '']
     out += [f"== {t.get('heading', pl[0].upper() + pl[1:])} ==",
-            f"<!-- Generated from card data by swccg-wiki authoring/characteristics/ (gen.py {word}; swccg-guild/work#1571). Regenerate rather than edit by hand; add a new card's lore decision to decisions.json. -->",
+            f"<!-- Generated from card data by swccg-wiki authoring/characteristics/ (gen.py {word}). Regenerate rather than edit by hand; add a new card's lore decision to decisions.json. -->",
             f"These {len(rs)} cards ({nl} Light Side, {nd} Dark Side) {are} by their own title, lore or game text, under the rule above.<ref name=\"ar2023\" /> "
             "Each line is one card: ''Card'' links its first printing, where its reprints, errata and Virtual remakes are listed under Versions. "
             f"''Set(s)'' lists the first set and each Virtual remake that {t.get('is', 'is ' + a)}; reprint editions are left out. "

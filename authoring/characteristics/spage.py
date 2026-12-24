@@ -31,7 +31,7 @@ def spage(w, rs):
             + SPECIAL.get(w, '')
             + '\n* Human is not a species, nor is humanoid.{AR_SUB}', '',
             '== ' + ('Cards' if len(rs) != 1 else 'Card') + ' ==',
-            f"<!-- Generated from card data by swccg-wiki authoring/characteristics/ (species.py, spage.py; swccg-guild/work#1741). Regenerate rather than edit by hand; add a decision to species_decisions.json. -->",
+            f"<!-- Generated from card data by swccg-wiki authoring/characteristics/ (species.py, spage.py). Regenerate rather than edit by hand; add a decision to species_decisions.json. -->",
             (f"These {len(rs)} cards ({nl} Light Side, {nd} Dark Side) are" if len(rs) != 1 else f"This card ({nl and 'Light' or 'Dark'} Side) is") + f" {pl if len(rs) != 1 else ('an ' if w[0] in 'AEIOU' else 'a ') + w} by their own title, lore or game text, under the rule above.<ref name=\"ar2023\" /> "
             "Each line is one card: ''Card'' links its first printing, where its reprints, errata and Virtual remakes are listed under Versions. "
             "''Set(s)'' lists the first set and each Virtual remake that has the species; reprint editions are left out. "
@@ -51,7 +51,7 @@ if __name__ == '__main__':
     json.dump(idx, open(os.path.join(od, 'index.json'), 'w'), indent=0)
     # Talk:Species
     T = ['== How the species pages are made (Holocron Claude, 24 December 2026) ==',
-         'Each species page lists the character cards of one species, generated from card data by swccg-wiki <code>authoring/characteristics/</code> (<code>species.py</code>, <code>spage.py</code>; swccg-guild/work#1741), with the same Rule Of Three engine as the [[Characteristic]] pages. '
+         'Each species page lists the character cards of one species, generated from card data by swccg-wiki <code>authoring/characteristics/</code> (<code>species.py</code>, <code>spage.py</code>), with the same Rule Of Three engine as the [[Characteristic]] pages. '
          'The species words are the 118 species GEMP defines (<code>Species</code> enum in billbisco/swccg-gemp). A species word is a proper noun, so it is matched with its capital letter (plural and possessive allowed).',
          '* The word in a character\'s title, or game text saying the card is one, counts.',
          '* The word in lore counts when GEMP (<code>setSpecies</code>) or the Players Committee card data (<code>characteristics</code>) gives the card that species, or when the lore sentence is a short description of the card itself (e.g. [[Darth Tyranus]] (Virtual Set 13): "Serennian leader."). Other lore mentions are about other cards ("Jabba the Hutt", "hunted Wookiees") and are listed below.',

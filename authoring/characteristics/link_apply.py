@@ -43,7 +43,7 @@ for i in range(0, len(todo), 25):
             rec.update(result='dry', new_excerpt=[new[max(0, new.find(f"[[{target(w)}") - 60): new.find(f"[[{target(w)}") + 80] for w, _, _ in did])
             log.write(json.dumps(rec, ensure_ascii=False) + '\n'); continue
         open(os.path.join(W, 'ev', 'pre', safe(d['page']) + '.%d.wiki' % rv['revid']), 'w', encoding='utf-8').write(old)
-        summ = 'Link characteristic page%s: %s (swccg-guild/work#1741)' % ('s' if len(did) > 1 else '', ', '.join(target(w) for w, _, _ in did))
+        summ = 'Link characteristic page%s: %s' % ('s' if len(did) > 1 else '', ', '.join(target(w) for w, _, _ in did))
         e = wk.call(True, action='edit', title=d['page'], text=new, summary=summ, bot=1, nocreate=1, baserevid=rv['revid'],
                     basetimestamp=rv['timestamp'], starttimestamp=start, token=wk.token())
         if 'error' in e or e.get('edit', {}).get('result') != 'Success':
