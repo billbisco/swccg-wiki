@@ -644,6 +644,13 @@ MISSING_BLUEPRINTS = {
         "cardCategory": "INTERRUPT",
         "side": "LIGHT",
     },
+    ("DARK", "CZ-4"): {
+        "cardId": "6_100",
+        "title": "CZ-4",
+        "cardSubtype": "CHARACTER",
+        "cardCategory": "CHARACTER",
+        "side": "DARK",
+    },
     ("DARK", "Navy Trooper Vesden"): {
         "cardId": "8_110",
         "title": "Navy Trooper Vesden",
