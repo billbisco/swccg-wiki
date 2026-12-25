@@ -1,7 +1,8 @@
 #!/bin/sh
 # Makes the GEMP deck files of the wiki's deck pages (swccg-guild/work#1797), then the index of all decklists that GEMP's
 # "Find decks" reads (#1779). Run by swccg-wiki-decks.timer.
-# Reads the wiki through its public API, writes only to DATA and the two index files. Safe to run by hand at any time.
+# Last, both go into GEMP's deck catalogue (docs/deck-catalogue.md in swccg-gemp).
+# Reads the wiki through its public API, writes only to DATA, the index files and the catalogue tables of Test and Play. Safe to run by hand at any time.
 set -e
 BASE=/opt/swccg-ops/wiki-decks                         # repo/ = clone of billbisco/swccg-wiki (authoring and ops only)
 DATA=/mnt/HC_Volume_107153504/wiki-decks               # work/ = page copies and report.tsv, out/ = what nginx serves, index/
@@ -14,4 +15,20 @@ python3 "$BASE/repo/authoring/decks/gemp_files.py" --work "$DATA/work" --out "$D
 # GEMP Test, then Play. replays/ is kept by a deploy; GEMP notices a new file by itself.
 python3 "$BASE/repo/authoring/decks/nightly_index.py" --copies "$DATA/work/decks.json.gz" --dir "$DATA/index" --hold-local "$DATA/hold-local.txt" \
   --install /opt/swccg-gemp-test/replays/wiki-decks/decks.jsonl.gz --install /opt/gemp-swccg/replays/wiki-decks/decks.jsonl.gz || rc=1
+# The deck catalogue of GEMP: the index and the deck files in one file, then only the differences into the database. Test first; Play
+# only when Test took it. The importer refuses a file that would take out more than 3% of the decks.
+JOIN=/opt/gemp-swccg/tools/deck-catalog-join.py
+if [ $rc = 0 ] && [ -f "$JOIN" ]; then
+  if python3 "$JOIN" --index "$DATA/index/decks.jsonl.gz" --page-decks "$DATA/out" --uploads /mnt/HC_Volume_107153504/wiki_images \
+      --hold "$DATA/hold-local.txt" --hold "$BASE/repo/authoring/decks/gemp_files_hold.txt" "$DATA/index/deck-catalogue.jsonl.gz"; then
+    for t in "gemp_swccg_app_2 /opt/swccg-gemp-test" "gemp_swccg_app_1 /opt/gemp-swccg"; do
+      app=${t% *}; f=replays/wiki-decks/deck-catalogue.jsonl.gz
+      cp "$DATA/index/deck-catalogue.jsonl.gz" "${t#* }/$f"
+      echo "$app:"
+      docker exec "$app" nice -n 15 java -Xmx512m -cp /opt/gemp-swccg/src/gemp-swccg-async/target/web.jar \
+        com.gempukku.swccgo.decks.DeckCatalogImport "/opt/gemp-swccg/$f" || { rc=1; rm -f "${t#* }/$f"; break; }
+      rm -f "${t#* }/$f"
+    done
+  else rc=1; fi
+fi
 exit $rc
