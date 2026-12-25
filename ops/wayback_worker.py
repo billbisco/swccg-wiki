@@ -924,12 +924,70 @@ def verify(url: str, capture: str, get=None) -> tuple[str, dict]:
     return status, out
 
 
+OTHER_CAPTURE_RX = re.compile(r"redirects to another capture (\d{14})")
+
+
+def other_capture(e: dict, info: dict) -> str:
+    """The capture Wayback replays instead of e["capture"], when strict_check failed only because
+    the requested timestamp redirects to another capture of the same URL; else "".
+
+    Save Page Now can answer "success" with a timestamp that never reaches the Wayback index.
+    That happens when a page that is already archived is saved again (stephenskilton.com and
+    decktech.net retries, 24-25 Dec 2026, swccg-guild/work#1340): replay of the new timestamp
+    redirects to the older capture. Rows meant to replace a capture (recapture, previous_capture,
+    registered payloads) never adopt another one."""
+    if e.get("recapture") or e.get("previous_capture") or e.get("registered_payload_sha256"):
+        return ""
+    if info.get("method") != "strict":
+        return ""
+    m = OTHER_CAPTURE_RX.match(str(info.get("reason") or ""))
+    if not m:
+        return ""
+    try:
+        ts, original = capture_parts(e.get("capture") or "")
+    except ValueError:
+        return ""
+    alt = f"https://web.archive.org/web/{m.group(1)}/{original}"
+    if m.group(1) == ts or alt == e.get("dead_capture"):
+        return ""
+    return alt
+
+
+def adopt_other_capture(url: str, e: dict, status: str, info: dict, get=None) -> tuple[str, dict]:
+    """When the capture redirects to another capture of the URL, verify that one against the live
+    source. A match is adopted (e["capture"] changes, status "verified"); otherwise the original
+    result is kept, with the attempt noted. VerifyRetry(side="capture") is raised to the caller."""
+    alt = other_capture(e, info) if status == "unverified" else ""
+    if not alt:
+        return status, info
+    time.sleep(VERIFY_GAP_S)
+    try:
+        alt_status, alt_info = verify(url, alt, get)
+    except VerifyRetry as ex:
+        if ex.side == "capture":
+            raise
+        alt_status, alt_info = "unverified", {"error": str(ex)[:120]}
+    except (ValueError, http.client.HTTPException) as ex:
+        alt_status, alt_info = "unverified", {"error": f"{type(ex).__name__}: {ex}"[:120]}
+    if alt_status == "verified":
+        alt_info = {**alt_info, "adopted_from": e["capture"],
+                    "adopted_reason": "the newer save never reached the Wayback index; "
+                                      "this capture matches the live source"}
+        print("ADOPTED", url, alt, flush=True)
+        e["capture"] = alt
+        return alt_status, alt_info
+    info = {**info, "adopt": {"capture": alt, "at": iso(now()),
+                              "result": alt_info.get("reason") or alt_info.get("error") or alt_status}}
+    return status, info
+
+
 def verify_entry(url: str, e: dict, get=None) -> bool:
     """Verify a loaded capture in place (status ok -> verified/unverified). Returns True if e changed."""
     if not e.get("capture"):
         return False
     try:
         status, info = verify(url, e["capture"], get)
+        status, info = adopt_other_capture(url, e, status, info, get)
     except (VerifyRetry, ValueError, http.client.HTTPException) as ex:
         # ValueError: a malformed capture or a URL urllib cannot send. That row
         # counts against its own VERIFY_TRIES; it never ends the run (#1375).
@@ -947,6 +1005,41 @@ def verify_entry(url: str, e: dict, get=None) -> bool:
     e["status"], e["verify"] = status, info
     e.pop("verify_tries", None)
     print("VERIFY", status, url, info.get("text_match", info.get("method")), flush=True)
+    return True
+
+
+def presubmit_verified(url: str, e: dict | None, get=None) -> bool:
+    """Before a retry/failed/stale row is saved again, check the capture it already holds.
+
+    Old retry rows often carry a good capture (e.g. a capture loaded, then the verify fetch was
+    refused). Saving such a page again spends Save Page Now capacity and, for pages that are
+    already archived, SPN2 can report success for a capture that never reaches the index
+    (swccg-guild/work#1340, 25 Dec 2026). If the held capture (or the capture its replay redirects
+    to) matches the live source, e becomes "verified" in place and True is returned. Any error,
+    or archive.org trouble, returns False and the row is saved as before."""
+    if not e or not e.get("capture") or e.get("status") not in ("retry", "failed", "pending"):
+        return False
+    if e.get("recapture") or e.get("previous_capture") or e.get("registered_payload_sha256"):
+        return False
+    if e.get("capture") == e.get("dead_capture") or batch_checked(url):
+        return False
+    probe = dict(e)
+    try:
+        verify_entry(url, probe, get)
+    except Paused:
+        raise
+    except Exception as ex:  # noqa: BLE001 - a failed check only means "save it as before"
+        print("PRESUBMIT-SKIP", url, f"{type(ex).__name__}: {ex}"[:80], flush=True)
+        return False
+    if probe.get("status") != "verified":
+        return False
+    probe["last"] = iso(now())
+    probe["note"] = "held capture verified before a new save; not saved again"
+    for key in ("error", "job_id", "verify_tries"):
+        probe.pop(key, None)
+    e.clear()
+    e.update(probe)
+    print("PRESUBMIT-VERIFIED", url, e["capture"], flush=True)
     return True
 
 
@@ -1935,6 +2028,12 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         if e and not is_stale and (e["status"] in ("ok", "verified", "unverified", "pending", "failed", problems.SETTLED)
                                    or now() - parse(e["last"]) < RETRY_AFTER):
             continue
+        if presubmit_verified(url, e):
+            # The row already holds a capture that matches the live page: no new save (#1340).
+            done[url] = changed[url] = e
+            control.checkpoint(done, control.initial_done)
+            time.sleep(VERIFY_GAP_S)
+            continue
         if is_stale:
             print("STALE", e["status"], url, flush=True)
             if e["status"] == "failed":
@@ -2076,6 +2175,12 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     backlog = sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "ok" and e.get("capture") and due(e)
                       and not (batch_checked(u) and (e.get("verify") or {}).get("defer") == "cdx-batch")),
                      key=lambda u: done[u].get("last", ""), reverse=True)
+    # #1340: unverified rows whose capture only redirected to another capture get one adoption try
+    backlog += sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "unverified"
+                       and e.get("capture") and not batch_checked(u) and due(e)
+                       and not (e.get("verify") or {}).get("adopt")
+                       and other_capture(e, e.get("verify") or {})),
+                      key=lambda u: done[u].get("last", ""), reverse=True)
     for url in backlog:
         if time.monotonic() > stop:
             break
