@@ -3610,7 +3610,6 @@ GPN_ALIAS = {
     "It's A Trap": "It's A Trap!",
     "the force is strong w/ this one": "The Force Is Strong With This One",
     "boss nass chambers": "Naboo: Boss Nass' Chambers",
-    "CZ-4": "CZ-3 (Seezee-Three)",
     "Twi'lik Adviser": "Twi'lek Advisor",
     "A Few Manuvers": "A Few Maneuvers",
     "R'kik D'nec": "R'kik D'nec, Hero Of The Dune Sea",
