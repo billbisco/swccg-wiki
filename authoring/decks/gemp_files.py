@@ -127,6 +127,12 @@ def read_hold(path, need=False):
     return {l for l in lines if l.isdigit()}, [re.compile(l, re.I) for l in lines if not l.isdigit()]
 
 
+def holds(local):
+    """held(page id, title) for the list here and the one kept on this machine"""
+    lists = [read_hold(HERE / "gemp_files_hold.txt"), read_hold(local, need=True)]
+    return lambda i, t: any(i in ids or any(h.search(t) for h in rx) for ids, rx in lists)
+
+
 def lead_side(t, x):
     m = re.search(r"\b(?:was|is) (?:the|a) (?:\[\[)?(Light|Dark) Side", x[:3000])
     n = re.search(r" (LS|DS)( |$)", t)
@@ -303,8 +309,7 @@ def main():
     ap.add_argument("--hold-local", required=True, type=Path, help="hold list kept on this machine; it must exist and not be empty")
     a = ap.parse_args()
     GAP = a.gap
-    lists = [read_hold(HERE / "gemp_files_hold.txt"), read_hold(a.hold_local, need=True)]
-    held = lambda i, t: any(i in ids_ or any(h.search(t) for h in rx) for ids_, rx in lists)
+    held = holds(a.hold_local)
     if not (Path(os.environ.get("GEMP_FORK", "")) / "src").is_dir():
         raise SystemExit("GEMP_FORK is not a swccg-gemp folder")
     os.environ.setdefault("GEMP_UPSTREAM", "/nonexistent")

@@ -1,4 +1,4 @@
-# GEMP deck files for wiki deck pages
+# GEMP deck files for wiki deck pages, and the index for "Find decks"
 
 Work: swccg-guild/work#1797. Every deck page of the wiki that has a complete list but no uploaded GEMP file gets one from
 here, made again each night. Nothing is uploaded to the wiki and no deck page is edited.
@@ -12,6 +12,9 @@ here, made again each night. Nothing is uploaded to the wiki and no deck page is
 | Which decks have one | `https://swccg.com/wikidecks/index/<page id mod 64>.json` |
 | What was left out, and why a page has no file | `/mnt/HC_Volume_107153504/wiki-decks/work/report.tsv` |
 | Uploaded files that no longer match their page | the same report, state `uploaded: ...` (nothing is done to them; players' own exports are not listed) |
+| Index of all wiki decklists (#1779) | `authoring/decks/nightly_index.py`, format `authoring/decks/SCHEMA.md` |
+| Where GEMP reads it | `replays/wiki-decks/decks.jsonl.gz` of Test and Play (`docs/find-a-deck.md` in swccg-gemp) |
+| Its own copies, logs and `problems.tsv` | `/mnt/HC_Volume_107153504/wiki-decks/index/` |
 | Opened by GEMP | `deckBuild.html?wikideck=deck-<page id>.txt` |
 | Button and Download on the wiki page | `open-in-gemp.js`, the part of `MediaWiki:Common.js` |
 
@@ -20,7 +23,7 @@ By hand: `systemctl start swccg-wiki-decks`, then `journalctl -u swccg-wiki-deck
 Install: clone only what the program needs, on the data volume (the whole `authoring` folder takes 1.6 GB):
 
     git clone --filter=blob:none --sparse https://github.com/billbisco/swccg-wiki.git REPO
-    git -C REPO sparse-checkout set authoring/decks authoring/gemp-data ops/wiki-decks
+    git -C REPO sparse-checkout set authoring/decks authoring/gemp-data authoring/characteristics ops/wiki-decks
 
 `/opt/swccg-ops/wiki-decks/repo` is a link to that clone. Then copy the two unit files to
 `/etc/systemd/system`, `nginx-wikidecks.conf` to `/etc/nginx/snippets/swccg-wikidecks.conf` and include it in the
@@ -29,5 +32,6 @@ swccg.com server block, `systemctl enable --now swccg-wiki-decks.timer`.
 `hold-local.txt` must exist (root only, mode 600). Without it, or when it is empty, the program stops and makes nothing.
 
 Take away: remove the include and reload nginx, disable the timer. The wiki script then finds no index and shows no button.
+Without `replays/wiki-decks/decks.jsonl.gz` GEMP's "Find decks" shows its other decks only.
 
 There is no backup of the files: they can be made again from the wiki at any time.
