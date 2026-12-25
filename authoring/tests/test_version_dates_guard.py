@@ -37,3 +37,9 @@ def test_a_by_date_never_turns_exact():
     assert B.by_floor("2009-10-03", None, "2009-12-07") == "0000-00-00"
     assert B.by_floor("2009-10-03", "2009-01-01", "2009-12-07") == "2009-01-01"
     assert B.by_floor("2004-01-12", None, "2003-12-31") == "2003-12-31"
+
+
+def test_set_date_is_no_floor_when_a_card_was_known_before_it():
+    assert B.set_floor("2009-12-07", "2009-10-03") is None      # Virtual Block 4: Eject! Eject! (V) "by 14 June 2013"
+    assert B.set_floor("2003-12-31", "2004-01-12") == "2003-12-31"
+    assert B.set_floor("2003-12-31", None) == "2003-12-31"

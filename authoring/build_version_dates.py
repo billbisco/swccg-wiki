@@ -104,6 +104,11 @@ def by_floor(hi, *floors):
     return max((x for x in floors if x and x <= hi), default="0000-00-00")
 
 
+def set_floor(date, known):
+    """A set's date as the lower limit of its "by" cards, or None when a card of the set was known before that date."""
+    return None if date and known and known < date else date
+
+
 def lost_rows(old, new, exists):
     """Pages of the old table that the new one lacks although exists(titles) still finds them. A deleted, renamed or
     redirected page may go."""
@@ -188,6 +193,11 @@ def main(argv=None):
         rel = c.get("released", "")
         if V.interval(rel) and not V.LATE_RX.search(qual(c)) and not V.is_by(rel):
             first[c.get("set")].append(V.interval(rel)[0])
+    known = {}     # earliest day by which a card of the set is known to exist ("by D"): the set is no younger than that
+    for c in cards:
+        rel = c.get("released", "")
+        if V.interval(rel) and V.is_by(rel) and not V.LATE_RX.search(qual(c)):
+            known[c.get("set")] = min(V.interval(rel)[1], known.get(c.get("set"), "9999"))
 
     def prose(c):
         line = c.get("this_line")
@@ -222,7 +232,8 @@ def main(argv=None):
         else:
             s, lo, hi = ("undated", ""), None, None
         if by:   # known by hi, maybe earlier: no older than the title year or (a first printing) the set's release
-            lo = by_floor(hi, (V.title_year(p) + "-01-01") if V.title_year(p) else None, sdate[0] if sdate else None)
+            sfloor = set_floor(sdate[0] if sdate else None, known.get(c.get("set")))
+            lo = by_floor(hi, (V.title_year(p) + "-01-01") if V.title_year(p) else None, sfloor)
         rows[p] = [c.get("title"), c.get("side"), c.get("type"), fam, lo, hi, by,
                    (s[0] + ": " + V._clean(s[1])[:70]).strip(": "), V.line(c.get("set") or ""), late,
                    None if late else setpre.get(c.get("set"))]
