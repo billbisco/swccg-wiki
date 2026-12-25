@@ -1,0 +1,28 @@
+"""GEMP's own title of a card article, for the link to "Find decks": the finder knows a card by GEMP's title, of any version and era."""
+import re,unicodedata,collections
+from pathlib import Path
+def norm(t):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',t.lower()).encode('ascii','ignore').decode().replace('&','and'))
+def titles(src):
+    """{(normalized title, side): GEMP's title} from the card classes; the constants of Title.java too"""
+    root=Path(src)/'src';const={}
+    for f in root.glob('**/common/Title.java'):const.update(re.findall(r'String\s+(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"',f.read_text(encoding='utf-8')))
+    out={}
+    for f in root.glob('gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set*/*/Card*.java'):
+        x=f.read_text(encoding='utf-8');side='Light' if '/light/' in str(f) else 'Dark'
+        i=x.find('super(')
+        if i<0:continue
+        s=x[i:x.find(');',i)];m=re.search(r'"((?:[^"\\]|\\.)*)"|\bTitle\.(\w+)',s)
+        if not m:continue
+        t=m[1].replace('\\"','"').replace("\\'","'") if m[1] is not None else const.get(m[2])
+        if t:out.setdefault((norm(t),side),t)
+    return out
+def forms(page):
+    t=re.sub(r'\s*\(V\)','',page);yield t
+    f=t.split(' / ')[0];yield f
+    while True:
+        g=re.sub(r'\s*\([^()]*(?:\([^()]*\)[^()]*)*\)$','',f)
+        if g==f:break
+        f=g;yield f
+def gemp_title(page,side,T):
+    for f in forms(page):
+        if (norm(f),side) in T:return T[norm(f),side]

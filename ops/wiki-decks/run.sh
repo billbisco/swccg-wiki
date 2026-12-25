@@ -1,20 +1,22 @@
 #!/bin/sh
 # Makes the GEMP deck files of the wiki's deck pages (swccg-guild/work#1797), then the index of all decklists that GEMP's
 # "Find decks" reads (#1779). Run by swccg-wiki-decks.timer.
-# Last, both go into GEMP's deck catalogue (docs/deck-catalogue.md in swccg-gemp).
-# Reads the wiki through its public API, writes only to DATA, the index files and the catalogue tables of Test and Play. Safe to run by hand at any time.
+# Both go into GEMP's deck catalogue (docs/deck-catalogue.md in swccg-gemp).
+# After that the "Decks" section of the wiki's card pages (authoring/decks/CARD-DECKS.md).
+# Reads the wiki through its public API, writes only to DATA, the index files, the catalogue tables of Test and Play and the data pages of
+# the Decks section. Safe to run by hand at any time.
 set -e
 BASE=/opt/swccg-ops/wiki-decks                         # repo/ = clone of billbisco/swccg-wiki (authoring and ops only)
 DATA=/mnt/HC_Volume_107153504/wiki-decks               # work/ = page copies and report.tsv, out/ = what nginx serves, index/
 exec 9>"$DATA/lock"; flock -n 9 || { echo "already running"; exit 0; }
 git -C "$BASE/repo" pull -q --ff-only || echo "no update of the program: going on with the one here"
 export GEMP_FORK=/opt/gemp-swccg GEMP_UPSTREAM=/nonexistent PYTHONDONTWRITEBYTECODE=1   # the cards that Play has
-rc=0
+rc=0; index=new
 python3 "$BASE/repo/authoring/decks/gemp_files.py" --work "$DATA/work" --out "$DATA/out" --hold-local "$DATA/hold-local.txt" \
   --images /mnt/HC_Volume_107153504/wiki_images || rc=1
 # GEMP Test, then Play. replays/ is kept by a deploy; GEMP notices a new file by itself.
 python3 "$BASE/repo/authoring/decks/nightly_index.py" --copies "$DATA/work/decks.json.gz" --dir "$DATA/index" --hold-local "$DATA/hold-local.txt" \
-  --install /opt/swccg-gemp-test/replays/wiki-decks/decks.jsonl.gz --install /opt/gemp-swccg/replays/wiki-decks/decks.jsonl.gz || rc=1
+  --install /opt/swccg-gemp-test/replays/wiki-decks/decks.jsonl.gz --install /opt/gemp-swccg/replays/wiki-decks/decks.jsonl.gz || { rc=1; index=old; }
 # The deck catalogue of GEMP: the index and the deck files in one file, then only the differences into the database. Test first; Play
 # only when Test took it. The importer refuses a file that would take out more than 3% of the decks.
 JOIN=/opt/gemp-swccg/tools/deck-catalog-join.py
@@ -30,5 +32,11 @@ if [ $rc = 0 ] && [ -f "$JOIN" ]; then
       rm -f "${t#* }/$f"
     done
   else rc=1; fi
+fi
+# The Decks section of the card pages: a failure here changes nothing above and goes to the phone, as the other daily checks do.
+if [ $index = new ]; then
+  timeout 45m python3 "$BASE/repo/authoring/decks/publish_card_decks.py" --dir "$DATA/index" --state "$DATA/card-decks.json" --gemp /opt/gemp-swccg \
+    > "$DATA/card-decks.log" 2>&1 || { rc=1; tail -c 3000 "$DATA/card-decks.log" | /usr/local/sbin/swccg-ntfy-send "Wiki daily check: Decks section of the card pages" || true; }
+  cat "$DATA/card-decks.log"
 fi
 exit $rc
