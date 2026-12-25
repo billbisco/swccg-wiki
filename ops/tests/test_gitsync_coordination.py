@@ -119,6 +119,35 @@ class SharedCheckoutTests(unittest.TestCase):
         self.assertEqual("backup after retry\n", self.run_git(self.origin, "show", "main:page.wiki"))
         self.assertEqual("durable accepted state", journal.read_text(encoding="utf-8"))
 
+    def test_automatic_cleanup_leaves_the_big_pack_and_joins_small_ones(self):
+        def packs():
+            return {path.name for path in (self.repo / ".git/objects/pack").glob("*.pack")}
+        (self.repo / "big.bin").write_bytes(os.urandom(300_000))
+        self.run_git(self.repo, "add", "big.bin")
+        self.run_git(self.repo, "commit", "-qm", "big")
+        self.run_git(self.repo, "push", "-q", "origin", "main")
+        self.run_git(self.repo, "repack", "-qad")
+        big = packs()
+        for number in range(3):
+            (self.repo / f"small{number}").write_text(str(number))
+            self.run_git(self.repo, "add", ".")
+            self.run_git(self.repo, "commit", "-qm", "small")
+            self.run_git(self.repo, "repack", "-qd")
+        self.run_git(self.repo, "push", "-q", "origin", "main")
+        self.run_git(self.repo, "config", "gc.autoPackLimit", "2")
+        self.run_git(self.repo, "config", "gc.autoDetach", "false")
+        with patch.object(gitsync, "BIG_PACK", "200k"):
+            gitsync.reset_to_origin(self.repo)
+        self.run_git(self.repo, "gc", "--auto", "-q")
+        self.assertTrue(big < packs())
+        self.assertEqual(2, len(packs()))
+        self.run_git(self.repo, "fsck", "--full")
+
+    def test_a_threshold_set_on_purpose_is_kept(self):
+        self.run_git(self.repo, "config", "gc.bigPackThreshold", "5g")
+        gitsync.reset_to_origin(self.repo)
+        self.assertEqual("5g", self.run_git(self.repo, "config", "gc.bigPackThreshold").strip())
+
 
 class NightlyTransactionTests(unittest.TestCase):
     def test_git_failure_keeps_legacy_checkpoint_for_same_window_retry(self):
