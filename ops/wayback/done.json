@@ -77961,6 +77961,14 @@
    "sha256": "142fc09f58e89badf5c329f4caa299870914b770256c14280632729fde802215"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/c0cce06ea7cc7ef151c0.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-6014a94de4c0e13580b1a8573ca71967bf4af06c",
+  "last": "2026-12-25T18:16:19Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/c34544b4f6dccabe1835.wiki": {
   "capture": "https://web.archive.org/web/20261126225138/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/c34544b4f6dccabe1835.wiki",
   "job_id": "spn2-770651f838713b0b7554c9eb5c7b0dade490a33f",
@@ -104536,7 +104544,14 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 312 hours, 58 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T13:03:03Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T18:07:27Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/24516/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/24668/": {
@@ -255421,6 +255436,14 @@
    "sha1_b32": "YPJG7YCZVA3ZYFUM3KPISMHBBPHC53H6"
   }
  },
+ "https://swccg.com/wiki/images/e/e3/2025_Oregon_State_Championship_6_edited.jpg": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-e9df83cf256df4dd63ee71fbc0c90af9e664a8f4",
+  "last": "2026-12-25T18:16:16Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://swccg.com/wiki/images/e/e3/2025_World_Championship_Greg_Shaw_vs_Patrick_Johnson_5_October_1216.jpg": {
   "capture": "https://web.archive.org/web/20261126002957/https://swccg.com/wiki/images/e/e3/2025_World_Championship_Greg_Shaw_vs_Patrick_Johnson_5_October_1216.jpg",
   "job_id": "spn2-bbbae29980d7ee8468c1acbd8804281274ffe357",
@@ -278518,6 +278541,21 @@
    "sha256": "95ab3e2e3139be4065c02a0a15ffb5c79e7dc5062781c676e8db19599d43c0f9"
   }
  },
+ "https://wiki.swccg.com/wiki/File:2021_World_Championship_stream_commentators_5_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261225180838/https://swccg.com/wiki/File:2021_World_Championship_stream_commentators_5_edited.jpg",
+  "job_id": "spn2-5d36fcea7ca3727ea0c56f02d4e75a6cfc74863a",
+  "last": "2026-12-25T18:16:12Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T18:16:12Z",
+   "bytes": 28422,
+   "capture_id": "https://web.archive.org/web/20261225180838id_/https://swccg.com/wiki/File:2021_World_Championship_stream_commentators_5_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "f4b2e9c73d270df1dd6877f913adcd7ca62d5e75ec6a64c467d118fccd05f5db"
+  }
+ },
  "https://wiki.swccg.com/wiki/File:2021_World_Championship_stream_commentators_6.jpg": {
   "capture": "https://web.archive.org/web/20261125180505/https://swccg.com/wiki/File:2021_World_Championship_stream_commentators_6.jpg",
   "job_id": "spn2-f7408dc5a1fbfe7b65cdc3fd0bf362767cf03571",
@@ -298967,16 +299005,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/22291/": {
-  "capture": "https://web.archive.org/web/20261225162436/https://www.stephenskilton.com/decktech_archives/22291/",
+  "capture": "https://web.archive.org/web/20261026062936/https://www.stephenskilton.com/decktech_archives/22291/",
   "job_id": "spn2-6d6201318b6d218a5b0967f6eb15c29d30d734b4",
   "last": "2026-12-25T16:32:06Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T16:32:06Z",
-   "capture_id": "https://web.archive.org/web/20261225162436id_/https://www.stephenskilton.com/decktech_archives/22291/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026062936 (no capture at 20261225162436)"
+   "adopted_from": "https://web.archive.org/web/20261225162436/https://www.stephenskilton.com/decktech_archives/22291/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-25T18:08:25Z",
+   "bytes": 11662,
+   "capture_id": "https://web.archive.org/web/20261026062936id_/https://www.stephenskilton.com/decktech_archives/22291/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b849719205f253850d5f1fe711fcfd8026ce11d4c3ac2b7040f1882511253b76"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/22312/": {
@@ -298992,16 +299034,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/22316/": {
-  "capture": "https://web.archive.org/web/20261225162929/https://www.stephenskilton.com/decktech_archives/22316/",
+  "capture": "https://web.archive.org/web/20261026063112/https://www.stephenskilton.com/decktech_archives/22316/",
   "job_id": "spn2-3877d6f5db1a47543485925750721b78d0194c1b",
   "last": "2026-12-25T16:32:50Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T16:32:50Z",
-   "capture_id": "https://web.archive.org/web/20261225162929id_/https://www.stephenskilton.com/decktech_archives/22316/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026063112 (no capture at 20261225162929)"
+   "adopted_from": "https://web.archive.org/web/20261225162929/https://www.stephenskilton.com/decktech_archives/22316/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-25T18:07:51Z",
+   "bytes": 11095,
+   "capture_id": "https://web.archive.org/web/20261026063112id_/https://www.stephenskilton.com/decktech_archives/22316/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "1702ea89acb451e281c67fc2405bf290aee2d5efe318de8794160aa56d7e8698"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/22340/": {
