@@ -423,6 +423,7 @@ ORIGINAL_VS = {
         "A Disturbance In The Force (V) (Virtual Set 3)",
     ),
     "Leia (V)": ("CHARACTER", "Leia (V) (Virtual Set 3)"),
+    "Han (V)": ("CHARACTER", "Han (V) (Virtual Set 3)"),
     "Grand Moff Tarkin (V)": ("CHARACTER", "Tarkin (V) (Virtual Set 3)"),
     "Oo-ta Goo-ta, Solo? (V)": (
         "INTERRUPT",
@@ -3234,7 +3235,6 @@ GPN_ALIAS = {
     "Imp. Class SD": "Imperial-Class Star Destroyer",
     "Vict. Class SD": "Victory-Class Star Destroyer",
 
-    "Han (V)": "Han Solo",
     "Come with Mw (V)": "Come With Me",
     "Come With Me (V)": "Come With Me",
     "Intruder Missiles": "Intruder Missile",
@@ -6496,6 +6496,9 @@ def clean_name(name: str) -> str:
     name = re.sub(r"['.\u2026\ufffd]+(?:\s*\(.*\))?$", "", name)
     name = re.sub(r"(?i)\s+objective$", "", name)
     name = name.strip(" -.,;:")
+    own = own_title(name)
+    if own:
+        return own
     if name in GPN_ALIAS:
         return GPN_ALIAS[name]
     key = name.casefold()
@@ -6504,6 +6507,36 @@ def clean_name(name: str) -> str:
         if ak == key:
             return b
     return name
+
+
+# Short names players use for a well-known card although another card has exactly that title ("Jabba" = Jabba The Hutt).
+# GPN_ALIAS still decides for these. Every other posted name that is itself a card title means that card.
+NICKNAME_TITLES = {
+    "artoo", "big one", "chewie", "dash", "desert", "emperor", "forest", "han", "jabba", "jar jar", "leebo", "leia",
+    "mara jade", "motti", "owen", "tarkin", "the emperor", "threepio", "veers", "watto", "wedge",
+}
+_OWN: dict[str, str] | None = None
+
+
+def _title_key(name: str) -> str:
+    return re.sub(r"\s+", " ", re.sub("['\u2018\u2019]", "", name)).strip(" !?.").casefold()
+
+
+def own_title(name: str) -> str | None:
+    """The card whose own title the post wrote ("CZ-4", "Leia, Rebel Princess", "Han (V)"), or None. An alias must never
+    turn it into a different card, whichever side it is on."""
+    global _OWN
+    if _OWN is None:
+        _OWN = {}
+        for c in load_cards():
+            t = (c.get("title") or "").strip()
+            if t and set_num(c.get("cardId") or "") < 200:
+                _OWN.setdefault(_title_key(t), t)
+                _OWN.setdefault(_title_key(t.split(" / ")[0]), t)
+        for t in ORIGINAL_VS:  # "(V)" slips: the alias dropped the (V)
+            _OWN.setdefault(_title_key(t), t)
+    key = _title_key(name)
+    return None if key in NICKNAME_TITLES else _OWN.get(key)
 
 
 def parse_qty_line(line: str) -> tuple[int, str] | None:
