@@ -103,15 +103,19 @@ def test_original_virtual_versions_stay_on_their_line():
 
 
 def test_version_gemp_lacks_gets_stand_in_and_comment():
-    """Houjix printed (card_uid 2_50o, no class) and Trample printed (gemp_id 3_138o): the printing's current card
-    stands in and a comment line names the version played (these are the coding backlog)."""
-    xml, omitted, err = regen.build(deck("Light", [(2, "Houjix")]), {}, pages("Houjix"))
-    assert not omitted and tags(xml) == [("card", "2_50")] * 2
+    """No class has the version's text: the printing's current card stands in and a comment line names the version
+    played (the coding backlog). The text is changed here, so the test holds when GEMP codes the printed version."""
+    def lacking(t):
+        p = pages(t)
+        return {k: (n, {**f, "game_text": "A wording no swccg-gemp class has: test text only."}) for k, (n, f) in p.items()}
+    xml, omitted, err = regen.build(deck("Light", [(2, "Houjix")]), {}, lacking("Houjix"))
+    assert not omitted and len(set(tags(xml))) == 1 and len(tags(xml)) == 2
+    assert tags(xml)[0][1] in ("2_50", "2_50o")
     c = comments(xml)
-    assert len(c) == 1 and c[0].startswith("Houjix played: GEMP has no card with its text; 2_50 (Houjix) stands in")
+    assert len(c) == 1 and c[0].startswith("Houjix played: GEMP has no card with its text; 2_50")
     ET.fromstring(xml.split("\n", 1)[1])  # still well-formed XML
-    xml, _, _ = regen.build(deck("Dark", [(1, "Trample")]), {}, pages("Trample"))
-    assert tags(xml) == [("card", "3_138")] and "Trample played" in comments(xml)[0]
+    xml, _, _ = regen.build(deck("Dark", [(1, "Trample")]), {}, lacking("Trample"))
+    assert tags(xml)[0][1] in ("3_138", "3_138o") and "Trample played" in comments(xml)[0]
 
 
 def test_redirect_link_uses_the_version_page():
@@ -140,6 +144,23 @@ def test_type_heading_never_stands_in_for_a_card():
     xml, omitted, err = regen.build(text, {})
     assert not err and omitted == ["Tat: Cantina"]
     assert len(tags(xml)) == 1 and not comments(xml)
+
+
+def test_version_with_a_qualified_title_field_gets_a_stand_in():
+    """The Virtual Set 0 page has |title=Civil Disorder (V) (Virtual Set 0) and no id: the card was left out of the
+    importable although GEMP has the Virtual Block 2 card with the same text (work#1798)."""
+    t = "Civil Disorder (V) (Virtual Set 0)"
+    p = gv.pick(t, {"title": t, "side": "Light", "type": "Effect", "set": "Virtual Set 0", "era": "[[Virtual Modern]]",
+                    "game_text": "Deploy on table. You may not play Rebel Barrier."}, "Light", None)
+    assert p.card_id and gv.line_of(p.card_id) != "D" and p.note
+
+
+def test_a_class_with_the_qualified_title_comes_first():
+    """swccg-gemp's Imperial Domination class has "(Virtual Set 1)" in its title: it is not a stand-in for that version."""
+    t = "Imperial Domination (V) (Virtual Set 1)"
+    p = gv.pick(t, {"title": t, "side": "Dark", "type": "Effect", "set": "Virtual Set 1", "era": "[[Virtual Modern]]",
+                    "game_text": gv.classes()["701_201030"]["gt"]}, "Dark", None)
+    assert p.card_id == "701_201030" and p.own
 
 
 # Virtual Set 3 Effects (infobox fields, wiki 24 Dec 2026): GEMP has no class with this text, and the newest class of the

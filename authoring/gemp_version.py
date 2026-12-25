@@ -297,6 +297,10 @@ def _in_target(cid: str | None) -> bool:
     return bool(cid) and gemp_map.in_target(cid)
 
 
+# a version some pages repeat in |title= ("Civil Disorder (V) (Virtual Set 0)", work#1798)
+_VERSION = re.compile(r"\s*\((?:Virtual (?:Set|Block)|PC|Decipher)\b[^()]*(?:\([^()]*\))?[^()]*\)")
+
+
 def pick(page_title: str, fields: dict[str, str], side: str, current: str | None = None) -> Pick:
     """The blueprint for one version page. `current`: what the title resolver would write (the old behaviour)."""
     ids = ids_of(fields)
@@ -314,8 +318,12 @@ def pick(page_title: str, fields: dict[str, str], side: str, current: str | None
     for i in ids:
         cands += [c for c in [i] + family(i) if _in_target(c)]
     gt = game_title(page_title, fields)
-    for t in {_tn(gt), _tn(re.sub(r"\s*\((V|AI)\)\s*$", "", gt))}:
-        cands += [c for c in by_title().get((t, sd), []) if _in_target(c)]
+    for base in dict.fromkeys((gt, _VERSION.sub("", gt))):  # as written, else without the version
+        found = [c for t in dict.fromkeys((_tn(base), _tn(re.sub(r"\s*\((V|AI)\)\s*$", "", base))))
+                 for c in by_title().get((t, sd), []) if _in_target(c)]
+        cands += found
+        if found:
+            break
     if current and _in_target(current):
         cands.append(current)
     cands = list(dict.fromkeys(cands))
