@@ -236,6 +236,24 @@ class ExternalLinksProse(unittest.TestCase):
         self.assertEqual(flags, [])
 
 
+class LinkWithoutAddress(unittest.TestCase):
+    PDF = "https://res.starwarsccg.org/a.pdf"
+
+    def test_empty_snapshot_link_flagged(self):
+        text = f"* [{self.PDF} a.pdf], res.starwarsccg.org. Preserved copy: [ swccg.com snapshot], [{WB}{self.PDF} Internet Archive]\n"
+        self.assertEqual(kinds(L.lint(text, title="2014 Example")[0]).count("LINK"), 1)
+
+    def test_empty_preserved_copy_flagged(self):
+        for tail in (".", "", " []"):
+            text = f"* [{self.PDF} a.pdf], res.starwarsccg.org. Preserved copy:{tail}\n"
+            self.assertIn("LINK", kinds(L.lint(text, title="2014 Example")[0]), tail)
+
+    def test_complete_links_and_other_brackets_pass(self):
+        text = (f"* [{self.PDF} a.pdf]. Preserved copy: [{WB}{self.PDF} Internet Archive].\n"
+                "[[ Main Page ]] [sic] [...] <code>[ x y ]</code> {{Card|a=[ b=c ]}}\n")
+        self.assertNotIn("LINK", kinds(L.lint(text, title="2014 Example")[0]))
+
+
 if __name__ == "__main__":
     unittest.main()
 
