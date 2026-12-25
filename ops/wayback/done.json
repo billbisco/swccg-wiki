@@ -11629,12 +11629,13 @@
   "capture": "https://web.archive.org/web/20261224204314/https://www.decktech.net/starwarsccg/deck/11488/",
   "job_id": "spn2-ab713f13e44fe68e5c9e1de7450f7e8921c3e391",
   "last": "2026-12-24T21:04:55Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T21:39:17Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T01:07:33Z",
+   "capture_id": "https://web.archive.org/web/20261224204314id_/https://www.decktech.net/starwarsccg/deck/11488/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261018101018 (no capture at 20261224204314)"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/11489": {
@@ -13024,12 +13025,13 @@
   "capture": "https://web.archive.org/web/20261224221022/https://www.decktech.net/starwarsccg/deck/11918/",
   "job_id": "spn2-1d5f6e684d1e86250de059dc877949d74d7828bd",
   "last": "2026-12-24T22:19:18Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T22:19:18Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T01:07:23Z",
+   "capture_id": "https://web.archive.org/web/20261224221022id_/https://www.decktech.net/starwarsccg/deck/11918/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261018092730 (no capture at 20261224221022)"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/11919": {
@@ -15719,12 +15721,15 @@
   "capture": "https://web.archive.org/web/20261224225210/https://www.decktech.net/starwarsccg/deck/12626/",
   "job_id": "spn2-a15fc19a3c226ebe88d339c49ec85ace4a746324",
   "last": "2026-12-24T22:55:33Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T22:55:33Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T01:07:13Z",
+   "bytes": 17375,
+   "capture_id": "https://web.archive.org/web/20261224225210id_/https://www.decktech.net/starwarsccg/deck/12626/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "18e4c28d8e679cf4255488e14049bd693fa6cfc98a387efcef9863b5fb0618f8"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/12632": {
@@ -27202,12 +27207,15 @@
   "capture": "https://web.archive.org/web/20261225001345/https://www.decktech.net/starwarsccg/deck/15300/",
   "job_id": "spn2-377345c91a98fcf12da952894f201c631cdcc9fb",
   "last": "2026-12-25T00:20:41Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T00:20:41Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T01:06:55Z",
+   "bytes": 18198,
+   "capture_id": "https://web.archive.org/web/20261225001345id_/https://www.decktech.net/starwarsccg/deck/15300/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "47426c20c5f65474d649cc25385c0953ed4f4e86a754b1e98d5ff7f3a91ef11b"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/15304": {
@@ -44953,11 +44961,19 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/21786": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261225003919/https://www.decktech.net/starwarsccg/deck/21786/",
   "job_id": "spn2-07b2d9c305efe933c15beb9863832cd7cad3a462",
-  "last": "2026-12-25T00:39:16Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T01:04:38Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:04:38Z",
+   "bytes": 13501,
+   "capture_id": "https://web.archive.org/web/20261225003919id_/https://www.decktech.net/starwarsccg/deck/21786/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d63387fbcbaabdc35fd8a665ead47a3adf16399d67c206fa99f07399b9d564c5"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/21794": {
   "capture": "https://web.archive.org/web/20261010185214/http://www.decktech.net/starwarsccg/deck/21794/",
@@ -45677,11 +45693,19 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/2299": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261225004016/https://www.decktech.net/starwarsccg/deck/2299/",
   "job_id": "spn2-d73dfea04ed09c3bf395ddb8bdc4d336df2352ac",
-  "last": "2026-12-25T00:40:13Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T01:04:16Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:04:16Z",
+   "bytes": 13242,
+   "capture_id": "https://web.archive.org/web/20261225004016id_/https://www.decktech.net/starwarsccg/deck/2299/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "893c478190c07acfebbf74c9731450d0e1b28cda9454c0459fb235bdded223d4"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/22997": {
   "capture": "https://web.archive.org/web/20261009220447/http://www.decktech.net/starwarsccg/deck/22997",
@@ -45755,11 +45779,19 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/2304": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261225004125/https://www.decktech.net/starwarsccg/deck/2304/",
   "job_id": "spn2-1c1b6cf8a6e9942867b52c79fa0cc1cdb49383d3",
-  "last": "2026-12-25T00:41:12Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T01:03:53Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:03:53Z",
+   "bytes": 14538,
+   "capture_id": "https://web.archive.org/web/20261225004125id_/https://www.decktech.net/starwarsccg/deck/2304/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "31ca42494225dc632e57f33ce69be7181c80d2a1646931d33b8b95cb905f1416"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/23051": {
   "capture": "https://web.archive.org/web/20261009205200/http://www.decktech.net/starwarsccg/deck/23051/",
@@ -48243,11 +48275,17 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/3031": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261225004223/https://www.decktech.net/starwarsccg/deck/3031/",
   "job_id": "spn2-c2b5d7a6cd79acc8846ec81a1bd4c81e42bdcf67",
-  "last": "2026-12-25T00:42:17Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T01:03:31Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:03:31Z",
+   "capture_id": "https://web.archive.org/web/20261225004223id_/https://www.decktech.net/starwarsccg/deck/3031/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261018205055 (no capture at 20261225004223)"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/3037": {
   "capture": "https://web.archive.org/web/20261018205104/https://www.decktech.net/starwarsccg/deck/3037/",
@@ -48309,11 +48347,17 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/3055": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261225004320/https://www.decktech.net/starwarsccg/deck/3055/",
   "job_id": "spn2-e1ee7543b1ea4bbc98cfb7c5a53808179ad2f03f",
-  "last": "2026-12-25T00:43:16Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T01:03:12Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:03:12Z",
+   "capture_id": "https://web.archive.org/web/20261225004320id_/https://www.decktech.net/starwarsccg/deck/3055/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261018204955 (no capture at 20261225004320)"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/3063": {
   "capture": "https://web.archive.org/web/20261018204943/https://www.decktech.net/starwarsccg/deck/3063/",
@@ -48745,9 +48789,8 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/3280": {
-  "capture": "",
-  "job_id": "spn2-be0d374c0a3439199258822878f7d68ddd4f280b",
-  "last": "2026-12-25T00:44:16Z",
+  "capture": "https://web.archive.org/web/20261225004420/https://www.decktech.net/starwarsccg/deck/3280/",
+  "last": "2026-12-25T01:02:52Z",
   "status": "pending",
   "tries": 1
  },
@@ -49015,11 +49058,17 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/3383": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261225004605/https://www.decktech.net/starwarsccg/deck/3383/",
   "job_id": "spn2-e93d6582e1c952dc5585f1fe2a8184de78c89171",
-  "last": "2026-12-25T00:45:16Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T01:02:45Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:02:45Z",
+   "capture_id": "https://web.archive.org/web/20261225004605id_/https://www.decktech.net/starwarsccg/deck/3383/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261018203244 (no capture at 20261225004605)"
+  }
  },
  "http://www.decktech.net/starwarsccg/deck/3390": {
   "capture": "https://web.archive.org/web/20261018202626/https://www.decktech.net/starwarsccg/deck/3390/",
@@ -197497,6 +197546,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "4b35313bfd68a3e88d26d2203e3477da9985a9a130b45ae9bd717275cd7b11c8"
+  }
+ },
+ "https://swccg.com/wiki/File:2024_World_Championship_Slack_22_September_09_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261225010513/https://swccg.com/wiki/File:2024_World_Championship_Slack_22_September_09_edited.jpg",
+  "job_id": "spn2-3549be0a1da51583f113bd8c78bcd77e599eb8ee",
+  "last": "2026-12-25T01:06:37Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T01:06:37Z",
+   "bytes": 29101,
+   "capture_id": "https://web.archive.org/web/20261225010513id_/https://swccg.com/wiki/File:2024_World_Championship_Slack_22_September_09_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "67d24890ea2c383ba3ff0645e2c336a8e9e4911efe25b893b558f4415bd3f601"
   }
  },
  "https://swccg.com/wiki/File:2024_World_Championship_group_photo.jpg": {
