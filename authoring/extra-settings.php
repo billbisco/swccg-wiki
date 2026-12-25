@@ -335,9 +335,11 @@ $wgHooks['ApiCheckCanExecute'][] = static function ( $module, $user, &$message )
 #    edits with only baserevid (core never hides those: it merges them or reports the conflict itself).
 #    The check runs after core has read page_latest and before the save, which fails if page_latest moves: no gap.
 # 2. Uploads: optional API parameter expectedsha1 (hex SHA-1 of the version being replaced). Without it nothing changes.
-# 3. $wgSwccgRequireEditBase = true would also refuse whole-page bot edits that give no base at all. Off.
+# 3. $wgSwccgRequireEditBase: whole-page bot edits of an existing page that give no base at all.
+#    false = allowed; 'log' = allowed and noted in /var/www/cache/swccg-nobase.log; true = refused ("missingbase").
 # Rollback: remove this block (between the >>> and <<< markers); PHP picks it up within 60 s.
-$wgSwccgRequireEditBase = false;
+$wgSwccgRequireEditBase = 'log';
+$wgDebugLogGroups['swccg-nobase'] = '/var/www/cache/swccg-nobase.log';
 $wgHooks['EditFilterMergedContent'][] = static function ( $context, $content, $status, $summary, $user, $minoredit ) {
 	global $wgSwccgRequireEditBase;
 	$request = $context->getRequest();
@@ -377,6 +379,11 @@ $wgHooks['EditFilterMergedContent'][] = static function ( $context, $content, $s
 		&& rtrim( str_replace( "\r\n", "\n", $content->getText() ) ) === rtrim( $current->getText() )
 	) {
 		return true; // null edit, or a retry of a save that did go through
+	}
+	if ( $error !== 'edit-conflict' && $wgSwccgRequireEditBase === 'log' ) {
+		wfDebugLog( 'swccg-nobase', $user->getName() . ' | ' . $request->getHeader( 'User-Agent' ) . ' | '
+			. $page->getTitle()->getPrefixedText() . ' | ' . $summary );
+		return true;
 	}
 	$status->fatal( $error );
 	return false;
