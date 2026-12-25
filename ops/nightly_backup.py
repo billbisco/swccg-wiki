@@ -18,12 +18,14 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from backup_spool import DEFAULT_WORK
-from backup_versions import Producer, backup_owner
+from backup_spool import DEFAULT_WORK, Spool
+from backup_batch import BatchProducer
+from backup_privacy import DENYLIST, HOLDLIST, REWRITTEN, Withheld
+from backup_versions import backup_owner
 from preservation_registry import atomic_json
 from source_inventory import SourceInventory
 
-API = "https://wiki.swccg.com/api.php"
+API = "https://swccg.com/wiki/api.php"  # the old address answers with a redirect
 MAX_API_BYTES = 16 * 1024 * 1024
 REGISTRY = Path(os.environ.get("WAYBACK_CONTROL_DIR", str(Path.home() / ".local/state/swccg-wayback"))) / "registry"
 
@@ -50,25 +52,37 @@ def main() -> int:
     parser.add_argument("--since")
     parser.add_argument("--work", type=Path, default=DEFAULT_WORK)
     parser.add_argument("--registry", type=Path, default=REGISTRY)
-    parser.add_argument("--task-limit", type=int, default=100)
-    parser.add_argument("--seconds", type=int, default=1800)
+    parser.add_argument("--task-limit", type=int, default=100000)
+    parser.add_argument("--seconds", type=int, default=5400)
+    parser.add_argument("--batch", type=int, default=1000, help="tasks that share one commit, push and readback")
+    parser.add_argument("--max-megabytes", type=int, default=1024, help="original files downloaded in one run")
+    parser.add_argument("--denylist", type=Path, default=DENYLIST)
+    parser.add_argument("--holdlist", type=Path, default=HOLDLIST)
+    parser.add_argument("--last-rewrite", type=Path, default=REWRITTEN)
     arguments = parser.parse_args()
-    if arguments.task_limit < 1 or arguments.seconds < 1:
+    if min(arguments.task_limit, arguments.seconds, arguments.batch, arguments.max_megabytes) < 1:
         parser.error("task and time budgets must be positive")
     if arguments.work == DEFAULT_WORK and not os.path.ismount(DEFAULT_WORK.parents[1]):
         raise RuntimeError("approved persistent backup volume is not mounted; refusing root-disk fallback")
+    # Both repositories are public: without the two private lists nothing is sent.
+    withheld = Withheld.load(arguments.denylist, arguments.holdlist, arguments.last_rewrite)
     with backup_owner(arguments.work):
         old = json.loads(arguments.state.read_text(encoding="utf-8")) if arguments.state.exists() else {}
-        producer = Producer(api, arguments.pages_repo.resolve(), arguments.files_repo.resolve(),
-                            arguments.work, arguments.registry,
-                            source_consumer=SourceInventory(arguments.work / "source-inventory", arguments.registry))
+        producer = BatchProducer(api, arguments.pages_repo.resolve(), arguments.files_repo.resolve(),
+                                 arguments.work, arguments.registry, withheld=withheld, batch=arguments.batch,
+                                 spool=Spool(arguments.work / "spool", max_spool_bytes=1024 * 1024 * 1024),
+                                 max_run_bytes=arguments.max_megabytes * 1024 * 1024,
+                                 source_consumer=SourceInventory(arguments.work / "source-inventory", arguments.registry))
         # Import the legacy discovery watermark once; never infer all tasks
         # completed merely because a discovery or run timestamp advanced.
         status = producer.run(since=arguments.since or old.get("last"),
-                              task_limit=arguments.task_limit, seconds=arguments.seconds)
+                              task_limit=arguments.task_limit, seconds=arguments.seconds,
+                              previous=old)
         atomic_json(arguments.state, {"schema_version": 2, **status})
         print(json.dumps(status, sort_keys=True))
-        return 1 if status["failed_tasks"] or status["discovery_failures"] or status.get("source_inventory_failures") else 0
+        for problem in status["problems"]:
+            print("PROBLEM: " + problem, file=sys.stderr)
+        return 1 if status["problems"] else 0
 
 
 if __name__ == "__main__":
