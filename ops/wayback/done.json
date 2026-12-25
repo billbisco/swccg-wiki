@@ -81739,7 +81739,7 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-25T07:39:23Z",
+   "at": "2026-12-25T13:21:26Z",
    "defer": "manpc",
    "error": "capture: larger than 314572800 bytes: https://web.archive.org/web/20261225054428id_/https://res.starwarsccg.org/Resour"
   }
@@ -197807,6 +197807,21 @@
    "sha256": "cb440137ef83dc5c5620e3304cfb4656082581865ae85ff102d1733f505fefe5"
   }
  },
+ "https://swccg.com/wiki/File:2024_World_Championship_prize_ceremony_6_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261225110204/https://swccg.com/wiki/File:2024_World_Championship_prize_ceremony_6_edited.jpg",
+  "job_id": "spn2-ef4950f28135aae36d9fe30fe8628308c79755b1",
+  "last": "2026-12-25T11:17:32Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T11:17:32Z",
+   "bytes": 27994,
+   "capture_id": "https://web.archive.org/web/20261225110204id_/https://swccg.com/wiki/File:2024_World_Championship_prize_ceremony_6_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "5e377ee667eb02810384d30a691ac9132157491b85e383d849367b29c2246439"
+  }
+ },
  "https://swccg.com/wiki/File:2024_World_Championship_tournament_room_1.jpg": {
   "capture": "https://web.archive.org/web/20261126124026/https://swccg.com/wiki/File:2024_World_Championship_tournament_room_1.jpg",
   "job_id": "spn2-a6ad0d0dafef7a63e5b4fe79d5600987e03b3f23",
@@ -268138,27 +268153,33 @@
  },
  "https://wiki.lotrtcgpc.net/wiki/File:RFD-logo.jpg": {
   "capture": "https://web.archive.org/web/20261008212029/https://wiki.lotrtcgpc.net/wiki/File:RFD-logo.jpg",
-  "last": "2026-10-22T21:50:41Z",
+  "last": "2026-12-25T11:01:21Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T23:03:15Z",
-   "error": "source HTTP 502",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-25T10:46:26Z",
+   "capture_id": "https://web.archive.org/web/20261008212029id_/https://wiki.lotrtcgpc.net/wiki/File:RFD-logo.jpg",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 0.897
   },
   "verify_tries": 3
  },
  "https://wiki.lotrtcgpc.net/wiki/File:decipher_old_logo.jpg": {
   "capture": "https://web.archive.org/web/20261008212028/https://wiki.lotrtcgpc.net/wiki/File:decipher_old_logo.jpg",
-  "last": "2026-10-22T21:50:57Z",
+  "last": "2026-12-25T11:01:21Z",
   "note": "already archived within 30d",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-10-22T23:03:09Z",
-   "error": "source HTTP 502",
-   "reason": "could not fetch after 3 tries"
+   "at": "2026-12-25T10:46:42Z",
+   "capture_id": "https://web.archive.org/web/20261008212028id_/https://wiki.lotrtcgpc.net/wiki/File:decipher_old_logo.jpg",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 0.896
   },
   "verify_tries": 3
  },
@@ -290973,12 +290994,13 @@
   "capture": "https://web.archive.org/web/20261225093725/https://www.stephenskilton.com/decktech_archives/17512/",
   "job_id": "spn2-c69e732cb229e7bc9d372ea82999a140fd2def9c",
   "last": "2026-12-25T09:42:21Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T09:42:21Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T13:10:24Z",
+   "capture_id": "https://web.archive.org/web/20261225093725id_/https://www.stephenskilton.com/decktech_archives/17512/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261027133425 (no capture at 20261225093725)"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17520/": {
@@ -291013,12 +291035,13 @@
   "capture": "https://web.archive.org/web/20261225093919/https://www.stephenskilton.com/decktech_archives/17535/",
   "job_id": "spn2-9adc440d8fd4cdcc2e69c90be67804c9d648a441",
   "last": "2026-12-25T09:42:42Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T09:42:42Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T13:10:19Z",
+   "capture_id": "https://web.archive.org/web/20261225093919id_/https://www.stephenskilton.com/decktech_archives/17535/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261027134758 (no capture at 20261225093919)"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17538/": {
@@ -291133,12 +291156,13 @@
   "capture": "https://web.archive.org/web/20261225075831/https://www.stephenskilton.com/decktech_archives/17580/",
   "job_id": "spn2-760c6e0a04f8d1fb68202ad049821bd82f1c25cf",
   "last": "2026-12-25T08:04:10Z",
-  "status": "ok",
+  "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T08:04:10Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-25T13:10:29Z",
+   "capture_id": "https://web.archive.org/web/20261225075831id_/https://www.stephenskilton.com/decktech_archives/17580/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026013037 (no capture at 20261225075831)"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17585/": {
