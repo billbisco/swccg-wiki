@@ -307,6 +307,14 @@ def card_by_id(gid: str, side: str, title: str) -> dict | None:
     return None
 
 
+# Two slips of these cards spell the title differently, and GEMP has one of the spellings.
+# {set: {title on the slip: title in GEMP}}
+OVS_SLIP_TITLES = {
+    1101: {"Bo Shek": "BoShek"},
+    1102: {"We're All Going To Be A Lot Thinner": "We're All Gonna Be A Lot Thinner!", "Tactical Recall": "Tactical Re-Call"},
+    1103: {"IT-0": "IT-O (Eyetee-Oh)", "Advance Preparation": "Advanced Preparation"},
+    1104: {"Self Destruct Mechanism": "Self-Destruct Mechanism"},
+}
 OVS_TAG = re.compile(r"\((?:Virtual Set (\d+)(?::[^()]*)?|Virtual Set: Defensive Shields)\)")
 
 
@@ -325,6 +333,7 @@ def ovs_lookup(title: str, side: str) -> dict | None:
     base = title[: m.start()].strip()
     base = _base_title(re.sub(r"\s*\((?:Original|Errata(?: \d+)?|Remastered \d+)\)", "", base))
     base = base.split(" / ")[0].strip()
+    base = OVS_SLIP_TITLES.get(set_no, {}).get(base, base)
     side_u = "LIGHT" if side.upper() in {"LS", "LIGHT"} else "DARK"
     key = gemp_map._norm_q(base)
     hit = [
