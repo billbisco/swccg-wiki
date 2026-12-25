@@ -259,6 +259,16 @@ def first_comments(known):
         cont = r["continue"]
 
 
+def missing_comments(names):
+    """The same from the files themselves, for those the log has no entry of (a file renamed since, or an entry taken out)."""
+    out, names = {}, sorted(names)
+    for k in range(0, len(names), 20):
+        for p in api(action="query", titles="|".join("File:" + n for n in names[k:k + 20]), prop="imageinfo", iiprop="comment", iilimit=50)["query"]["pages"]:
+            if p.get("imageinfo"):
+                out[p["title"].split(":", 1)[1]] = p["imageinfo"][-1].get("comment", "")
+    return out
+
+
 def image_path(images, name):
     """Where MediaWiki keeps the file, and its title."""
     n = re.sub(r"[ _]+", "_", html.unescape(name).strip())
@@ -374,6 +384,8 @@ def main():
         log = load(a.work / "uploads.json.gz")
         if not a.offline:
             log = first_comments(log)
+            names = {image_path(a.images, UPLOADED.search(v[2])[1])[1] for v in uploaded.values()} - log["files"].keys()
+            log["files"].update(missing_comments({n for n in names if not re.search(r"[][{}<>#|]", n)}))
             store(a.work / "uploads.json.gz", log)
         more, state = check_uploaded(uploaded, a.images, log.get("files", {}), G, pages, ids, field, arch_of)
         rep += more
