@@ -130,11 +130,26 @@ def read(t):
     if m: d['pa'] = m.group(1)
     elif re.search('Permanent astromech', t): raise Unread(t)
     return d
+NAMED = {'Han': 3, 'Chewie': 2, 'Darth Vader': 6, 'DS-61-2': 2, 'DS-61-3': 2}     # Advanced Rulebook 2023, Appendix A entries of these cards
+def each(c, d):
+    '''Permanent pilots that share a printed total: how many there are and the ability of each. Players Committee Advanced Rulebook 2023,
+    "Starships - permanent pilot": one non-unique permanent pilot has the total divided by the number of pilots, rounded up; named pilots
+    have the ability of their Appendix A entry.'''
+    m = re.match(r'(?:(.+) \()?total ability (\d+)\)?$', d.get('pp') or '')
+    if not m: return d
+    tot = int(m.group(2))
+    if m.group(1):
+        ns = m.group(1).split(', ')
+        if sum(NAMED[n] for n in ns) != tot: raise Unread(c['page'] + ': named pilots do not add up to ' + str(tot))
+        return dict(d, pp=', '.join(f'{n} (ability {NAMED[n]})' for n in ns))
+    n = sum(int(x or 1) for x in re.findall(r'\[\[(?:Permanent )?Pilot\]\](?: ×(\d+))?', c.get('icons') or ''))
+    if n < 2: raise Unread(c['page'] + ': several permanent pilots but %d Pilot icons' % n)
+    return dict(d, pp=f'{n} pilots, ability {-(-tot // n)} each (total {tot})')
 def build():
     data, why, notext, unread = {}, {}, [], []
     own = {}
     def rd(c, f='game_text'):
-        try: return read(text(c.get(f)))
+        try: return each(c, read(text(c.get(f))))
         except Unread as e: unread.append((c['page'], str(e))); return {}
     for c in CARDS:
         if c.get('language') == 'ja': continue
@@ -175,7 +190,7 @@ def rowtpl():
 
 Parameters:
 * <code>c1</code> to <code>c5</code>: one short line per kind, with any limit in brackets: <code>2 pilots</code>, <code>1 pilot (alien)</code>, <code>4 TIEs</code>. <code>none</code> in <code>c1</code> leaves the row out.
-* <code>p</code>: the permanent pilot, as <code>ability 2</code> or <code>Boba Fett (ability 3)</code>; <code>none</code> leaves the row out. <code>pl=1</code> makes the label plural and <code>driver=1</code> makes it \'\'Permanent driver\'\'.
+* <code>p</code>: the permanent pilot, as <code>ability 2</code>, <code>2 pilots, ability 2 each (total 4)</code> or <code>Boba Fett (ability 3)</code>; <code>none</code> leaves the row out. <code>pl=1</code> makes the label plural and <code>driver=1</code> makes it \'\'Permanent driver\'\'.
 * <code>a</code>: the name of a permanent astromech.
 
 Template:Card calls it from the article's <code>|capacity=</code> / <code>|permanent_pilot=</code> / <code>|permanent_astromech=</code> fields or, when the article sets none of them, from [[Template:Card capacity/data]].
