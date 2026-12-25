@@ -201,17 +201,20 @@ def make(i, t, x, G, pages, ids, field, arch_of):
     deck, out = sum(r.qty for r in parts.deck), sum(r.qty for r in parts.outside)
     if deck < 40 and not (deck >= 30 and "Training Deck" in t):  # Rookie training decks have 30 cards
         return None, "", "fewer than 40 cards", {"page": [deck, out]}
-    plain = [o for o in omitted if isinstance(o, str)] + [w for o in omitted if not isinstance(o, str) for w in o[1]]
-    q = collections.Counter()
+    plain = {o for o in omitted if isinstance(o, str)}
+    wrong = {w for o in omitted if not isinstance(o, str) for w in o[1]}  # cards of the other side, as posted
+    q, other = collections.Counter(), collections.Counter()
     for r in parts.deck + parts.outside:
         n = r.title.replace("•", "").strip()
-        if n in plain:
+        if n in wrong:
+            other[n] += r.qty
+        elif n in plain:
             q[(n, bool((pages.get(r.title) or pages.get(n) or pages.get(r.title + " (Dark)"))))] += r.qty
     xml, gone = other_card(xml, pages)
     for w, k in gone:
         q[(w, True)] += k
     # a card of the other side that the player listed: GEMP can't hold it in this deck
-    other, cl = collections.Counter(), G.gv.classes()
+    cl = G.gv.classes()
     for m in re.finditer(r'    <card(?:OutsideDeck)? blueprintId="([^"]+)" [^\n]* title="([^"]*)"/>\n', xml):
         c = cl.get(G.gv.class_of(m[1].rstrip("^*~")) or "")
         if c and c["side"] and c["side"] != side:
