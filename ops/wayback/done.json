@@ -78486,6 +78486,14 @@
    "sha256": "7d08adfe69e8b063ff715491bfddfdb527553f4cd720301f6549bd6875835e29"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/eec4fb1435b8200b6570.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-38ee8e65ef4ebab50705adae6158c0a0d4d3b25a",
+  "last": "2026-12-25T22:59:45Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/ef2e939d0b4fa8096777.wiki": {
   "capture": "https://web.archive.org/web/20261127230041/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/ef2e939d0b4fa8096777.wiki",
   "job_id": "spn2-ffa76f171a6f05b1ec5537c30b0228a946a94326",
@@ -95946,7 +95954,14 @@
   "capture": "",
   "job_id": "spn2-13e3aea7c102d8ba3c00e7ab72bc7e16b7251883",
   "last": "2026-10-26T01:42:30Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-25T22:52:28Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17739/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17740/": {
@@ -96009,7 +96024,14 @@
   "capture": "",
   "job_id": "spn2-9e7169d717d4388f5eece824063670c4b4f48605",
   "last": "2026-10-26T01:43:44Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-25T22:52:28Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17774/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17778/": {
@@ -265252,6 +265274,21 @@
    "sha256": "7da935a1360d549f8b937fe771374acabc7719d965ad4eee464189b30401a4e4"
   }
  },
+ "https://swccg.com/wiki/index.php?oldid=326774&action=raw": {
+  "capture": "https://web.archive.org/web/20261225225518/https://swccg.com/wiki/index.php?oldid=326774&action=raw",
+  "job_id": "spn2-aba730004f368fcb0bb2cb9ce760242fe9ab731f",
+  "last": "2026-12-25T22:59:56Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T22:59:56Z",
+   "bytes": 1512,
+   "capture_id": "https://web.archive.org/web/20261225225518id_/https://swccg.com/wiki/index.php?oldid=326774&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "aad23f099807d6296989fc30ec5632d83785695c1d8cadc15a94195afaab6e5f"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=326775&action=raw": {
   "capture": "https://web.archive.org/web/20261127032141/https://swccg.com/wiki/index.php?oldid=326775&action=raw",
   "last": "2026-11-27T04:27:11Z",
@@ -277249,6 +277286,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "a665dc12a970859b8cb420536da7b50f229844ce712c462f4db09cc09af81d89"
+  }
+ },
+ "https://wiki.swccg.com/index.php?title=Darth_Vader_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306871&action=raw": {
+  "capture": "https://web.archive.org/web/20261225225732/https://swccg.com/wiki/index.php?title=Darth_Vader_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306871&action=raw",
+  "job_id": "spn2-e0e027be15e9413687f40883670c35b9ac8faf4c",
+  "last": "2026-12-25T23:00:06Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T23:00:06Z",
+   "bytes": 3894,
+   "capture_id": "https://web.archive.org/web/20261225225732id_/https://swccg.com/wiki/index.php?title=Darth_Vader_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306871&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b6a08fd8b915330ba7dfcea0ab4fec0e1f5c24d5901ebd709eefa8123906daf7"
   }
  },
  "https://wiki.swccg.com/index.php?title=File%3AVirtualCards1Premium.pdf&oldid=306800&action=raw": {
