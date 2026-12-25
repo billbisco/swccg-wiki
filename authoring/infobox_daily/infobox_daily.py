@@ -75,7 +75,8 @@ def child(args, env, limit):
     return r.returncode, r.stdout
 def gemp_species(gemp, data):
     names = dict(re.findall(r'^\s+([A-Z0-9_]+)\("([^"]+)"', open(os.path.join(gemp, 'src/gemp-swccg-common/src/main/java/com/gempukku/swccgo/common/Species.java'), encoding='utf-8').read(), re.M))
-    db = json.load(open(os.path.join(gemp, 'src/gemp-swccg-cards/src/main/resources/card_blueprint_database.json'), encoding='utf-8'))
+    src = os.path.join(gemp, 'src/gemp-swccg-cards/src/main/resources/card_blueprint_database.json')
+    db = json.load(open(src, encoding='utf-8')); shutil.copyfile(src, os.path.join(data, 'card_blueprint_database.json'))    # characteristics/extra.py and groups/ read it there
     sp = {}
     for c in db:
         v = c.get('species')
