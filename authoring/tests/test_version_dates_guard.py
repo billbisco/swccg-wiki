@@ -43,3 +43,34 @@ def test_set_date_is_no_floor_when_a_card_was_known_before_it():
     assert B.set_floor("2009-12-07", "2009-10-03") is None      # Virtual Block 4: Eject! Eject! (V) "by 14 June 2013"
     assert B.set_floor("2003-12-31", "2004-01-12") == "2003-12-31"
     assert B.set_floor("2003-12-31", None) == "2003-12-31"
+
+
+def test_weak_limit_when_no_other_is_left():
+    assert B.weak_floor("L", "2009-10-03") == "2008-01-01"
+    assert B.weak_floor("D", "2021-09-09") is None      # an old printing whose picture was archived late
+    assert B.by_floor("2013-06-14", None, None, weak="2008-01-01") == "2008-01-01"
+    assert B.by_floor("2009-10-03", "2009-01-01", weak="2008-01-01") == "2009-01-01"
+
+
+def flagged(card, event):
+    """Whether the deck check reports this card in a deck of that day, with the shipped table."""
+    vs = B.V.Versions.load(HERE / "version-dates.json")
+    deck = f"== Deck info ==\n* '''Published:''' {event}\n\n== Decklist ==\n* 1x [[{card}]]\n\n== Sources ==\n"
+    found, info = B.V.deck_findings(deck, "Test deck", vs=vs)
+    assert info[0], "the test deck has no date"
+    return [lk["dest"] for lk, _ in found] == [card]
+
+
+def test_known_by_date_later_than_the_event_passes():
+    assert not flagged("Eject! Eject! (V)", "8 October 2009")      # Virtual Block 4 at the 2009 Worlds
+    assert not flagged("Knowledge And Defense (V) (Virtual Block 4)", "12 September 2009")
+
+
+@pytest.mark.parametrize("card", ["Yaddle", "A New Hope (Virtual Set 27)", "Welcome Home, Lord Tyranus", "A Jedi's Fury"])
+def test_modern_card_in_a_2012_deck_is_flagged(card):
+    assert flagged(card, "12 October 2012")
+
+
+def test_every_virtual_card_keeps_a_lower_limit():
+    vs = B.V.Versions.load(HERE / "version-dates.json")
+    assert [p for p, r in vs.rows.items() if r[8] != "D" and r[4] == "0000-00-00"] == []

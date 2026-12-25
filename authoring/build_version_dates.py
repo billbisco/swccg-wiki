@@ -98,15 +98,23 @@ def card_dump():
     return out
 
 
-def by_floor(hi, *floors):
+def by_floor(hi, *floors, weak=None):
     """First day a version dated "by hi" can be from. A floor later than hi says nothing about it (the first exact date
-    in Virtual Block 4 is 7 December 2009, its slips are known by 3 October): it is left out, never cut down to hi."""
-    return max((x for x in floors if x and x <= hi), default="0000-00-00")
+    in Virtual Block 4 is 7 December 2009, its slips are known by 3 October): it is left out, never cut down to hi.
+    weak (weak_floor) is used when no floor is left, so that the row keeps a limit; without it the check could not tell
+    a card of a much later set from one that may be older than the event."""
+    return max((x for x in floors if x and x <= hi), default=None) or (weak if weak and weak <= hi else "0000-00-00")
 
 
 def set_floor(date, known):
     """A set's date as the lower limit of its "by" cards, or None when a card of the set was known before that date."""
     return None if date and known and known < date else date
+
+
+def weak_floor(line, earliest):
+    """1 January of the year before the first day any card of a Virtual set is recorded for ("on" or "by"). Not for
+    Decipher printings (line D): their "by" is often only the day an old card's picture was archived."""
+    return f"{int(earliest[:4]) - 1}-01-01" if line != "D" and earliest else None
 
 
 def lost_rows(old, new, exists):
@@ -233,7 +241,10 @@ def main(argv=None):
             s, lo, hi = ("undated", ""), None, None
         if by:   # known by hi, maybe earlier: no older than the title year or (a first printing) the set's release
             sfloor = set_floor(sdate[0] if sdate else None, known.get(c.get("set")))
-            lo = by_floor(hi, (V.title_year(p) + "-01-01") if V.title_year(p) else None, sfloor)
+            seen = [x for x in (min(first[c["set"]]) if first.get(c.get("set")) else None, known.get(c.get("set")),
+                                sdate[0] if sdate else None) if x]
+            lo = by_floor(hi, (V.title_year(p) + "-01-01") if V.title_year(p) else None, sfloor,
+                          weak=weak_floor(V.line(c.get("set") or ""), min(seen) if seen else None))
         rows[p] = [c.get("title"), c.get("side"), c.get("type"), fam, lo, hi, by,
                    (s[0] + ": " + V._clean(s[1])[:70]).strip(": "), V.line(c.get("set") or ""), late,
                    None if late else setpre.get(c.get("set"))]
