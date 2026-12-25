@@ -28,6 +28,8 @@ Citation checks (SWCCG Wiki:Style guide):
            on the page, including a Wayback capture of swccg.com/snapshots/forum/tNNNNN.html for a
            forum.starwarsccg.org viewtopic.php?t=NNNNN link, and of swccg.com/snapshots/pc/<slug>.html
            for a www.starwarsccg.org URL whose last path segment is <slug>.
+  LINK     an external link whose address is missing: "[ swccg.com snapshot]" or "Preserved copy: ." (the address was
+           empty when a script wrote the text). Put the address in, or take the link out.
   METHOD   a sentence about the wiki's own method ("so it is its own version", "The image here is", "It is known from X's
            tournament report"); state the fact and leave the source to the <ref> (swccg-guild/work#1754).
 Information only (printed, never counted as a flag, never changes the exit code):
@@ -383,6 +385,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from email_check import email_flags, ALLOWED_ADDRESSES  # noqa: E402,F401
 
 
+# A link written without its address. A script that fills "[%s label]" with an empty value leaves "[ label]",
+# which readers see as plain text in brackets (swccg-guild/work#1825). [[ page]] and code are not external links.
+EMPTY_LINK_RX = re.compile(r"(?<!\[)\[[ \t]+(?=[^\s\[\]|=])[^\[\]|=\n]{2,80}\](?!\])")
+EMPTY_COPY_RX = re.compile(r"Preserved copy:[ \t]*(?:\[[ \t]*\]|\.(?=\s|<|$)|(?=</ref)|$)", re.I | re.M)
+
+
+def empty_link_flags(text):
+    t = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    t = re.sub(r"<(nowiki|pre|code|syntaxhighlight|math|blockquote)\b[^>]*>.*?</\1\s*>", " ", t, flags=re.S | re.I)
+    hits = [m.group(0) for rx in (EMPTY_LINK_RX, EMPTY_COPY_RX) for m in rx.finditer(t)]
+    return [f"LINK     link without an address: {h.strip()[:90]}" for h in dict.fromkeys(hits)]
+
+
 def ref_flags(text):
     out = []
     t = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
@@ -665,6 +680,7 @@ def lint(text, title=None, cats=None):
     if not archive_exempt(title): flags += archive_flags(text, talk=talk)
     flags += email_flags(text)
     flags += ref_flags(text)
+    flags += empty_link_flags(text)
     return flags, words(b)
 
 # ---------------------------------------------------------------- QUOTES (information only, #1382)
