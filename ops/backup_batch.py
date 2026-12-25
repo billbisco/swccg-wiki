@@ -283,6 +283,10 @@ class BatchProducer(Producer):
         def write():
             paths = []
             self._mark_altered(repository, saves)
+            self.withheld = self.withheld.again()
+            for save in saves:  # listed while this batch was being prepared
+                save.altered |= (self.withheld.title(save.artifact.subject["title"])
+                                 or self.withheld.sha1(save.artifact.provenance.get("sha1")))
             with projector.batch(save=True) if projector else contextlib.nullcontext():
                 for save in saves:
                     if save.altered:
@@ -292,7 +296,8 @@ class BatchProducer(Producer):
                         paths += projector.write(save.artifact, save.observed)
                         save.deferred = projector.deferred_reason
                 for title, rows in usages:
-                    projector.usage(title, rows)
+                    if not self.withheld.title(title):
+                        projector.usage(title, [row for row in rows if not self.withheld.title(row["title"])])
             return paths + (projector.batch_paths if projector else [])
 
         for attempt in range(3):
@@ -537,6 +542,7 @@ class BatchProducer(Producer):
                 source, at_restart = self.newest_first(), tally["completed"]
                 continue
             before = tally["completed"]
+            self.withheld = self.withheld.again()  # unreadable now: the run ends here, nothing more is sent
             self._run_batch(chosen, tally)
             offered += len(chosen) - len(tally["again"])
             if len(tally["batches_failed"]) >= 3 and tally["completed"] == before:

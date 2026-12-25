@@ -230,6 +230,33 @@ class BatchTests(unittest.TestCase):
             for path in filter(None, self.tree(name)):
                 self.assertNotIn(b"replaced", self.show(name, path))
 
+    def listed_when(self, call):
+        """A producer with real list files; a title and a file hash are added at the given moment."""
+        deny, hold, when = (self.root / name for name in ("deny", "hold", "when"))
+        deny.write_text(""), hold.write_text(""), when.write_text("2026-12-01T00:00:00Z")
+        wiki = Wiki({"Late page": [(20, "late text")], "Alpha": [(21, "fine")]}, {"File:Late.png": [b"late picture"]})
+        producer = self.producer(wiki)
+        producer.withheld = Withheld.load(deny, hold, when)
+        self.add_edits(producer, wiki)
+        producer.inbox.add({"kind": "file_history", "title": "File:Late.png", "upload_log_id": 1, "observed_at": STAMP})
+        original = getattr(producer, call)
+        def then(*args):
+            hold.write_text("Late page\n")
+            deny.write_text(hashlib.sha1(b"late picture").hexdigest() + "\tLate.png\n")
+            return original(*args)
+        setattr(producer, call, then)
+        status = producer.run(seconds=60)
+        self.assertEqual(([], 1), (status["problems"], status["versions_saved"]))
+        for name in self.origin:
+            for path in filter(None, self.tree(name)):
+                self.assertNotIn(b"late", self.show(name, path).lower(), path)
+
+    def test_title_listed_after_the_run_began_is_withheld(self):
+        self.listed_when("_next_batch")
+
+    def test_title_listed_while_its_batch_was_prepared_is_withheld(self):
+        self.listed_when("_commit")
+
     def test_page_moved_to_a_withheld_title_is_stopped_after_the_query(self):
         wiki = Wiki({"Held player": [(20, "private text")]})
         producer = self.producer(wiki, hold=["Held player"])
