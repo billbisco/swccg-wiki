@@ -188,3 +188,12 @@ def test_shield_page_still_stands_in_as_a_shield():
     fields = {"title": "Drop! (V)", "side": "Dark", "type": "Defensive Shield", "era": "[[Virtual Modern]]",
               "game_text": "Plays on table. A text no class has."}
     assert gv.is_shield_class(gv.pick("Drop! (V)", fields, "Dark", "220_2").card_id)
+
+
+def test_modern_virtual_set_0_page_is_not_an_original_slip():
+    """"(Virtual Set 0) (PC Errata 2022 card)" is Virtual Modern: it finds its GEMP card and is not left out (#1790)."""
+    t = "Obi-Wan In Radiant VII (Virtual Set 0) (PC Errata 2022 card)"
+    f = {"title": "Obi-Wan In Radiant VII (Virtual Set 0) (Errata)", "side": "Light", "type": "Starship",
+         "set": "Virtual Set 0", "era": "[[Virtual Modern]]", "game_text": gv.classes()["601_249"]["gt"]}
+    xml, omitted, err = regen.build(deck("Light", [(1, t)]), {}, {t: (t, f)}, [])
+    assert not err and not omitted and 'title="Obi-Wan In Radiant VII"' in xml

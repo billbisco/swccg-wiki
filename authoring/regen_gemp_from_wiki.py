@@ -192,6 +192,11 @@ def build(text: str, ids: dict[str, str] | None = None, pages: dict | None = Non
         how = None
         if info:
             cur = card["cardId"] if card and gemp_map.in_target(card["cardId"]) else None
+            if not card and ovs and r.group == "deck" and gv.page_line(info[0], info[1], gv.ids_of(info[1])) == "M":
+                # "X (Virtual Set 0) (PC Errata 2022 card)" is a Virtual Modern page, not an Original Virtual slip:
+                # give the pick the title resolver's card, or it finds no card of the title (#1790)
+                c2 = go.resolve_deck_card(key, side, ids, r.label)
+                cur = c2["cardId"] if c2 and gemp_map.in_target(c2["cardId"]) else None
             p = gv.pick(info[0], info[1], side, cur)
             new = go.card_by_id(p.card_id, side, t) if p.card_id and gemp_map.in_target(p.card_id) else None
             if new and (new.get("side") or "").upper() not in ("", side_u):
