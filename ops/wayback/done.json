@@ -104519,14 +104519,28 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 406 hours, 29 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T13:03:14Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T17:04:36Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/24668/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/24688/": {
   "capture": "",
   "error": "no job_id: The same snapshot had been made 406 hours, 18 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T13:03:26Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T17:04:36Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/24688/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/24783/": {
@@ -299954,18 +299968,34 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/24783/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T22:20:17Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225170445/https://www.stephenskilton.com/decktech_archives/24783/",
+  "job_id": "spn2-bf37e40d8ec86c5ab8fe20598ccc614b780e02c1",
+  "last": "2026-12-25T17:12:50Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:12:50Z",
+   "bytes": 23354,
+   "capture_id": "https://web.archive.org/web/20261225170445id_/https://www.stephenskilton.com/decktech_archives/24783/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2d35e088afbf16b5032b67dbe454ed3ea427ea729176c571dfb677e75f4a4664"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/24807/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T22:20:28Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225170720/https://www.stephenskilton.com/decktech_archives/24807/",
+  "job_id": "spn2-51da6fa3a711fe5241835caf4d22d3272b280c3a",
+  "last": "2026-12-25T17:13:17Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:13:17Z",
+   "bytes": 21547,
+   "capture_id": "https://web.archive.org/web/20261225170720id_/https://www.stephenskilton.com/decktech_archives/24807/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2f359e340bb99b5d5897f184a24c01b62678ed28550850c32194a8a84ec48d16"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/2484/": {
   "capture": "https://web.archive.org/web/20261027130910/https://www.stephenskilton.com/decktech_archives/2484/",
@@ -302514,11 +302544,19 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2000-10-12-twigg-at-d-con-2kd1331/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T22:33:07Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225171004/https://www.stephenskilton.com/decktech_archives/reports/2000-10-12-twigg-at-d-con-2kd1331/",
+  "job_id": "spn2-8b6eaa5723d256bf80e0894a552f71ac654ac951",
+  "last": "2026-12-25T17:13:53Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:13:53Z",
+   "bytes": 85881,
+   "capture_id": "https://web.archive.org/web/20261225171004id_/https://www.stephenskilton.com/decktech_archives/reports/2000-10-12-twigg-at-d-con-2kd1331/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "df0fda949057fde763592c803b1d29b516d6eebb669f3f957cca46ccf8ccd6c5"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2000-10-13-coruscant-operative-reportingd1337/": {
   "capture": "https://web.archive.org/web/20261025192145/https://www.stephenskilton.com/decktech_archives/reports/2000-10-13-coruscant-operative-reportingd1337/",
