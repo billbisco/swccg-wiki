@@ -334,7 +334,6 @@ for k, b in built.items():
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:{sw} Side decks]]
 [[Category:2026]]
 """

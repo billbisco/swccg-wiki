@@ -444,7 +444,6 @@ def render_deck(player, t8, side, obj_short, counts, cards, source_url, companio
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:{side_word} Side decks]]
 [[Category:2026]]
 """

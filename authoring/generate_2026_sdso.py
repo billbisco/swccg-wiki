@@ -269,7 +269,6 @@ def render_deck(
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:{side_word} Side decks]]
 [[Category:2026]]
 """

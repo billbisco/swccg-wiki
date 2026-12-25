@@ -25,6 +25,7 @@ Warnings:
                     linking the Dark A New Hope [[Kiffex]] instead of [[Kiffex (Jabba's Palace)]]; ,
                     work#1501). Deck side: the Side line, the Light/Dark Side decks category or LS/DS in the title,
                     only when they agree. Needs decklist-card-index.json with sides (decklist_card_index.py build)
+  DECK-CATEGORY     a deck page is in Category:Tournaments: deck pages are in Category:Decklists only (work#1474)
   BLOCK-FORMAT      the Outside the deck block lacks the intro line or uses an unknown sub-group label (classic
                     layout), or breaks the compact layout (#1493: no intro line, list groups in column divs)
   STARTING-EFFECT-VERSION  a link to Knowledge And Defense (V) / Anger, Fear, Aggression (V) is not the version in
@@ -193,6 +194,8 @@ def lint_decklist(text: str, title: str = "", event_date: str = "") -> list[str]
     if pg.rs < 0:
         return []
     out = []
+    if "[[Category:Decklists" in text and "[[Category:Tournaments" in text:
+        out.append("DECK-CATEGORY  remove [[Category:Tournaments]]: a deck page is in Category:Decklists only")
     deck = deck_lines(pg)
     as_effects = shields_are_effects(text, page_date(text, title, "")[0]) if title else False
     eff_groups = [g for g in pg.groups if as_effects and is_shield_type_block(g)]
