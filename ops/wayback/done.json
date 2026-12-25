@@ -4742,27 +4742,33 @@
  "http://forfeitzero.comicgenesis.com/images/20030527esp.gif": {
   "capture": "https://web.archive.org/web/20261215224554/http://forfeitzero.comicgenesis.com/images/20030527esp.gif",
   "job_id": "spn2-1ab63c008a3dd34b109a4296dfc72e0441f05c18",
-  "last": "2026-12-15T23:10:19Z",
-  "status": "unverified",
+  "last": "2026-12-25T05:59:59Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-15T23:10:19Z",
+   "at": "2026-12-25T05:46:13Z",
+   "bytes": 36265,
    "capture_id": "https://web.archive.org/web/20261215224554id_/http://forfeitzero.comicgenesis.com/images/20030527esp.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101224523 (no capture at 20261215224554)"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "f1935fc079c8b2ebd73aaca1c2588209f82c94e0e6528dfdb404d5b57e1088b5"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/20030528esp.gif": {
   "capture": "https://web.archive.org/web/20261215231731/http://forfeitzero.comicgenesis.com/images/20030528esp.gif",
   "job_id": "spn2-eb83fbd0214612e864e82c8b1c450b7fd5be7239",
-  "last": "2026-12-15T23:39:20Z",
-  "status": "unverified",
+  "last": "2026-12-25T05:59:59Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-15T23:39:20Z",
+   "at": "2026-12-25T05:46:23Z",
+   "bytes": 34439,
    "capture_id": "https://web.archive.org/web/20261215231731id_/http://forfeitzero.comicgenesis.com/images/20030528esp.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101224630 (no capture at 20261215231731)"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "90b74aa075e4142d9116eca0eb7fa88c79ea451497157f6b808bcb100d73297e"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/20030529esp.gif": {
@@ -81716,11 +81722,16 @@
   }
  },
  "https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2.pdf": {
-  "capture": "",
-  "error": "archive.org pushback (503): HTTP 503",
-  "last": "2026-12-25T05:08:04Z",
-  "status": "retry",
-  "tries": 1
+  "capture": "https://web.archive.org/web/20261225054428/https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2.pdf",
+  "job_id": "spn2-a896e949a804671ed5bc714bf2491e66b90c4fef",
+  "last": "2026-12-25T06:44:57Z",
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2026-12-25T06:44:57Z",
+   "defer": "manpc",
+   "error": "capture: larger than 314572800 bytes: https://web.archive.org/web/20261225054428id_/https://res.starwarsccg.org/Resour"
+  }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
   "capture": "https://web.archive.org/web/20261119013811/https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf",
@@ -83945,18 +83956,19 @@
   }
  },
  "https://res.starwarsccg.org/virtual/DErrata.pdf": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261126175613/https://res.starwarsccg.org/virtual/DErrata.pdf",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261225054716/https://res.starwarsccg.org/virtual/DErrata.pdf",
+  "job_id": "spn2-7e59b4013b1d14f2c5579abe1323773a9b9143cf",
+  "last": "2026-12-25T06:04:58Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T06:04:58Z",
+   "bytes": 18258685,
+   "capture_id": "https://web.archive.org/web/20261225054716id_/https://res.starwarsccg.org/virtual/DErrata.pdf",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "558d5aba2a89b61b81e92848b66c91435412bbb1edfefbf0e296fd1dd3c1dbfb"
+  }
  },
  "https://res.starwarsccg.org/virtual/DShieldUpdateKit_2024_July.pdf": {
   "capture": "https://web.archive.org/web/20261117142132/https://res.starwarsccg.org/virtual/DShieldUpdateKit_2024_July.pdf",
@@ -84311,18 +84323,19 @@
   }
  },
  "https://res.starwarsccg.org/virtual/Set-19-Plus-Errata.pdf": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261127023618/https://res.starwarsccg.org/virtual/Set-19-Plus-Errata.pdf",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261225055006/https://res.starwarsccg.org/virtual/Set-19-Plus-Errata.pdf",
+  "job_id": "spn2-acbcc479e7892985671168e310a9e1df5d1a936a",
+  "last": "2026-12-25T06:02:55Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T06:02:55Z",
+   "bytes": 13080238,
+   "capture_id": "https://web.archive.org/web/20261225055006id_/https://res.starwarsccg.org/virtual/Set-19-Plus-Errata.pdf",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "61e3d804fd7a2a2da8aa3089d5d61b9a53428843334c4d104698613a2d838f34"
+  }
  },
  "https://res.starwarsccg.org/virtual/Set-22.pdf": {
   "capture": "https://web.archive.org/web/20261114020627/https://res.starwarsccg.org/virtual/Set-22.pdf",
