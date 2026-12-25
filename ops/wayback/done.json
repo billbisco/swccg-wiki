@@ -164840,6 +164840,17 @@
    "sha1_b32": "DI4NCHL2DBFE5JBNT4J555IKJIOC6WWR"
   }
  },
+ "https://swccg.com/snapshots/pc/2026-world-championship-ryan-jellison-ds-aobs.html": {
+  "capture": "https://web.archive.org/web/20261225154741/https://swccg.com/snapshots/pc/2026-world-championship-ryan-jellison-ds-aobs.html",
+  "job_id": "spn2-b6f02714615facd8b341ce7a30e480ae0b4e3242",
+  "last": "2026-12-25T15:54:37Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T15:54:37Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2026-world-championship-ryan-sersen-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261224133214/https://swccg.com/snapshots/pc/2026-world-championship-ryan-sersen-ds-aobs.html",
   "job_id": "spn2-d69095b0a57024416b250e2148e37a2fc6e9316c",
@@ -291952,9 +291963,15 @@
  },
  "https://www.stephenskilton.com/decktech_archives/17963/": {
   "capture": "https://web.archive.org/web/20261225150951/https://www.stephenskilton.com/decktech_archives/17963/",
-  "last": "2026-12-25T15:30:08Z",
-  "status": "pending",
-  "tries": 3
+  "last": "2026-12-25T15:47:22Z",
+  "status": "unverified",
+  "tries": 3,
+  "verify": {
+   "at": "2026-12-25T15:47:28Z",
+   "capture_id": "https://web.archive.org/web/20261225150951id_/https://www.stephenskilton.com/decktech_archives/17963/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026020434 (no capture at 20261225150951)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17964/": {
   "capture": "https://web.archive.org/web/20261225151046/https://www.stephenskilton.com/decktech_archives/17964/",
@@ -291969,18 +291986,29 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17965/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-14T12:56:38Z",
-  "status": "retry",
-  "tries": 2
+  "capture": "https://web.archive.org/web/20261225155001/https://www.stephenskilton.com/decktech_archives/17965/",
+  "job_id": "spn2-1af194f16bbaa7bdd96b46ac55df3c2b1e97bc37",
+  "last": "2026-12-25T15:54:59Z",
+  "status": "unverified",
+  "tries": 3,
+  "verify": {
+   "at": "2026-12-25T15:54:59Z",
+   "capture_id": "https://web.archive.org/web/20261225155001id_/https://www.stephenskilton.com/decktech_archives/17965/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026015906 (no capture at 20261225155001)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17969/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-14T12:56:48Z",
-  "status": "retry",
-  "tries": 2
+  "capture": "https://web.archive.org/web/20261225155223/https://www.stephenskilton.com/decktech_archives/17969/",
+  "job_id": "spn2-a0e1a87621288138f3035cf67b10c0f32062b156",
+  "last": "2026-12-25T15:55:21Z",
+  "status": "ok",
+  "tries": 3,
+  "verify": {
+   "at": "2026-12-25T15:55:21Z",
+   "defer": "manpc",
+   "error": "capture HTTP 503"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17976/": {
   "capture": "",
