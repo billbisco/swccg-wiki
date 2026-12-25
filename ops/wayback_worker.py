@@ -2400,17 +2400,47 @@ def main() -> int:
         path = control_directory(a.repo) / "health.json"
         print(path.read_text(encoding="utf-8") if path.exists() else '{"outcome":"not_recorded"}')
         return 0
+    linking = native_ids is None and os.environ.get("WAYBACK_LINK", "1") != "0"
+    linked = linking and link_if_owed(a.repo.resolve())
     minutes = a.minutes if native_ids is not None else save_minutes(a.minutes, time.monotonic() - PROCESS_START)
     run(a.repo.resolve(), minutes, native_object_ids=native_ids)
-    if native_ids is None and os.environ.get("WAYBACK_LINK", "1") != "0":
-        # Story #1320: add verified captures to the wiki. Never raises; time-boxed.
-        import wayback_link
-        budget = link_budget(time.monotonic() - PROCESS_START)
-        if budget is None:
-            print("WAYBACK-LINK skipped: run used its time (unit start timeout)", flush=True)
-        else:
-            wayback_link.run_safe(a.repo.resolve(), seconds=budget[0], ia_seconds=budget[1])
+    if linking and not linked:
+        link_after_run(a.repo.resolve())
     return 0
+
+
+def link_owed_file() -> Path:
+    import wayback_link
+    return wayback_link.STATE_FILE.parent / "linker-owed"
+
+
+def link_if_owed(repo: Path) -> bool:
+    """The last run left the wiki linker no time: it goes first now, before the saves (which then get
+    what is left). Without this, long confirm phases starved it for as long as they lasted (#1785)."""
+    import wayback_link
+    owed = link_owed_file()
+    if not owed.exists():
+        return False
+    seconds, ia_seconds = link_budget(0.0)
+    print("WAYBACK-LINK first: the last run left it no time", flush=True)
+    owed.unlink(missing_ok=True)
+    wayback_link.run_safe(repo, seconds=seconds, ia_seconds=ia_seconds)
+    return True
+
+
+def link_after_run(repo: Path) -> None:
+    """Story #1320: add verified captures to the wiki. Never raises; time-boxed."""
+    import wayback_link
+    budget = link_budget(time.monotonic() - PROCESS_START)
+    if budget is not None:
+        wayback_link.run_safe(repo, seconds=budget[0], ia_seconds=budget[1])
+        return
+    print("WAYBACK-LINK skipped: run used its time (unit start timeout); it goes first next run", flush=True)
+    try:
+        link_owed_file().parent.mkdir(parents=True, exist_ok=True)
+        link_owed_file().touch()
+    except OSError as ex:
+        print("WAYBACK-LINK-ERR owed marker", type(ex).__name__, flush=True)
 
 
 PROCESS_START = time.monotonic()
