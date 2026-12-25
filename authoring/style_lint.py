@@ -511,7 +511,8 @@ def card_title_phrases():
         try:
             with open(CARD_TITLE_FILE, encoding="utf-8") as fh:
                 names = set(json.load(fh).values())
-        except (OSError, ValueError):
+        except (OSError, ValueError) as e:
+            print(f"style_lint: no card titles ({e}); card titles with a banned word will be flagged", file=sys.stderr)
             names = set()
         phrases = set()
         for n in names:

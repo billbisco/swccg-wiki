@@ -328,6 +328,13 @@ class TemplateSourcesHeading(unittest.TestCase):
 class BannedWordsSkipNames(unittest.TestCase):
     """Chief, 2026-10-20: card titles and link text are names, not the editor's voice."""
 
+    @classmethod
+    def setUpClass(cls):
+        # without this file the linter knows no card titles, and three of these tests fail for no visible reason
+        if not os.path.exists(L.CARD_TITLE_FILE):
+            raise AssertionError("authoring/card_title_map.json is missing (sparse checkout?): "
+                                 "git sparse-checkout add /authoring/card_title_map.json")
+
     def test_2009_reorganization_card_title_not_banned(self):
         text = fx("2009_Virtual_Block_Reorganization.r94305.wiki")
         self.assertIn("# We Have A Prisoner &amp; I Can't Shake Him!", text)
