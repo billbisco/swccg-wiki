@@ -9,7 +9,13 @@
  "accountant": {
   "reject": {},
   "accept": {},
-  "notes": {}
+  "notes": {},
+  "given": {
+   "The Mythrol / •The Mythrol (Virtual Set 0)": [
+    "lore",
+    "Mythrol accountant."
+   ]
+  }
  },
  "admiral": {
   "reject": {
@@ -24,7 +30,21 @@
  "assassin": {
   "reject": {},
   "accept": {},
-  "notes": {}
+  "notes": {},
+  "given": {
+   "IG-88 (Dagobah)": [
+    "subtype",
+    "Assassin Droid"
+   ],
+   "IG-88 With Riot Gun (Enhanced Cloud City)": [
+    "subtype",
+    "Assassin Droid"
+   ],
+   "IG-88, Renegade Droid (Virtual Block 6)": [
+    "subtype",
+    "Assassin Droid"
+   ]
+  }
  },
  "Black Sun agent": {
   "reject": {},
@@ -127,7 +147,8 @@
    "Lieutenant s'Too Vees (Death Star II)": "lore: he turned down a rear guard assignment",
    "Tamtel Skreej": "lore: Lando posed as a guard (disguise; not a guard in the Players Committee card data)",
    "Keder The Black": "lore: disguised as a Coruscant Guard",
-   "Weequay Skiff Master (Jabba's Palace)": "lore: they dislike the Nikto guards"
+   "Weequay Skiff Master (Jabba's Palace)": "lore: they dislike the Nikto guards",
+   "Captain Panaka": "Advanced Rulebook, Specific Rulings: \"Captain Panaka is NOT a royal guard\"; the lore names the guard he leads"
   },
   "accept": {},
   "notes": {},
@@ -183,7 +204,9 @@
   "notes": {}
  },
  "ISB Agent": {
-  "reject": {},
+  "reject": {
+   "Chyler (Special Edition)": "lore: Chyler placed several ISB agents in the miner's guild; it does not call Chyler one"
+  },
   "accept": {},
   "notes": {}
  },
@@ -195,7 +218,8 @@
  "leader": {
   "reject": {
    "Pops (Premiere)": "lore names Gold Leader",
-   "Tiree (A New Hope)": "lore names Gold Leader"
+   "Tiree (A New Hope)": "lore names Gold Leader",
+   "Max Rebo (Jabba's Palace)": "Advanced Rulebook, Max Rebo: not a leader; every physical copy reads \"Head of the Max Rebo band\""
   },
   "accept": {},
   "notes": {}
@@ -249,6 +273,9 @@
   },
   "notes": {
    "CB-23 (Virtual Set 23)": "game text: “While with Kazuda, Poe, or Rey, gains Resistance Agent.” (conditional)"
+  },
+  "when": {
+   "CB-23 (Virtual Set 23)": "While with Kazuda, Poe or Rey"
   }
  },
  "Royal Naboo Security": {
@@ -306,7 +333,10 @@
   "notes": {
    "Chewbacca, Protector": "game text: “Deploys free to Coruscant and is a spy there.” (conditional)"
   },
-  "rx": "\\bsp(?:y|ies|y's|ies')\\b"
+  "rx": "\\bsp(?:y|ies|y's|ies')\\b",
+  "when": {
+   "Chewbacca, Protector": "While on Coruscant"
+  }
  },
  "tax collector": {
   "reject": {},
@@ -333,7 +363,13 @@
    "#Ric Olié, Bravo Leader": "lore: led the attack on the Trade Federation Droid Control Ship"
   },
   "accept": {},
-  "notes": {}
+  "notes": {},
+  "given": {
+   "TC-14 (Coruscant)": [
+    "lore",
+    "Trade-Federation-owned protocol droid used by the Neimoidians to distract the Jedi until a plan could be conceived to deal with them."
+   ]
+  }
  },
  "trooper": {
   "reject": {
@@ -359,5 +395,24 @@
    "TROOPER",
    "BIKER_SCOUT"
   ]
+ },
+ "_kinds": {
+  "reject": {},
+  "accept": {
+   "Echo Base trooper": [
+    "Sergeant Hollis (Special Edition)"
+   ]
+  }
+ },
+ "_female": {
+  "accept": {
+   "Gweeta (Reflections Gold)": "lore: \"her prospective buyers\"",
+   "Scout Mercenary": "game text: \"she may use its defense value\"",
+   "Treva Horme (Cloud City)": "lore: \"Primary saleswoman\""
+  },
+  "both": {
+   "Owen Lars & •Beru Lars": "Specific Rulings: both male and female"
+  },
+  "reject": {}
  }
 }

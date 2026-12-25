@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import species as S
 import gen
 from gen import *
-WORDS = [w for w in DEC if w not in S.ENUM]
+WORDS = [w for w in DEC if w not in S.ENUM and not w.startswith('_')]
 JP = [json.loads(l) for l in open(os.path.join(DATA, 'wiki_cards.jsonl'), encoding='utf-8')]
 JP = [c for c in JP if c.get('language')]
 JF = collections.defaultdict(list)
@@ -68,26 +68,29 @@ def build():
             for p, x in y.items(): spec[p].append(w); why[p + '|' + w] = x
             diff += [(w, r['head'], p) for p in n]
     return chars, spec, why, diff
-def covered(c, words):
-    '''True when the article's Characteristics list holds nothing beyond the row (and defines no reference)'''
-    t = c.get('characteristics') or ''
-    if not t.strip(): return False
-    if re.search(r'<ref[^>/]*>', t): return False
-    t = re.sub(r'<ref[^>]*/>', '', t)
-    for ln in t.split('\n'):
-        ln = ln.strip()
-        if not ln: continue
-        if not ln.startswith('*'): return False
-        it = norm(clean(ln.lstrip('* ')))
-        ok = False
-        for w in words:
-            k = cfg(w)
-            if it.lower() == w.lower() or k['rx'].fullmatch(it): ok = True
-        if not ok: return False
-    return True
-def row(sp, ch, cov):
-    a = [f's{i}={w}' for i, w in enumerate(sp, 1)] + [f'c{i}={w}' for i, w in enumerate(ch, 1)]
-    return '{{Card characteristic row|part={{{part|}}}' + ('|list=covered' if cov else '') + ''.join('|' + x for x in a) + '}}'
+from rowdata import rowdata, OBJ
+SHOW = ('species', 'chars', 'when', 'droid', 'gender', 'attrs')
+def row(d):
+    a = ['d%d=%s' % x for x in enumerate(d['droid'], 1)] + (['r=1'] if d['runit'] else []) + (['sec=1'] if 'Security Patrol' in d['droid'] else [])
+    a += ['s%d=%s' % x for x in enumerate(d['species'], 1)]
+    for i, w in enumerate(d['chars'], 1):
+        a.append(f'c{i}={w}')
+        if d['kinds'].get(w): a.append(f'n{i}=' + ', '.join(d['kinds'][w]))
+    for i, (lab, ws) in enumerate(d['when'], 1):
+        a.append(f'w{i}={lab}'); a += [f'w{i}c{j}={x}' for j, x in enumerate(ws, 1)]
+    if d['gender']: a.append('g=' + d['gender'])
+    a += ['a%d=%s' % (i, x[1]) for i, x in enumerate(d['attrs'], 1)]
+    return '{{Card characteristic row|part={{{part|}}}' + ''.join('|' + x for x in a) + '}}'
+def alldata():
+    chars, spec, why, diff = build()
+    o = {}
+    for c in list(P.values()) + JP:
+        if c.get('type') != 'Character': continue
+        d = rowdata(c, spec.get(c['page'], []), chars.get(c['page'], []))
+        if any(d[k] for k in SHOW): o[c['page']] = d
+    lack = sorted((set(chars) | set(spec)) - set(o))
+    assert not lack, lack                                            # every page of the characteristic and species tables has a row
+    return o, why, diff
 def bucket(p): return p[0].upper() if p[0].upper() in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' else ('0' if p[0].isdigit() else None)
 HEAD = "<includeonly>{{#switch:{{{page|}}}\n"
 def btext(b, d):
@@ -98,18 +101,15 @@ def btext(b, d):
             "Generated from card data by swccg-wiki <code>authoring/characteristics/infobox.py</code>; regenerate rather than edit by hand. When a card page is created or moved, add its title here.\n\n[[Category:Templates]]\n</noinclude>")
 if __name__ == '__main__':
     od = sys.argv[1]; os.makedirs(od, exist_ok=True)
-    chars, spec, why, diff = build()
-    allc = dict(P); allc.update({c['page']: c for c in JP})
-    data, B, odd = {}, collections.defaultdict(dict), []
-    for p in sorted(set(chars) | set(spec)):
-        sp, ch = spec.get(p, []), chars.get(p, []); cov = covered(allc[p], sp + ch)
-        data[p] = dict(species=sp, chars=ch, covered=cov)
-        b = bucket(p)
-        if b is None: odd.append(p); continue
-        B[b][p] = row(sp, ch, cov)
+    data, why, diff = alldata()
+    B, odd = collections.defaultdict(dict), []
+    for p, d in data.items():
+        if bucket(p) is None: odd.append(p); continue
+        B[bucket(p)][p] = row(d)
     json.dump(data, open(os.path.join(od, 'data.json'), 'w'), indent=0, ensure_ascii=False)
     json.dump(dict(why=why, diff=diff, odd=odd), open(os.path.join(od, 'diff.json'), 'w'), indent=0, ensure_ascii=False)
     for b, d in B.items(): open(os.path.join(od, 'bucket_' + b + '.wiki'), 'w', encoding='utf-8').write(btext(b, d))
-    print('pages', len(data), 'species', sum(map(len, spec.values())), 'chars', sum(map(len, chars.values())), 'covered', sum(x['covered'] for x in data.values()),
-          'max species', max(len(x['species']) for x in data.values()), 'max chars', max(len(x['chars']) for x in data.values()), 'left out', len(diff), 'odd titles', odd, 'buckets', len(B))
+    n = collections.Counter(k for d in data.values() for k in SHOW if d[k])
+    print('pages', len(data), dict(n), 'odd titles', odd, 'buckets', len(B), 'max', {k: max(len(d[k]) for d in data.values()) for k in SHOW if k != 'gender'})
+    print('objective lines', collections.Counter(re.sub(r'.*\|(.*)\]\]', r'\1', l) for d in data.values() for l, _ in d['when']))
     print(collections.Counter(re.sub(r', as .*', '', v) for v in why.values()))

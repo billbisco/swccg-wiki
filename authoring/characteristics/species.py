@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
 from gen import *
 NAMES = json.load(open(os.path.join(DATA, 'species_names.json')))
+NAMES.update({'PAUAN': "Pau'an", 'CHORIN': 'Chorin'})     # printed on cards, not in the GEMP enum
 GS = json.load(open(os.path.join(DATA, 'gemp_species.json')))
 SDEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'species_decisions.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'species_decisions.json')) else {}
 ENUM = {v: k for k, v in NAMES.items()}
@@ -29,8 +30,8 @@ def srows(w):
         fields = {f for f, s, pp in r['evidence']}
         lead = re.compile(r"^(?:(?:Female|Male|Young|Elderly|Old|Ancient|Veteran|Former|Elite|Mighty|Stout|Devious|Cunning|Ruthless|Wily|Shrewd|Clever|Brave|Fearless|Loyal|Proud|Skilled|Notorious|Infamous|Famous|Legendary|Powerful|Wealthy|Large|Small|Huge|Diminutive|Sly) )*" + gen.DEC[w]['rx'])
         selfl = [s for f, s, pp in r['evidence'] if f == 'lore' and lead.match(re.sub(r"''+", '', s)) and len(s.split()) <= 5 and not re.search(r'\b(?:is|are|was|were|has|have|tend|and)\b', s)]
-        if fields & {'title', 'game text', 'accepted'} or g or p or selfl:
-            if selfl and not (fields & {'title', 'game text', 'accepted'} or g or p): r['note'] = (r.get('note') or '')
+        if fields & {'title', 'game text', 'accepted', 'ruling'} or g or p or selfl:
+            if selfl and not (fields & {'title', 'game text', 'accepted', 'ruling'} or g or p): r['note'] = (r.get('note') or '')
             keep.append(r)
         else: rev.append((r['fam'], 'lore mentions the word; neither GEMP nor PC data gives the card this species: ' + '; '.join(s for f, s, pp in r['evidence'])[:300]))
     fams = {r['fam'] for r in keep}

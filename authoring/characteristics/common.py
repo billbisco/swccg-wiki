@@ -24,14 +24,14 @@ ORD = _j('famorder.json', {})
 SETPAGE = _j('setpage.json', {})
 def clean(s):
     s = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", '', s or '', flags=re.S)
-    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r'\1', s)
     s = re.sub(r"\{\{!\}\}", '|', s)
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r'\1', s)
     return re.sub(r"'''?|<[^>]+>", '', s).replace('&lt;', '<').replace('&gt;', '>').strip()
 def cleanb(s):
     '''clean() but keeps bold/italic markup as printed (lore boldface, #72)'''
     s = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", '', s or '', flags=re.S)
-    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r'\1', s)
     s = re.sub(r"\{\{!\}\}", '|', s)
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r'\1', s)
     return re.sub(r"<[^>]+>", '', s).replace('&lt;', '<').replace('&gt;', '>').strip()
 def norm(t): return re.sub(r'\s+', ' ', re.sub(r"''+|•|<[^>]+>", '', t or '')).strip()
 def famkey(c):

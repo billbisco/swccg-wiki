@@ -7,6 +7,7 @@ Cross-check: swccg-gemp Keyword enum and the PC card JSON "characteristics" fiel
 import sys, os, json, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
+import rulings
 DEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'decisions.json'), encoding='utf-8'))
 def cfg(word):
     d = DEC.get(word, {})
@@ -17,7 +18,8 @@ def cfg(word):
     return dict(word=word, kw=set([g] if isinstance(g, str) else g),
                 rx=re.compile(pat + ''.join('|' + a for a in d.get('also', [])), re.I),
                 self_gt=re.compile(r"^(?:" + core + r"|(?:[\w.'’•-]+ ){0,3}(?:is|are) (?:also )?(?:considered )?(?:to be )?(?:a |an )?" + core + r")\.?$|^(?:he|she|it|this character) (?:is|may be treated as) (?:also )?(?:a |an )" + core, re.I),
-                reject=d.get('reject', {}), accept=d.get('accept', {}), notes=d.get('notes', {}),
+                other=re.compile(r'\b(?:another|others?)(?: of)?(?: your)?(?: [\w-]+)? ' + core, re.I),    # "your other troopers": he is one himself (Appendix D, Game Text)
+                given=d.get('given', {}), reject=d.get('reject', {}), accept=d.get('accept', {}), notes=d.get('notes', {}),
                 neg=re.compile('|'.join(d['neg']), re.I) if d.get('neg') else None,
                 reject_s=d.get('reject_sentence', {}), max_ability=d.get('max_ability'), types=d.get('types', ['Character']))
 def sentences(t): return [s.strip() for s in re.split(r'(?<!\bDr\.)(?<!\bMr\.)(?<!\bSgt\.)(?<=[.!?”"])\s+', t) if s.strip()]
@@ -38,6 +40,11 @@ def evidence(c, k):
         if hit(k, p) and not any(x in p for x in k['reject_s'].get(famkey(c), [])): ev.append(('lore', s))
     for s in sentences(clean(c.get('game_text'))):
         if k['self_gt'].search(k['neg'].sub(' ', s) if k['neg'] else s): ev.append(('game text', s))
+    if famkey(c) in k['given'] and not ev: ev.append(tuple(k['given'][famkey(c)]))     # words the pattern cannot find (droid subtype, back side)
+    if not ev: ev = [('game text', s) for s in sentences(clean(c.get('game_text'))) if k['other'].search(s)][:1]
+    if not ev or (ev and famkey(c) in k['reject'] and all(e[0] == 'lore' for e in ev)):
+        r = rulings.names(c, k['word'])                             # the rulebook names this card (Specific Rulings)
+        if r: ev.append(('ruling', r))
     return ev
 def mentions(c, k):
     return any(hit(k, clean(c.get(f))) for f in ('title', 'lore', 'game_text'))
@@ -45,7 +52,7 @@ def rows(word):
     k = cfg(word); out = []; review = []
     for fk, l in FAM.items():
         if not any(c.get('type') in k['types'] for c in l): continue
-        if not any(mentions(c, k) for c in l): continue
+        if fk not in k['given'] and not any(mentions(c, k) or rulings.names(c, word) for c in l): continue
         head = l[0]
         rej = k['reject'].get(fk)
         bys = collections.OrderedDict()
@@ -94,7 +101,10 @@ def note_for(r, word):
     if ti and norm(ti[0]) != r['title']: bits.append('title ' + ' / '.join(f"''{t}''" for t in ti))
     elif ti: bits.append('title')
     if lore: bits.append('lore: “' + lore[0].rstrip() + '”')
+    if any(f == 'subtype' for f, s, pp in r['evidence']): bits.append('subtype: “' + next(s for f, s, pp in r['evidence'] if f == 'subtype') + '”')
     if gt: bits.append('game text: “' + gt[0] + '”')
+    ru = [s for f, s, pp in r['evidence'] if f == 'ruling']
+    if ru and not (ti or lore or gt): bits.append('Advanced Rulebook, ' + rulings.where(ru[0]) + ': “' + ru[0] + '”')
     if r['partial']:
         bits.append('not ' + ', '.join(r['partial']) + ' printing' + ('s' if len(r['partial']) > 1 else ''))
     if r['note']: bits.append(r['note'])

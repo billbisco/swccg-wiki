@@ -1,0 +1,7 @@
+[Unit]
+Description=Phone alert with the last lines of a failed daily check (%i)
+# Started by OnFailure of the daily checks. Do not enable as a timer.
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'journalctl -u "$1" -n 40 -o cat --no-pager | head -c 3500 | /usr/local/sbin/swccg-ntfy-send "Wiki daily check: $1"' sh %i

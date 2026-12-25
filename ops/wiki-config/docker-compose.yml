@@ -1,0 +1,45 @@
+services:
+  wiki:
+    image: swccg/mediawiki:1.43.11-php8.3.36-live-cache1-names4
+    container_name: swccg_wiki
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:17003:80"
+    volumes:
+      - wiki_images:/var/www/html/images
+      - wiki_cache:/var/www/cache            # caching phase 1: l10n cdb + HTML file cache
+      - ./chrome:/swccg-chrome:ro
+      - ./SwccgChrome.php:/var/www/html/SwccgChrome.php:ro
+      - ./flaggedrevs-settings.php:/var/www/html/flaggedrevs-settings.php:ro
+      - ./extra-settings.php:/var/www/html/extra-settings.php:ro
+      - ./logo/swccg-wiki-logo.png:/var/www/html/resources/assets/swccg-wiki-logo.png:ro
+      - ./extensions/FlaggedRevs:/var/www/html/extensions/FlaggedRevs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MW_SITE_NAME: SWCCG Wiki
+      MW_SITE_SERVER: https://wiki.swccg.com
+
+  db:
+    image: mariadb:10.11
+    container_name: swccg_wiki_db
+    command: ["--key-buffer-size=768M"]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wiki}
+      MYSQL_USER: ${MYSQL_USER:-wiki}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - wiki_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  wiki_images:
+  wiki_db:
+  wiki_cache:
