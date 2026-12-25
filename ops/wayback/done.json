@@ -104547,14 +104547,28 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 406 hours, 39 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T13:06:01Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T17:18:05Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/24783/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/24807/": {
   "capture": "",
   "error": "no job_id: The same snapshot had been made 406 hours, 47 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T13:06:12Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T17:18:05Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/24807/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/24905/": {
@@ -210999,6 +211013,14 @@
    "sha1_b32": "X4DFNB46J6UFJCPOOQ3DVG5QLHPU2WCZ"
   }
  },
+ "https://swccg.com/wiki/images/2/23/": {
+  "capture": "",
+  "error": "error:no-request",
+  "job_id": "spn2-ec2aa991cbc21f5e67ac29c9e95cba62c5e0b605",
+  "last": "2026-12-25T17:26:37Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://swccg.com/wiki/images/2/23/2017_European_Championship_Day_2_decklists_01-15.pdf": {
   "capture": "https://web.archive.org/web/20261130171328/https://swccg.com/wiki/images/2/23/2017_European_Championship_Day_2_decklists_01-15.pdf",
   "job_id": "spn2-2c26a8c020b25c21fdc6dafcb0aa1a2a04f3bd26",
@@ -277853,6 +277875,21 @@
    "sha256": "25727a429ef22b06190e5c47a6504632f2020ebf5b58025b11dc948c313050e8"
   }
  },
+ "https://wiki.swccg.com/wiki/File:2018_European_Championship_17_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261225172046/https://swccg.com/wiki/File:2018_European_Championship_17_edited.jpg",
+  "job_id": "spn2-cbb6428e2fb6d4013719af46e6256168bef95953",
+  "last": "2026-12-25T17:26:34Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:26:34Z",
+   "bytes": 27468,
+   "capture_id": "https://web.archive.org/web/20261225172046id_/https://swccg.com/wiki/File:2018_European_Championship_17_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2c062835f1fab89557aff0f99b55fea4d4360676969dfead25bb261a45ef95bc"
+  }
+ },
  "https://wiki.swccg.com/wiki/File:2018_European_Championship_19.jpg": {
   "capture": "https://web.archive.org/web/20261125152043/https://swccg.com/wiki/File:2018_European_Championship_19.jpg",
   "job_id": "spn2-9589cd61c61e3792d402e145070ea052cada90fa",
@@ -303288,11 +303325,19 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2002-05-15-vegas-baby-lush-at-the-vegas-dpcd3660/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T23:12:25Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225171926/https://www.stephenskilton.com/decktech_archives/reports/2002-05-15-vegas-baby-lush-at-the-vegas-dpcd3660/",
+  "job_id": "spn2-89009c9a05ef90f4297949bdd1891d7fd29a4ecf",
+  "last": "2026-12-25T17:26:08Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:26:08Z",
+   "bytes": 81099,
+   "capture_id": "https://web.archive.org/web/20261225171926id_/https://www.stephenskilton.com/decktech_archives/reports/2002-05-15-vegas-baby-lush-at-the-vegas-dpcd3660/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "0fd4a8bfb3ea485b3b3130181a8999b78f39e136e977d363b200eaeab8f052bd"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2002-05-26-regional-warmup-livingston-nj-5-25-02d3691/": {
   "capture": "https://web.archive.org/web/20261027194536/https://www.stephenskilton.com/decktech_archives/reports/2002-05-26-regional-warmup-livingston-nj-5-25-02d3691/",
