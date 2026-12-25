@@ -24,7 +24,7 @@ server addresses and the data volume's number are left out.
 
 ## Not in this folder
 
-- The wiki image `swccg/mediawiki:1.43.11-php8.3.36-live-cache1-names4`. It is built on the server and holds two things that
+- The wiki image `swccg/mediawiki:1.43.15-php8.3.38-cache1-names4`. It is built on the server and holds two things that
   are in no public file: the extension `SWCCGAccountNames`, which `extra-settings.php` loads, and changes to four MediaWiki
   files (`UserNameUtils`, `MediaWikiTitleCodec`, `Title`, `User`). Without the image, a rebuilt wiki does not start.
   The recipe for the image is in the private operations repository, folder `wiki-image`; `build.sh` there makes the same image.

@@ -1,6 +1,6 @@
 services:
   wiki:
-    image: swccg/mediawiki:1.43.11-php8.3.36-live-cache1-names4
+    image: swccg/mediawiki:1.43.15-php8.3.38-cache1-names4
     container_name: swccg_wiki
     restart: unless-stopped
     ports:
