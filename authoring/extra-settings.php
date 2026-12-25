@@ -1,6 +1,17 @@
 <?php
 # WP-W1/W2 extras. Required from LocalSettings.php. No secrets.
 
+# 128M ran out while saving sessions (9 December 2026).
+ini_set( "memory_limit", "512M" );
+$wgMemoryLimit = "512M";
+
+# PHP notices go to the server log, never into the page. PHP has no php.ini here, so its default printed them to
+# visitors (seen on every page reached through a redirect). Command-line scripts still show them.
+if ( PHP_SAPI !== 'cli' ) {
+	ini_set( 'display_errors', '0' );
+	ini_set( 'log_errors', '1' );
+}
+
 wfLoadExtension( 'ParserFunctions' );
 wfLoadExtension( 'Cite' );
 wfLoadExtension( 'TemplateData' );
