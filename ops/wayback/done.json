@@ -74809,6 +74809,14 @@
    "sha256": "121eec68de947e72622ca986a762dd15a14463722bf897e17a071c417246a1ce"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/572b1aa611493049cb39.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-528577f83659c5c2021df25fd8c4eef1f3df55fb",
+  "last": "2026-12-25T18:05:03Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/5ced4c721b0fccc7e24c.wiki": {
   "capture": "https://web.archive.org/web/20261201110919/https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/5ced4c721b0fccc7e24c.wiki",
   "job_id": "spn2-b526ac2323d50fda3b050c56d96651c339e1eaac",
@@ -202662,14 +202670,16 @@
  "https://swccg.com/wiki/Jacy_Smith": {
   "capture": "https://web.archive.org/web/20261126084852/https://swccg.com/wiki/Jacy_Smith",
   "job_id": "spn2-689a4d44cc464c415d8a6077e2ef80a868c48230",
-  "last": "2026-11-26T09:09:02Z",
-  "status": "unverified",
+  "last": "2026-12-25T17:55:45Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-26T22:44:19Z",
+   "at": "2026-12-25T17:46:28Z",
    "capture_id": "https://web.archive.org/web/20261126084852id_/https://swccg.com/wiki/Jacy_Smith",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 0.905
   }
  },
  "https://swccg.com/wiki/Jarad_Konsker": {
@@ -203357,14 +203367,16 @@
  "https://swccg.com/wiki/Scott_Lingrell": {
   "capture": "https://web.archive.org/web/20261125121153/https://swccg.com/wiki/Scott_Lingrell",
   "job_id": "spn2-498dbdaa1d34717b22c8c5d57ed5f51a213cb9d5",
-  "last": "2026-11-25T12:14:16Z",
-  "status": "unverified",
+  "last": "2026-12-25T17:55:45Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-26T23:53:42Z",
+   "at": "2026-12-25T17:46:49Z",
    "capture_id": "https://web.archive.org/web/20261125121153id_/https://swccg.com/wiki/Scott_Lingrell",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "text",
+   "text_match": 0.926
   }
  },
  "https://swccg.com/wiki/Spencer_Gosiaco": {
@@ -239233,6 +239245,14 @@
    "method": "cdx-sha1",
    "sha1_b32": "QHEM2Z6MDAZKIWXY2WDJWZGIZQWXOLQT"
   }
+ },
+ "https://swccg.com/wiki/images/9/9c/2025_Oregon_State_Championship_4_edited.jpg": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-8859db853fffad9c8ec281ccc73715549aba1827",
+  "last": "2026-12-25T18:05:00Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://swccg.com/wiki/images/9/9c/ANH-D-hypo-hires.webp": {
   "capture": "https://web.archive.org/web/20261126152755/https://swccg.com/wiki/images/9/9c/ANH-D-hypo-hires.webp",
@@ -278468,6 +278488,21 @@
    "sha256": "d47efbe92562c8d082d7d8fd7be2e8d9350ffbd94633f434ad02d5e671266b44"
   }
  },
+ "https://wiki.swccg.com/wiki/File:2021_World_Championship_stream_commentators_4_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261225175821/https://swccg.com/wiki/File:2021_World_Championship_stream_commentators_4_edited.jpg",
+  "job_id": "spn2-9efdeed66b8bdb2a15c6f4e593c83a0e42f59979",
+  "last": "2026-12-25T18:04:56Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T18:04:56Z",
+   "bytes": 28201,
+   "capture_id": "https://web.archive.org/web/20261225175821id_/https://swccg.com/wiki/File:2021_World_Championship_stream_commentators_4_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8f8386599fd39bc448057de9a0ce7a4c59fe71c4b11907b8002b7f5d448c08a2"
+  }
+ },
  "https://wiki.swccg.com/wiki/File:2021_World_Championship_stream_commentators_5.jpg": {
   "capture": "https://web.archive.org/web/20261125180301/https://swccg.com/wiki/File:2021_World_Championship_stream_commentators_5.jpg",
   "job_id": "spn2-aea60a77e1ada729fd0c9b3b0ccf367ae09ecd5f",
@@ -292208,15 +292243,19 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17979/": {
-  "capture": "https://web.archive.org/web/20261225161319/https://www.stephenskilton.com/decktech_archives/17979/",
+  "capture": "https://web.archive.org/web/20261026015930/https://www.stephenskilton.com/decktech_archives/17979/",
   "last": "2026-12-25T16:37:38Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 3,
   "verify": {
-   "at": "2026-12-25T16:37:43Z",
-   "capture_id": "https://web.archive.org/web/20261225161319id_/https://www.stephenskilton.com/decktech_archives/17979/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026015930 (no capture at 20261225161319)"
+   "adopted_from": "https://web.archive.org/web/20261225161319/https://www.stephenskilton.com/decktech_archives/17979/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-25T17:58:06Z",
+   "bytes": 14284,
+   "capture_id": "https://web.archive.org/web/20261026015930id_/https://www.stephenskilton.com/decktech_archives/17979/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8282f865170961e7276950876ff48b210385f4c2f6cacfbedab7d07084486874"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17980/": {
@@ -300031,16 +300070,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/24516/": {
-  "capture": "https://web.archive.org/web/20261225165246/https://www.stephenskilton.com/decktech_archives/24516/",
+  "capture": "https://web.archive.org/web/20261013120444/https://www.stephenskilton.com/decktech_archives/24516/",
   "job_id": "spn2-77282cad7ba4c543cb82d9f5f1288acc9db3bf9e",
   "last": "2026-12-25T17:00:16Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T17:00:16Z",
-   "capture_id": "https://web.archive.org/web/20261225165246id_/https://www.stephenskilton.com/decktech_archives/24516/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261013120444 (no capture at 20261225165246)"
+   "adopted_from": "https://web.archive.org/web/20261225165246/https://www.stephenskilton.com/decktech_archives/24516/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-25T17:57:34Z",
+   "bytes": 13182,
+   "capture_id": "https://web.archive.org/web/20261013120444id_/https://www.stephenskilton.com/decktech_archives/24516/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "1072c566d9c57f319fd593a378d5a7d15071e52cd9f3264eb71133a404766674"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/24668/": {
