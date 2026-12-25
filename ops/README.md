@@ -114,6 +114,15 @@ separately. Do not infer that this change serializes unrelated backup writers.
 
 Rollback of the verify change: `/opt/swccg-backups/wayback-worker-<date>/rollback.sh` on the VPS (pins the previous worker with a systemd drop-in and maps verified/unverified back to ok), or revert the merge commit on GitHub.
 
+## Archive.org copies of our own files (`ia_item_backup.py`, `swccg-ia-backup`)
+
+Since 25 Dec 2026 (swccg-guild/work#1359) every run uploads first and deletes afterwards. archive.org keeps both in one task queue, and refused deletions used to end the run before the first upload.
+
+- **Order of uploads:** files archive.org has never had, then changed files, then earlier versions; the oldest first.
+- **Deletions:** 4 minutes at the end of a run, removals first. After a refusal they wait 15 minutes to 1 hour (removals) or 30 minutes to 6 hours (files that are gone from the wiki). A removal refused for 24 hours sends one phone alert a day.
+- **Removal list:** `/etc/swccg-ops/ia-removal-denylist.tsv` is read again before every upload. Without it nothing is sent or deleted.
+- **How much is only on our server:** the `IA-LEFT` line of each run, or `status-images.json` and `history.jsonl` in `/root/.local/state/swccg-ia-items`.
+
 ## Archive Droid stall guards (24 Dec 2026, swccg-guild/work#1359)
 
 From 15 to 24 Dec one URL (`x.com/Khalman`) opened the provider-wide circuit on

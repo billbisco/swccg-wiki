@@ -12,6 +12,16 @@ IA_S3_SECRET from /etc/swccg-ops/archive-org-s3.env); never prints them.
 Honours SlowDown / 503 / 429 and the account's task-queue limit; stops rather
 than pushing harder.
 
+Uploads come first, deletions after them (swccg-guild/work#1359, 25 Dec 2026).
+archive.org puts both in one task queue. When it refused deletions, the run used
+to end before the first upload, and new files stayed only on our server.
+- Order: files archive.org has never had, then changed files, then earlier versions.
+- Deletions have their own time and their own waiting period (deletes.json). A
+  refused one is tried again later and counted; it never ends the run.
+- A file on the removal list is never sent. The list is read again before every
+  upload, and without a readable list nothing is sent at all.
+- status-<group>.json and history.jsonl say how many files are still only on our server.
+
   python3 ops/ia_item_backup.py --group snapshots --minutes 50 [--limit N] [--dry-run]
   python3 ops/ia_item_backup.py --group images --minutes 50
   python3 ops/ia_item_backup.py --verify-only
@@ -48,18 +58,25 @@ SKIP_FILES = {"DELETED-after-wayback.log", ".htaccess", "README"}
 # (#1625 follow-up). Root-only, never committed: "sha1<TAB>name" per line (either column may be empty).
 DENYLIST = Path(os.environ.get("IA_DENYLIST", "/etc/swccg-ops/ia-removal-denylist.tsv"))
 PRUNE_MAX = int(os.environ.get("IA_PRUNE_MAX", "300"))
+DELETE_RETRY_S = 30
+# First and longest waiting period after archive.org refused a deletion. Removals go first
+# and wait less; copies of files that are simply gone can wait longer.
+DELETE_WAIT_S = {"denylist": (15 * 60, 60 * 60), "missing": (30 * 60, 6 * 3600)}
+DELETE_ALERT_S = 24 * 3600
 
 
 def load_denylist(path: Path | None = None) -> tuple[set, set]:
     """(sha1s, file names) that must not be on archive.org. Names are bare MediaWiki names
     (underscores); an images/archive/ copy "<ts>!Name" matches Name."""
-    sha, names = set(), set()
-    f = path or DENYLIST
     try:
-        lines = f.read_text(encoding="utf-8").splitlines()
+        return read_denylist(path or DENYLIST)
     except OSError:
-        return sha, names
-    for ln in lines:
+        return set(), set()
+
+
+def read_denylist(path: Path) -> tuple[set, set]:
+    sha, names = set(), set()
+    for ln in path.read_text(encoding="utf-8").splitlines():
         if not ln.strip() or ln.lstrip().startswith("#"):
             continue
         cols = ln.split("\t")
@@ -69,6 +86,23 @@ def load_denylist(path: Path | None = None) -> tuple[set, set]:
         if len(cols) > 1 and cols[1].strip():
             names.add(cols[1].strip().replace(" ", "_"))
     return sha, names
+
+
+class RemovalList:
+    """The removal list for uploads. Read again when it changes, so that a file listed
+    during a run is not sent any more. Raises OSError when it cannot be read."""
+
+    def __init__(self, path: Path | None = None):
+        self.path, self.lock, self.seen = path or DENYLIST, threading.Lock(), None
+        self.current()
+
+    def current(self) -> tuple[set, set]:
+        with self.lock:
+            st = self.path.stat()
+            mark = (st.st_mtime_ns, st.st_size, st.st_ino)
+            if mark != self.seen:
+                self.rows, self.seen = read_denylist(self.path), mark
+            return self.rows
 
 
 def bare_name(name: str) -> str:
@@ -235,6 +269,10 @@ class Stop(Exception):
     pass
 
 
+class DeleteRefused(Exception):
+    """archive.org did not take a deletion now. Uploads are not affected."""
+
+
 def request(method, url, auth=None, data=None, headers=None, timeout=600):
     h = {"User-Agent": UA, **(headers or {})}
     if auth:
@@ -248,7 +286,19 @@ def over_limit(auth: str, item: str) -> bool:
     q = urllib.parse.urlencode({"check_limit": 1, "accesskey": acc, "bucket": item})
     with request("GET", f"{S3}/?{q}", timeout=60) as r:
         j = json.loads(r.read())
+    if j.get("over_limit"):
+        # "detail" explains which limit it is; it must never carry the key into the log.
+        print("IA-LIMIT", item, json.dumps(j.get("detail"), sort_keys=True).replace(acc, "***")[:400], flush=True)
     return bool(j.get("over_limit"))
+
+
+def room(auth: str, item: str) -> bool:
+    """False when archive.org asks us to wait, or does not answer the question."""
+    try:
+        return not over_limit(auth, item)
+    except (OSError, ValueError) as e:
+        print("IA-LIMIT", item, "check failed:", type(e).__name__, flush=True)
+        return False
 
 
 def item_owner_ok(item: str, auth: str) -> bool:
@@ -285,9 +335,10 @@ def put(auth: str, item: str, name: str, path: Path, md5hex: str, meta: dict, fi
                 time.sleep(max(wait, int(ra) if ra and ra.isdigit() else 0)); wait *= 2
                 continue
             raise RuntimeError(f"HTTP {e.code}: {body[:160]}")
-        except OSError as e:
+        except FileNotFoundError:
+            raise RuntimeError("the file was removed or renamed during the run") from None
+        except OSError:
             time.sleep(wait); wait *= 2
-            last = str(e)[:120]
             continue
     raise Stop("archive.org S3 kept refusing; stopping this run")
 
@@ -296,8 +347,10 @@ def delete(auth: str, item: str, name: str) -> bool:
     """IA S3 DELETE of one file and its derivatives. True when gone (404 counts as gone)."""
     url = f"{S3}/{item}/{urllib.parse.quote(name)}"
     h = {"x-archive-cascade-delete": "1", "x-archive-keep-old-version": "0"}
-    wait = 30
-    for attempt in range(4):
+    why = ""
+    for attempt in range(2):
+        if attempt:
+            time.sleep(DELETE_RETRY_S)
         try:
             with request("DELETE", url, auth, None, h, timeout=120) as r:
                 r.read()
@@ -306,49 +359,125 @@ def delete(auth: str, item: str, name: str) -> bool:
             body = e.read()[:300].decode("utf-8", "replace")
             if e.code == 404:
                 return True
+            why = f"HTTP {e.code}: {' '.join(body.split())[:120]}"
             if e.code == 429:
-                raise Stop(f"429 from archive.org S3: {body[:120]}")
-            if e.code in (503, 500) or "SlowDown" in body:
-                ra = e.headers.get("Retry-After")
-                time.sleep(max(wait, int(ra) if ra and ra.isdigit() else 0)); wait *= 2
-                continue
-            raise RuntimeError(f"HTTP {e.code}: {body[:160]}")
-        except OSError:
-            time.sleep(wait); wait *= 2
-    raise Stop("archive.org S3 kept refusing deletes; stopping this run")
+                break
+            if e.code not in (500, 502, 503, 504) and "SlowDown" not in body:
+                raise RuntimeError(f"HTTP {e.code}: {body[:160]}")
+        except OSError as e:
+            why = type(e).__name__
+    raise DeleteRefused(why)
 
 
-def purge_ledger(auth: str, led: dict, deny: tuple[set, set], prune_missing: bool, dry_run: bool) -> dict:
-    """Delete from our image items (a) every ledger copy on the denylist and (b) with prune_missing,
-    copies whose file is gone from disk (deleted or renamed on the wiki). Ledger-based, so cheap."""
-    st: dict = {}
-    todo = []
+def load_deletes() -> dict:
+    """Waiting periods and refused deletions; never the only record of what to delete.
+    The list itself is worked out again from the ledger, the removal list and the disk."""
+    try:
+        data = json.loads((STATE / "deletes.json").read_text())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_deletes(data: dict) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = STATE / "deletes.json.part"
+    tmp.write_text(json.dumps(data, indent=0, sort_keys=True))
+    tmp.replace(STATE / "deletes.json")
+
+
+def plan_deletes(led: dict, deny: tuple[set, set], prune_missing: bool, unsent_sizes=frozenset()) -> dict:
+    """{"denylist": [keys], "missing": [keys]}: (a) every ledger copy on the removal list and
+    (b) with prune_missing, copies whose file is gone from disk (deleted or renamed on the wiki).
+    A gone file of the same size as one still to be sent may be its old name: that copy stays
+    until the new one is there."""
+    todo: dict = {"denylist": [], "missing": []}
+    missing = 0
     for key, r in list(led.items()):
         item, name = r.get("item", ""), r.get("name", "")
         if not item.startswith("swccg-wiki-images-"):
             continue
         if denied(name, r.get("sha1"), deny):
-            todo.append((key, "denylist"))
+            todo["denylist"].append(key)
         elif prune_missing:
             lp = local_path(item, name)
             if lp is not None and not lp.exists():
-                todo.append((key, "missing"))
-    missing = sum(1 for _, why in todo if why == "missing")
+                missing += 1
+                if r.get("size") not in unsent_sizes:
+                    todo["missing"].append(key)
     if missing and (not IMAGES.is_dir() or not any(IMAGES.iterdir()) or missing > PRUNE_MAX):
         print("IA-PRUNE refused", missing, "missing files (images volume unmounted or over IA_PRUNE_MAX",
               PRUNE_MAX, "); denylist deletes still run", flush=True)
-        todo = [t for t in todo if t[1] == "denylist"]
-    for key, why in todo:
-        r = led[key]
-        if dry_run:
-            st["would_delete_" + why] = st.get("would_delete_" + why, 0) + 1; continue
-        try:
-            delete(auth, r["item"], r["name"])
-        except RuntimeError as e:
-            print("IA-DEL-ERR", why, str(e)[:120], flush=True); st["delete_errors"] = st.get("delete_errors", 0) + 1; continue
-        led.pop(key, None)
-        st["deleted_" + why] = st.get("deleted_" + why, 0) + 1
-        time.sleep(GAP_S)
+        todo["missing"] = []
+    return todo
+
+
+def purge_ledger(auth: str, led: dict, deny: tuple[set, set], prune_missing: bool, dry_run: bool,
+                 seconds: float = 240, unsent_sizes=frozenset(), removals_only: bool = False,
+                 send=None) -> dict:
+    """Delete from our image items what plan_deletes() lists, removals first. A refusal starts a
+    waiting period for that kind of deletion and ends only this part. Never raises for a refusal."""
+    todo, state, st = plan_deletes(led, deny, prune_missing, unsent_sizes), load_deletes(), {}
+    if dry_run:
+        return {"would_delete_" + why: len(keys_) for why, keys_ in todo.items() if keys_}
+    deadline = time.monotonic() + seconds
+    since, waits = state.get("since", {}), state.get("waits", {})
+    now = time.time()
+    state["since"] = since = {k: since.get(k, now) for keys_ in todo.values() for k in keys_}
+    done = 0
+    try:
+        for why in ("denylist", "missing"):
+            if why == "missing" and removals_only:
+                break
+            wait = waits.get(why, {})
+            if not todo[why] or time.time() < wait.get("until", 0):
+                continue
+            refused = None
+            for number, key in enumerate(todo[why]):
+                if time.monotonic() >= deadline:
+                    break
+                r = led[key]
+                try:
+                    if number % 25 == 0 and not room(auth, r["item"]):
+                        raise DeleteRefused("task queue over limit")
+                    delete(auth, r["item"], r["name"])
+                except DeleteRefused as e:
+                    refused = str(e); break
+                except RuntimeError as e:
+                    print("IA-DEL-ERR", why, str(e)[:120], flush=True)
+                    st["delete_errors"] = st.get("delete_errors", 0) + 1; continue
+                led.pop(key, None); since.pop(key, None); done += 1
+                st["deleted_" + why] = st.get("deleted_" + why, 0) + 1
+                if done % 25 == 0:
+                    save_ledger(led)
+                time.sleep(GAP_S)
+            if refused is None:
+                waits.pop(why, None)
+            else:
+                times = wait.get("refusals", 0) + 1
+                first, longest = DELETE_WAIT_S[why]
+                pause = min(longest, first * 2 ** (times - 1))
+                waits[why] = {"refusals": times, "until": time.time() + pause, "reason": refused}
+                print("IA-DELETE-REFUSED", why, refused, "| next try in", int(pause // 60), "min", flush=True)
+                break  # one task queue: the other kind would be refused too
+    finally:
+        state["waits"] = waits
+        if done:
+            save_ledger(led)
+        save_deletes(state)
+    for why, keys_ in todo.items():
+        left = [k for k in keys_ if k in since]
+        if left:
+            st["waiting_" + why] = len(left)
+            st["waiting_" + why + "_hours"] = round((time.time() - min(since[k] for k in left)) / 3600, 1)
+    late = st.get("waiting_denylist", 0) and st["waiting_denylist_hours"] * 3600 >= DELETE_ALERT_S
+    if late and time.time() - state.get("alerted", 0) >= DELETE_ALERT_S:
+        if send is None:
+            from wayback_health_alert import notify as send
+        body = (f"archive.org has refused to delete {st['waiting_denylist']} files on the removal list for "
+                f"{st['waiting_denylist_hours']:.0f} hours. The job keeps trying. journalctl -u swccg-ia-backup")
+        if send("archive.org: removals are waiting", body):
+            state["alerted"] = time.time(); save_deletes(state)
     return st
 
 
@@ -399,6 +528,49 @@ def verify(led: dict, items: list[str]) -> dict:
     return stats
 
 
+TIERS = ("new", "changed", "earlier")
+
+
+def unsent(items: dict, led: dict, rej: dict, deny: tuple[set, set], group: str) -> list:
+    """Every file that archive.org does not have in its present form, the most exposed first:
+    (tier, mtime, item, name, size). Tier 0 has no copy there, 1 an older one, 2 is an earlier
+    version of a wiki file. Cheap: sizes and times only."""
+    out = []
+    for item, (root, _, _) in items.items():
+        for p in files_under(root):
+            try:
+                st = p.stat()
+            except OSError:
+                continue
+            name = str(p.relative_to(root))
+            key = f"{item}/{name}"
+            same = [r and r.get("size") == st.st_size and r.get("mtime") == int(st.st_mtime)
+                    for r in (led.get(key), rej.get(key))]
+            if any(same) or (group == "images" and bare_name(name) in deny[1]):
+                continue
+            tier = 2 if item == ARCHIVE_ITEM else 1 if key in led else 0
+            out.append((tier, st.st_mtime, item, name, st.st_size))
+    return sorted(out)
+
+
+def report(group: str, left: list, stats: dict, dry_run: bool) -> None:
+    """How many files are only on our server (or there only in an older form) after this run."""
+    row = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "group": group,
+           "uploaded": stats.get("uploaded", 0), "bytes_left": sum(x[4] for x in left)}
+    row.update({"left_" + t: sum(x[0] == i for x in left) for i, t in enumerate(TIERS)})
+    row.update({k: v for k, v in stats.items() if k.startswith(("deleted_", "waiting_"))})
+    print("IA-LEFT", json.dumps(row, sort_keys=True), flush=True)
+    if dry_run:
+        return
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = STATE / f"status-{group}.json.part"
+    tmp.write_text(json.dumps(row, sort_keys=True))
+    tmp.replace(STATE / f"status-{group}.json")
+    history = STATE / "history.jsonl"
+    lines = history.read_text().splitlines()[-4999:] if history.exists() else []
+    history.write_text("\n".join(lines + [json.dumps(row, sort_keys=True)]) + "\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--group", choices=["snapshots", "images"])
@@ -410,6 +582,8 @@ def main() -> int:
     ap.add_argument("--verify-only", action="store_true")
     ap.add_argument("--purge-denylist", action="store_true",
                     help="read every image item's metadata and delete denylisted files (full sweep)")
+    ap.add_argument("--delete-minutes", type=float, default=4,
+                    help="part of --minutes kept for deletions when some are due")
     ap.add_argument("--prune-missing", action="store_true",
                     help="with --group images: also delete copies of files deleted or renamed on the wiki")
     a = ap.parse_args()
@@ -421,21 +595,24 @@ def main() -> int:
         print("IA-VERIFY", json.dumps(st, sort_keys=True), flush=True)
         return 0
     auth = keys()
-    deny = load_denylist()
+    try:
+        removal = RemovalList()
+    except OSError as e:
+        print("IA-NO-REMOVAL-LIST", type(e).__name__, "nothing was sent or deleted", flush=True)
+        return 1
+    deny = removal.current()
     if a.purge_denylist:
-        st = purge_metadata(auth, deny, a.dry_run)
-        pl = purge_ledger(auth, led, deny, False, a.dry_run)
-        if not a.dry_run:
-            save_ledger(led)
+        try:
+            st = purge_metadata(auth, deny, a.dry_run)
+        except DeleteRefused as e:
+            print("IA-DELETE-REFUSED sweep", e, "| run it again later", flush=True)
+            return 1
+        pl = purge_ledger(auth, led, deny, False, a.dry_run, seconds=a.minutes * 60)
         print("IA-PURGE", json.dumps({**st, **pl}, sort_keys=True), "denylist", len(deny[0]), len(deny[1]), flush=True)
         return 0
-    deadline = time.monotonic() + a.minutes * 60
-    if a.group == "images":
-        pst = purge_ledger(auth, led, deny, a.prune_missing, a.dry_run)
-        if pst:
-            if not a.dry_run:
-                save_ledger(led)
-            print("IA-PURGE", json.dumps(pst, sort_keys=True), flush=True)
+    finish = time.monotonic() + a.minutes * 60
+    due = a.group == "images" and any(plan_deletes(led, deny, a.prune_missing).values())
+    deadline = finish - (min(a.delete_minutes, a.minutes / 2) * 60 if due else 0)
     stop = threading.Event()
     lock = threading.Lock()
     stats: dict = {}
@@ -445,9 +622,18 @@ def main() -> int:
         with lock:
             stats[k] = stats.get(k, 0) + n
 
+    def withheld(name, sha1hex):
+        shas, names = removal.current()
+        return (sha1hex or "") in shas or (a.group == "images" and bare_name(name) in names)
+
     def upload(item, name, key, p, st, md5hex, sha1hex, meta, first):
         if stop.is_set():
             return
+        try:
+            if withheld(name, sha1hex):  # listed since this file was queued
+                bump("skipped_denylist"); return
+        except OSError as e:
+            print("IA-STOP the removal list cannot be read:", type(e).__name__, flush=True); stop.set(); return
         try:
             put(auth, item, name, p, md5hex, meta, first)
         except Stop as e:
@@ -470,58 +656,73 @@ def main() -> int:
                 save_ledger(led)
         time.sleep(GAP_S)
 
+    items = {item: v for item, v in items_for(a.group).items() if v[0].is_dir()}
+    queue = unsent(items, led, rej, deny, a.group)
+    begun, parked, checks = set(), set(), {}
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
-        for item, (root, title, desc) in items_for(a.group).items():
-            if stop.is_set() or time.monotonic() > deadline:
+        inflight = []
+        for tier, _, item, name, _ in queue:
+            if stop.is_set() or time.monotonic() > deadline or (a.limit and sent[0] >= a.limit):
                 break
-            if not root.is_dir():
+            if item in parked:
+                continue
+            root, title, desc = items[item]
+            key, p = f"{item}/{name}", root / name
+            try:
+                st = p.stat()
+                if withheld(name, None):
+                    bump("skipped_denylist"); continue
+                md5hex, sha1hex = hashes(p)
+                if withheld(name, sha1hex):
+                    bump("skipped_denylist"); continue
+            except FileNotFoundError:
+                if not removal.path.exists():
+                    print("IA-STOP the removal list is gone", flush=True); stop.set(); break
+                continue  # removed or renamed since the scan
+            with lock:
+                row = led.get(key)
+                if row and row.get("sha1") == sha1hex:
+                    row.update(size=st.st_size, mtime=int(st.st_mtime))
+                    continue
+                first = item not in begun and not any(r.get("item") == item for r in led.values())
+            if first and not a.dry_run and not item_owner_ok(item, auth):
+                print("IA-ITEM taken", item, flush=True); parked.add(item); continue
+            begun.add(item)
+            sent[0] += 1
+            if a.dry_run:
+                bump("would_upload"); bump("bytes", st.st_size); continue
+            checks[item] = checks.get(item, 0) + 1
+            if checks[item] % 50 == 1 and not room(auth, item):
+                # The limit is asked per item. Try one other item before giving up for this run.
+                parked.add(item)
+                if len(parked) >= min(2, len(items)):
+                    print("IA-PAUSE task queue over limit; stopping this run", flush=True)
+                    stop.set(); break
                 continue
             meta = {"mediatype": "data", "collection": "opensource_media",  # Community Data
                     "title": title, "description": desc, "creator": "swccg.com", "subject": "Star Wars CCG",
                     "source": "https://swccg.com/"}
-            with lock:
-                first = not any(r.get("item") == item for r in list(led.values()))
-            if first and not a.dry_run and not item_owner_ok(item, auth):
-                print("IA-ITEM taken", item, flush=True); continue
-            inflight = []
-            for p in files_under(root):
-                if stop.is_set() or time.monotonic() > deadline or (a.limit and sent[0] >= a.limit):
-                    break
-                name = str(p.relative_to(root))
-                key = f"{item}/{name}"
-                st = p.stat()
-                row = led.get(key)
-                if row and row.get("size") == st.st_size and row.get("mtime") == int(st.st_mtime):
-                    continue
-                bad = rej.get(key)
-                if bad and bad.get("size") == st.st_size and bad.get("mtime") == int(st.st_mtime):
-                    bump("skipped_rejected"); continue
-                if a.group == "images" and bare_name(name) in deny[1]:
-                    bump("skipped_denylist"); continue
-                md5hex, sha1hex = hashes(p)
-                if a.group == "images" and sha1hex in deny[0]:
-                    bump("skipped_denylist"); continue
-                if row and row.get("sha1") == sha1hex:
-                    with lock:
-                        row.update(size=st.st_size, mtime=int(st.st_mtime))
-                    continue
-                sent[0] += 1
-                if a.dry_run:
-                    bump("would_upload"); bump("bytes", st.st_size); continue
-                if sent[0] % 50 == 1 and over_limit(auth, item):
-                    print("IA-PAUSE task queue over limit; stopping this run", flush=True)
-                    stop.set(); break
-                if first:  # the first PUT creates the item; let it finish alone
-                    upload(item, name, key, p, st, md5hex, sha1hex, meta, True)
-                    first = False
-                    continue
-                inflight.append(pool.submit(upload, item, name, key, p, st, md5hex, sha1hex, meta, False))
-                if len(inflight) >= a.workers * 2:
-                    inflight[0].result(); inflight.pop(0)
-            for f in inflight:
-                f.result()
-    save_ledger(led)
-    save_rejected(rej)
+            if first:  # the first PUT creates the item; let it finish alone
+                upload(item, name, key, p, st, md5hex, sha1hex, meta, True)
+                continue
+            inflight.append(pool.submit(upload, item, name, key, p, st, md5hex, sha1hex, meta, False))
+            if len(inflight) >= a.workers * 2:
+                inflight.pop(0).result()
+        for f in inflight:
+            f.result()
+    if not a.dry_run:
+        save_ledger(led)
+        save_rejected(rej)
+    left = unsent(items, led, rej, removal.current() if removal.path.exists() else deny, a.group)
+    if a.group == "images" and removal.path.exists():
+        # When archive.org stopped the uploads, only removals are still worth asking for.
+        pst = purge_ledger(auth, led, removal.current(), a.prune_missing, a.dry_run,
+                           seconds=max(30, finish - time.monotonic()),
+                           unsent_sizes={size for _, _, _, _, size in left}, removals_only=stop.is_set())
+        if pst:
+            print("IA-PURGE", json.dumps(pst, sort_keys=True), flush=True)
+            stats.update(pst)
+    report(a.group, left, stats, a.dry_run)
     total = {}
     for r in led.values():
         total[r["item"]] = total.get(r["item"], 0) + 1
