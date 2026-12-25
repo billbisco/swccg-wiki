@@ -297,6 +297,9 @@ def card_by_id(gid: str, side: str, title: str) -> dict | None:
         if c["cardId"] == gid:
             return c
     target = gemp_map.alias_target(gid)
+    if not target and gemp_map.is_text_state(gid) and gemp_map.in_target(gid):
+        # Card203_013o has no "* Title:" header, so the class index lacks it: same card as the bare id, older text
+        target = gemp_map.bare_id(gid)
     if target:
         for c in gemp_map.all_cards():
             if c["cardId"] == target:
