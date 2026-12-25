@@ -9759,7 +9759,6 @@ def sneed_ds_page() -> str:
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -9848,7 +9847,6 @@ def tulsa_mini_open() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10041,7 +10039,6 @@ def cross_ls_page() -> str:
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -10124,7 +10121,6 @@ def origins_2002_open() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10178,7 +10174,6 @@ These ten cards were posted as Defensive Shields outside the 60. They do not cou
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -10277,7 +10272,6 @@ def houston_mini_open() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10345,7 +10339,6 @@ def houston_dpc() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10392,7 +10385,6 @@ def burnett_ds_page() -> str:
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -10527,7 +10519,6 @@ def dantooine_regionals() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -12438,7 +12429,6 @@ def coruscant_regionals() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -12485,7 +12475,6 @@ def nyc_mini_open() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -12874,7 +12863,6 @@ These ten cards were posted as Defensive Shields outside the 60. They do not cou
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -12922,7 +12910,6 @@ def ralltiir_regionals_2002() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -13773,7 +13760,6 @@ def atkin_ds_page() -> str:
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -13820,7 +13806,6 @@ def alderaan_regionals_2002() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -13929,7 +13914,6 @@ def hunter_ls_page() -> str:
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -13984,7 +13968,6 @@ def vegas_dpc_2002() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -15067,7 +15050,6 @@ These ten cards were posted as Defensive Shields outside the 60. They do not cou
 <references />}}}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:2002]]
 """
 
@@ -15114,7 +15096,6 @@ def yavin4_regionals_2002() -> str:
 
 [[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 

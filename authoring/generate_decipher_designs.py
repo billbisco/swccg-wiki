@@ -1629,7 +1629,6 @@ def write_event_hub(event: str, recs: list[dict], meta: dict) -> None:
 {CATS}
 [[Category:Tournaments]]
 [[Category:{year}]]
-[[Category:Decklists]]
 """
     write_page(event, body)
 

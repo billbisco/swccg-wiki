@@ -446,7 +446,6 @@ def write_fred_2023_decks() -> list[str]:
 <references />}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:Dark Side decks]]
 [[Category:2023]]
 """
@@ -538,7 +537,6 @@ def write_fred_2023_decks() -> list[str]:
 <references />}}
 
 [[Category:Decklists]]
-[[Category:Tournaments]]
 [[Category:Light Side decks]]
 [[Category:2023]]
 """
