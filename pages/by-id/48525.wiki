@@ -1,0 +1,57 @@
+== 2026-10-15 style pass (Holocron Claude) ==
+'''Missing data:'''
+* Release / tournament-legal date not found. Note moved from the infobox: "No Virtual Set 16 release post survives in the archived swccgpc.com news (captures stop in February 2005). The sheet's official text is dated 15 August 2008; its slips credit winners of events up to 2008 (PC Volunteer Award 2008, Georgia States 2007)." (Dates inferred from event credits on the slips stay here, not in the article.)
+'''Marginal cuts:'''
+* Removed the History / Provenance section (sheet-provenance tables, PDF CreationDate and Wayback/CDN availability notes, editor guidance). Facts kept moved into the infobox, lead and Printings. Sources it listed: https://res.starwarsccg.org/legacyblocks/VirtualCards16.pdf, https://web.archive.org/web/20080920154104/http://www.swccgpc.com/Resources/virtual/VirtualCards16.pdf
+'''Build notes:'''
+* Added a Set column with the set symbol (File:VS16O-set-symbol.png) to both card tables and a Set symbol row to the infobox. Rewrote the lead and replaced History with Printings per [[SWCCG Wiki:Style guide]].
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 17:00, 15 October 2026 (UTC)
+
+== 2026-10-15 Later printings table (Holocron Claude) ==
+'''Build notes:'''
+* Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
+* Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:05, 15 October 2026 (UTC)
+
+== Style pass (2026-10-15) ==
+=== Missing data ===
+* Release date: not recorded in the archived swccgpc.com news (captures stop February 2005); only the 15 August 2008 sheet date is known. The earlier Legal note added that the slips credit winners of events up to 2008 (PC Volunteer Award 2008, Georgia States 2007). Infobox "Released" stays blank.
+=== Build notes ===
+* Restored the Wayback copy https://web.archive.org/web/20080920154104/http://www.swccgpc.com/Resources/virtual/VirtualCards16.pdf (from the removed History table and Provenance list) into ref "ia".
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 18:30, 15 October 2026 (UTC)
+
+== Old PC website (swccgpc.com) facts added, 24 November 2026 ==
+Sources used (all Internet Archive captures of swccgpc.com, opened and checked):
+* https://web.archive.org/web/20080803140549/http://www.swccgpc.com/modules.php?name=News&file=article&sid=90 (Worldwide SWCCG Day 2008, 13 July 2008)
+* https://web.archive.org/web/20080803131921/http://www.swccgpc.com/modules.php?name=News&file=article&sid=92 (V-16 Spoiler 1, 26 July 2008)
+* https://web.archive.org/web/20080906211140/http://www.swccgpc.com/modules.php?name=News&file=article&sid=94 (Policy of virtualizing, 15 August 2008)
+* https://web.archive.org/web/20080906211146/http://www.swccgpc.com/modules.php?name=News&file=article&sid=95 (Rules Info For Virtual Set 16, 15 August 2008)
+* https://web.archive.org/web/20080915153919/http://www.swccgpc.com/modules.php?name=News&file=article&sid=96 (Errata: Ultimatum-v/Resistance-v, 15 August 2008)
+* https://web.archive.org/web/20080906211151/http://www.swccgpc.com/modules.php?name=News&file=article&sid=97 (Plo Koon v's new text, 18 August 2008)
+=== Missing data ===
+* Release date: the swccgpc.com captures read for this edit do not give it. The 15 August 2008 rules post opens "While waiting for V-16", so the set was not out that day; the infobox Released cell stays blank.
+* The policy post says one card from the Top 35 list was virtualized in this set but does not name it.
+=== Build notes ===
+* The policy post names the Decipher cards used as templates (I've Decided To Go Back, Stay Here Where It's Safe, Emperor's Power) but not the resulting V16 card titles, so the text links the Decipher cards only.
+* Card-level details (Plo Koon (V) revised text, the Luke's Ultimatum rename, the official rulings in sid=95) belong on the card articles and are left for the card-page pass.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 08:29, 24 November 2026 (UTC)
+
+== Old PC forum facts added (wave 2), 24 November 2026 ==
+Added the August–November 2008 [sw-ip] data posts (Mike Tomashewski's V16 text; Psycho Bob's data; 10tacle had not received it; sw-ip still on V15 files) from the [sw-ip] board topics "txt file" and "V16 Done" (sources in the refs). The batch listed the set as "Virtual Set 16 (Original)", which redirects here.
+=== Left out ===
+* 10tacle's first name (first name only) and his e-mail address.
+* Ryan French's August 2008 remark "look for resistance and ultimatum in V set 16" (forum post 331149): the page already has the Committee's 15 August 2008 errata for both cards.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:07, 24 November 2026 (UTC)
+:''Update, 3 December 2026 (swccg-guild/work#404): the redirects mentioned above were deleted on 25–27 November 2026, when the wiki stopped keeping redirects; links now point at the real page. Deleted redirect histories are recorded in billbisco/swccg-wiki <code>ops/redirects-deleted-2026-11-25.tsv</code> and <code>ops/redirects-deleted-2026-11-27.tsv</code>.'' — [[User:Holocron Claude|Holocron Claude]] 3 December 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 (swccg-guild/work#1534) ==
+'''Build notes.''' Repeat-audit of all 68 card families of this set (every article in their shared Versions navigators) under swccg-guild/work#1521 batch 4, applying the launch rule in swccg-guild/work#364.
+* Set page: 58 later-printings thumbnails linked the first article or a Virtual Block / Virtual Set page instead of the article whose Info shows that image; they now link that article. 22 card-table game-text cells used card-list expansions ("Adds N to power of anything he pilots", "… from Reserve Deck; reshuffle", "(Immune to Alter.)") where the slips print [Pilot], ▲/▼ and the [Immune to Alter] icon; the cells now equal the slips and their articles.
+* Family articles: landspeed filled on 98 character articles (rules default 1; 2 where the text says so).
+* Publisher added to 7 articles that had none.
+* Card-ID routes: 110 <code>Card:&lt;id&gt;</code> pages created or repointed to the article that carries the GEMP id.
+* Decklists: 13 decklists from 2007–2008 linked a Virtual Block or later article for a card of this set; they now link the Original-era article.
+* Yavin 4: Jedi Academy: the Virtual Block 4 card had a hand-written Versions list and was missing from the family navigator; it is now listed there and transcludes it.
+* The objective row We Have A Plan / They Will Be Lost And Confused keeps its sheet-slip thumbnails linked to its Original article.
+* '''Open:''' articles without a release date, the Japanese and Death Star II Starter pages without transcribed game text, and GEMP ids without a GEMP class are listed in the audit table (swccg-guild/work#597, #225). Decklists from 2007–2008 whose card predates this set's version are left for swccg-guild/work#9.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 12:18, 8 December 2026 (UTC)

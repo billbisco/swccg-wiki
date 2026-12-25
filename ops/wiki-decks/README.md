@@ -1,0 +1,27 @@
+# GEMP deck files for wiki deck pages
+
+Work: swccg-guild/work#1797. Every deck page of the wiki that has a complete list but no uploaded GEMP file gets one from
+here, made again each night. Nothing is uploaded to the wiki and no deck page is edited.
+
+| Part | Where |
+|---|---|
+| Program | `authoring/decks/gemp_files.py` (converter: `authoring/regen_gemp_from_wiki.py`) |
+| Pages that get no file yet | `authoring/decks/gemp_files_hold.txt`, and `hold-local.txt` in the data folder on the server |
+| Nightly run, 06:20 UTC | `swccg-wiki-decks.timer` -> `run.sh` |
+| Files | `https://swccg.com/wikidecks/deck-<page id>.txt` |
+| Which decks have one | `https://swccg.com/wikidecks/index/<page id mod 64>.json` |
+| What was left out, and why a page has no file | `/mnt/HC_Volume_107153504/wiki-decks/work/report.tsv` |
+| Opened by GEMP | `deckBuild.html?wikideck=deck-<page id>.txt` |
+| Button and Download on the wiki page | `open-in-gemp.js`, the part of `MediaWiki:Common.js` |
+
+By hand: `systemctl start swccg-wiki-decks`, then `journalctl -u swccg-wiki-decks -n 5`.
+
+Install: clone this repository to `/opt/swccg-ops/wiki-decks/repo` (sparse: `authoring ops`), copy the two unit files to
+`/etc/systemd/system`, `nginx-wikidecks.conf` to `/etc/nginx/snippets/swccg-wikidecks.conf` and include it in the
+swccg.com server block, `systemctl enable --now swccg-wiki-decks.timer`.
+
+`hold-local.txt` must exist (root only, mode 600). Without it, or when it is empty, the program stops and makes nothing.
+
+Take away: remove the include and reload nginx, disable the timer. The wiki script then finds no index and shows no button.
+
+There is no backup of the files: they can be made again from the wiki at any time.

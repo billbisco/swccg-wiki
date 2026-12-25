@@ -1,0 +1,6 @@
+# name | script and arguments, run in this order by infobox_daily.py. Exit 0 = in order, 1 = drift, anything else = could not check.
+# {authoring} this repository's authoring folder, {cards} the fresh card dump, {gemp} the swccg-gemp folder, {data} the input folder.
+Species and characteristics | {authoring}/characteristics/infobox_lint.py
+Card addresses used by GEMP | {authoring}/card_links/card_links.py --gemp {gemp} --cards {cards}
+Capacity and permanent pilots | {authoring}/capacity/capacity_lint.py
+Weapon, device, starship, vehicle and creature groups | {authoring}/groups/groups_lint.py

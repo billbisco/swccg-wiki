@@ -1,0 +1,12 @@
+services:
+  wiki:
+    volumes:
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
+      - ./caching-settings.php:/var/www/html/caching-settings.php:ro
+      # one host: Apache maps /wiki/ onto the docroot ($wgScriptPath = /wiki)
+      - ./apache-wiki-prefix.conf:/etc/apache2/conf-enabled/zz-swccg-wiki-prefix.conf:ro
+      # site sign-in (client "wiki")
+      - ./extensions/SwccgSso:/var/www/html/extensions/SwccgSso:ro
+      - ./sso-settings.php:/var/www/html/sso-settings.php:ro
+      # sign-in log, kept 30 days on the data volume
+      - /mnt/<volume>/wiki-sso-logs:/var/log/wiki-sso

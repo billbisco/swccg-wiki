@@ -1,0 +1,13 @@
+[Unit]
+Description=Compare the wiki's live settings with the saved copies (read only)
+After=docker.service
+OnFailure=swccg-daily-check-alert@%n.service
+
+[Service]
+Type=oneshot
+Nice=10
+TimeoutStartSec=5min
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ExecStart=/usr/bin/python3 -B /opt/swccg-ops/repos/swccg-wiki/ops/wiki-config/check_drift.py
