@@ -35,14 +35,16 @@ def gemp_ids(root):
     js = open(os.path.join(root, 'src/gemp-swccg-async/src/main/web/js/gemp-016/cards/CardImages.js'), encoding='utf-8').read()
     ids |= set(re.findall(r'["\'](\d+_\d+ai)["\']\s*:', js))
     return ids, alias
+BASE = {}      # id -> revision of its address page as read; sent with the save, so a newer edit is never overwritten
 def addresses(wk):
     '''{id: article or None when dead}, by reading the whole Card: namespace'''
     ns = [k for k, v in wk.call(action='query', meta='siteinfo', siprop='namespaces')['query']['namespaces'].items() if v.get('name') == 'Card'][0]
     out, c = {}, {}
     while True:
-        r = wk.call(action='query', generator='allpages', gapnamespace=ns, gaplimit=500, prop='revisions', rvprop='content', rvslots='main', **c)
+        r = wk.call(action='query', generator='allpages', gapnamespace=ns, gaplimit=500, prop='revisions', rvprop='ids|content', rvslots='main', **c)
         for p in r.get('query', {}).get('pages', []):
             if not p.get('revisions'): continue
+            BASE[p['title'][5:].replace(' ', '_')] = p['revisions'][0]['revid']
             t = p['revisions'][0]['slots']['main']['content']; m = re.match(r'\s*#REDIRECT\s*:?\s*\[\[\s*:?(.*?)\s*\]\]', t, re.I)
             out[p['title'][5:].replace(' ', '_')] = m.group(1).replace('_', ' ') if m else ''
         if 'continue' not in r: return out
@@ -116,7 +118,7 @@ def main():
         for i, k, h, p in prob:
             if not p or (a.seconds and time.time() - t0 > a.seconds): continue
             t = 'Card:' + i
-            kw = dict(createonly=1) if h is None else dict(nocreate=1)
+            kw = dict(createonly=1) if h is None else dict(nocreate=1, baserevid=BASE[i])
             r = wk.call(True, action='edit', title=t, text=f'#REDIRECT [[{p}]]', summary='Card address used by GEMP', bot=1, token=wk.token(), **kw)
             rev = r.get('edit', {}).get('newrevid')
             if rev: wk.review(rev); fixed += 1
