@@ -981,6 +981,18 @@ def adopt_other_capture(url: str, e: dict, status: str, info: dict, get=None) ->
     return status, info
 
 
+ADOPT_SECONDS = 60           # per run: unverified rows that may adopt another capture (#1340)
+
+
+def adoption_candidates(done: dict) -> list[str]:
+    """Unverified rows whose capture only redirected to another capture and that were not tried yet."""
+    rows = [u for u, e in done.items() if isinstance(e, dict) and e.get("status") == "unverified"
+            and e.get("capture") and not batch_checked(u)
+            and not (e.get("verify") or {}).get("adopt")
+            and other_capture(e, e.get("verify") or {})]
+    return sorted(rows, key=lambda u: done[u].get("last", ""), reverse=True)
+
+
 def verify_entry(url: str, e: dict, get=None) -> bool:
     """Verify a loaded capture in place (status ok -> verified/unverified). Returns True if e changed."""
     if not e.get("capture"):
@@ -1977,6 +1989,30 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             changed[url] = done[url]
             control.checkpoint(done, control.initial_done)
 
+    # 1b. #1340: unverified rows whose capture only redirected to another capture of the URL get one
+    #     adoption try, in a short slot of their own (the backlog in step 4 rarely gets time)
+    if scope is None and getattr(control, "state", {}).get("mode", "healthy") == "healthy":
+        adopt_stop = min(deadline - 120, time.monotonic() + ADOPT_SECONDS)
+        for url in adoption_candidates(done):
+            if time.monotonic() > adopt_stop:
+                break
+            try:
+                if verify_entry(url, done[url]):
+                    changed[url] = done[url]
+            except VerifyRetry as ex:
+                print("ADOPT-DEFER", url, str(ex)[:80], flush=True)
+                break
+            except Paused:
+                raise
+            except Exception as ex:  # noqa: BLE001 - one bad row never ends the run (#1375)
+                print("ADOPT-ERR", url, f"{type(ex).__name__}: {ex}"[:80], flush=True)
+                info = dict(done[url].get("verify") or {})
+                info["adopt"] = {"at": iso(now()), "result": f"{type(ex).__name__}"}
+                done[url]["verify"] = info
+                changed[url] = done[url]
+            time.sleep(VERIFY_GAP_S)
+        control.checkpoint(done, control.initial_done)
+
     # 2. save what is new or due a retry
     submitted: list[str] = []
     save_attempts = 0
@@ -2175,12 +2211,6 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     backlog = sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "ok" and e.get("capture") and due(e)
                       and not (batch_checked(u) and (e.get("verify") or {}).get("defer") == "cdx-batch")),
                      key=lambda u: done[u].get("last", ""), reverse=True)
-    # #1340: unverified rows whose capture only redirected to another capture get one adoption try
-    backlog += sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "unverified"
-                       and e.get("capture") and not batch_checked(u) and due(e)
-                       and not (e.get("verify") or {}).get("adopt")
-                       and other_capture(e, e.get("verify") or {})),
-                      key=lambda u: done[u].get("last", ""), reverse=True)
     for url in backlog:
         if time.monotonic() > stop:
             break

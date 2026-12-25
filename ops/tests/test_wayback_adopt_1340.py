@@ -130,5 +130,20 @@ class PresubmitCheck(unittest.TestCase):
                                                     "status": "retry", "last": "2026-11-14T12:50:38Z"}, fake_get({})))
 
 
+class Candidates(unittest.TestCase):
+    def test_only_untried_redirect_rows_are_candidates(self):
+        why = PHANTOM[NEW][1]
+        done = {
+            URL: {"capture": NEW, "status": "unverified", "last": "2026-12-25T16:06:53Z",
+                  "verify": {"method": "strict", "reason": why}},
+            URL + "tried": {"capture": NEW, "status": "unverified", "last": "2026-12-25T16:06:53Z",
+                            "verify": {"method": "strict", "reason": why, "adopt": {"capture": OLD}}},
+            URL + "404": {"capture": NEW, "status": "unverified", "last": "2026-12-25T16:06:53Z",
+                          "verify": {"method": "strict", "reason": "capture HTTP 404"}},
+            URL + "ok": {"capture": NEW, "status": "ok", "last": "2026-12-25T16:06:53Z"},
+        }
+        self.assertEqual(W.adoption_candidates(done), [URL])
+
+
 if __name__ == "__main__":
     unittest.main()
