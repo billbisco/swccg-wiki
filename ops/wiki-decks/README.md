@@ -14,6 +14,7 @@ here, made again each night. Nothing is uploaded to the wiki and no deck page is
 | Uploaded files that no longer match their page | the same report, state `uploaded: ...` (nothing is done to them; players' own exports are not listed) |
 | Index of all wiki decklists (#1779) | `authoring/decks/nightly_index.py`, format `authoring/decks/SCHEMA.md` |
 | Where GEMP reads it | `replays/wiki-decks/decks.jsonl.gz` of Test and Play (`docs/find-a-deck.md` in swccg-gemp) |
+| GEMP's deck catalogue, filled last, Test before Play | `run.sh`, with `tools/deck-catalog-join.py` and `DeckCatalogImport` of swccg-gemp (`docs/deck-catalogue.md` there) |
 | Its own copies, logs and `problems.tsv` | `/mnt/HC_Volume_107153504/wiki-decks/index/` |
 | Opened by GEMP | `deckBuild.html?wikideck=deck-<page id>.txt` |
 | Button and Download on the wiki page | `open-in-gemp.js`, the part of `MediaWiki:Common.js` |
