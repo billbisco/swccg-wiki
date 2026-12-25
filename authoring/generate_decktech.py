@@ -9845,8 +9845,8 @@ def tulsa_mini_open() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10119,8 +10119,8 @@ def origins_2002_open() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10270,8 +10270,8 @@ def houston_mini_open() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10337,8 +10337,8 @@ def houston_dpc() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -10517,8 +10517,8 @@ def dantooine_regionals() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -12427,8 +12427,8 @@ def coruscant_regionals() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -12473,8 +12473,8 @@ def nyc_mini_open() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -12908,8 +12908,8 @@ def ralltiir_regionals_2002() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -13804,8 +13804,8 @@ def alderaan_regionals_2002() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -13966,8 +13966,8 @@ def vegas_dpc_2002() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
@@ -15094,8 +15094,8 @@ def yavin4_regionals_2002() -> str:
 <h2>References</h2>
 <references />}}}}
 
+[[Category:Tournaments]]
 [[Category:2002]]
-[[Category:Decklists]]
 """
 
 
