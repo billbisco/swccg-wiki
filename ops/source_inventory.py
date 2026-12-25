@@ -30,6 +30,7 @@ MAX_CANDIDATES = 1000
 MAX_REGISTRY_RECORDS = 10000
 OWNER = "MemoryCoreChatGPT: Story 410 source-preservation reconciliation"
 STORY = "https://github.com/swccg-guild/work/issues/410"
+RELOCATION_PATH = re.compile(r"/repos/billbisco/swccg-wiki(?:-files)?/commits")
 ARCHIVE_HOSTS = frozenset({"archive.org", "web.archive.org"})
 LITERAL_URL = re.compile(r"(?:https?:)?//[^\s<>\[\]{}|\"']+", re.IGNORECASE)
 
@@ -49,10 +50,14 @@ def safe_open(url: str, deadline: float):
     host = (parts.hostname or "").lower()
     if host in ARCHIVE_HOSTS or host.endswith(".archive.org"):
         raise ValueError("Archive.org traffic is held")
-    if (parts.scheme != "https" or host not in {"raw.githubusercontent.com", "wiki.swccg.com"}
+    # After the December 2026 history rewrites a receipt can name a commit that is gone.
+    # preservation_backups then asks GitHub which commits touched the same path (work#625).
+    # Only that one read of our two public backup repositories is allowed.
+    relocation = host == "api.github.com" and RELOCATION_PATH.fullmatch(parts.path) is not None
+    if (parts.scheme != "https" or not (relocation or host in {"raw.githubusercontent.com", "wiki.swccg.com", "swccg.com"})
             or parts.username or parts.password or parts.port not in {None, 443} or parts.fragment):
         raise ValueError("source inventory fetch is outside its Wiki/GitHub read allowlist")
-    if host == "wiki.swccg.com" and parts.path != "/api.php":
+    if (host, parts.path) not in {("wiki.swccg.com", "/api.php"), ("swccg.com", "/wiki/api.php")} and host.endswith("swccg.com"):
         raise ValueError("source inventory may only read the Wiki API")
     remaining = deadline - time.monotonic()
     if remaining <= 0:
@@ -64,7 +69,7 @@ def safe_open(url: str, deadline: float):
 def parse_revision(revision_id: int, deadline: float) -> dict:
     query = urllib.parse.urlencode({"action": "parse", "oldid": revision_id,
                                    "prop": "externallinks|templates", "format": "json", "formatversion": 2})
-    with safe_open("https://wiki.swccg.com/api.php?" + query, deadline) as response:
+    with safe_open("https://swccg.com/wiki/api.php?" + query, deadline) as response:
         raw = response.read(MAX_REVISION_BYTES + 1)
     if len(raw) > MAX_REVISION_BYTES:
         raise ValueError("rendered link inventory exceeds response budget")

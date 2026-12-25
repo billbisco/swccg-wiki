@@ -11,6 +11,7 @@ import os
 import contextlib
 import errno
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Callable
@@ -70,7 +71,15 @@ def repository_write_lock(repo: Path, timeout: float = 120):
 
 def _reset_to_origin_locked(repo: Path) -> None:
     git(repo, "fetch", "-q", "origin", "main")
-    git(repo, "reset", "-q", "--hard", "origin/main")
+    # In a sparse clone Git leaves the files of the last commit on disk and says so
+    # once per file. That is expected here, and it would bury a real message.
+    result = git(repo, "reset", "-q", "--hard", "origin/main", check=False, capture=True)
+    lines = [line for line in (result.stdout or "").splitlines()
+             if not line.endswith("not uptodate; will not remove from working tree.")]
+    if lines:
+        print("\n".join(lines), file=sys.stderr)
+    if result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, result.args, result.stdout)
 
 
 def reset_to_origin(repo: Path) -> None:

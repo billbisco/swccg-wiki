@@ -159,7 +159,7 @@ class Inbox:
                 "task_count_partial": partial, "task_metadata_scanned": scanned}
 
 
-def discover_changes(api, inbox: Inbox, *, since: str | None = None, max_pages=10) -> dict:
+def discover_changes(api, inbox: Inbox, *, since: str | None = None, max_pages=10, deadline=None) -> dict:
     """Persist every task before advancing a bounded RC discovery cursor."""
     path = inbox.directory / "recentchanges.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -169,6 +169,8 @@ def discover_changes(api, inbox: Inbox, *, since: str | None = None, max_pages=1
         state["scan"] = {"start": start, "end": prior, "continue": {}}
     scan = state["scan"]
     for _ in range(max_pages):
+        if deadline is not None and time.monotonic() >= deadline:
+            break  # the cursor below is saved after every page of changes
         result = api({"action": "query", "list": "recentchanges", "rcstart": scan["start"],
                       "rcend": scan["end"], "rcdir": "older", "rcprop": "title|ids|loginfo|timestamp",
                       "rctype": "edit|new|log", "rclimit": "max", **scan["continue"]})

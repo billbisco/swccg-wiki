@@ -127,9 +127,14 @@ class NightlyTransactionTests(unittest.TestCase):
             state = root / "state.json"
             previous = '{"last":"2026-11-13T00:00:00Z"}'
             state.write_text(previous, encoding="utf-8")
-            argv = ["nightly_backup.py", str(root), str(root), "--state", str(state), "--work", str(root / "work")]
+            argv = ["nightly_backup.py", str(root), str(root), "--state", str(state), "--work", str(root / "work"),
+                    "--denylist", str(root / "deny.tsv"), "--holdlist", str(root / "hold.txt"),
+                    "--last-rewrite", str(root / "rewrite.txt")]
+            (root / "rewrite.txt").write_text("2026-12-21T19:20:51Z\n")
+            (root / "deny.tsv").write_text("")
+            (root / "hold.txt").write_text("")
             producer = SimpleNamespace(run=lambda **kwargs: (_ for _ in ()).throw(gitsync.RepositoryBusy("busy")))
-            with patch.object(sys, "argv", argv), patch.object(nightly_backup, "Producer", return_value=producer):
+            with patch.object(sys, "argv", argv), patch.object(nightly_backup, "BatchProducer", return_value=producer):
                 with self.assertRaises(gitsync.RepositoryBusy):
                     nightly_backup.main()
             self.assertEqual(previous, state.read_text(encoding="utf-8"))
