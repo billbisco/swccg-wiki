@@ -276,7 +276,8 @@ for r in R:
         elif w:
             wrong=[c[0] for c in main if c[0] and cside(c[0]) not in(None,side)]
             fl.append('wrong-side-card');pr('wrong-side-card','%s deck links: %s'%(side,'; '.join(wrong[:8])))
-    d['stage']=stage
+    # the event's own name says it already ("2012 SoCal Grand Prix", stage "Grand Prix"), or it is no stage at all
+    d['stage']=None if stage=='Published lists' or (stage and ev and (' '+(ev[1] or ev[0])).lower().endswith(' '+stage.lower())) else stage
     # finish
     fin=plain(i.get('Finish','')) or None;ff='deck page'
     if fin in('—','None','not posted'):fin=None
