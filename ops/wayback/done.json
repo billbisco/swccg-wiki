@@ -298773,25 +298773,42 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/22291/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T21:35:34Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225162436/https://www.stephenskilton.com/decktech_archives/22291/",
+  "job_id": "spn2-6d6201318b6d218a5b0967f6eb15c29d30d734b4",
+  "last": "2026-12-25T16:32:06Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T16:32:06Z",
+   "capture_id": "https://web.archive.org/web/20261225162436id_/https://www.stephenskilton.com/decktech_archives/22291/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026062936 (no capture at 20261225162436)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/22312/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T21:35:44Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225162700/https://www.stephenskilton.com/decktech_archives/22312/",
+  "job_id": "spn2-f31e0cf2b898b3bfc14c5413f2bbbdb343248499",
+  "last": "2026-12-25T16:32:27Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T16:32:27Z",
+   "defer": "manpc",
+   "error": "capture HTTP 503"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/22316/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T21:35:54Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225162929/https://www.stephenskilton.com/decktech_archives/22316/",
+  "job_id": "spn2-3877d6f5db1a47543485925750721b78d0194c1b",
+  "last": "2026-12-25T16:32:50Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T16:32:50Z",
+   "capture_id": "https://web.archive.org/web/20261225162929id_/https://www.stephenskilton.com/decktech_archives/22316/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026063112 (no capture at 20261225162929)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/22340/": {
   "capture": "https://web.archive.org/web/20261010143927/https://www.stephenskilton.com/decktech_archives/22340/",
