@@ -81698,18 +81698,10 @@
  },
  "https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2.pdf": {
   "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "note": "already archived within 30d",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261009141805/https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2.pdf",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
+  "error": "archive.org pushback (503): HTTP 503",
+  "last": "2026-12-25T05:08:04Z",
   "status": "retry",
-  "tries": 0
+  "tries": 1
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
   "capture": "https://web.archive.org/web/20261119013811/https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf",
@@ -81885,18 +81877,19 @@
   }
  },
  "https://res.starwarsccg.org/cardlists/ANewHopeType.html": {
-  "capture": "",
-  "last": "2026-12-07T22:34:05Z",
-  "reset": {
-   "at": "2026-12-07T22:34:05Z",
-   "by": "settle-inbox",
-   "old_capture": "https://web.archive.org/web/20261119004329/https://res.starwarsccg.org/cardlists/ANewHopeType.html",
-   "reason": "source is alive; the recorded capture does not exist or redirects to another time, so save it again",
-   "ticket": 1518,
-   "was": "unverified"
-  },
-  "status": "retry",
-  "tries": 0
+  "capture": "https://web.archive.org/web/20261207134902/https://res.starwarsccg.org/cardlists/ANewHopeType.html",
+  "last": "2026-12-25T05:06:01Z",
+  "note": "already archived within 30d",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T05:06:14Z",
+   "bytes": 95828,
+   "capture_id": "https://web.archive.org/web/20261207134902id_/https://res.starwarsccg.org/cardlists/ANewHopeType.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "401f4d8c3389f379a0f6c3f97eca6f27d417203b4095131d01da3300c675f81c"
+  }
  },
  "https://res.starwarsccg.org/cardlists/CloudCityType.html": {
   "capture": "https://web.archive.org/web/20261105091814/https://res.starwarsccg.org/cardlists/CloudCityType.html",
