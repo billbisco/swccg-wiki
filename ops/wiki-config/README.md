@@ -27,6 +27,7 @@ server addresses and the data volume's number are left out.
 - The wiki image `swccg/mediawiki:1.43.11-php8.3.36-live-cache1-names4`. It is built on the server and holds two things that
   are in no public file: the extension `SWCCGAccountNames`, which `extra-settings.php` loads, and changes to four MediaWiki
   files (`UserNameUtils`, `MediaWikiTitleCodec`, `Title`, `User`). Without the image, a rebuilt wiki does not start.
+  The recipe for the image is in the private operations repository, folder `wiki-image`; `build.sh` there makes the same image.
 - FlaggedRevs, which comes from mediawiki.org (the REL1_43 version).
 - nginx, the passwords and the database. They are in the private backup.
 
@@ -41,7 +42,7 @@ file is swapped for a new one, until it is recreated.
 
 ## Restore
 
-1. Copy the files to the places in the table. Load the wiki image, and put FlaggedRevs in `extensions/FlaggedRevs`.
+1. Copy the files to the places in the table. Build the wiki image, and put FlaggedRevs in `extensions/FlaggedRevs`.
 2. From the private backup, fill in `.env` (mode 0600), the three `SET-ON-THE-SERVER` values in `LocalSettings.php` and the one
    in `sso-settings.php` (both owned by root and group www-data, mode 0640).
 3. In `extra-settings.php`, replace `<docker-gateway-ip>` with the gateway of the wiki's docker network. In
