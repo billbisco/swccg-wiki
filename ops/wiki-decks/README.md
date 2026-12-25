@@ -11,12 +11,18 @@ here, made again each night. Nothing is uploaded to the wiki and no deck page is
 | Files | `https://swccg.com/wikidecks/deck-<page id>.txt` |
 | Which decks have one | `https://swccg.com/wikidecks/index/<page id mod 64>.json` |
 | What was left out, and why a page has no file | `/mnt/HC_Volume_107153504/wiki-decks/work/report.tsv` |
+| Uploaded files that no longer match their page | the same report, state `uploaded: ...` (nothing is done to them; players' own exports are not listed) |
 | Opened by GEMP | `deckBuild.html?wikideck=deck-<page id>.txt` |
 | Button and Download on the wiki page | `open-in-gemp.js`, the part of `MediaWiki:Common.js` |
 
 By hand: `systemctl start swccg-wiki-decks`, then `journalctl -u swccg-wiki-decks -n 5`.
 
-Install: clone this repository to `/opt/swccg-ops/wiki-decks/repo` (sparse: `authoring ops`), copy the two unit files to
+Install: clone only what the program needs, on the data volume (the whole `authoring` folder takes 1.6 GB):
+
+    git clone --filter=blob:none --sparse https://github.com/billbisco/swccg-wiki.git REPO
+    git -C REPO sparse-checkout set authoring/decks authoring/gemp-data ops/wiki-decks
+
+`/opt/swccg-ops/wiki-decks/repo` is a link to that clone. Then copy the two unit files to
 `/etc/systemd/system`, `nginx-wikidecks.conf` to `/etc/nginx/snippets/swccg-wikidecks.conf` and include it in the
 swccg.com server block, `systemctl enable --now swccg-wiki-decks.timer`.
 
