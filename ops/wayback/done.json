@@ -103783,7 +103783,14 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 395 hours, 38 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T09:28:51Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T16:52:33Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/23021/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/23033/": {
@@ -103888,7 +103895,14 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 397 hours, 47 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T09:32:34Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T16:52:33Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/23152/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/23182/": {
@@ -104063,7 +104077,14 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 400 hours, 21 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T09:50:02Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T16:52:33Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/23561/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/23567/": {
@@ -299890,25 +299911,47 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/24516/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T22:06:34Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225165246/https://www.stephenskilton.com/decktech_archives/24516/",
+  "job_id": "spn2-77282cad7ba4c543cb82d9f5f1288acc9db3bf9e",
+  "last": "2026-12-25T17:00:16Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:00:16Z",
+   "capture_id": "https://web.archive.org/web/20261225165246id_/https://www.stephenskilton.com/decktech_archives/24516/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261013120444 (no capture at 20261225165246)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/24668/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T22:19:57Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225165513/https://www.stephenskilton.com/decktech_archives/24668/",
+  "job_id": "spn2-e8b7109a919e61a511fbaf44d9cb8b2c1c2ba282",
+  "last": "2026-12-25T17:00:43Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:00:43Z",
+   "bytes": 16505,
+   "capture_id": "https://web.archive.org/web/20261225165513id_/https://www.stephenskilton.com/decktech_archives/24668/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "f3a1d783d965bf75d8fd39d9b3d399a8e90434831f91aac6dcdd26823fedda58"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/24688/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-10-25T22:20:07Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225165741/https://www.stephenskilton.com/decktech_archives/24688/",
+  "job_id": "spn2-83192e4bb114417feb28eaffd014855a885de158",
+  "last": "2026-12-25T17:01:07Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:01:07Z",
+   "bytes": 27877,
+   "capture_id": "https://web.archive.org/web/20261225165741id_/https://www.stephenskilton.com/decktech_archives/24688/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "02936d25d0192fd4642b0fc2ed3f87bba35815fd7f5ce001983f029ff268c6aa"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/24783/": {
   "capture": "",
