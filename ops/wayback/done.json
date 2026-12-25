@@ -165038,6 +165038,17 @@
    "sha1_b32": "77ZXKMJBXHLNU3FYRDGR53LGOPGKURWU"
   }
  },
+ "https://swccg.com/snapshots/pc/2026-world-championship-zach-behm-ls-qmc.html": {
+  "capture": "https://web.archive.org/web/20261225155840/https://swccg.com/snapshots/pc/2026-world-championship-zach-behm-ls-qmc.html",
+  "job_id": "spn2-d87dd66adb20999fcfd4bf87fb766a5f3d9b0835",
+  "last": "2026-12-25T16:06:31Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T16:06:31Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2026-yavin-4-regionals-andrew-moss-ds-walkers.html": {
   "capture": "https://web.archive.org/web/20261025095755/https://swccg.com/snapshots/pc/2026-yavin-4-regionals-andrew-moss-ds-walkers.html",
   "job_id": "spn2-4a9a5bb0d8059565aecd282ff69f31f8c4723036",
@@ -292011,18 +292022,30 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17976/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-14T12:58:49Z",
-  "status": "retry",
-  "tries": 2
+  "capture": "https://web.archive.org/web/20261225160120/https://www.stephenskilton.com/decktech_archives/17976/",
+  "job_id": "spn2-16bb4818db11bad58ee84bde16a6dc97d771b43f",
+  "last": "2026-12-25T16:06:53Z",
+  "status": "unverified",
+  "tries": 3,
+  "verify": {
+   "at": "2026-12-25T16:06:53Z",
+   "capture_id": "https://web.archive.org/web/20261225160120id_/https://www.stephenskilton.com/decktech_archives/17976/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261025125351 (no capture at 20261225160120)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17978/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-14T13:00:39Z",
-  "status": "retry",
-  "tries": 2
+  "capture": "https://web.archive.org/web/20261225160400/https://www.stephenskilton.com/decktech_archives/17978/",
+  "job_id": "spn2-51e483e484aaf0daca6f337d0254919cc751731b",
+  "last": "2026-12-25T16:07:16Z",
+  "status": "unverified",
+  "tries": 3,
+  "verify": {
+   "at": "2026-12-25T16:07:16Z",
+   "capture_id": "https://web.archive.org/web/20261225160400id_/https://www.stephenskilton.com/decktech_archives/17978/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261027150527 (no capture at 20261225160400)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17979/": {
   "capture": "",
