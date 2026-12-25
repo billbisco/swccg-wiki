@@ -481,7 +481,7 @@ class TestShieldsAreEffects1492(unittest.TestCase):
         # the Kingery case: a deck-title "card" made the Deck part 60, so the 60-guard did not fire
         text = shield_block_page(PC_SOURCES, ["", "'''Unknown'''", "* 1x [[X Y - Worlds Day 1 - DS Shadow Collective]]"])
         r = mg.migrate(text, "2020 Worlds X DS Shadow Collective", IDX_1492, scan={}, scan_iso="")
-        self.assertNotIn("=== Outside the deck ===", r.text)
+        self.assertNotIn("=== Outside the deck", r.text)      # in either layout
         self.assertNotIn("Crossfire (Defensive Shield)", r.text)
         self.assertIn("'''Defensive Shield'''\n* [[Crossfire]]", r.text)
         self.assertTrue(any("main-deck Effects" in f for f in r.flags))
@@ -489,13 +489,13 @@ class TestShieldsAreEffects1492(unittest.TestCase):
     def test_migrate_still_moves_gemp_export_shields(self):
         text = shield_block_page(GEMP_SOURCES, ["", "'''Unknown'''", "* 1x [[Junk]]"])
         r = mg.migrate(text, "2026 Worlds X DS Y", IDX_1492, scan={}, scan_iso="")
-        self.assertIn("=== Outside the deck ===", r.text)
-        self.assertIn("Crossfire (Defensive Shield)", r.text.split("=== Outside the deck ===")[1])
+        self.assertIn(do.OUTSIDE_HEADING_COMPACT, r.text)   # compact is the default layout (#1493)
+        self.assertIn("Crossfire (Defensive Shield)", r.text.split(do.OUTSIDE_HEADING_COMPACT)[1])
 
     def test_migrate_moves_pre_2016_shield_block(self):
         text = shield_block_page(PC_SOURCES.replace("2020", "2014"), ["", "'''Unknown'''", "* 1x [[Junk]]"])
         r = mg.migrate(text, "2014 Worlds X DS Y", IDX_1492, scan={}, scan_iso="")
-        self.assertIn("=== Outside the deck ===", r.text)
+        self.assertIn(do.OUTSIDE_HEADING_COMPACT, r.text)   # compact is the default layout (#1493)
 
     def test_lint_shield_as_effect_and_count(self):
         import decklist_lint

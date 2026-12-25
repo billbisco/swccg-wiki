@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build version-dates.json and event-dates-all.json for version_after_event.py (swccg-guild/work#1544). Read-only API.
 
-  python3 build_version_dates.py [workdir]
+  python3 build_version_dates.py [workdir] [--allow-lost]
 
 Reads every card page (pages with {{Card), all Template:Card errata/* tables, the set pages and the event pages named by Category:Decklists pages, then writes both JSON files next to this
-script. Dumps are cached in workdir (default ./vd-work) so a rerun only refetches what is missing (delete to refresh).
+script. A rebuild that would drop rows whose pages still exist stops without saving (guard_rows; --allow-lost overrides).
+Dumps are cached in workdir (default ./vd-work) so a rerun only refetches what is missing (delete to refresh).
 Date of a version page, in order: |released=, its column date in Template:Card errata/<family>, the first date on its own
 "(this page)" line of the errata history, the set's release date (first printings only), the year in its title.
 """
@@ -97,8 +98,55 @@ def card_dump():
     return out
 
 
+def by_floor(hi, *floors):
+    """First day a version dated "by hi" can be from. A floor later than hi says nothing about it (the first exact date
+    in Virtual Block 4 is 7 December 2009, its slips are known by 3 October): it is left out, never cut down to hi."""
+    return max((x for x in floors if x and x <= hi), default="0000-00-00")
+
+
+def lost_rows(old, new, exists):
+    """Pages of the old table that the new one lacks although exists(titles) still finds them. A deleted, renamed or
+    redirected page may go."""
+    gone = sorted(set(old) - set(new))
+    return sorted(set(exists(gone))) if gone else []
+
+
+def live_card_pages(titles):
+    """Those of the titles that are still card pages on the wiki (not missing, not redirects)."""
+    out = []
+    for i in range(0, len(titles), 50):
+        for p in q(action="query", prop="revisions|info", rvprop="content", rvslots="main",
+                   titles="|".join(titles[i:i + 50]))["query"]["pages"]:
+            if p.get("missing") or p.get("redirect"):
+                continue
+            if re.search(r"\{\{Card\s*[|\n]", p["revisions"][0]["slots"]["main"]["content"]):
+                out.append(p["title"])
+        time.sleep(0.2)
+    return out
+
+
+def guard_rows(path: Path, new, exists=live_card_pages):
+    """Stop (SystemExit) when saving `new` over `path` would lose rows of pages that still exist."""
+    if not path.exists():
+        return
+    lost = lost_rows(json.loads(path.read_text("utf-8")), new, exists)
+    if lost:
+        sys.exit(f"not saved: {path.name} would lose {len(lost)} rows whose pages still exist, for example "
+                 + "; ".join(lost[:5]) + ". Old or partial dumps in the workdir? Delete them and run again.")
+
+
+def save(path: Path, text: str):
+    """Write next to the file, then swap it in, so that a reader never sees half a table."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, "utf-8")
+    tmp.replace(path)
+
+
 def main(argv=None):
-    wd = Path((argv or sys.argv[1:] or ["vd-work"])[0])
+    args = list(sys.argv[1:] if argv is None else argv)
+    allow_lost = "--allow-lost" in args
+    args = [a for a in args if a != "--allow-lost"]
+    wd = Path((args or ["vd-work"])[0])
     wd.mkdir(exist_ok=True)
     cards = cached(wd / "cards.json.gz", card_dump)
     errata = cached(wd / "errata.json.gz", lambda: {p["title"]: p["revisions"][0]["slots"]["main"]["content"] for p in gen(
@@ -174,14 +222,14 @@ def main(argv=None):
         else:
             s, lo, hi = ("undated", ""), None, None
         if by:   # known by hi, maybe earlier: no older than the title year or (a first printing) the set's release
-            floor = [x for x in ((V.title_year(p) + "-01-01") if V.title_year(p) else None,
-                                 sdate[0] if sdate else None) if x]
-            lo = min(max(floor), hi) if floor else "0000-00-00"
+            lo = by_floor(hi, (V.title_year(p) + "-01-01") if V.title_year(p) else None, sdate[0] if sdate else None)
         rows[p] = [c.get("title"), c.get("side"), c.get("type"), fam, lo, hi, by,
                    (s[0] + ": " + V._clean(s[1])[:70]).strip(": "), V.line(c.get("set") or ""), late,
                    None if late else setpre.get(c.get("set"))]
         src[s[0]] += 1
-    (HERE / "version-dates.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    if not allow_lost:
+        guard_rows(HERE / "version-dates.json", rows)
+    save(HERE / "version-dates.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
     ev = {}
     for e, t in events.items():
         m = re.search(r"^! Dates?\s*\n\|\s*([^\n]*)", t or "", re.M)
@@ -189,7 +237,7 @@ def main(argv=None):
         iv = V.interval(m.group(1) if m else "", y.group(1) if y else "")
         if iv:
             ev[e] = list(iv)
-    (HERE / "event-dates-all.json").write_text(json.dumps(ev, indent=0, sort_keys=True), "utf-8")
+    save(HERE / "event-dates-all.json", json.dumps(ev, indent=0, sort_keys=True))
     print(dict(src), "events", len(ev))
 
 
