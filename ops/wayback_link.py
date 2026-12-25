@@ -193,6 +193,8 @@ def strip_stale_original_lines(text: str, original: str, not_before: str | None 
         c = _CAPTURE_RE.search(m.group(0))
         if not c:
             return m.group(0)
+        if "saved from the identical file" in m.group(0):
+            return m.group(0)  # names the other file itself (same SHA-1): true as written
         if _norm_url(c.group(2)) != want:
             return ""
         if not_before and c.group(1) < not_before:

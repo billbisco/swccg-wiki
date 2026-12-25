@@ -131,6 +131,11 @@ class ReplacedFile(unittest.TestCase):
     def test_renamed_file_line_is_removed(self):
         self.assertNotIn("Wayback", L.relabel_stale(SECTION % (OLD % CAP_TXT), TXT.replace("Deck", "Desk"), VERS))
 
+    def test_copy_saved_from_an_identical_file_is_kept(self):
+        text = SECTION % ("Wayback copy of this exact original, saved from the identical file [[:File:Twin.txt]] "
+                          "(SHA-1 match): [%s Internet Archive]." % CAP_TXT.replace("Deck_LS", "Twin"))
+        self.assertEqual(L.relabel_stale(text, TXT, VERS), text)
+
     def test_new_capture_is_added_beside_a_relabelled_line(self):
         cap2 = CAP_TXT.replace("20261123010101", "20261226000000")
         new = L.add_original_line(SECTION % (OLD % CAP_TXT), cap2, TXT, VERS[0], VERS)
