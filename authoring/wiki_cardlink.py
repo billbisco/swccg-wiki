@@ -175,6 +175,23 @@ def strip_wiki_quotes(s):
 
 
 _INDEX: dict[tuple[str, str], list[dict]] | None = None
+_SHIELD_IMAGES: dict[tuple[str, str], str] | None = None
+
+
+def shield_page_image(title: str, side: str) -> str | None:
+    """Image of a Defensive Shield's own wiki page (decklist-card-index.json), or None.
+
+    Virtual Set D shields need this: scomp lists them under set id "200d" with the art of the current
+    text, while the page of the first printing shows a dated image (…-2018-07-08.gif)."""
+    global _SHIELD_IMAGES
+    if _SHIELD_IMAGES is None:
+        _SHIELD_IMAGES = {}
+        path = ROOT / "decklist-card-index.json"
+        if path.exists():
+            for t, c in json.loads(path.read_text(encoding="utf-8"))["cards"].items():
+                if c.get("image") and c.get("side"):
+                    _SHIELD_IMAGES[(c["side"], fold_quotes(t).casefold())] = c["image"]
+    return _SHIELD_IMAGES.get((side, fold_quotes(strip_uniqueness(title)).casefold()))
 
 
 def norm_side(side: str) -> str:
@@ -213,7 +230,10 @@ def wiki_file_name(card: dict) -> str | None:
         return None
     letter = "L" if card.get("side") == "Light" else "D"
     sid = str(card.get("set") or "")
-    pref = SET_PREFIX.get(sid, "X")
+    pref = SET_PREFIX.get(sid)
+    if not pref:
+        # Unknown set: take the image from the card's page, never make up a File: name.
+        return shield_page_image(front.get("title") or "", card.get("side") or "")
     if sid == "1":
         return f"Premiere-{letter}-{stem}"
     if (pref.startswith("VB") or pref == "VSh") and stem.endswith(".gif") and not stem.endswith("-pre.gif"):
