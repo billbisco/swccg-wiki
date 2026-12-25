@@ -37,6 +37,8 @@ def normal(title: str) -> str:
 
 
 class Withheld:
+    files = None
+
     def __init__(self, sha1s=(), titles=(), rewritten_at=""):
         self.sha1s = frozenset(value.lower() for value in sha1s)
         self.rewritten_at = rewritten_at
@@ -59,7 +61,13 @@ class Withheld:
         moment = Path(rewritten).read_text(encoding="utf-8").strip()
         if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", moment):
             raise ValueError("the time of the last history rewrite is unreadable")
-        return cls(sha1s, titles, moment)
+        lists = cls(sha1s, titles, moment)
+        lists.files = (denylist, holdlist, rewritten)
+        return lists
+
+    def again(self) -> "Withheld":
+        """The lists as they are now. A run lasts 90 minutes; a removal must not wait for the next one."""
+        return self.load(*self.files) if self.files else self
 
     def replaced_before_rewrite(self, timestamp: str | None, latest: bool) -> bool:
         return not latest and (timestamp or "") <= self.rewritten_at
