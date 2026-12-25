@@ -9,7 +9,7 @@
 #    The check runs after core has read page_latest and before the save, which fails if page_latest moves: no gap.
 # 2. Uploads: optional API parameter expectedsha1 (hex SHA-1 of the version being replaced). Without it nothing changes.
 # 3. $wgSwccgRequireEditBase: whole-page bot edits of an existing page that give no base at all.
-#    false = allowed; 'log' = allowed and noted in /var/www/cache/swccg-nobase.log; true = refused ("missingbase").
+#    false = allowed; 'log' = allowed and noted in /var/www/cache/swccg-nobase.log (up to 5 MB); true = refused ("missingbase").
 # Rollback: remove this block (between the >>> and <<< markers); PHP picks it up within 60 s.
 $wgSwccgRequireEditBase = 'log';
 $wgDebugLogGroups['swccg-nobase'] = '/var/www/cache/swccg-nobase.log';
@@ -54,6 +54,11 @@ $wgHooks['EditFilterMergedContent'][] = static function ( $context, $content, $s
 		return true; // null edit, or a retry of a save that did go through
 	}
 	if ( $error !== 'edit-conflict' && $wgSwccgRequireEditBase === 'log' ) {
+		global $wgDebugLogGroups;
+		$log = $wgDebugLogGroups['swccg-nobase'];
+		if ( is_file( $log ) && filesize( $log ) > 5000000 ) {
+			return true; // full: 5 MB, about 20,000 saves; empty the file to go on
+		}
 		wfDebugLog( 'swccg-nobase', $user->getName() . ' | ' . $request->getHeader( 'User-Agent' ) . ' | '
 			. $page->getTitle()->getPrefixedText() . ' | ' . $summary );
 		return true;
