@@ -96030,21 +96030,42 @@
   "capture": "",
   "job_id": "spn2-0422c7f52c663037636dd6e201ef075f259ade24",
   "last": "2026-10-26T01:44:25Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-25T22:34:31Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17788/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17794/": {
   "capture": "",
   "job_id": "spn2-331e2d02108e891f1f3f4b8d558b172c209f354e",
   "last": "2026-10-26T01:44:36Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-25T22:34:31Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17794/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17799/": {
   "capture": "",
   "job_id": "spn2-ae7d75363bb9790a518b13e1096ee12f25438fd7",
   "last": "2026-10-26T01:44:47Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-25T22:34:31Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17799/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17801/": {
@@ -165212,12 +165233,16 @@
  "https://swccg.com/snapshots/pc/2026-world-championship-ryan-jellison-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261225154741/https://swccg.com/snapshots/pc/2026-world-championship-ryan-jellison-ds-aobs.html",
   "job_id": "spn2-b6f02714615facd8b341ce7a30e480ae0b4e3242",
-  "last": "2026-12-25T15:54:37Z",
-  "status": "ok",
+  "last": "2026-12-25T22:32:53Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T15:54:37Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-25T22:24:40Z",
+   "capture_id": "https://web.archive.org/web/20261225154741id_/https://swccg.com/snapshots/pc/2026-world-championship-ryan-jellison-ds-aobs.html",
+   "index": "cdx",
+   "lane": "cdx-sha1",
+   "method": "cdx-sha1",
+   "sha1_b32": "AJKGGQXPBZBYRVXKYEJEVSP4UERPZAEL"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-ryan-sersen-ds-aobs.html": {
@@ -292116,16 +292141,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17739/": {
-  "capture": "https://web.archive.org/web/20261225135311/https://www.stephenskilton.com/decktech_archives/17739/",
+  "capture": "https://web.archive.org/web/20261026014233/https://www.stephenskilton.com/decktech_archives/17739/",
   "job_id": "spn2-6cb83d7d28592ed4a7db09c98e69a3d5aae5d16e",
   "last": "2026-12-25T13:56:30Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 5,
   "verify": {
-   "at": "2026-12-25T13:56:30Z",
-   "capture_id": "https://web.archive.org/web/20261225135311id_/https://www.stephenskilton.com/decktech_archives/17739/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026014233 (no capture at 20261225135311)"
+   "adopted_from": "https://web.archive.org/web/20261225135311/https://www.stephenskilton.com/decktech_archives/17739/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-25T22:34:52Z",
+   "bytes": 12175,
+   "capture_id": "https://web.archive.org/web/20261026014233id_/https://www.stephenskilton.com/decktech_archives/17739/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "a3fb054864c84686629aea5df5b5aba9f8b4670b1e40fa987c2ff24dc84cc7f1"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17740/": {
@@ -292190,16 +292219,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17774/": {
-  "capture": "https://web.archive.org/web/20261225140208/https://www.stephenskilton.com/decktech_archives/17774/",
+  "capture": "https://web.archive.org/web/20261027133537/https://www.stephenskilton.com/decktech_archives/17774/",
   "job_id": "spn2-3657746bafe4c3c0e3580cd2ce3c2d2100a11035",
   "last": "2026-12-25T14:08:46Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 5,
   "verify": {
-   "at": "2026-12-25T14:08:46Z",
-   "capture_id": "https://web.archive.org/web/20261225140208id_/https://www.stephenskilton.com/decktech_archives/17774/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261027133537 (no capture at 20261225140208)"
+   "adopted_from": "https://web.archive.org/web/20261225140208/https://www.stephenskilton.com/decktech_archives/17774/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-25T22:34:40Z",
+   "bytes": 13811,
+   "capture_id": "https://web.archive.org/web/20261027133537id_/https://www.stephenskilton.com/decktech_archives/17774/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "82b747829631e47490ae8a44c795af3a0a5758f16af72f40e3b88ccec5c57bea"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17778/": {
