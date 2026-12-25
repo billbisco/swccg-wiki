@@ -21,13 +21,13 @@ for it in man:
     t = it["title"]
     if t in done or n >= limit or time.time() > deadline:
         continue
-    r = w.get(action="query", titles=t, prop="revisions", rvprop="timestamp|user", rvslots="main")
+    r = w.get(action="query", titles=t, prop="revisions", rvprop="ids|timestamp|user", rvslots="main")
     p = r["query"]["pages"][0]
     cur = p["revisions"][0]["timestamp"] if "revisions" in p else None
     if cur != it["ts"]:
         done[t] = f"SKIP changed since snapshot ({p['revisions'][0]['user'] if cur else 'missing'} {cur})"
     else:
-        res = w.edit(t, it["text"], it["summary"])
+        res = w.edit(t, it["text"], it["summary"], p["revisions"][0]["revid"] if cur else 0)
         if it.get("talk"):
             tt = "Talk:" + t
             r2 = w.get(action="query", titles=tt, prop="revisions", rvprop="content", rvslots="main")

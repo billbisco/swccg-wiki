@@ -116,7 +116,7 @@ def run_op(w: Wiki, op: dict, a) -> tuple[str, str]:
             label = f"MOVE {op['from']} -> {op['to']}"
         elif op["op"] == "edit":
             text = (a.ops.parent / op["file"]).read_text(encoding="utf-8")
-            res = w.edit(op["title"], text, op.get("summary", a.summary))
+            res = w.edit(op["title"], text, op.get("summary", a.summary), op.get("base"))
             label = f"EDIT {op['title']}"
         elif op["op"] == "purge":
             w.purge(*op["titles"])

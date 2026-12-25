@@ -11,6 +11,9 @@ The account has autoreview, so FlaggedRevs marks these edits reviewed.
 TSV rows: title<TAB>relative/path/to/page.wiki (the same TSV apply-tsv.sh takes). Files are
 uploaded (overwriting an existing file of that name) before the pages, so download links are
 live when the pages land. Pages whose text is unchanged are skipped (nochange).
+
+A page that already exists is saved only when the batch says what it was built from: base_revids.json
+({title: revision id, 0 = new page}) or since.txt (ISO UTC time the pages were read), next to the TSV.
 """
 from __future__ import annotations
 
@@ -57,7 +60,30 @@ class Wiki:
 
     def get(self, **p) -> dict:
         q = {"format": "json", "formatversion": "2", **p}
-        return self._open(API + "?" + urllib.parse.urlencode(q))
+        content = "revisions" in q.get("prop", "") and "content" in q.get("rvprop", "")
+        if content and "ids" not in q["rvprop"]:
+            q["rvprop"] += "|ids"
+        d = self._open(API + "?" + urllib.parse.urlencode(q))
+        if content and "rvdir" not in q:
+            self.note(d)
+        return d
+
+    def note(self, d: dict) -> None:
+        """Remember which revision of each page this run has read: edit() names it as the base."""
+        seen = self.__dict__.setdefault("seen", {})
+        back = {n["to"]: n["from"] for n in d.get("query", {}).get("normalized", [])}
+        for p in d.get("query", {}).get("pages", []):
+            for t in {p.get("title"), back.get(p.get("title"))} - {None}:
+                if p.get("revisions"):
+                    seen[t] = p["revisions"][0]["revid"]
+                elif p.get("missing"):
+                    seen[t] = 0
+
+    def revision_at(self, title: str, when: str) -> int:
+        """The revision that was live at a time (ISO UTC); 0 when the page did not exist yet."""
+        p = self.get(action="query", titles=title, prop="revisions", rvprop="ids", rvlimit="1",
+                     rvstart=when)["query"]["pages"][0]
+        return p["revisions"][0]["revid"] if p.get("revisions") else 0
 
     def post(self, **p) -> dict:
         if p.get("action") == "edit":
@@ -65,16 +91,31 @@ class Wiki:
         q = {"format": "json", "formatversion": "2", **p}
         return self._open(urllib.request.Request(API, urllib.parse.urlencode(q).encode("utf-8")))
 
-    def edit(self, title: str, text: str, summary: str) -> str:
+    def edit(self, title: str, text: str, summary: str, base: int | None = None) -> str:
+        """Save a page without overwriting anybody. base: the revision the text was built from (0 = a new page).
+        Left out, it is the revision this object last read with get(). If the page is newer than its base, MediaWiki
+        merges separate changes or answers editconflict: build the text again from the live page, never force it.
+        """
+        base = self.__dict__.get("seen", {}).get(title) if base is None else base
+        guard = {"baserevid": str(base), "nocreate": "1"} if base else {"createonly": "1"}
         for wait in (0, 20, 40, 60, 60, 60):  # the wiki rate-limits edits per account; wait it out
             time.sleep(wait)
             d = self.post(action="edit", title=title, text=text, summary=summary, bot="1",
-                          token=self.csrf, maxlag="5")
+                          token=self.csrf, maxlag="5", **guard)
             if d.get("error", {}).get("code") != "ratelimited":
                 break
+        if d.get("error", {}).get("code") == "articleexists":
+            return "ERROR missingbase: the page exists and nobody said which revision the text was built from"
         if "error" in d:
             return f"ERROR {d['error'].get('code')}: {d['error'].get('info', '')[:120]}"
         e = d["edit"]
+        if e.get("newrevid"):
+            merged = base and e.get("oldrevid") != base
+            self.__dict__.setdefault("seen", {}).pop(title, None)
+            if not merged:
+                self.seen[title] = e["newrevid"]
+            else:
+                return "edited, MERGED with revision %s: check the page" % e.get("oldrevid") + self.review(title)
         status = "nochange" if e.get("nochange") else ("created" if e.get("new") else "edited")
         return status + self.review(title)
 
@@ -152,6 +193,7 @@ def main() -> int:
     w = Wiki()
     # since.txt (ISO UTC, written when the pages were built) turns on the edit-conflict guard
     since = (base / "since.txt").read_text().strip() if (base / "since.txt").exists() else ""
+    revids = json.loads((base / "base_revids.json").read_text(encoding="utf-8")) if (base / "base_revids.json").exists() else {}
     bad = 0
     for f in a.files:
         r = w.upload(f, a.summary)
@@ -161,14 +203,10 @@ def main() -> int:
         if "\t" not in line:
             continue
         title, rel = line.split("\t", 1)
-        if since:  # someone else edited after the build read the page: never overwrite their work
-            p = w.get(action="query", titles=title, prop="revisions", rvprop="timestamp|user")["query"]["pages"][0]
-            rv = (p.get("revisions") or [{}])[0]
-            if rv and rv["timestamp"] > since and rv["user"] != "Holocron Claude":
-                bad += 1
-                print(f"PAGE {title}: CONFLICT edited by {rv['user']} at {rv['timestamp']} after the build; rebuild", flush=True)
-                continue
-        r = w.edit(title, (base / rel).read_text(encoding="utf-8"), a.summary)
+        built_from = revids.get(title)
+        if built_from is None and since:
+            built_from = w.revision_at(title, since)
+        r = w.edit(title, (base / rel).read_text(encoding="utf-8"), a.summary, built_from)
         bad += r.startswith("ERROR")
         print(f"PAGE {title}: {r}", flush=True)
     print("DONE errors", bad)
