@@ -229,8 +229,6 @@ def card_wikitext(c):
         if c.get(k):
             lines.append(f"|{k}={c[k]}")
     lines += [
-        "|version_label=virtual",
-        f"|set_band={SET_BAND}",
     ]
     if c.get("prev"):
         lines.append(f"|prev={c['prev']}")
@@ -240,7 +238,7 @@ def card_wikitext(c):
         f"|lore={c['lore']}",
         f"|game_text={c['game_text']}",
         f"|game_text_note={c['game_text_note']}",
-        f"|printings='''{SET}''' (Virtual Set #1 Premium Edition slip {c['num']}) &mdash; this page",
+        f"|versions='''{SET}''' (Virtual Set #1 Premium Edition slip {c['num']}) &mdash; this page",
         f"|sources=* [{SRC_PDF} VirtualCards1Premium.pdf] at res.starwarsccg.org/legacyblocks &mdash; Virtual Set #1 Premium Edition slip {c['num']}",
         f"* [{SRC_SLIPS} Virtual slips] at starwarsccg.org &mdash; Legacy Blocks inventory (naming)",
         f"* Decipher base: {c['decipher']}",
