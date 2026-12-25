@@ -163,11 +163,9 @@ def test_a_class_with_the_qualified_title_comes_first():
     assert p.card_id == "701_201030" and p.own
 
 
-# Virtual Set 3 Effects (infobox fields, wiki 24 Dec 2026): GEMP has no class with this text, and the newest class of the
+# An Effect text GEMP has not coded (invented: the real Set 3 texts are cards since 25 Dec 2026). The newest class of the
 # title is the Virtual Set 20 Defensive Shield, which must not land in the 60.
-SET3_TEXT = ("Deploy on table. While no card stacked here, may stack opponent's just-played Interrupt here. Opponent may use "
-             "3 Force to place an Interrupt here in Used Pile. Once per turn, may place a card from hand on bottom of Used "
-             "Pile. [Immune to Alter]")
+SET3_TEXT = "Deploy on table. Search opponent's hand. Lose 9 Force for each card found there with lore. [Immune to Alter]"
 
 
 @pytest.mark.parametrize("title, side, shield", [("Drop!", "Dark", "220_2"), ("Thrown Back", "Light", "220_10")])
