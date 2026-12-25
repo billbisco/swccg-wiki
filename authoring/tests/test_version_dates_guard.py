@@ -74,3 +74,16 @@ def test_modern_card_in_a_2012_deck_is_flagged(card):
 def test_every_virtual_card_keeps_a_lower_limit():
     vs = B.V.Versions.load(HERE / "version-dates.json")
     assert [p for p, r in vs.rows.items() if r[8] != "D" and r[4] == "0000-00-00"] == []
+
+
+def test_virtual_set_6_was_out_before_its_final_text():
+    """Released 21 November 2003 after a pre-release; the texts of 31 December and 12 January were revisions."""
+    assert not flagged("Special Delivery (V) (Virtual Set 6: City In The Clouds) (Original)", "9 November 2003")
+    assert flagged("Special Delivery (V) (Virtual Set 6: City In The Clouds) (Original)", "9 October 2003")
+
+
+def test_a_set_is_no_younger_than_its_first_exactly_dated_card():
+    """Virtual Set 10: cards of 17 July 2005, set page 29 August 2005."""
+    card = "Darth Vader's Lightsaber (V) (Virtual Set 10: Fourth Anthology) (Original)"
+    assert not flagged(card, "20 August 2005")
+    assert flagged(card, "20 June 2005")

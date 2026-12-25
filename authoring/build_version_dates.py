@@ -197,10 +197,12 @@ def main(argv=None):
         return c["page"][len(t):] if c["page"].startswith(t) else c["page"]
 
     first = collections.defaultdict(list)
+    sure = {}      # last day the earliest written date of a card of the set allows ("May 2005" -> 31 May): out by then
     for c in cards:
         rel = c.get("released", "")
         if V.interval(rel) and not V.LATE_RX.search(qual(c)) and not V.is_by(rel):
             first[c.get("set")].append(V.interval(rel)[0])
+            sure[c.get("set")] = min(V.interval(rel)[1], sure.get(c.get("set"), "9999"))
     known = {}     # earliest day by which a card of the set is known to exist ("by D"): the set is no younger than that
     for c in cards:
         rel = c.get("released", "")
@@ -240,8 +242,11 @@ def main(argv=None):
         else:
             s, lo, hi = ("undated", ""), None, None
         if by:   # known by hi, maybe earlier: no older than the title year or (a first printing) the set's release
-            sfloor = set_floor(sdate[0] if sdate else None, known.get(c.get("set")))
-            seen = [x for x in (min(first[c["set"]]) if first.get(c.get("set")) else None, known.get(c.get("set")),
+            # no younger than the set's own first surely dated card (Virtual Set 10: 17 July 2005, set page: 29 August)
+            exact = min(first[c["set"]]) if first.get(c.get("set")) else None
+            sfloor = set_floor(min(x for x in (sdate[0], sure.get(c.get("set"))) if x) if sdate else None,
+                               known.get(c.get("set")))
+            seen = [x for x in (exact, known.get(c.get("set")),
                                 sdate[0] if sdate else None) if x]
             lo = by_floor(hi, (V.title_year(p) + "-01-01") if V.title_year(p) else None, sfloor,
                           weak=weak_floor(V.line(c.get("set") or ""), min(seen) if seen else None))
