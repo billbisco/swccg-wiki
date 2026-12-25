@@ -26,6 +26,13 @@ from preservation_registry import atomic_json, iter_records, object_state, regis
 
 API = "https://wiki.swccg.com/api.php"
 SERVER_OWNER = "server-wayback-owner"
+# Pages a program writes from the deck index, once a week (authoring/decks/CARD-DECKS.md). They are made again from the
+# wiki's own deck pages at any time, so they are not saved. Template:Card decks itself is.
+MADE_AGAIN = re.compile(r"Template:Card decks/data/\d+")
+
+
+def made_again(title) -> bool:
+    return isinstance(title, str) and bool(MADE_AGAIN.fullmatch(title.replace("_", " ")))
 
 
 def utcnow() -> str:
@@ -175,7 +182,7 @@ def discover_changes(api, inbox: Inbox, *, since: str | None = None, max_pages=1
                       "rcend": scan["end"], "rcdir": "older", "rcprop": "title|ids|loginfo|timestamp",
                       "rctype": "edit|new|log", "rclimit": "max", **scan["continue"]})
         for row in result.get("query", {}).get("recentchanges", []):
-            if any(flag in row for flag in ("suppressed", "titlehidden")):
+            if any(flag in row for flag in ("suppressed", "titlehidden")) or made_again(row.get("title")):
                 continue
             if row.get("revid") and row.get("title"):
                 inbox.add({"kind": "revision", "revision_id": row["revid"], "title": row["title"]})
@@ -215,6 +222,8 @@ def reconcile_inventory(api, inbox: Inbox, *, pages=2) -> dict:
         data = api({"action": "query", "list": "allpages", "apnamespace": namespace,
                     "aplimit": 25, **state["continue"]})
         for row in data.get("query", {}).get("allpages", []):
+            if made_again(row["title"]):
+                continue
             inbox.add({"kind": "page_history", "title": row["title"], "generation": state["generation"]})
             if namespace == 6:
                 inbox.add({"kind": "file_history", "title": row["title"], "generation": state["generation"]})
