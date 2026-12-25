@@ -34,7 +34,7 @@ class Pure(unittest.TestCase):
     def test_original_line_added_once(self):
         text = "Desc\n[[Category:Photos]]"
         new = L.add_original_line(text, CAP_IMG, IMG)
-        self.assertIn("== Preservation ==\n" + L.ORIGINAL_LINE % CAP_IMG + "\n\n[[Category:Photos]]", new)
+        self.assertIn("== Preservation ==\n" + L.original_line(CAP_IMG) + "\n\n[[Category:Photos]]", new)
         self.assertIsNone(L.add_original_line(new, CAP_IMG, IMG))  # AC3 idempotent
 
     def test_original_line_other_capture_counts(self):
@@ -96,6 +96,69 @@ class Pure(unittest.TestCase):
         self.assertEqual(sorted(j["title"] for j in jobs), ["2019 NAC", "File:Foo bar.jpg", "John Anderson"])
 
 
+TXT = "https://swccg.com/wiki/images/a/ab/Deck_LS.txt"
+CAP_TXT = "https://web.archive.org/web/20261123010101/" + TXT
+OLD = "Wayback copy of this exact original (SHA-256 verified by the central preservation owner): [%s Internet Archive]."
+VERS = ["20261224224601", "20261120100000", "20261009080000"]
+SECTION = "x\n\n== Preservation ==\n%s\n\n[[Category:A]]"
+
+
+class ReplacedFile(unittest.TestCase):
+    """A line may not call a copy of an earlier version "this exact original" (swccg-guild/work#1785)."""
+
+    def test_new_line_names_the_version(self):
+        new = L.add_original_line("x\n", CAP_TXT, TXT, VERS[1])
+        self.assertIn("Wayback copy of the version uploaded 20 November 2026 (SHA-256", new)
+        self.assertIsNone(L.add_original_line(new, CAP_TXT, TXT, VERS[1]))
+        self.assertIn("the version captured 23 November 2026", L.add_original_line("x\n", CAP_TXT, TXT))
+
+    def test_replaced_text_file_is_relabelled_once(self):
+        text = SECTION % (OLD % CAP_TXT)
+        new = L.relabel_stale(text, TXT, VERS)
+        self.assertEqual(new, text.replace("this exact original", "the version uploaded 20 November 2026"))
+        self.assertEqual(L.relabel_stale(new, TXT, VERS), new)
+
+    def test_current_capture_untouched(self):
+        self.assertEqual(L.relabel_stale(OLD % CAP_TXT, TXT, VERS[1:]), OLD % CAP_TXT)
+
+    def test_replaced_image_or_pdf_line_is_removed(self):
+        for ext in (".jpg", ".png", ".pdf"):
+            u, c = TXT.replace(".txt", ext), CAP_TXT.replace(".txt", ext)
+            for line in (OLD % c, L.original_line(c, VERS)):
+                self.assertEqual(L.relabel_stale(SECTION % line, u, VERS), "x\n\n[[Category:A]]")
+                self.assertEqual(L.relabel_stale(SECTION % ("other\n" + line), u, VERS), SECTION % "other")
+
+    def test_renamed_file_line_is_removed(self):
+        self.assertNotIn("Wayback", L.relabel_stale(SECTION % (OLD % CAP_TXT), TXT.replace("Deck", "Desk"), VERS))
+
+    def test_copy_saved_from_an_identical_file_is_kept(self):
+        text = SECTION % ("Wayback copy of this exact original, saved from the identical file [[:File:Twin.txt]] "
+                          "(SHA-1 match): [%s Internet Archive]." % CAP_TXT.replace("Deck_LS", "Twin"))
+        self.assertEqual(L.relabel_stale(text, TXT, VERS), text)
+
+    def test_new_capture_is_added_beside_a_relabelled_line(self):
+        cap2 = CAP_TXT.replace("20261123010101", "20261226000000")
+        new = L.add_original_line(SECTION % (OLD % CAP_TXT), cap2, TXT, VERS[0], VERS)
+        self.assertIn("uploaded 24 December 2026 (SHA-256 verified by the central preservation owner): [%s " % cap2, new)
+        self.assertIn("uploaded 20 November 2026", new)
+        self.assertNotIn("exact original", new)
+
+    def test_old_item_wording_replaced(self):
+        line = "archive.org copy of this exact original (SHA-1 checked by archive.org): [%s Internet Archive item]." % IA_URL
+        new = L.add_ia_line("x\n" + line, IA_ITEM, IA_NAME)
+        self.assertEqual(new, "x\n" + L.IA_LINE % IA_URL)
+        self.assertIsNone(L.add_ia_line(new, IA_ITEM, IA_NAME))
+
+    def test_no_ticket_number_in_public_summaries(self):
+        for s in (L.SUMMARY, L.STALE_SUMMARY, L.IA_SUMMARY):
+            self.assertNotRegex(s, r"#\d|swccg-guild")
+
+    def test_db_rows(self):
+        class P:
+            returncode, stdout = 0, b"Deck_LS.txt\t20261224224601\n"
+        self.assertEqual(L.stale_files_from_db(lambda *a, **k: P), [("File:Deck LS.txt", VERS[0])])
+
+
 class FakeWiki:
     def __init__(self, pages):
         self.pages = dict(pages)
@@ -146,6 +209,16 @@ class Run(unittest.TestCase):
         c = L.link(self.repo, wiki=w, cites={}, dry_run=True)
         self.assertEqual((c["dry"], w.edits), (1, []))
         self.assertFalse((self.repo / "state.json").exists())
+
+    def test_stale_phase_edits_once_and_skips_denied(self):
+        w = FakeWiki({"File:Deck LS.txt": OLD % CAP_TXT, "File:Gone photo.txt": OLD % CAP_TXT})
+        w.file_versions = lambda t: (TXT, VERS)
+        rows = [("File:Deck LS.txt", VERS[0]), ("File:Gone photo.txt", VERS[0])]
+        with patch.object(L, "denied_title", lambda t: t == "File:Gone photo.txt"):
+            for edited in (1, 0):
+                c = L.link(self.repo, wiki=w, cites={}, stale=rows, only={r[0] for r in rows})
+                self.assertEqual((c["stale"]["edited"], w.edits), (edited, ["File:Deck LS.txt"]))
+        self.assertIn("uploaded 20 November 2026", w.pages["File:Deck LS.txt"])
 
     def test_run_safe_without_credentials(self):
         with patch.object(L, "ENV_FILE", self.repo / "nope.env"):
@@ -217,7 +290,8 @@ class IALine(unittest.TestCase):
     LINE = L.IA_LINE % IA_URL
 
     def test_line_text(self):
-        self.assertEqual(self.LINE, "archive.org copy of this exact original (SHA-1 checked by archive.org): "
+        self.assertEqual(self.LINE, "archive.org copy of this file (SHA-1 checked by archive.org; updated there when a "
+                                    "new version is uploaded): "
                                     "[%s Internet Archive item]." % IA_URL)
 
     def test_new_section_before_categories_and_idempotent(self):
@@ -229,9 +303,9 @@ class IALine(unittest.TestCase):
         self.assertEqual(L.add_ia_line("Desc\n", IA_ITEM, IA_NAME), "Desc\n\n== Preservation ==\n" + self.LINE + "\n")
 
     def test_existing_section_keeps_wayback_line(self):
-        text = "x\n== Preservation ==\n" + L.ORIGINAL_LINE % CAP_IMG + "\n[[Category:A]]"
+        text = "x\n== Preservation ==\n" + L.original_line(CAP_IMG) + "\n[[Category:A]]"
         new = L.add_ia_line(text, IA_ITEM, IA_NAME)
-        self.assertIn("== Preservation ==\n" + self.LINE + "\n" + L.ORIGINAL_LINE % CAP_IMG, new)
+        self.assertIn("== Preservation ==\n" + self.LINE + "\n" + L.original_line(CAP_IMG), new)
         self.assertEqual(new.count("== Preservation =="), 1)
         # and a later Wayback capture still gets its own line
         self.assertIn(CAP_IMG.replace("20261123010101", "20261201010101"),
@@ -289,7 +363,7 @@ class IARun(unittest.TestCase):
         c = L.link_ia(L.load_state(), lambda: w, seconds=60, limit=10)
         self.assertEqual((c["jobs"], c["edited"], c["sha-mismatch"], c["missing"]), (3, 1, 1, 1))
         self.assertEqual(w.edits, [IA_TITLE])
-        self.assertEqual(w.summaries, ["#1375: add verified archive.org item copy"])
+        self.assertEqual(w.summaries, ["Add verified archive.org item copy"])
         self.assertIn(L.IA_LINE % IA_URL, w.pages[IA_TITLE])
         self.assertEqual(w.pages["File:Other.png"], "y")
         s = self.summary()

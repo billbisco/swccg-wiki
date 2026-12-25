@@ -16,9 +16,15 @@ entries of ops/wayback/done.json and edits as the Archive Droid bot account:
       ia_item_backup.py ledger whose SHA-1 archive.org verified, for a current file
       (item swccg-wiki-images-<hex>, name <hh>/<Name>) -> File:<Name>, an IA_LINE under
       "== Preservation ==", only while the wiki's current file has the same SHA-1.
-      Old versions (-archive) and snapshots are backups only. Budget SWCCG_LINK_IA_MAX
+      The backup job overwrites the item file when a new version is uploaded, so the line says
+      "copy of this file" and stays true. Old versions (-archive) and snapshots are backups only. Budget SWCCG_LINK_IA_MAX
       edits / SWCCG_LINK_IA_SECONDS; summary for the staff page in ia-links.json next to
       linker.json.
+
+  (e) File pages whose Wayback line is older than the current file version (the file was replaced after
+      the capture), found with one database query: a .txt line is relabelled with the upload date of the
+      version it is a copy of; on any other file it is removed, because a scan, photo or PDF may have
+      been replaced to take something out.
 
 Idempotent: a page that already carries a Wayback copy of the same original or snapshot is
 skipped. Never raises into the worker: run_safe() catches everything.
@@ -51,14 +57,17 @@ DB_CONTAINER = os.environ.get("SWCCG_WIKI_DB_CONTAINER", "swccg_wiki_db")
 DONE = "ops/wayback/done.json"
 EXTRA = "ops/wayback/link-extra.json"
 UA = "swccg-wayback-linker/1.0 (https://github.com/billbisco/swccg-wiki; Archive Droid)"
-SUMMARY = "#1320: add verified Wayback copy"
+SUMMARY = "Add verified Wayback copy"
+STALE_SUMMARY = "Preservation: this Wayback copy is of an earlier version of the file"
+STALE_MAX = int(os.environ.get("SWCCG_LINK_STALE_MAX", "60"))
+STALE_SECONDS = float(os.environ.get("SWCCG_LINK_STALE_SECONDS", "45"))
 PACE = float(os.environ.get("SWCCG_LINK_PACE", "0.5"))
-IA_SUMMARY = "#1375: add verified archive.org item copy"
+IA_SUMMARY = "Add verified archive.org item copy"
 IA_MAX = int(os.environ.get("SWCCG_LINK_IA_MAX", "150"))
 # 90 s keeps worker (12 min) + Wayback links (90 s) + item copies near the timer (#1375 review).
 IA_SECONDS = float(os.environ.get("SWCCG_LINK_IA_SECONDS", "90"))
 IA_MIN_PROGRESS = 3  # pages per run even when the budget is gone (#1359 E)
-IA_LINE = ("archive.org copy of this exact original (SHA-1 checked by archive.org): "
+IA_LINE = ("archive.org copy of this file (SHA-1 checked by archive.org; updated there when a new version is uploaded): "
            "[%s Internet Archive item].")
 IA_DONE = {"edited", "already"}
 
@@ -66,8 +75,19 @@ IMAGE = re.compile(r"^https?://(?:www\.)?swccg\.com/wiki/images/[0-9a-f]/[0-9a-f
 FORUM_SNAP = re.compile(r"^https?://(?:www\.)?swccg\.com/snapshots/forum/([pt])(\d+)\.html$")
 PLACEHOLDER = re.compile(r"\(Thread snapshot not yet archived[^)]*\)")
 PRESERVATION_PENDING = "A Wayback copy of this upload is pending the central wiki-original preservation queue."
-ORIGINAL_LINE = ("Wayback copy of this exact original (SHA-256 verified by the central preservation owner): "
+# A capture never changes, so its line names the version it is a copy of: "this exact original" became
+# false as soon as the file was replaced.
+ORIGINAL_LINE = ("Wayback copy of the version %s (SHA-256 verified by the central preservation owner): "
                  "[%s Internet Archive].")
+STALE_SQL = """
+SELECT DISTINCT CONVERT(i.img_name USING utf8mb4), CONVERT(i.img_timestamp USING utf8mb4)
+FROM externallinks e JOIN page p ON p.page_id = e.el_from JOIN image i ON i.img_name = p.page_title
+WHERE p.page_namespace = 6
+  AND e.el_to_domain_index LIKE '%org.archive.web.%'
+  AND e.el_to_path LIKE '/web/%swccg.com%/images/%'
+  AND e.el_to_path NOT LIKE '%/images/archive/%'
+  AND SUBSTRING(e.el_to_path, 6, 14) < CONVERT(i.img_timestamp USING utf8mb4)
+"""
 FORUM_SQL = """
 SELECT p.page_namespace, p.page_title, CONCAT(e.el_to_domain_index, e.el_to_path)
 FROM externallinks e JOIN page p ON p.page_id = e.el_from
@@ -123,10 +143,14 @@ def live_link_re(kind: str, num: str) -> re.Pattern:
 
 
 # ---------------------------------------------------------------- stale preservation lines (#1625 follow-up)
-# On a rename, blur or re-upload the File page keeps the old "exact original" lines; they point at the
-# old title or at the pre-blur bytes, so they are replaced instead of a second line being appended.
-_IA_LINE_RE = re.compile(r"^.*archive\.org copy of this exact original.*$\n?", re.M)
-_ORIG_LINE_RE = re.compile(r"^.*Wayback copy of this exact original.*$\n?", re.M)
+# On a rename, blur or re-upload the File page keeps the old lines; they point at the old title or at
+# earlier bytes, so they are replaced or relabelled instead of a second line being appended.
+_IA_LINE_RE = re.compile(r"^.*archive\.org copy of this (?:exact original|file) .*$\n?", re.M)
+_OLD_IA_WORDS = "archive.org copy of this exact original (SHA-1 checked by archive.org): "
+_ORIG_LINE_RE = re.compile(r"^.*Wayback copy of (?:this exact original|the version (?:uploaded|captured) ).*$\n?", re.M)
+_ORIG_WORDS_RE = re.compile(r"Wayback copy of this exact original\b")
+_EMPTY_SECTION_RE = re.compile(r"\n== Preservation ==[ \t]*\n\s*(?=\[\[Category:|==|\Z)")
+_MONTHS = ("January February March April May June July August September October November December").split()
 _CAPTURE_RE = re.compile(r"web\.archive\.org/web/(\d{14})[a-z_]*/(\S+?)(?=[\s\]])")
 
 
@@ -141,17 +165,42 @@ def strip_stale_ia_lines(text: str, item: str, name: str) -> str:
     return _IA_LINE_RE.sub(lambda m: m.group(0) if any(k in m.group(0) for k in keep) else "", text)
 
 
-def strip_stale_original_lines(text: str, original: str, not_before: str | None = None) -> str:
-    """Drop Wayback "exact original" lines whose capture is of another URL (old title) or older
-    than the current file version (not_before = 14-digit UTC timestamp, e.g. a pre-blur capture)."""
+def _day(ts: str) -> str:
+    return "%d %s %s" % (int(ts[6:8]), _MONTHS[int(ts[4:6]) - 1], ts[:4])
+
+
+def version_words(capture_ts: str, versions: list[str] | None) -> str:
+    """"uploaded 9 October 2026": the newest version uploaded at or before the capture; without a
+    known version, "captured <day>". versions: 14-digit UTC upload timestamps."""
+    before = [v for v in versions or [] if v <= capture_ts]
+    return "uploaded " + _day(max(before)) if before else "captured " + _day(capture_ts)
+
+
+def original_line(capture: str, versions: list[str] | None = None) -> str:
+    m = re.search(r"/web/(\d{14})", capture)
+    return ORIGINAL_LINE % (version_words(m.group(1), versions), capture)
+
+
+def strip_stale_original_lines(text: str, original: str, not_before: str | None = None,
+                               versions: list[str] | None = None) -> str:
+    """Wayback lines whose capture is of another URL (old title) are dropped. A capture older than the
+    current file version (not_before = 14-digit UTC timestamp) is dropped too (e.g. a pre-blur photo),
+    except on a .txt file, where the line stays and names the version it is a copy of."""
     want = _norm_url(original)
+    is_text = want.lower().endswith(".txt")
 
     def keep(m):
         c = _CAPTURE_RE.search(m.group(0))
         if not c:
             return m.group(0)
-        if _norm_url(c.group(2)) != want or (not_before and c.group(1) < not_before):
+        if "saved from the identical file" in m.group(0):
+            return m.group(0)  # names the other file itself (same SHA-1): true as written
+        if _norm_url(c.group(2)) != want:
             return ""
+        if not_before and c.group(1) < not_before:
+            if not is_text:
+                return ""
+            return _ORIG_WORDS_RE.sub("Wayback copy of the version " + version_words(c.group(1), versions), m.group(0))
         return m.group(0)
     return _ORIG_LINE_RE.sub(keep, text)
 
@@ -170,26 +219,36 @@ def denied_title(title: str, names: set | None = None) -> bool:
     return (title[5:] if title.startswith("File:") else title).replace(" ", "_") in names
 
 
-def has_capture_of(text: str, original: str) -> bool:
-    """True if text already links any Wayback capture of this original URL."""
+def relabel_stale(text: str, original: str, versions: list[str]) -> str:
+    """Correct every Wayback line of a replaced file; an emptied Preservation section goes too."""
+    new = strip_stale_original_lines(text, original, max(versions), versions)
+    return _EMPTY_SECTION_RE.sub("\n", new) if new != text else text
+
+
+def has_capture_of(text: str, original: str, not_before: str | None = None) -> bool:
+    """True if text already links a Wayback capture of this original URL (of the current version only,
+    with not_before)."""
     tail = re.sub(r"^https?://(?:www\.)?", "", original)
     variants = {tail, urllib.parse.unquote(tail), urllib.parse.quote(urllib.parse.unquote(tail), safe="/:")}
     for v in variants:
-        if re.search(r"web\.archive\.org/web/\d{14}[a-z_]*/(?:https?://)?(?:www\.)?" + re.escape(v), text):
-            return True
+        for m in re.finditer(r"web\.archive\.org/web/(\d{14})[a-z_]*/(?:https?://)?(?:www\.)?" + re.escape(v), text):
+            if not not_before or m.group(1) >= not_before:
+                return True
     return False
 
 
-def add_original_line(text: str, capture: str, original: str, not_before: str | None = None) -> str | None:
+def add_original_line(text: str, capture: str, original: str, not_before: str | None = None,
+                      versions: list[str] | None = None) -> str | None:
     """File page: add the Preservation line. None = already there. Stale lines (other title, or a
-    capture older than the current version) are removed; a pre-current capture is never added."""
-    clean = strip_stale_original_lines(text, original, not_before)
+    capture older than the current version) are removed or relabelled; a pre-current capture is never added."""
+    versions = versions or ([not_before] if not_before else None)
+    clean = strip_stale_original_lines(text, original, not_before, versions)
     m = re.search(r"/web/(\d{14})", capture)
     if not_before and m and m.group(1) < not_before:
         return clean if clean != text else None
-    if capture in clean or has_capture_of(clean, original):
+    if capture in clean or has_capture_of(clean, original, not_before):
         return clean if clean != text else None
-    return _put_preservation_line(clean, ORIGINAL_LINE % capture)
+    return _put_preservation_line(clean, original_line(capture, versions))
 
 
 def ia_title(item: str, name: str) -> str | None:
@@ -210,7 +269,7 @@ def has_ia_copy(text: str, item: str, name: str) -> bool:
 def add_ia_line(text: str, item: str, name: str) -> str | None:
     """File page: add the archive.org item line to == Preservation ==. None = already there.
     Lines linking another item file (old title / old version) are replaced, never kept beside it."""
-    clean = strip_stale_ia_lines(text, item, name)
+    clean = strip_stale_ia_lines(text, item, name).replace(_OLD_IA_WORDS, IA_LINE.split("[")[0])
     if has_ia_copy(clean, item, name):
         return clean if clean != text else None
     return _put_preservation_line(clean, IA_LINE % IA.download_url(item, name))
@@ -350,15 +409,25 @@ def plan_jobs(done: dict, cites: dict, extra: dict) -> list[dict]:
 
 # ---------------------------------------------------------------- I/O
 
-def forum_cites_from_db(run=subprocess.run) -> dict:
+def _db_lines(sql: str, what: str, run=subprocess.run) -> list[str]:
     proc = run(
         ["docker", "exec", "-i", DB_CONTAINER, "sh", "-c",
          'export MYSQL_PWD="$MYSQL_PASSWORD"; mysql -N -u"$MYSQL_USER" "$MYSQL_DATABASE"'],
-        input=FORUM_SQL.encode(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120, check=False)
+        input=sql.encode(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120, check=False)
     if proc.returncode != 0:
-        raise RuntimeError("forum cite query failed rc=%s" % proc.returncode)
+        raise RuntimeError("%s query failed rc=%s" % (what, proc.returncode))
+    return proc.stdout.decode("utf-8", "replace").splitlines()
+
+
+def stale_files_from_db(run=subprocess.run) -> list[tuple[str, str]]:
+    """[(File title, current version timestamp)] of files replaced after a Wayback capture they link."""
+    rows = [ln.split("\t") for ln in _db_lines(STALE_SQL, "replaced file", run)]
+    return sorted((page_name(6, r[0]), r[1]) for r in rows if len(r) == 2)
+
+
+def forum_cites_from_db(run=subprocess.run) -> dict:
     cites: dict = {}
-    for line in proc.stdout.decode("utf-8", "replace").splitlines():
+    for line in _db_lines(FORUM_SQL, "forum cite", run):
         parts = line.split("\t")
         if len(parts) != 3:
             continue
@@ -414,6 +483,16 @@ class Wiki:
                 return re.sub(r"\D", "", ii[0]["timestamp"])[:14]
         return None
 
+    def file_versions(self, title: str) -> tuple[str | None, list[str]]:
+        """(current file URL, 14-digit UTC upload timestamps of the versions, newest first)."""
+        p = self.call({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "timestamp|url",
+                       "iilimit": "50"})
+        for pg in p.get("query", {}).get("pages", []):
+            ii = pg.get("imageinfo") or []
+            if ii:
+                return ii[0].get("url"), [re.sub(r"\D", "", i["timestamp"])[:14] for i in ii if i.get("timestamp")]
+        return None, []
+
     def sha1s(self, titles: list[str]) -> dict:
         """{title as asked: hex SHA-1 of the current file, or None if missing}; up to 50 titles."""
         p = self.call({"action": "query", "titles": "|".join(titles[:50]), "prop": "imageinfo",
@@ -455,9 +534,11 @@ RETRY = {"error:editconflict", "error:ratelimited", "error:badtoken", "exception
 
 def link(repo: Path, *, seconds: float = 90, limit: int = 200, dry_run: bool = False,
          only: set | None = None, wiki: Wiki | None = None, cites: dict | None = None,
-         ia_seconds: float | None = None, ia_limit: int | None = None) -> dict:
-    """Wayback phase, then (#1375 D2) the archive.org item phase with its own budget.
-    Returns the Wayback counts, with the item phase's counts under "ia"."""
+         ia_seconds: float | None = None, ia_limit: int | None = None,
+         stale: list[tuple[str, str]] | None = None) -> dict:
+    """Wayback phase, replaced-file phase in what is left of its time, then (#1375 D2) the archive.org
+    item phase with its own budget. Returns the Wayback counts, with the other phases' counts under "stale" and "ia".
+    The replaced files come from the database unless given (none when cites are given, as in tests)."""
     holder = {"wiki": wiki}
 
     def get_wiki() -> Wiki:
@@ -468,7 +549,7 @@ def link(repo: Path, *, seconds: float = 90, limit: int = 200, dry_run: bool = F
             holder["wiki"] = w
         return holder["wiki"]
 
-    state = load_state()
+    state, t0 = load_state(), time.time()
     try:
         counts = _link_wayback(repo, state, get_wiki, seconds=seconds, limit=limit, dry_run=dry_run,
                                only=only, cites=cites)
@@ -476,12 +557,60 @@ def link(repo: Path, *, seconds: float = 90, limit: int = 200, dry_run: bool = F
         print("WAYBACK-LINK-ERR wayback phase", type(ex).__name__, str(ex)[:160], flush=True)
         counts = {"error": 1}
     try:
+        rows = stale if stale is not None else [] if cites is not None or seconds <= 0 else stale_files_from_db()
+        counts["stale"] = fix_stale(state, get_wiki, rows, seconds=min(seconds - (time.time() - t0), STALE_SECONDS),
+                                    limit=min(limit, STALE_MAX), dry_run=dry_run, only=only)
+    except Exception as ex:  # the item phase still runs
+        print("WAYBACK-LINK-ERR stale phase", type(ex).__name__, str(ex)[:160], flush=True)
+        counts["stale"] = {"error": 1}
+    try:
         counts["ia"] = link_ia(state, get_wiki, dry_run=dry_run, only=only,
                                seconds=IA_SECONDS if ia_seconds is None else ia_seconds,
                                limit=IA_MAX if ia_limit is None else ia_limit)
     except Exception as ex:
         print("WAYBACK-LINK-ERR ia phase", type(ex).__name__, str(ex)[:160], flush=True)
         counts["ia"] = {"error": 1}
+    return counts
+
+
+def fix_stale(state: dict, get_wiki, rows: list[tuple[str, str]], *, seconds: float, limit: int,
+              dry_run: bool = False, only: set | None = None) -> dict:
+    """Correct the Wayback lines of files replaced since the capture. One look per file version."""
+    t0 = time.time()
+    todo = [(t, ts) for t, ts in rows if (not only or t in only) and not denied_title(t)
+            and state.get("stale|%s|%s" % (t, ts)) in (None, *RETRY)]
+    counts = {"files": len(rows), "todo": len(todo), "edited": 0, "already": 0, "missing": 0, "error": 0, "dry": 0}
+    edits = 0
+    for t, ts in todo:
+        if time.time() - t0 > seconds or edits >= limit:
+            break
+        try:
+            wiki = get_wiki()
+            url, versions = wiki.file_versions(t)
+            text, base, start = wiki.page(t)
+            if text is None or not versions:
+                res = "missing"
+            else:
+                new = relabel_stale(text, url, versions)
+                if new == text:
+                    res = "already"
+                elif dry_run:
+                    res = "dry"
+                    print("WAYBACK-LINK stale dry", t, flush=True)
+                else:
+                    res = wiki.edit(t, new, base, start, STALE_SUMMARY)
+                    edits += 1
+                    print("WAYBACK-LINK stale", res, t, flush=True)
+                    time.sleep(PACE)
+        except Exception as ex:  # one page never stops the run
+            res = "exception"
+            print("WAYBACK-LINK-ERR stale", t, type(ex).__name__, str(ex)[:120], flush=True)
+        counts[res if res in counts else "error"] += 1
+        if not dry_run:
+            state["stale|%s|%s" % (t, ts)] = res
+    if not dry_run and todo:
+        save_state(state)
+    print("WAYBACK-LINK stale done", json.dumps(counts, sort_keys=True), flush=True)
     return counts
 
 
