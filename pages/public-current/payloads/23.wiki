@@ -659,7 +659,7 @@ body.page-Jokes .mw-parser-output img.mw-file-element {
   .expansion-infobox { float: none; max-width: 100%; margin: 0 auto 1em; }
 }
 
-/* Cool Stone follow-up: no white islands on the #e4e8ec page (2026-11-11, swccg-guild/work#272).
+/* Cool Stone follow-up: no white islands on the #e4e8ec page (2026-11-11).
    Palette: page/surfaces #e4e8ec, headers/tabs/chips #d7dce2, borders unchanged, typing fields stay #fff. */
 
 /* 1. All wiki tables (card lists, set infobox, tournament, decklists, Main Page boxes, file history, Special:Version) */
@@ -1045,7 +1045,7 @@ body.page-Jokes .mw-parser-output img.mw-file-element {
   margin-left: 0.4em;
 }
 
-/* ===== Dark mode (swccg-guild/work#1523) =====
+/* ===== Dark mode =====
    Everything below applies only when <html> has class skin-theme-clientpref-night (set by the Light/Dark/Auto
    switch in MediaWiki:Common.js). Light mode is untouched. Generated from MediaWiki's own style modules plus this
    page by billbisco/swccg-wiki tools/darkmode_gen.py; hand rules for inline template styles are at the end.
@@ -1457,3 +1457,7 @@ html.skin-theme-clientpref-os .mw-body ul,html.skin-theme-clientpref-os .mw-body
 html.skin-theme-clientpref-os .mw-collapsible-toggle a,html.skin-theme-clientpref-os .mw-collapsible-toggle .mw-collapsible-text{color:#91abde}
 
 }
+
+/* The "Open in GEMP" button on deck pages (MediaWiki:Common.js) */
+.open-in-gemp, .open-in-gemp:visited { display: inline-block; margin: 0 6px; padding: 4px 12px; border-radius: 4px; background: #7a4b12; color: #fff; font-weight: bold; }
+.open-in-gemp:hover, .open-in-gemp:focus { background: #5e390c; color: #fff; text-decoration: none; }

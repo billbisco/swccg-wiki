@@ -1,4 +1,4 @@
-/* Dark mode switch: Light / Dark / Automatic (swccg-guild/work#1523).
+/* Dark mode switch: Light / Dark / Automatic.
    The choice lives in MediaWiki's own client-preferences cookie (wikimwclientpreferences) as
    skin-theme-clientpref-day|night|os, the same classes Vector 2022 and Minerva use. Dark styles are in
    MediaWiki:Common.css under html.skin-theme-clientpref-night. Automatic adds the night class while the
@@ -297,3 +297,25 @@
   mw.hook('wikipage.content').add(loadDeckTest);
   if (document.readyState !== 'loading') loadDeckTest();
 })();
+
+/* Deck pages: an "Open in GEMP" button after the Download link of "GEMP Importable deck".
+   It opens the deck in GEMP's deck builder, unsaved. The Download link stays as it is, so a reader without
+   JavaScript loses nothing. No deck page needs an edit; a new page gets the button from its Download line. */
+mw.hook('wikipage.content').add(function ($content) {
+  $content.find('li a[href*="/images/"][href$=".txt"]').each(function () {
+    var line = this.closest('li');
+    var label = line.querySelector('b');
+    if (!label || !/^GEMP Importable deck:?$/i.test(label.textContent.trim()) || line.querySelector('.open-in-gemp')) {
+      return;
+    }
+    var file = decodeURIComponent(this.pathname.split('/').pop()).replace(/_/g, ' ');
+    var button = document.createElement('a');
+    button.className = 'open-in-gemp mw-ui-button';
+    button.href = '/play/deckBuild.html?wikideck=' + encodeURIComponent(file);
+    button.target = '_blank';
+    button.rel = 'noopener';
+    button.textContent = 'Open in GEMP';
+    button.title = 'Look at this deck in GEMP, change it, save it and play it';
+    this.after(' ', button);
+  });
+});

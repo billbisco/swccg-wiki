@@ -1,11 +1,28 @@
-'''Formats''' are the card pools and deck rules that Star Wars CCG games and tournaments are played under. Every format the wiki documents is listed with where it comes from and how many recorded tournaments used it. Each format has its own page with its card pool, history and tournaments. What "format" and "constructed" meant to Decipher and the Players Committee over the years is told in [[History of Star Wars CCG formats]].
+'''Formats''' are the card pools and deck rules that Star Wars CCG games and tournaments are played under. What "format" and "constructed" meant to Decipher and the Players Committee over the years is told in [[History of Star Wars CCG formats]].
 
-== How to read this page ==
+== Where format names come from ==
 
 * '''Four sources.''' A format can come from [[Decipher]] (1995–2002), from the [[Players Committee]] (PC, 2002–), from the PC's [[GEMP]] server, or only from this wiki's own GEMP at [https://play.swccg.com/ play.swccg.com].<ref name="play">[https://play.swccg.com/ play.swccg.com], GEMP. Preserved copy: [https://web.archive.org/web/20261009095947/https://play.swccg.com/ Internet Archive].</ref> Many formats belong to more than one: the 2000 World Championship pool, [[Premiere - Death Star II]], is also a GEMP format on both servers.
 * '''Historical card pools are named for what was legal.''' Decipher did not name its constructed pools: each new expansion simply became legal, and the Players Committee likewise points players to the latest pool. But the game played at the 1999 World Championship is not the game of 2001, so the wiki names each period's pool after the last set it contains: ''Premiere - X'' means every Decipher set from [[Premiere]] through X; ''Premiere - Original VSn'' adds the Players Committee's original Virtual Sets 1–n (2002–2009 slips), which are not the post-2014 ''Virtual Set n''. These names let a reader rebuild and replay a deck as it was legal at the time.
 * '''Fixed formats keep their originator's name.''' A format whose definition never changed (a sealed product, a closed environment) uses Decipher's or the PC's own wording, with other names noted on its page: [[Death Star II Closed Environment]], [[First Anthology Sealed]].
 * '''(Modified)''' means the same card pool with a ban list.
+
+== Where a card is legal ==
+For almost every card, its set decides.<ref name="gemp-dec2026">[https://github.com/billbisco/swccg-gemp/blob/9d2d5dccefc2b0d7f6cb173f150b850e79401811/src/gemp-swccg-server/src/main/resources/swccgFormats.json swccgFormats.json], GEMP source code (billbisco/swccg-gemp, commit 9d2d5dcc, 24 December 2026), GitHub.</ref> Card pages do not repeat this, except that a blanked card says it is not legal.
+{| class="wikitable"
+! Cards from !! [[Open]] !! [[Legacy Open]] !! [[Premiere - Theed Palace|Decipher Cards Only]] !! Period pools
+|-
+| Decipher sets || yes || yes || yes || from their own set onward
+|-
+| Current Virtual Sets (0–27) || yes || no || no || Premiere - Virtual Set 3, for Sets 0–3
+|-
+| Virtual Blocks (2009–2014) || no || yes, except [[:Category:Blanked cards|blanked cards]] || no || the Virtual Block pools
+|-
+| Original Virtual Sets (2002–2009) || no || no || no || the Premiere - Original VS pools
+|-
+| Reflections Gold || no || no || no || the Reflections Gold pools
+|}
+[[Anything Goes]] allows all of them. An older printing of a card is played with the card's revised text ([[Decipher Glossary 2.0]]).
 
 == All formats ==
 
@@ -51,27 +68,27 @@ Sort by any column. ''Decipher'' and ''PC'' mark who defined or ran the format; 
 |-
 | [[First Anthology Sealed]] || sealed || Decipher format || one First Anthology box per player || 1997 || ✓ ||  ||  ||  ||  || 1
 |-
-| [[Premiere - Original VS1]] || constructed || PC championship || every Decipher card plus original Virtual Set 1 || from 9 March 2002 ||  || ✓ ||  ||  ||  || 9
+| [[Premiere - Original VS1]] || constructed || PC championship || every Decipher card plus original Virtual Set 1 || from 9 March 2002 ||  || ✓ ||  || Premiere - Original VS1 || <code>premiere_ovs1</code> || 9
 |-
-| [[Premiere - Original VS2]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–2 || from 1 June 2002 ||  || ✓ ||  ||  ||  || 12
+| [[Premiere - Original VS2]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–2 || from 1 June 2002 ||  || ✓ ||  || Premiere - Original VS2 || <code>premiere_ovs2</code> || 12
 |-
-| [[Premiere - Original VS3]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–3 || from 20 September 2002 ||  || ✓ ||  ||  ||  || 1
+| [[Premiere - Original VS3]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–3 || from 20 September 2002 ||  || ✓ ||  || Premiere - Original VS3 || <code>premiere_ovs3</code> || 1
 |-
-| [[Premiere - Original VS4]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–4 || from 5 February 2003 ||  || ✓ ||  ||  ||  || 
+| [[Premiere - Original VS4]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–4 || from 5 February 2003 ||  || ✓ ||  || Premiere - Original VS4 || <code>premiere_ovs4</code> || 
 |-
-| [[Premiere - Original VS5]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–5 || from June 2003 ||  || ✓ ||  ||  ||  || 1
+| [[Premiere - Original VS5]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–5 || from June 2003 ||  || ✓ ||  || Premiere - Original VS5 || <code>premiere_ovs5</code> || 1
 |-
-| [[Premiere - Original VS6]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–6 || from 12 January 2004 ||  || ✓ ||  ||  ||  || 2
+| [[Premiere - Original VS6]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–6 || from 12 January 2004 ||  || ✓ ||  || Premiere - Original VS6 || <code>premiere_ovs6</code> || 2
 |-
-| [[Premiere - Original VS7]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–7 || from 4 December 2006 ||  || ✓ ||  ||  ||  || 
+| [[Premiere - Original VS7]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–7 || from 4 December 2006 ||  || ✓ ||  || Premiere - Original VS7 || <code>premiere_ovs7</code> || 
 |-
-| [[Premiere - Original VS8]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–8 || from 4 December 2006 ||  || ✓ ||  ||  ||  || 
+| [[Premiere - Original VS8]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–8 || from 4 December 2006 ||  || ✓ ||  || Premiere - Original VS8 || <code>premiere_ovs8</code> || 
 |-
-| [[Premiere - Original VS13]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–13 || from 6 August 2007 ||  || ✓ ||  ||  ||  || 6
+| [[Premiere - Original VS13]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–13 || from 6 August 2007 ||  || ✓ ||  || Premiere - Original VS13 || <code>premiere_ovs13</code> || 6
 |-
-| [[Premiere - Original VS16]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–16 || from 15 August 2008 ||  || ✓ ||  ||  ||  || 2
+| [[Premiere - Original VS16]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–16 || from 15 August 2008 ||  || ✓ ||  || Premiere - Original VS16 || <code>premiere_ovs16</code> || 2
 |-
-| [[Premiere - Original VS17]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–17 || from 6 February 2009 ||  || ✓ ||  ||  ||  || 5
+| [[Premiere - Original VS17]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–17 || from 6 February 2009 ||  || ✓ ||  || Premiere - Original VS17 || <code>premiere_ovs17</code> || 5
 |-
 | [[Legacy Open]] || constructed || PC championship || Decipher cards plus the pre-2014 Virtual Block cards, fixed after the 2014 reset (2009–2014 events used the dated Premiere - Virtual Block pools) || from 2014 (fixed) ||  || ✓ || Legacy || Legacy || <code>legacy</code> || 
 |-
@@ -398,7 +415,7 @@ Differences in sealed league products and draft files are listed at [[GEMP seale
 == Rules documents ==
 
 * [[Rulebooks]] - Decipher PDF library and PC Advanced Rulebook / Beginner's Rulebook / Tournament Guide links
-* [[Rules]] - how Decipher vs PC rule layers relate on this wiki
+* [[Rules]] - how the Decipher and PC rule layers relate
 * [[Players Committee Advanced Rulebook]] - current PC tournament rules document (wiki form)
 * [[Tournament Guidelines]] - tournament procedure stub (see also the PC Tournament Guide PDF via [[Rulebooks]])
 * [[PC Errata]] - Players Committee card text changes (labeled, not Decipher printings)

@@ -1,0 +1,25 @@
+<includeonly>{{#switch:{{{part|}}}|covered={{#ifeq:{{{list|}}}|covered|1}}|#default={{#switch:{{{s1|}}}|none|=|#default=<tr><th>[[Species]]</th><td>[[{{{s1}}} (species)|{{{s1}}}]]{{#if:{{{s2|}}}|<br />[[{{{s2}}} (species)|{{{s2}}}]]}}{{#if:{{{s3|}}}|<br />[[{{{s3}}} (species)|{{{s3}}}]]}}</td></tr>}}{{#if:{{{d1|}}}|<tr><th>[[Droid#Droid types|Droid type]]</th><td>{{{d1}}}{{#if:{{{d2|}}}|<br />{{{d2}}}}}{{#if:{{{sec|}}}|<br /><small>security droid</small>}}{{#if:{{{r|}}}|<br /><small>[[Droid#Droid types|R-unit]]</small>}}</td></tr>}}{{#ifeq:{{{c1|}}}|none||{{#if:{{{c1|}}}{{{w1|}}}|<tr><th>{{#if:{{{c2|}}}{{{w1|}}}|[[Characteristic|Characteristics]]|[[Characteristic]]}}</th><td>{{#if:{{{c1|}}}|[[{{ucfirst:{{{c1}}}}}|{{{c1}}}]]{{#if:{{{n1|}}}|&nbsp;<small>({{{n1}}})</small>}}}}{{#if:{{{c2|}}}|<br />[[{{ucfirst:{{{c2}}}}}|{{{c2}}}]]{{#if:{{{n2|}}}|&nbsp;<small>({{{n2}}})</small>}}}}{{#if:{{{c3|}}}|<br />[[{{ucfirst:{{{c3}}}}}|{{{c3}}}]]{{#if:{{{n3|}}}|&nbsp;<small>({{{n3}}})</small>}}}}{{#if:{{{c4|}}}|<br />[[{{ucfirst:{{{c4}}}}}|{{{c4}}}]]{{#if:{{{n4|}}}|&nbsp;<small>({{{n4}}})</small>}}}}{{#if:{{{c5|}}}|<br />[[{{ucfirst:{{{c5}}}}}|{{{c5}}}]]{{#if:{{{n5|}}}|&nbsp;<small>({{{n5}}})</small>}}}}{{#if:{{{c6|}}}|<br />[[{{ucfirst:{{{c6}}}}}|{{{c6}}}]]{{#if:{{{n6|}}}|&nbsp;<small>({{{n6}}})</small>}}}}{{#if:{{{w1|}}}|{{#if:{{{c1|}}}|<br />}}<small>{{{w1}}}: [[{{ucfirst:{{{w1c1}}}}}|{{{w1c1}}}]]{{#if:{{{w1c2|}}}|, [[{{ucfirst:{{{w1c2}}}}}|{{{w1c2}}}]]}}{{#if:{{{w1c3|}}}|, [[{{ucfirst:{{{w1c3}}}}}|{{{w1c3}}}]]}}</small>}}{{#if:{{{w2|}}}|<br /><small>{{{w2}}}: [[{{ucfirst:{{{w2c1}}}}}|{{{w2c1}}}]]{{#if:{{{w2c2|}}}|, [[{{ucfirst:{{{w2c2}}}}}|{{{w2c2}}}]]}}{{#if:{{{w2c3|}}}|, [[{{ucfirst:{{{w2c3}}}}}|{{{w2c3}}}]]}}</small>}}{{#if:{{{w3|}}}|<br /><small>{{{w3}}}: [[{{ucfirst:{{{w3c1}}}}}|{{{w3c1}}}]]{{#if:{{{w3c2|}}}|, [[{{ucfirst:{{{w3c2}}}}}|{{{w3c2}}}]]}}{{#if:{{{w3c3|}}}|, [[{{ucfirst:{{{w3c3}}}}}|{{{w3c3}}}]]}}</small>}}</td></tr>}}}}{{#if:{{{g|}}}|<tr><th>[[Gender]]</th><td>{{{g}}}</td></tr>}}{{#if:{{{a1|}}}|<tr><th>{{#if:{{{a2|}}}|Attributes|Attribute}}</th><td>{{{a1}}}{{#if:{{{a2|}}}|<br />{{{a2}}}}}{{#if:{{{a3|}}}|<br />{{{a3}}}}}{{#if:{{{a4|}}}|<br />{{{a4}}}}}</td></tr>}}}}</includeonly><noinclude>
+Infobox rows for [[Template:Card]] on character pages. Every row is left out when its parameters are empty.
+{| class="wikitable"
+! Row !! Parameters
+|-
+| [[Species]] || <code>s1</code> to <code>s3</code>: species names (the page title without " (species)").
+|-
+| Droid type || <code>d1</code>, <code>d2</code>: the droid subtype printed in the box under the picture. <code>r=1</code> adds R-unit, <code>sec=1</code> adds security droid.
+|-
+| [[Characteristic]] / Characteristics || <code>c1</code> to <code>c6</code>: characteristics as the [[Characteristic]] page writes them. <code>n1</code> to <code>n6</code>: the specialized kinds of that trooper or guard, shown in brackets.
+|-
+| the same row, small lines || <code>w1</code> to <code>w3</code>: when the character gains more, for example <code><nowiki>With [[Agents Of Black Sun / Vengeance Of The Dark Prince|Agents Of Black Sun]]</nowiki></code>. <code>w1c1</code> to <code>w1c3</code> (and <code>w2c1</code>, <code>w3c1</code>, ...): the characteristics it gains then. A character with no characteristic of its own shows only these lines.
+|-
+| [[Gender]] || <code>g</code>: <code>female</code>, or <code>male and female</code>. Every other character is male, so nothing is shown.
+|-
+| Attribute / Attributes || <code>a1</code> to <code>a4</code>: other things cards look for that are not characteristics, as wikitext.
+|}
+<code>none</code> in <code>s1</code> or <code>c1</code> leaves that row out. <code>part=covered</code> with <code>list=covered</code> prints 1; it is kept for older data.
+
+Template:Card calls it from the article's <code>|species=</code> / <code>|characteristic=</code> fields or, when the article sets neither, from [[Template:Card characteristic/data]].
+
+Example: <code><nowiki>{{Card characteristic row|c1=bounty hunter|w1=With [[Agents Of Black Sun / Vengeance Of The Dark Prince|Agents Of Black Sun]]|w1c1=Black Sun agent}}</nowiki></code>
+
+[[Category:Templates]]
+</noinclude>

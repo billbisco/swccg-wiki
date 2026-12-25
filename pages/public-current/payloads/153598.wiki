@@ -1,0 +1,14 @@
+<includeonly>{{#switch:{{{c1|}}}|none|=|#default=<tr><th>[[Capacity]]</th><td>{{{c1}}}{{#if:{{{c2|}}}|<br />{{{c2}}}}}{{#if:{{{c3|}}}|<br />{{{c3}}}}}{{#if:{{{c4|}}}|<br />{{{c4}}}}}{{#if:{{{c5|}}}|<br />{{{c5}}}}}</td></tr>}}{{#switch:{{{p|}}}|none|=|#default=<tr><th>[[Permanent Pilot|Permanent {{#if:{{{driver|}}}|driver|pilot}}{{#if:{{{pl|}}}|s}}]]</th><td>{{{p}}}</td></tr>}}{{#if:{{{a|}}}|<tr><th>[[Capacity|Permanent astromech]]</th><td>{{{a}}}</td></tr>}}</includeonly><noinclude>
+Infobox rows for [[Template:Card]] on [[starship]] and [[vehicle]] pages: '''Capacity''' (what the card can carry), '''Permanent pilot''' and '''Permanent astromech'''. A row with no value is left out.
+
+Parameters:
+* <code>c1</code> to <code>c5</code>: one short line per kind, with any limit in brackets: <code>2 pilots</code>, <code>1 pilot (alien)</code>, <code>4 TIEs</code>. <code>none</code> in <code>c1</code> leaves the row out.
+* <code>p</code>: the permanent pilot, as <code>ability 2</code>, <code>2 pilots, ability 2 each (total 4)</code> or <code>Boba Fett (ability 3)</code>; <code>none</code> leaves the row out. <code>pl=1</code> makes the label plural and <code>driver=1</code> makes it ''Permanent driver''.
+* <code>a</code>: the name of a permanent astromech.
+
+Template:Card calls it from the article's <code>|capacity=</code> / <code>|permanent_pilot=</code> / <code>|permanent_astromech=</code> fields or, when the article sets none of them, from [[Template:Card capacity/data]].
+
+Example: <code><nowiki>{{Card capacity row|c1=6 pilots|c2=8 passengers|c3=2 vehicles|c4=4 TIEs|p=ability 1}}</nowiki></code>
+
+[[Category:Templates]]
+</noinclude>

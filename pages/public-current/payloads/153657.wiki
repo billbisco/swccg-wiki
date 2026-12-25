@@ -1,0 +1,9 @@
+<includeonly>{{#switch:{{{g1|}}}|none|=|#default=<tr><th>[[Card groups|{{#if:{{{g2|}}}|Groups|Group}}]]</th><td>[[{{#if:{{{t1|}}}|{{{t1}}}|{{ucfirst:{{{g1}}}}}}}|{{{g1}}}]]{{#if:{{{g2|}}}|<br />[[{{#if:{{{t2|}}}|{{{t2}}}|{{ucfirst:{{{g2}}}}}}}|{{{g2}}}]]}}{{#if:{{{g3|}}}|<br />[[{{#if:{{{t3|}}}|{{{t3}}}|{{ucfirst:{{{g3}}}}}}}|{{{g3}}}]]}}{{#if:{{{g4|}}}|<br />[[{{#if:{{{t4|}}}|{{{t4}}}|{{ucfirst:{{{g4}}}}}}}|{{{g4}}}]]}}{{#if:{{{g5|}}}|<br />[[{{#if:{{{t5|}}}|{{{t5}}}|{{ucfirst:{{{g5}}}}}}}|{{{g5}}}]]}}{{#if:{{{g6|}}}|<br />[[{{#if:{{{t6|}}}|{{{t6}}}|{{ucfirst:{{{g6}}}}}}}|{{{g6}}}]]}}{{#if:{{{g7|}}}|<br />[[{{#if:{{{t7|}}}|{{{t7}}}|{{ucfirst:{{{g7}}}}}}}|{{{g7}}}]]}}{{#if:{{{g8|}}}|<br />[[{{#if:{{{t8|}}}|{{{t8}}}|{{ucfirst:{{{g8}}}}}}}|{{{g8}}}]]}}</td></tr>}}</includeonly><noinclude>
+Infobox row for [[Template:Card]]: '''Group''' / '''Groups''', the kinds of weapon, device, starship, vehicle or creature a card counts as when another card or a rule names one ([[Card groups]]). Parameters: <code>g1</code> to <code>g8</code> are the names shown; <code>t1</code> to <code>t8</code> are the pages they link to, needed only when the page is not simply the name with a capital first letter. <code>none</code> in <code>g1</code> leaves the row out.
+
+Template:Card calls it from the article's <code>|group=</code> to <code>|group8=</code> fields or, when the article sets none, from [[Template:Card group/data]].
+
+Example: <code><nowiki>{{Card group row|g1=blaster|t1=Blaster (group)|g2=rifle}}</nowiki></code>
+
+[[Category:Templates]]
+</noinclude>

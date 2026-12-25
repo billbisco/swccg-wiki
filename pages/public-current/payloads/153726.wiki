@@ -1,0 +1,124 @@
+== How the weapon and device groups are made ==
+The group pages for weapons and devices ([[Card groups]]) are generated from card data by swccg-wiki authoring/groups/ (<code>groups.py</code>, <code>build.py</code>). The words come from Decipher's List Of Characteristics in the [[Decipher Glossary Supplement]] of 29 January 2002, from the [[Players Committee Advanced Rulebook]], and from the game text of every card. A word became a group when a rule names it, or when a card uses it for a kind of weapon and more than one card has it.
+* A word in the title or game text counts when it means the card itself.
+* A word in the lore counts when it describes that weapon and GEMP or the Players Committee card data treats the weapon that way too. Decipher counts lore; the Players Committee's 2023 rulebook (Appendix D) does not list weapons among the cards whose lore matters. The pages mark the cards that depend on lore.
+* Each version page is judged on its own text. Pages without text follow their own set, then the family. Japanese pages follow the first printing.
+
+=== Lore decisions ===
+* blaster: [[Assault Rifle]]: counted. Lore: BlasTech model DLT-19 “heavy blaster rifle.” describes the weapon itself; Decipher Glossary 2.0 (Blaster Scope) names it; GEMP and Players Committee data agree on blaster rifle.
+* blaster: [[Echo Base Trooper Rifle]]: counted. Lore: BlasTech A295 blaster rifle; describes the weapon itself; GEMP and Players Committee data agree on blaster rifle.
+* blaster: [[Surface Defense Cannon]]: counted. Lore: BlasTech Ax-108 “Ground Buzzer” blaster cannon; describes the weapon itself; GEMP agrees, Players Committee data has only cannon.
+* blaster: [[Boosted TIE Cannon]]: not counted. Lore: Enhanced TIE blaster cannon prototype. The words fit, but neither GEMP nor Players Committee data treats it as a blaster; open.
+* blaster: [[Turbolaser Battery]]: not counted. Lore: High-powered blasters. The words fit, but neither GEMP nor Players Committee data treats it as a blaster; open.
+* blaster: [[Quad Laser Cannon]]: not counted. Lore: Starship blaster, often slung in turret mounts. The words fit, but neither GEMP nor Players Committee data treats it as a blaster; open.
+* blaster: [[Jedi Lightsaber]]: not counted. Lore compares it with a blaster.
+* blaster: [[Mace Windu's Lightsaber]]: not counted. Lore compares it with a blaster.
+* blaster: [[Bowcaster]]: not counted. Lore: its quarrels look like blaster bolts.
+* blaster: [[4-LOM's Concussion Rifle]]: not counted. Lore compares it with another weapon, the E-11 Blaster Rifle; the Glossary lets a Blaster Scope deploy on it because its own game text says so; Players Committee data calls it a blaster rifle, GEMP only a rifle.
+* blaster: [[IG-88's Neural Inhibitor]]: not counted. Lore: often mistaken for a blaster rifle.
+* lightsaber: [[Luke's Blaster Pistol]]: not counted. Lore names his father's lightsaber.
+* lightsaber: [[Aurra Sing's Blaster Rifle]]: not counted. Lore names an opponent's lightsaber.
+* cannon: [[Golan Laser Battery]]: counted. Lore: capped by one or more rotating turret-mounted laser cannons; GEMP and Players Committee data agree.
+* cannon: [[Probe Droid Laser]]: counted. Lore: can be equipped with a laser cannon, which is this weapon; GEMP and Players Committee data agree.
+* laser cannon: [[Golan Laser Battery]]: counted. Lore: capped by one or more rotating turret-mounted laser cannons; GEMP and Players Committee data agree.
+* laser cannon: [[Probe Droid Laser]]: counted. Lore: can be equipped with a laser cannon, which is this weapon; GEMP and Players Committee data agree.
+* laser cannon: [[AT-AT Cannon]]: counted. Lore: Laser cannons mounted on the head of an Imperial walker; Players Committee data agrees, GEMP has only AT-AT cannon.
+* laser cannon: [[STAP Blaster Cannons]]: counted. Lore: STAP laser cannons; GEMP and Players Committee data agree.
+* DH-17 blaster: [[Imperial Blaster]]: counted. Lore: A BlasTech DH-17 blaster pistol; GEMP and Players Committee data agree.
+* blaster rifle: [[Assault Rifle]]: counted. Lore: BlasTech model DLT-19 “heavy blaster rifle.” describes the weapon itself; Decipher Glossary 2.0 (Blaster Scope) names it; GEMP and Players Committee data agree on blaster rifle.
+* blaster rifle: [[Echo Base Trooper Rifle]]: counted. Lore: BlasTech A295 blaster rifle; describes the weapon itself; GEMP and Players Committee data agree on blaster rifle.
+* blaster rifle: [[4-LOM's Concussion Rifle]]: not counted. Lore compares it with another weapon, the E-11 Blaster Rifle; the Glossary lets a Blaster Scope deploy on it because its own game text says so; Players Committee data calls it a blaster rifle, GEMP only a rifle.
+* blaster rifle: [[IG-88's Neural Inhibitor]]: not counted. Lore: often mistaken for a blaster rifle.
+* rifle: [[IG-88's Neural Inhibitor]]: not counted. Lore: often mistaken for a blaster rifle.
+
+=== Other decisions ===
+* [[Darksaber]] is listed as a lightsaber although it does not print the word. The Players Committee made the card and its card data calls it a lightsaber; GEMP does too.
+* [[Concussion Grenade]] is not listed as a long-range weapon: it is thrown to a site and names no target there; it hits by destiny number.
+* [[Proton Bombs]] is listed as a long-range weapon because it targets an interior site from a system.
+
+=== Words that did not become groups ===
+* Vibro-ax: every card is titled Vibro-Ax, so the group would only repeat the title (permanent vibro-ax: Lando With Vibro-Ax).
+* Force pike: one title, Force Pike.
+* AT-AT cannon: one title, AT-AT Cannon.
+* Laser cannon battery: on Decipher's list, but one title, Laser Cannon Battery.
+* Grenade: named by a few cards (“except a grenade”), but Concussion Grenade is the only one; GEMP uses that title.
+* Ax: no card refers to an ax as a group.
+* Scout blaster: one title, Scout Blaster.
+* E-web blaster: one title, E-web Blaster.
+* Darksaber: one title, Darksaber.
+* Booma: one title, Booma.
+* Proton bombs: one title, Proton Bombs.
+* Torpedoes: one card (That Thing's Operational) says torpedoes; all are proton torpedoes.
+* Ion weapon: the rulebooks describe ion weapons but no card names them; covered on the ion cannon page.
+* Pistol, carbine, laser, stick, spear: no card refers to them as a group.
+* Fusion generator: named by the artillery rule, but one title, Portable Fusion Generator; Fusion Generator Supply Tanks supplies a generator and GEMP does not count it.
+* Vaporator, hydroponics station: cards name the exact cards Vaporator and Hydroponics Station; GEMP uses the titles.
+* Refinery: named by Chyler, but one card family, Floating Refinery (its Tibanna Floating Refinery version is the only other title).
+* Holocron: one title, Jedi Holocron.
+* Restraining bolt, binders, armor, backpack, utility belt, bionic hand: cards name exact titles.
+* Character, starship, vehicle, artillery and automated weapon, Death Star weapon: subtypes with their own pages.
+
+=== Differences from GEMP ===
+374 GEMP cards were compared.
+* [[AT-AT Cannon]], laser cannon: on the page; GEMP does not have it. The word is in the lore.
+* [[AT-ST Dual Cannon]], cannon: on the page; GEMP does not have it. The word is in the title.
+* [[Droid Starfighter Laser Cannons]], laser cannon: on the page; GEMP does not have it. The word is in the title.
+* [[IG-88's Pulse Cannon (V)]], cannon: on the page; GEMP does not have it. The word is in the title.
+* [[Superlaser Mark II]], cannon: GEMP has it; the page does not, because no version uses the word.
+
+=== Differences from the Players Committee card data ===
+237 cards were compared.
+* The Players Committee data gives most blaster rifles “blaster rifle” and “rifle” but not “blaster”. The pages list them as blasters: the word is in the name, and a few Virtual cards in the same data do have it, such as [[Blaster Rifle (V)]]. GEMP also treats every blaster rifle as a blaster.
+* [[AT-AT Cannon (V)]], cannon: on the page; not in the Players Committee data.
+* [[AT-AT Cannon (V)]], laser cannon: on the page; not in the Players Committee data.
+* [[AT-M6 Cannon]], cannon: on the page; not in the Players Committee data.
+* [[Dark Jedi Lightsaber (V) (PC Errata 2023 card)|Dark Jedi Lightsaber (V)]], lightsaber: on the page; not in the Players Committee data.
+* [[Heavy Turbolaser Battery]], turbolaser battery: on the page; not in the Players Committee data.
+* [[Jedi Lightsaber (V)|Jedi Lightsaber (V) (ALT)]], lightsaber: on the page; not in the Players Committee data.
+* [[Surface Defense Cannon]], blaster: on the page; not in the Players Committee data.
+* [[4-LOM's Concussion Rifle]], blaster rifle: only the Players Committee data has it.
+* [[Ahsoka's Shoto Lightsaber (PC Errata 2024 E1 card)|Ahsoka's Shoto Lightsaber]], lightsaber: on the page; not in the Players Committee data.
+* [[Anakin's Lightsaber (V)|Anakin's Lightsaber (V) (AI)]], lightsaber: on the page; not in the Players Committee data.
+* [[Darksaber|Darksaber (AI)]], lightsaber: on the page; not in the Players Committee data.
+* [[Ezra's Blaster Lightsaber]], blaster: on the page; not in the Players Committee data.
+* [[Ezra's Blaster Lightsaber]], lightsaber: on the page; not in the Players Committee data.
+* [[Qui-Gon Jinn's Lightsaber (AI)]], lightsaber: on the page; not in the Players Committee data.
+* [[Qui-Gon Jinn's Lightsaber (V) (ALT)|Qui-Gon Jinn's Lightsaber (V) (AI)]], lightsaber: on the page; not in the Players Committee data.
+* [[Vader's Lightsaber (V)|Vader's Lightsaber (V) (ALT)]], lightsaber: on the page; not in the Players Committee data.
+
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 01:46, 25 December 2026 (UTC)
+
+== Starships, vehicles and creatures: how the lists were decided ==
+The lists follow the 2023 Advanced Rulebook and Decipher's Glossary. Each version page is judged on its own title, box under the picture, icons and text. Lore counts only for “enclosed” and for squadron designations.
+
+=== Judgment calls ===
+* '''[[Death Star Assault Squadron]]''' is listed under Black Squadron, because its game text names Vader's Custom TIE, Black 2 and Black 3 as its parts.
+* '''[[Rogue One]]''' is listed under Rogue Squadron. The rulebook says [[Admiral Raddus]], its matching pilot, is not a Rogue Squadron pilot “based on game text alone”, and calls that an exception to the squadron rules. The exception is only needed if the starship itself counts.
+* '''[[Bravo Fighter]]''' is listed under Bravo Squadron, because the designation is in its title.
+* '''[[BB-8 In Black Squadron 1]]''' is listed under Black Squadron with the TIEs. The rules do not separate the two squadrons of that name.
+* '''[[Alpha 1]]''' has its own line. No card asks for Alpha Squadron.
+* '''Speeders''' include snowspeeders, sandspeeders and landspeeders. The rulebook does not define “speeder”.
+* '''Snub fighters''' include the X-wing and Y-wing squadrons. The rule says “any starship” of those classes, and a squadron is a starship.
+* '''[[Mynock]], [[Vine Snake]] and [[Bog-wing]]''' are parasites in every printing, because the rulebook names them. Only the later texts say “Parasite:”.
+* '''[[Nudj]] and [[Sleen]]''' say “Parasite: None.” in later texts, so they are not parasites.
+* '''[[One-Arm]]''' has no Selective Creature icon. It is listed because its game text makes all wampas selective.
+* '''[[Bright Hope]] and [[Luminous]]''' are Medium Transports by a rulebook ruling. The ruling is applied to their Virtual cards too, which share the title.
+
+=== Differences from GEMP ===
+* GEMP counts [[Sentinel-Class Landing Craft]] and [[Raider Craft]] as freighters. Only the lore says “modified light freighter”.
+* GEMP counts [[Ubrikkian 9000 Z001]] and [[Mobquet A-1 Deluxe Floater]] as speeders. Only the lore says “landspeeder”.
+* GEMP counts [[Maul's Sith Speeder]] as a swoop. Only the lore mentions a swoop. By its title it is a speeder.
+* GEMP does not count [[Endurance]] and [[Resolute]] (Venator-class Attack Cruiser) as cruisers, [[Invisible Hand]] (Providence-class Dreadnaught) as a dreadnaught, [[YT-1300 Transport (V)]] as a transport, or [[Quantum Storm]] as a Medium Transport.
+* GEMP has no squadron on [[Gold 5]], [[Green Leader In Green Squadron 1]], [[BB-8 In Black Squadron 1]], [[Saber Squadron TIE]], [[Alpha 1]], [[Death Star Assault Squadron]] or two versions of [[Stalker (V)]].
+
+=== Differences from Players Committee card data ===
+* Every label for these groups in that data is also on our lists. The data leaves out many: for example the Independent label on [[First Light]] and the Resistance label on [[Tallie Lintra In Blue 1]], which both have the icon.
+* That data labels only some speeders and freighters.
+
+=== Left out ===
+* '''Classes with one model''', such as X-wing, AT-AT, droid starfighter and Trade Federation battleship. The Type row already shows them.
+* '''No hyperdrive.''' Only [[Dark Maneuvers]] asks for a hyperdrive, and the Hyperspeed row shows it.
+* '''Droid control ship, frigate, yacht, shuttle and landing craft.''' Few cards ask for a starship of these kinds.
+* '''Dejarik and hologram.''' These are Effects and Interrupts, not creatures.
+* '''Stolen, matching and unique.''' These depend on play or are shown elsewhere.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 01:46, 25 December 2026 (UTC)

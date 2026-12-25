@@ -1,5 +1,57 @@
 [[File:Icon-creature.png|40px]]
 
-A '''Creature''' is a [[Star Wars CCG]] card type for non-character living threats (for example a wampa or rancor). Creatures are not [[Character]]s and are not [[Vehicle|Vehicles]] — a [[Creature Vehicle]] (Bantha, tauntaun) is a vehicle subtype. Creature cards also name a subtype, for example '''Avian''' ([[Bog-wing]]) or '''Ophidian''' ([[Vine Snake]]).
+A '''Creature''' is a [[Card Type|card type]] for dangerous animals, such as the wampa, the rancor and the mynock. A creature never fights in a [[battle]]. It takes part in a separate kind of conflict called an [[Attack|attack]], and it can turn on characters of either side.<ref name="gs">[http://www.decipher.com/starwars/rules/pdf/swccgglossarysupplement.pdf Star Wars CCG Glossary Supplement], Decipher (updated 29 January 2002), the entries beginning “creature”. Preserved copy: [https://web.archive.org/web/20081221001241/http://www.decipher.com/starwars/rules/pdf/swccgglossarysupplement.pdf Internet Archive]. [[Decipher Glossary Supplement|Wiki transcription]].</ref>
 
-[[Category:Game concepts]][[Category:Card types]]
+A creature is not a [[Character|character]]. It is not a [[Creature Vehicle]] either, which is an animal you ride.
+
+== How it works ==
+* '''Habitat.''' Each creature card names its habitat. It can deploy and move only there. You do not need presence or Force icons to deploy it.<ref name="gs" />
+* '''Movement.''' It has landspeed 1 unless its card says otherwise, and can move once during each of its owner's move phases, for free.<ref name="gs" />
+* '''Ferocity.''' This number is used both to attack and to defend. If it includes a destiny, such as "3 + destiny", draw each time it is needed.<ref name="gs" />
+* '''Defense value.''' Each creature has its own special term for this, such as VICIOUS HOWL 3 on the [[Wampa]].<ref name="gl20">[http://www.decipher.com/starwars/rules/pdf/swccgglossary.pdf Star Wars Customizable Card Game Glossary, Version 2.0], Decipher (November 1998), entries “creatures”, “creatures – attacks” and “Creatures being attacked”. Preserved copy: [https://web.archive.org/web/20081221001241/http://www.decipher.com/starwars/rules/pdf/swccgglossary.pdf Internet Archive]. [[Decipher Glossary 2.0|Wiki transcription]].</ref>
+
+== Attacks ==
+An attack causes no battle damage, [[attrition]] or forfeiting.<ref name="gs" /> There are three kinds.
+
+'''A creature attacks a character.''' This happens in every battle phase, on both players' turns. Each creature present with a non-droid character or a creature vehicle must attack one of them, for free. If both sides have a target there, the creature's owner picks the side. If that side has several, choose one at random. Compare ferocity with the target's power, plus one destiny if the target has ability 4 or more. If ferocity is higher, the target is "eaten" (lost), unless the creature's card says something else happens.<ref name="gs" /> Characters aboard a vehicle that is not a creature vehicle are safe.<ref name="gs" />
+
+'''You attack a creature.''' In your own battle phase you may use 1 Force to attack a creature present with your cards. You may fire weapons at it, and a hit kills it. Otherwise add up your power as in a battle, with one destiny if you have ability 4 or more there. If the total is higher than the creature's ferocity plus its defense value, it is lost.<ref name="gs" />
+
+'''Two creatures meet.''' They attack each other at once. The one with lower ferocity is eaten, and both are lost on a tie.<ref name="gs" /> [[Selective Creature|Selective creatures]] of the same kind ignore each other.
+
+== Examples ==
+A Wampa is at a Hoth site with [[Luke Skywalker]], who has power 3 and ability 4. In the battle phase it attacks. Its ferocity is 3 plus a destiny draw of 4, for 7. Luke has ability 4, so the Light Side player also draws destiny, a 2, for a total of 5. Since 7 is more than 5, Luke is defeated. By the Wampa's game text he is either eaten or moved to the Wampa Cave, as the Dark Side player chooses.
+
+If Luke survives until the Light Side player's own battle phase, that player may use 1 Force to attack the Wampa. If its ferocity draw is 2, it has ferocity 5 and defense value 3, so Luke needs a total of 9 or more. With power 3, he would need a destiny of 6.
+
+== Players Committee rules ==
+Under the 2023 Advanced Rulebook a creature's move costs 1 Force.<ref name="ar2023">[https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Players Committee Advanced Rulebook] (2023), Chapter 9, “Creatures” and “Creatures – Movement”. Preserved copy: [https://web.archive.org/web/20261008192915/https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Internet Archive]. [[Players Committee Advanced Rulebook|Wiki transcription]].</ref>
+
+== Cards ==
+* [[Rancor]] – ferocity 8 plus destiny.
+* [[Vine Snake]] and [[Mynock]] – attach to their victim and weaken it.
+* [[Bog-wing]] – carries its victim away.
+* [[Sarlacc]] – anything it eats is placed out of play.
+* [[Dragonsnake]] – can attack droids.
+
+== Wampas ==
+Some cards ask for a wampa, such as [[Hoth: Wampa Cave (7th Marker)]] and [[Momaw Nadon]]. The Advanced Rulebook adds that [[One-Arm]] is a wampa.<ref name="ar-rulings">[https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Players Committee Advanced Rulebook] (2023), Appendix D, “Specific Rulings”. Preserved copy: [https://web.archive.org/web/20261008192915/https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Internet Archive]. [[Players Committee Advanced Rulebook|Wiki transcription]].</ref> Each line is one card, linked to its first printing. ''Set(s)'' gives its first set and each Virtual remake that belongs here; reprints are left out.
+<!-- Generated from card data by swccg-wiki authoring/groups/ (gpages.py). Regenerate rather than edit by hand. -->
+2 cards are wampas, all Dark Side.
+{| class="wikitable sortable card-group"
+! Card !! Side !! Type !! Set(s) !! Notes
+|-
+| [[Wampa]] || [[Dark Side|Dark]] || Snow || [[Hoth Limited|Hoth]] · [[Virtual Set 4: Battle Of Hoth]] · [[Virtual Block 2]] || title
+|-
+| [[One-Arm]] || [[Dark Side|Dark]] || Snow || [[Special Edition]] · [[Virtual Set 4: Battle Of Hoth]] · [[Virtual Block 2]] || Advanced Rulebook ruling
+|}
+
+== See also ==
+* [[Card groups]] · [[Attack]] · [[Ferocity]] · [[Defense value]] · [[Creature Site]] · [[Card Type]]
+
+== References ==
+<references />
+
+[[Category:Game concepts]]
+[[Category:Card types]]
+[[Category:Card groups]]
