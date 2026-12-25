@@ -83684,9 +83684,9 @@
   "capture": "",
   "error": "error:no-request",
   "job_id": "spn2-6c28a1dbf2ceeb2d3bf0c13c457a9f83f1ea557f",
-  "last": "2026-12-25T09:30:00Z",
+  "last": "2026-12-25T10:17:10Z",
   "status": "retry",
-  "tries": 3
+  "tries": 4
  },
  "https://res.starwarsccg.org/legacyblocks/VirtualCards1Premium.pdf": {
   "capture": "https://web.archive.org/web/20261008193754/https://res.starwarsccg.org/legacyblocks/VirtualCards1Premium.pdf",
@@ -291073,9 +291073,15 @@
  },
  "https://www.stephenskilton.com/decktech_archives/17571/": {
   "capture": "https://web.archive.org/web/20261225094902/https://www.stephenskilton.com/decktech_archives/17571/",
-  "last": "2026-12-25T09:54:17Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-25T10:09:18Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T10:09:24Z",
+   "capture_id": "https://web.archive.org/web/20261225094902id_/https://www.stephenskilton.com/decktech_archives/17571/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261025122624 (no capture at 20261225094902)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17576/": {
   "capture": "https://web.archive.org/web/20261225095131/https://www.stephenskilton.com/decktech_archives/17576/",
@@ -291130,18 +291136,30 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17589/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-14T13:02:32Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225101209/https://www.stephenskilton.com/decktech_archives/17589/",
+  "job_id": "spn2-72798d97d7d4d133f44007458a32506bb61291df",
+  "last": "2026-12-25T10:17:32Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T10:17:32Z",
+   "capture_id": "https://web.archive.org/web/20261225101209id_/https://www.stephenskilton.com/decktech_archives/17589/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026015156 (no capture at 20261225101209)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17593/": {
-  "capture": "",
-  "error": "<urlopen error [Errno 111] Connection refused>",
-  "last": "2026-11-14T13:02:42Z",
-  "status": "failed",
-  "tries": 6
+  "capture": "https://web.archive.org/web/20261225101445/https://www.stephenskilton.com/decktech_archives/17593/",
+  "job_id": "spn2-3f8dcda68e9de76c8f1a97ca2bb45744c13d7858",
+  "last": "2026-12-25T10:17:58Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T10:17:58Z",
+   "capture_id": "https://web.archive.org/web/20261225101445id_/https://www.stephenskilton.com/decktech_archives/17593/",
+   "method": "strict",
+   "reason": "redirects to another capture 20261026013121 (no capture at 20261225101445)"
+  }
  },
  "https://www.stephenskilton.com/decktech_archives/17600/": {
   "capture": "",
