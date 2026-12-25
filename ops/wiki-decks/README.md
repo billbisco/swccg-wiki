@@ -1,7 +1,8 @@
 # GEMP deck files for wiki deck pages, and the index for "Find decks"
 
 Work: swccg-guild/work#1797. Every deck page of the wiki that has a complete list but no uploaded GEMP file gets one from
-here, made again each night. Nothing is uploaded to the wiki and no deck page is edited.
+here, made again each night. Nothing is uploaded to the wiki and no deck page is edited. The same run keeps the data pages of the card
+pages' Decks section, which are the only wiki pages it writes.
 
 | Part | Where |
 |---|---|
@@ -15,6 +16,7 @@ here, made again each night. Nothing is uploaded to the wiki and no deck page is
 | Index of all wiki decklists (#1779) | `authoring/decks/nightly_index.py`, format `authoring/decks/SCHEMA.md` |
 | Where GEMP reads it | `replays/wiki-decks/decks.jsonl.gz` of Test and Play (`docs/find-a-deck.md` in swccg-gemp) |
 | GEMP's deck catalogue, filled last, Test before Play | `run.sh`, with `tools/deck-catalog-join.py` and `DeckCatalogImport` of swccg-gemp (`docs/deck-catalogue.md` there) |
+| "Decks" section of the wiki's card pages, from the same index | `authoring/decks/publish_card_decks.py`, see `authoring/decks/CARD-DECKS.md` |
 | Its own copies, logs and `problems.tsv` | `/mnt/HC_Volume_107153504/wiki-decks/index/` |
 | Opened by GEMP | `deckBuild.html?wikideck=deck-<page id>.txt` |
 | Button and Download on the wiki page | `open-in-gemp.js`, the part of `MediaWiki:Common.js` |
