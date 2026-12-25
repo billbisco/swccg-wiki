@@ -77271,6 +77271,14 @@
    "sha256": "33681a4fcf658a41ff6ca34ed53ccf89845f5a0a0d9dc710911c95136eacece1"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/855461c9457448c8ed17.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-6bb1cf8c09df08594b03156ab35493a710bf9a42",
+  "last": "2026-12-25T17:39:30Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/858d0b87f7be4d3a8ffa.wiki": {
   "capture": "https://web.archive.org/web/20261201233501/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/858d0b87f7be4d3a8ffa.wiki",
   "job_id": "spn2-ad11948b665d93baab3ec76aa2ad19302e873400",
@@ -105239,7 +105247,14 @@
   "capture": "",
   "error": "no job_id: The same snapshot had been made 403 hours, 36 minutes ago. You can make new capture of this URL after 720 hou",
   "last": "2026-10-26T13:50:50Z",
-  "status": "failed",
+  "settled": {
+   "at": "2026-12-25T17:31:47Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/reports/2002-05-15-vegas-baby-lush-at-the-vegas-dpcd3660/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "failed"
+  },
+  "status": "settled",
   "tries": 6
  },
  "https://stevetotheizz0.github.io/decktech_archives/reports/2002-07-16-houston-texas-07-14-02-dpc-houstond3841/": {
@@ -230891,6 +230906,14 @@
    "sha1_b32": "JUHGOYMRASEPSZH7MNSK2QONPMDBRUDR"
   }
  },
+ "https://swccg.com/wiki/images/7/75/2025_Oregon_State_Championship_5_edited.jpg": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-1c0bd77703922c08776bbaf34af5cba215eacfd8",
+  "last": "2026-12-25T17:39:26Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://swccg.com/wiki/images/7/75/2025_World_Championship_table_4_October_141509.jpg": {
   "capture": "https://web.archive.org/web/20261125200242/https://swccg.com/wiki/images/7/75/2025_World_Championship_table_4_October_141509.jpg",
   "job_id": "spn2-f93f776ea57d20282446905c37e10e932324b018",
@@ -277948,6 +277971,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "6ad0c24acb29b18ee4c7ee76d3e121c3e5f72425490ea916ca11ebcb908259fa"
+  }
+ },
+ "https://wiki.swccg.com/wiki/File:2018_European_Championship_22_edited.jpg": {
+  "capture": "https://web.archive.org/web/20261225173157/https://swccg.com/wiki/File:2018_European_Championship_22_edited.jpg",
+  "job_id": "spn2-ef52f4dffd2e679b2711c3323a225c8aec8a38dd",
+  "last": "2026-12-25T17:39:23Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-25T17:39:23Z",
+   "bytes": 27469,
+   "capture_id": "https://web.archive.org/web/20261225173157id_/https://swccg.com/wiki/File:2018_European_Championship_22_edited.jpg",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ddc6e133e7e7643b7105c517710997eae624e5b7bf214280850a57853041e4bc"
   }
  },
  "https://wiki.swccg.com/wiki/File:2018_European_Championship_23.jpg": {
