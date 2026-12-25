@@ -1,8 +1,9 @@
 /* Deck pages: an "Open in GEMP" button after the Download link of "GEMP Importable deck".
-   It opens the deck in GEMP's deck builder, unsaved. The Download link stays as it is, so a reader without
-   JavaScript loses nothing. No deck page needs an edit; a new page gets the button from its Download line.
-   A deck page without an uploaded file gets the same line from the files our server makes every night
-   (/wikidecks/, swccg-wiki ops/wiki-decks); the index says which pages have one. */
+   It opens the deck in GEMP's deck builder, unsaved. No deck page needs an edit; a new page gets the button by itself.
+   Our server makes a deck file from every deck page each night (/wikidecks/, swccg-wiki ops/wiki-decks); its index says
+   which pages have one. The button and the Download link use that file. A page is not in the index when its uploaded file
+   is a player's own export or an official file: there both use the upload. Without JavaScript, or without the index, the
+   Download link stays the uploaded file. */
 mw.hook('wikipage.content').add(function ($content) {
   function openButton(file) {
     var button = document.createElement('a');
@@ -14,36 +15,53 @@ mw.hook('wikipage.content').add(function ($content) {
     button.title = 'Look at this deck in GEMP, change it, save it and play it';
     return button;
   }
-  var uploaded = false;
+  var uploaded = null;
   $content.find('li a[href*="/images/"][href$=".txt"]').each(function () {
     var line = this.closest('li');
     var label = line.querySelector('b');
     if (!label || !/^GEMP Importable deck:?$/i.test(label.textContent.trim())) {
       return;
     }
-    uploaded = true;
     if (!line.querySelector('.open-in-gemp')) {
-      this.after(' ', openButton(decodeURIComponent(this.pathname.split('/').pop()).replace(/_/g, ' ')));
+      var name = decodeURIComponent(this.pathname.split('/').pop());
+      var button = openButton(name.replace(/_/g, ' '));
+      this.after(' ', button);
+      uploaded = {link: this, name: name, button: button};
     }
   });
 
   var id = mw.config.get('wgArticleId');
-  if (uploaded || !id || mw.config.get('wgNamespaceNumber') !== 0 || mw.config.get('wgAction') !== 'view' ||
-      (mw.config.get('wgCategories') || []).indexOf('Decklists') < 0 || document.querySelector('.open-in-gemp')) {
+  if (!id || mw.config.get('wgNamespaceNumber') !== 0 || mw.config.get('wgAction') !== 'view' ||
+      (mw.config.get('wgCategories') || []).indexOf('Decklists') < 0 || (!uploaded && document.querySelector('.open-in-gemp'))) {
     return;
   }
   var info = $content.find('#Deck_info').closest('.mw-heading, h2').nextAll('ul').first();
-  if (!info.length) {
+  if (!uploaded && !info.length) {
     return;
   }
   fetch('/wikidecks/index/' + (id % 64) + '.json').then(function (r) {
     return r.ok ? r.json() : {};
   }).then(function (index) {
-    var name = index[id];
-    if (!name || document.querySelector('.open-in-gemp')) {
+    var entry = index[id];
+    if (!entry || (!uploaded && document.querySelector('.open-in-gemp'))) {
       return;
     }
+    var name = Array.isArray(entry) ? entry[0] : entry;
     var file = 'deck-' + id + '.txt';
+    if (uploaded) {
+      uploaded.link.href = '/wikidecks/' + file;
+      uploaded.link.download = name + '.txt';
+      uploaded.button.href = openButton(file).href;
+      if (Array.isArray(entry)) {
+        // the upload was made from the page too, but its older versions hold the player's or the official file
+        var older = document.createElement('a');
+        older.href = '/wiki/File:' + encodeURIComponent(uploaded.name) + '#filehistory';
+        older.textContent = 'Original file';
+        older.title = 'The file as it was first uploaded, in the history of the file page';
+        uploaded.button.after(' ', older);
+      }
+      return;
+    }
     var line = document.createElement('li');
     var label = document.createElement('b');
     label.textContent = 'GEMP Importable deck:';
@@ -53,5 +71,5 @@ mw.hook('wikipage.content').add(function ($content) {
     download.textContent = 'Download';
     line.append(label, ' ', download, ' ', openButton(file));
     info.append(line);
-  }).catch(function () { /* no button */ });
+  }).catch(function () { /* the page stays as it is */ });
 });

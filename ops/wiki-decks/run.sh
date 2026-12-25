@@ -13,7 +13,7 @@ rc=0
 python3 "$BASE/repo/authoring/decks/gemp_files.py" --work "$DATA/work" --out "$DATA/out" --hold-local "$DATA/hold-local.txt" \
   --images /mnt/HC_Volume_107153504/wiki_images || rc=1
 # GEMP Test, then Play. replays/ is kept by a deploy; GEMP notices a new file by itself.
-python3 "$BASE/repo/authoring/decks/nightly_index.py" --copies "$DATA/work/decks.json.gz" --dir "$DATA/index" --hold-local "$DATA/hold-local.txt" \
+python3 "$BASE/repo/authoring/decks/nightly_index.py" --copies "$DATA/work/decks.json.gz" --dir "$DATA/index" --hold-local "$DATA/hold-local.txt" --made "$DATA/out" \
   --install /opt/swccg-gemp-test/replays/wiki-decks/decks.jsonl.gz --install /opt/gemp-swccg/replays/wiki-decks/decks.jsonl.gz || rc=1
 # The deck catalogue of GEMP: the index and the deck files in one file, then only the differences into the database. Test first; Play
 # only when Test took it. The importer refuses a file that would take out more than 3% of the decks.
