@@ -222,7 +222,7 @@ class Versions:
 
 # ---- decklists -----------------------------------------------------------------------------------------------------
 EVENT_DATES = HERE / "event-dates-all.json"
-LINK_RX = re.compile(r"\{\{CardLink\|([^|}]+)\|([^|}]*)((?:\|[^}]*)?)\}\}|\[\[([^\]|#:]+)(?:\|([^\]]+))?\]\]")
+LINK_RX = re.compile(r"\{\{CardLink\|([^|}]+)\|([^|}]*)((?:\|[^}]*)?)\}\}|\[\[((?!:|(?i:file|image|media|category|template|user|help|talk):)[^\]|#]+)(?:\|([^\]]+))?\]\]")
 _VS = None
 _EV = None
 
