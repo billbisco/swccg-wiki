@@ -85,7 +85,7 @@ unset( $wgFooterIcons['poweredby'] );
 $wgFooterIcons['poweredby'] = [];
 
 # Bust ResourceLoader so Common.css/js edits go live.
-$wgCacheEpoch = '20261117123600';  # #267: refresh every page for the sidebar Play link; was 20261115141257
+$wgCacheEpoch = '20261219153200';  # header logo v=9
 
 # Login sessions must survive docker restart / compose up. The official
 # mediawiki:1.43 image defaults sessions to CACHE_ACCEL (APCu inside
@@ -198,14 +198,15 @@ foreach ( [ 'bot', 'editor' ] as $swccgGroup ) {
 }
 
 $swccgUnlimited = [ 100000000, 60 ];
-$swccgBuckets = [ 'ip', 'ip-all', 'newbie', 'user', 'bot' ];
+$swccgBuckets = [ 'ip', 'ip-all', 'bot' ];  # members (user, newbie) have MediaWiki's default limits
 $swccgExtraActions = [
-	'edit', 'move', 'upload', 'rollback', 'mailpassword', 'emailuser',
+	'edit', 'move', 'upload', 'rollback', 'mailpassword',
 	'changeemail', 'confirmemail', 'purge', 'linkpurge', 'renderfile',
 	'renderfile-nonstandard', 'stashedit', 'stashbasehtml', 'changetags',
 	'editcontentmodel', 'review', 'thanks', 'patrol', 'sendemail',
 ];
 $swccgActions = array_unique( array_merge( array_keys( $wgRateLimits ?? [] ), $swccgExtraActions ) );
+$swccgActions = array_diff( $swccgActions, [ 'emailuser' ] );  # #268: emailuser is deprecated (sendemail); update.php refuses to run with it
 foreach ( $swccgActions as $swccgAction ) {
 	foreach ( $swccgBuckets as $swccgBucket ) {
 		$wgRateLimits[$swccgAction][$swccgBucket] = $swccgUnlimited;
@@ -285,8 +286,121 @@ $wgHooks['SpecialPageBeforeExecute'][] = static function ( $special, $subPage ) 
 		return false;
 	}
 	if ( in_array( $name, [ 'PasswordReset', 'ChangePassword', 'ChangeCredentials', 'RemoveCredentials',
-		'BotPasswords', 'LinkAccounts', 'UnlinkAccounts' ], true ) ) {
+		'BotPasswords', 'LinkAccounts', 'UnlinkAccounts', 'ChangeEmail' ], true ) ) {
 		$special->getOutput()->redirect( 'https://swccg.com/login/account' );
 		return false;
 	}
 };
+
+# #263 AC3: email lives at swccg.com/login/account; no email row in wiki preferences.
+$wgHiddenPrefs[] = 'emailaddress';
+
+# >>> swccg-rc-guard
+# Recent Changes (incl. RecentChangesLinked and their feeds) are only for real logged-in users.
+# Anyone else (no cookie, made-up or expired cookie) gets HTTP 402 + X-Swccg-Drop: 1 with no page,
+# before the Recent Changes query runs; nginx then handles that 402 (a code MediaWiki never sends).
+# Rollback: remove this block (between the >>> and <<< markers); PHP picks it up within 60 s (opcache revalidate).
+$wgHooks['SpecialPageBeforeExecute'][] = static function ( $special, $subPage ) {
+	$name = $special->getName();
+	if ( ( $name === 'Recentchanges' || $name === 'Recentchangeslinked' ) && !$special->getUser()->isRegistered() ) {
+		$response = $special->getRequest()->response();
+		$response->statusHeader( 402 );
+		$response->header( 'X-Swccg-Drop: 1' );
+		$response->header( 'Cache-Control: private, no-store' );
+		$special->getOutput()->disable();
+		return false;
+	}
+	return true;
+};
+$wgHooks['ApiCheckCanExecute'][] = static function ( $module, $user, &$message ) {
+	$name = $module->getModuleName();
+	if ( ( $name === 'feedrecentchanges' || $name === 'feedrecentchangeslinked' ) && !$user->isRegistered() ) {
+		$response = $module->getRequest()->response();
+		$response->statusHeader( 402 );
+		$response->header( 'X-Swccg-Drop: 1' );
+		$response->header( 'Cache-Control: private, no-store' );
+		$message = 'readapidenied';
+		return false;
+	}
+	return true;
+};
+# <<< swccg-rc-guard
+
+# >>> swccg-stale-save-guard (2026-12-25)
+# All agents save as the same account. When every edit since the base revision is by that same account, MediaWiki hides
+# the edit conflict (EditPage, userWasLastToEdit) and a stale save silently wipes out another agent's work.
+# 1. Edits: a whole-page API edit by a member of the "bot" group that gives basetimestamp (with or without baserevid)
+#    fails with the normal "editconflict" when the page has a newer revision and core has just hidden the conflict.
+#    Not touched: web edits, other accounts, section edits, undo, appendtext/prependtext, new pages, null edits, and
+#    edits with only baserevid (core never hides those: it merges them or reports the conflict itself).
+#    The check runs after core has read page_latest and before the save, which fails if page_latest moves: no gap.
+# 2. Uploads: optional API parameter expectedsha1 (hex SHA-1 of the version being replaced). Without it nothing changes.
+# 3. $wgSwccgRequireEditBase = true would also refuse whole-page bot edits that give no base at all. Off.
+# Rollback: remove this block (between the >>> and <<< markers); PHP picks it up within 60 s.
+$wgSwccgRequireEditBase = false;
+$wgHooks['EditFilterMergedContent'][] = static function ( $context, $content, $status, $summary, $user, $minoredit ) {
+	global $wgSwccgRequireEditBase;
+	$request = $context->getRequest();
+	if ( !defined( 'MW_API' ) || $request->getVal( 'action' ) !== 'edit' ) {
+		return true;
+	}
+	$page = $context->getWikiPage();
+	if ( !$page || !$page->exists() || (string)$request->getVal( 'section', '' ) !== '' || $request->getInt( 'undo' ) > 0
+		|| $request->getVal( 'appendtext' ) !== null || $request->getVal( 'prependtext' ) !== null
+	) {
+		return true;
+	}
+	$services = \MediaWiki\MediaWikiServices::getInstance();
+	if ( !in_array( 'bot', $services->getUserGroupManager()->getUserGroups( $user ), true ) ) {
+		return true;
+	}
+	$baseRev = $request->getInt( 'baserevid' );
+	$baseTime = (string)$request->getVal( 'wpEdittime', '' ); // basetimestamp as core reads it
+	$hasTime = (bool)$request->getVal( 'basetimestamp' ) && preg_match( '/^\d{14}$/', $baseTime );
+	if ( $hasTime ) {
+		$stale = $baseRev ? $baseRev !== $page->getLatest() : $baseTime < $page->getTimestamp();
+		// The same test core uses to hide the conflict. False: core has merged the edit, and that may be saved.
+		$refuse = $stale && $services->getRevisionStore()->userWasLastToEdit(
+			$services->getConnectionProvider()->getPrimaryDatabase(), $page->getId(), $user->getId(), $baseTime );
+		$error = 'edit-conflict';
+	} else {
+		$refuse = !$baseRev && $wgSwccgRequireEditBase;
+		$error = \MediaWiki\Api\ApiMessage::create( new \MediaWiki\Language\RawMessage(
+			'Bot edits of a whole page must give baserevid: the revision the new text was built from.' ), 'missingbase' );
+	}
+	if ( !$refuse ) {
+		return true;
+	}
+	$current = $page->getContent( \MediaWiki\Revision\RevisionRecord::RAW );
+	if ( $current instanceof \MediaWiki\Content\TextContent && $content instanceof \MediaWiki\Content\TextContent
+		&& $current->getModel() === $content->getModel()
+		&& rtrim( str_replace( "\r\n", "\n", $content->getText() ) ) === rtrim( $current->getText() )
+	) {
+		return true; // null edit, or a retry of a save that did go through
+	}
+	$status->fatal( $error );
+	return false;
+};
+$wgHooks['APIGetAllowedParams'][] = static function ( $module, &$params, $flags ) {
+	if ( $module->getModuleName() === 'upload' ) {
+		$params['expectedsha1'] = [ \MediaWiki\Api\ApiBase::PARAM_HELP_MSG => new \MediaWiki\Language\RawMessage(
+			'SHA-1 (40 hex digits, from prop=imageinfo) of the file version this upload replaces. If the wiki holds another version, or none, the upload fails with "stalefile".' ) ];
+	}
+	return true;
+};
+$wgHooks['UploadVerifyUpload'][] = static function ( $upload, $user, $props, $comment, $pageText, &$error ) {
+	$expected = defined( 'MW_API' )
+		? \MediaWiki\Context\RequestContext::getMain()->getRequest()->getVal( 'expectedsha1' ) : null;
+	if ( $expected === null ) {
+		return true;
+	}
+	$file = $upload->getLocalFile();
+	$file->load( \Wikimedia\Rdbms\IDBAccessObject::READ_LATEST );
+	$live = $file->exists() ? \Wikimedia\base_convert( $file->getSha1(), 36, 16, 40 ) : 'no file';
+	if ( strtolower( $expected ) !== $live ) {
+		$error = \MediaWiki\Api\ApiMessage::create( new \MediaWiki\Language\RawMessage(
+			'The file has changed since the version you gave. Now on the wiki: $1.', [ $live ] ), 'stalefile' );
+	}
+	return true;
+};
+# <<< swccg-stale-save-guard
