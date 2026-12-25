@@ -28,10 +28,32 @@ class GempFiles(unittest.TestCase):
         n = F.file_name("2010 Worlds Day 2 Nick Culpepper DS Court", PAGE, "Dark", gi, field, arch_of)
         self.assertEqual(n, "PVB7.1 Vile Culpepper DS 2010 Worlds")
         self.assertLessEqual(len(n), 40)
+        for f, short in (("Premiere - Endor (from the card pool)", "PEndor"), ("Jawa Format", "Jawa"), ("Premiere - Original VS12", "POVS12")):
+            page = PAGE.replace("Premiere - Virtual Block 7.1", f)
+            self.assertEqual(F.file_name("2010 Worlds Day 2 Nick Culpepper DS Court", page, "Dark", gi, field, arch_of).split()[0], short)
 
     def test_an_uploaded_file_is_seen(self):
         self.assertTrue(F.UPLOADED.search("* '''GEMP Importable deck:''' [[Media:PANH X.txt |Download]]"))
         self.assertFalse(F.UPLOADED.search("* '''GEMP Importable deck:''' [[Media:|Download]]"))
+
+    def test_uploaded_files_are_compared_and_exports_are_not(self):
+        deck = lambda n: '<deck><card blueprintId="1_1" title="A"/>%s</deck>' % ('<card blueprintId="1_2" title="B"/>' * n)
+        page = "* '''GEMP Importable deck:''' [[Media:%s |Download]]"
+        with tempfile.TemporaryDirectory() as d:
+            for n, xml in (("Same.txt", deck(1)), ("Old one.txt", deck(2)), ("Export.txt", deck(5)), ("Plain.txt", "1x Luke")):
+                f, title = F.image_path(Path(d), n)
+                self.assertEqual(title, n)
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(xml, "utf-8")
+            decks = {str(i): ["Page %s" % n, 1, page % n] for i, n in enumerate(("Same.txt", "old_one.txt", "Export.txt", "Plain.txt", "Gone.txt"))}
+            made, F.make = F.make, lambda *a: (deck(1), "x", "ok", {})
+            try:
+                rep, state = F.check_uploaded(decks, Path(d), {"Export.txt": "== Summary ==\n2025 Vegas/Morristown GEMP"}, None, {}, {}, None, None)
+            finally:
+                F.make = made
+        self.assertEqual(state, {"same": 1, "differs": 1, "player's own export": 1, "not readable": 1, "no file": 1})
+        self.assertEqual(sorted(r[3] for r in rep), ["uploaded: differs", "uploaded: no file", "uploaded: not readable"])
+        self.assertIn("only in the file: 1x 1_2; only on the page: none", [r[6] for r in rep])
 
     def test_hold_lists(self):
         with tempfile.TemporaryDirectory() as d:
