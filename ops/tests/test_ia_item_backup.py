@@ -292,6 +292,107 @@ class UploadBeforeDeleteTests(Fixture):
             self.run_main("--dry-run", "--prune-missing")
         self.assertEqual([], self.log); self.assertEqual(before, {p.name: p.read_bytes() for p in self.state.iterdir()})
 
+    # -- a deletion counts only when archive.org no longer lists the file ------------------
+    SECRET = "swccg-wiki-images-b/00/secret.png"
+
+    def remove_secret(self):
+        """One run in which archive.org takes the deletion of a removed picture."""
+        self.ledger(secret__png=("b", "secret")); self.deny.write_text("\tsecret.png\n")
+        with self.deletes():
+            led = self.run_main("--prune-missing")
+        self.assertNotIn(self.SECRET, led)
+        self.log.clear()
+
+    def next_run(self, listed, *, idle=False, gone=True, hours=0.1):
+        there = {"00/" + name: B.hashlib.sha1(text.encode()).hexdigest() for name, text in listed.items()}
+        with self.deletes(), patch.object(B, "item_state", side_effect=lambda item: (there, idle)), \
+                patch.object(B, "download_gone", side_effect=lambda *x: gone), \
+                patch.object(B.time, "time", return_value=B.time.time() + hours * 3600):
+            self.run_main("--prune-missing")
+        return self.status()
+
+    def test_accepted_deletion_is_only_waiting(self):
+        self.remove_secret()
+        status = self.status()
+        self.assertEqual((1, 1), (status["asked_denylist"], status["waiting_denylist"]))
+        self.assertNotIn("deleted_denylist", status)
+
+    def test_deletion_counts_when_the_file_is_no_longer_listed(self):
+        self.remove_secret()
+        status = self.next_run({})
+        self.assertEqual(1, status["deleted_denylist"]); self.assertNotIn("waiting_denylist", status)
+        self.assertEqual({}, json.loads((self.state / "deletions.json").read_text()))
+        self.assertEqual([], self.log)
+
+    def test_held_back_deletion_waits_without_a_second_request(self):
+        self.remove_secret()
+        status = self.next_run({"secret.png": "secret"}, idle=False, hours=5)
+        self.assertEqual(1, status["waiting_denylist"]); self.assertGreaterEqual(status["waiting_denylist_hours"], 4.9)
+        self.assertEqual([], self.log)
+
+    def test_lost_deletion_is_asked_for_again(self):
+        self.remove_secret()
+        for idle, hours in ((True, 2), (False, 60)):
+            with self.subTest(idle=idle):
+                self.log.clear()
+                status = self.next_run({"secret.png": "secret"}, idle=idle, hours=hours)
+                self.assertEqual([("delete", "b/00/secret.png")], self.log)
+                self.assertEqual(1, status["waiting_denylist"])
+                self.assertGreaterEqual(status["waiting_denylist_hours"], hours - 0.1)  # counted from the first request
+
+    def test_removed_file_that_still_downloads_is_not_done(self):
+        self.remove_secret()
+        self.assertEqual(1, self.next_run({}, gone=False)["waiting_denylist"])
+
+    def test_new_picture_under_the_same_name_counts_as_done(self):
+        self.remove_secret()
+        self.assertEqual(1, self.next_run({"secret.png": "blurred version"})["deleted_denylist"])
+
+    def test_file_that_is_back_on_the_wiki_is_not_deleted_again(self):
+        self.ledger(gone__png=("a", "gone"))
+        with self.deletes():
+            self.run_main("--prune-missing")
+        self.file("a", "gone.png", "gone"); self.log.clear()
+        self.next_run({"gone.png": "gone"}, idle=True, hours=60)
+        self.assertEqual([("put", "a/00/gone.png")], self.log)
+
+    def test_unreachable_item_leaves_the_deletion_open(self):
+        self.remove_secret()
+        with self.deletes(), patch.object(B, "item_state", side_effect=OSError("down")):
+            self.run_main("--prune-missing")
+        self.assertEqual(1, self.status()["waiting_denylist"]); self.assertEqual([], self.log)
+
+    def test_unreadable_record_of_open_deletions_is_an_error(self):
+        self.remove_secret()
+        (self.state / "deletions.json").write_text("{"); self.file("a", "new.png", "new")
+        with self.deletes(), self.assertRaises(ValueError):
+            self.run_main("--prune-missing")
+        self.assertEqual([("put", "a/00/new.png")], self.log)  # after the uploads
+
+
+class ItemStateTests(unittest.TestCase):
+    def answer(self, value):
+        class R(io.BytesIO):
+            pass
+        return patch.object(B, "request", return_value=R(json.dumps(value).encode()))
+
+    def test_waiting_tasks_mean_not_idle_and_an_empty_answer_is_an_error(self):
+        files = [{"name": "00/a.png", "sha1": "AB"}]
+        with self.answer({"files": files}):
+            self.assertEqual(({"00/a.png": "ab"}, True), B.item_state("it"))
+        for tasks in ({"tasks": [{"status": "paused"}]}, {"pending_tasks": True}):
+            with self.answer({"files": files, **tasks}):
+                self.assertFalse(B.item_state("it")[1])
+        with self.answer({}), self.assertRaises(ValueError):
+            B.item_state("it")
+
+    def test_download_gone(self):
+        for code, gone in ((404, True), (403, True), (503, False)):
+            with patch.object(B, "request", side_effect=B.urllib.error.HTTPError("u", code, "x", {}, io.BytesIO())):
+                self.assertEqual(gone, B.download_gone("it", "a"))
+        with patch.object(B, "request", return_value=io.BytesIO()):
+            self.assertFalse(B.download_gone("it", "a"))
+
 
 class DeleteRequestTests(unittest.TestCase):
     def ask(self, *answers):
