@@ -106889,13 +106889,15 @@
   "capture": "https://web.archive.org/web/20261126211925/https://www.stephenskilton.com/decktech_archives/reports/2001-10-28-livingston-nj-10-27-01d3079/",
   "job_id": "spn2-ee8eb6823d066a5316aae98c72211203fe7129de",
   "last": "2026-11-26T21:22:43Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-26T21:22:43Z",
+   "at": "2026-12-26T18:26:23Z",
+   "bytes": 33467,
    "capture_id": "https://web.archive.org/web/20261126211925id_/https://www.stephenskilton.com/decktech_archives/reports/2001-10-28-livingston-nj-10-27-01d3079/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261025225247 (no capture at 20261126211925)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4ebb51e544d054d3445e24782d2e063bc5dfcd933973e4f65d5611b6b6c6048c"
   }
  },
  "https://stevetotheizz0.github.io/decktech_archives/reports/2002-05-15-vegas-baby-lush-at-the-vegas-dpcd3660/": {
@@ -129389,6 +129391,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ls-ltww-mains.html": {
+  "capture": "https://web.archive.org/web/20261226182314/https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ls-ltww-mains.html",
+  "job_id": "spn2-9b3524466f9054287de73c4f9c5f6fa3525739eb",
+  "last": "2026-12-26T18:26:11Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:26:11Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ds-shadow-collective.html": {
   "capture": "https://web.archive.org/web/20261226171407/https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ds-shadow-collective.html",
   "job_id": "spn2-3dd02ea1dbc14d61819abb2dc21781f9c8bdb6d0",
@@ -129430,6 +129443,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T11:36:10Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ls-ltww-space.html": {
+  "capture": "https://web.archive.org/web/20261226182234/https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ls-ltww-space.html",
+  "job_id": "spn2-6f611ee19bb2b07e872b67a20cfd816d121fab72",
+  "last": "2026-12-26T18:26:06Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:26:06Z",
    "defer": "cdx-batch"
   }
  },
@@ -130109,6 +130133,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T17:08:03Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-mike-kessling-ls-old-allies.html": {
+  "capture": "https://web.archive.org/web/20261226182443/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-mike-kessling-ls-old-allies.html",
+  "job_id": "spn2-14f2f1dba6a230f885f91959192b0443ef9787a4",
+  "last": "2026-12-26T18:26:14Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:26:14Z",
    "defer": "cdx-batch"
   }
  },
@@ -310869,10 +310904,12 @@
   "status": "unverified",
   "tries": 2,
   "verify": {
-   "at": "2026-11-06T20:06:59Z",
+   "at": "2026-12-26T18:26:57Z",
    "capture_id": "https://web.archive.org/web/20261105021720id_/https://www.youtube.com/watch?v=3iCwtTPVudE",
-   "method": "strict",
-   "reason": "redirects to another capture 20261021032700 (no capture at 20261105021720)"
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 8% (< 85%)",
+   "text_match": 0.08
   }
  },
  "https://www.youtube.com/watch?v=3wt11iZ7C7A": {
@@ -311207,10 +311244,12 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-06T20:19:14Z",
+   "at": "2026-12-26T18:27:12Z",
    "capture_id": "https://web.archive.org/web/20261105021806id_/https://www.youtube.com/watch?v=5hTwJWgW5uQ",
-   "method": "strict",
-   "reason": "redirects to another capture 20260927114421 (no capture at 20261105021806)"
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 8% (< 85%)",
+   "text_match": 0.08
   }
  },
  "https://www.youtube.com/watch?v=5j3uQRj6-jQ": {
@@ -316206,6 +316245,7 @@
   "status": "unverified",
   "tries": 2,
   "verify": {
+   "adopt_wait": "2026-12-26T18:27:19Z",
    "at": "2026-10-31T10:48:12Z",
    "capture_id": "https://web.archive.org/web/20260929183917id_/https://www.youtube.com/watch?v=QTFIbUTrKY4",
    "method": "strict",
@@ -324927,10 +324967,12 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-06T10:10:45Z",
+   "at": "2026-12-26T18:26:35Z",
    "capture_id": "https://web.archive.org/web/20261105024205id_/https://www.youtube.com/watch?v=bkjv8uImTcQ&feature=youtu.be",
-   "method": "strict",
-   "reason": "redirects to another capture 20261008203546 (no capture at 20261105024205)"
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 5% (< 85%)",
+   "text_match": 0.048
   }
  },
  "https://youtu.be/cGcsgysrnws": {
@@ -325060,10 +325102,12 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-11-06T14:38:59Z",
+   "at": "2026-12-26T18:26:44Z",
    "capture_id": "https://web.archive.org/web/20261105024314id_/https://www.youtube.com/watch?v=xR72a7lhST8&feature=youtu.be",
-   "method": "strict",
-   "reason": "redirects to another capture 20261008203542 (no capture at 20261105024314)"
+   "index": "cdx",
+   "method": "text",
+   "reason": "page text matches 8% (< 85%)",
+   "text_match": 0.08
   }
  },
  "https://youtu.be/z6UspCGLxGw": {
