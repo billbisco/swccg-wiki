@@ -1241,6 +1241,7 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
+   "adopt_wait": "2026-12-26T17:00:00Z",
    "at": "2026-12-08T09:52:26Z",
    "capture_id": "https://web.archive.org/web/20261208092845id_/http://forfeitzero.comicgenesis.com/comics/20031126.gif",
    "method": "strict",
@@ -54433,17 +54434,20 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/6091": {
-  "capture": "https://web.archive.org/web/20261225015730/https://www.decktech.net/starwarsccg/deck/6091/",
+  "capture": "https://web.archive.org/web/20261018175134/https://www.decktech.net/starwarsccg/deck/6091/",
   "job_id": "spn2-04abaf5c6837ab7d9e261508fd0e834af0f6964f",
   "last": "2026-12-25T02:04:09Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "adopt_wait": "2026-12-26T10:53:26Z",
-   "at": "2026-12-25T02:04:09Z",
-   "capture_id": "https://web.archive.org/web/20261225015730id_/https://www.decktech.net/starwarsccg/deck/6091/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018175134 (no capture at 20261225015730)"
+   "adopted_from": "https://web.archive.org/web/20261225015730/https://www.decktech.net/starwarsccg/deck/6091/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T16:59:53Z",
+   "bytes": 18591,
+   "capture_id": "https://web.archive.org/web/20261018175134id_/https://www.decktech.net/starwarsccg/deck/6091/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "85807ab5164539dbd2d9bde83e322642b0f2057f7d831b74959154118cf772fe"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/6095": {
@@ -75406,6 +75410,14 @@
    "method": "sha256",
    "sha256": "4b61c80c4ec92a319d91260349fa102d94563bbab3781b4c521cbb2deb22e2b2"
   }
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/6c204031c6fee44aca0a.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-4daa8e9ea32870935c4c04e904877c62f270d271",
+  "last": "2026-12-26T16:58:59Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/6e3b7df46674190edc16.wiki": {
   "capture": "",
@@ -267705,6 +267717,21 @@
    "sha256": "8a13705467e5b870942920d0c276673f822c67e75ca35f8cac06a1bec6fdd828"
   }
  },
+ "https://swccg.com/wiki/index.php?oldid=326686&action=raw": {
+  "capture": "https://web.archive.org/web/20261226165612/https://swccg.com/wiki/index.php?oldid=326686&action=raw",
+  "job_id": "spn2-e8eb7c57cf808dffd77233ddc32b9738c5ff58b2",
+  "last": "2026-12-26T16:59:16Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T16:59:16Z",
+   "bytes": 2229,
+   "capture_id": "https://web.archive.org/web/20261226165612id_/https://swccg.com/wiki/index.php?oldid=326686&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cc369cb32d3244acedbedc8fec5c371cb8a1f2975f012af321979134bc6bfce2"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=326689&action=raw": {
   "capture": "https://web.archive.org/web/20261207150522/https://swccg.com/wiki/index.php?oldid=326689&action=raw",
   "job_id": "spn2-d8ff22f732e1784f3b9dde8856a3d1af7379446c",
@@ -271438,12 +271465,15 @@
   "capture": "https://web.archive.org/web/20261226161956/https://swccg.com/wiki/index.php?oldid=333690&action=raw",
   "job_id": "spn2-ecbbab183f09aa4caab6f47d64c591a51c58753c",
   "last": "2026-12-26T16:22:08Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T16:22:08Z",
-   "defer": "manpc",
-   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T16:59:38Z",
+   "bytes": 228,
+   "capture_id": "https://web.archive.org/web/20261226161956id_/https://swccg.com/wiki/index.php?oldid=333690&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cab65c7acc6ad8b4e14e0965af34c4bce50ba00486ffa47ade7e6ea9b1fe0c6f"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=333691&action=raw": {
@@ -279375,6 +279405,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "c215da04a97e5b9fd0a5b79804dd5f3a594b0fd272631a8068954c72f7ec10f4"
+  }
+ },
+ "https://wiki.swccg.com/index.php?oldid=307333&action=raw": {
+  "capture": "https://web.archive.org/web/20261226165733/https://swccg.com/wiki/index.php?oldid=307333&action=raw",
+  "job_id": "spn2-ee5b0b2bac3e30fdd2469137f31837edd5314593",
+  "last": "2026-12-26T16:59:31Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T16:59:31Z",
+   "bytes": 3570,
+   "capture_id": "https://web.archive.org/web/20261226165733id_/https://swccg.com/wiki/index.php?oldid=307333&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "e92d48da3c826bcc964518321c8731af5d0e2d2c4616222f3f2ea25263a703a1"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307334&action=raw": {
