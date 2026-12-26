@@ -1734,7 +1734,9 @@ BATCH_WAIT = timedelta(hours=24)  # time the daily CDX check gets for a capture 
 
 
 def backlog_rows(done: dict, scope=None) -> list[str]:
-    """Loaded captures that step 4 may verify now, newest first.
+    """Loaded captures that step 4 may verify now: our own overdue files first, then the rest, each
+    newest first. A refusal ends the step, so a newer page of another site that is due again every
+    RETRY_AFTER would otherwise keep our files waiting for ever.
 
     Our own files are left to the daily CDX check, but only for BATCH_WAIT. That check can only
     confirm a capture it finds. Save Page Now sometimes reports a capture that never existed, and
@@ -1745,8 +1747,9 @@ def backlog_rows(done: dict, scope=None) -> list[str]:
             return now() - parse(e["last"]) >= BATCH_WAIT
         # transient verify errors wait RETRY_AFTER before the next try
         return not (v.get("error") and v.get("at") and now() - parse(v["at"]) < RETRY_AFTER)
-    return sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "ok"
+    rows = sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "ok"
                    and e.get("capture") and due(u, e)), key=lambda u: done[u].get("last", ""), reverse=True)
+    return sorted(rows, key=lambda u: not batch_checked(u))  # stable: keeps newest first in both groups
 
 
 def verify_backlog_row(url: str, e: dict) -> bool:

@@ -157,6 +157,11 @@ class OwnFiles(unittest.TestCase):
         self.assertEqual([self.URL], W.backlog_rows({self.URL: self.own(25)}))
         self.assertEqual([], W.backlog_rows({self.URL: self.own(25)}, scope=set()))
 
+    def test_own_overdue_files_come_before_newer_pages_of_other_sites(self):
+        older = self.URL.replace("example", "older")
+        done = {page(1): {**row(1, "ok"), "last": W.iso(W.now())}, older: self.own(90, older), self.URL: self.own(30)}
+        self.assertEqual([self.URL, older, page(1)], W.backlog_rows(done))
+
     def test_missing_capture_is_saved_again_and_goes_first(self):
         import tempfile
         with tempfile.TemporaryDirectory() as root:
