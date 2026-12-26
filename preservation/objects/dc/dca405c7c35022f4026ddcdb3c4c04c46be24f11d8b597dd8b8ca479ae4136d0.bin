@@ -1,0 +1,12 @@
+== Summary ==
+Black-bordered errata card for [[Mantellian Savrip (Decipher Errata 1996)]], made by swccg.com on 25 December 2026 with CardMaker. Decipher published this errata as text only, in its FAQ of November 1996 (entry image: [[:File:Premiere-L-mantelliansavrip-Decipher-Errata-1996-FAQ.png]]): “...to reduce attrition and battle damage.” Decipher never printed a card with these words. The card is Decipher's black-bordered printing [[Mantellian Savrip]] with Decipher's errata words set in its text box (“attrition and battle damage” for “attrition or battle damage”). Everything the errata does not change (picture, title, lore, icons, statistics, legal line) is as on the printed card.
+
+How it was made: [https://github.com/billbisco/swccg-cardmaker CardMaker] (branch <code>vp/cm-legacy3</code>, commit <code>df157922d3943491301766b9d7232e829fbce3ea</code>, rev 94): <code>GET /api/card/1_55?version=decipher-errata</code>, then <code>POST /api/render</code> at Holotable size (745×1039). The errata words are recorded in <code>gempdata/decipher_errata.json</code>, entry <code>1_55</code>. Picture: the CardMaker art library crop of this card (<code>billbisco/swccg-card-art</code>, <code>1_55</code>).
+
+This file: SHA-1 <code>bda228702ad37d362c2e5c677c64bf8ed9217cc4</code>.
+
+Maker's mark: swccg.com 2026, at the end of the legal line.
+
+Fair use rationale: an image of a copyrighted Decipher card (© Decipher Inc. and Lucasfilm Ltd.), used only to show the errata'd card on this non-commercial fan wiki.
+
+[[Category:Decipher errata black-bordered cards]]
