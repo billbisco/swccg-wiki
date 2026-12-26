@@ -199,7 +199,8 @@ def build(text: str, ids: dict[str, str] | None = None, pages: dict | None = Non
                 cur = c2["cardId"] if c2 and gemp_map.in_target(c2["cardId"]) else None
             p = gv.pick(info[0], info[1], side, cur)
             new = go.card_by_id(p.card_id, side, t) if p.card_id and gemp_map.in_target(p.card_id) else None
-            if new and (new.get("side") or "").upper() not in ("", side_u):
+            theirs = bool(new) and (new.get("side") or "").upper() not in ("", side_u)
+            if theirs:
                 new = None  # the page is the other side's card: the wrong-side handling below names it
             if new and go.is_shield(card) and not go.is_shield(new):
                 new = None  # a shield row linked to the same-title Effect page: keep the shield (#1486)
@@ -209,6 +210,12 @@ def build(text: str, ids: dict[str, str] | None = None, pages: dict | None = Non
                     notes.append(p.note)
             elif p.card_id is None and cur and not go.is_shield(card):
                 card, how = None, p.how  # only cards of another line (other cards) carry this title
+            if theirs and card and r.group == "deck" and t.startswith("Hoth: Main Power Generators"):
+                # Imperial Occupation (V) puts the Light Side's Main Power Generators into a Dark deck. GEMP's decks hold only
+                # their own side's cards, so this side's card of the title stands in, and the file says so (#1863). Any other
+                # card of the other side is a wrong or missing link on the page, and nothing to tell the player about.
+                notes.append(f"{t} ({'Light' if side_u == 'DARK' else 'Dark'} Side) played: GEMP has no card with its text; "
+                             f"{card['cardId']} ({gemp_map.db_title(card['cardId']) or card['title']}) stands in")
             if log is not None:
                 log.append((key, info[0], card["cardId"] if card else None, how or "resolver", p.own))
         other = "Light" if side == "Dark" else "Dark"
