@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""A GEMP deck file for every complete wiki deck that has no uploaded one (swccg-guild/work#1797).
+"""A GEMP deck file for every complete wiki deck, except where an original was uploaded (swccg-guild/work#1797).
 
   GEMP_FORK=/opt/gemp-swccg python3 gemp_files.py --work WORK --out OUT --hold-local FILE [--gap 1.0]
 
 Reads the wiki (only the pages that changed since the last run), writes nothing to it. OUT is what the web server
 hands out:
   OUT/deck-<page id>.txt   the deck, as GEMP imports it; the page id keeps the address when a page is renamed
-  OUT/index/<id mod 64>.json   {"<page id>": "<name>"}: which decks have a file, for the button on the wiki page
+  OUT/index/<id mod 64>.json   {"<page id>": "<name>"}: which decks have a file, for the button on the wiki page;
+                         ["<name>", 1] when older versions of the page's uploaded file hold an original
 WORK keeps the page copies and report.tsv (page, file, state, counts, cards left out).
 
-What gets a file: a page of Category:Decklists with a card list and a side. Not: a page with an uploaded importable, a
+What gets a file: a page of Category:Decklists with a card list and a side. Not: a page whose uploaded file is an original, a
 page of known cards only, a page that a hold list names (gemp_files_hold.txt here, and the list of --hold-local, which
 is kept on the server and must exist). Pages on a hold list are in no output, report.tsv included. The cards come from the shared converter
 (regen_gemp_from_wiki.build): the version the page links, a named stand-in when GEMP lacks that version. Comment lines:
@@ -18,11 +19,9 @@ is kept on the server and must exist). Pages on a hold list are in no output, re
   not identified: 1x WORDS     a line nobody could read, as written on the page
   other side: 1x TITLE     a card of the other side, as the player listed it
 
---images FOLDER (the wiki's image folder on this machine) also compares the uploaded files with their pages. A page that
-was corrected after the upload has an old file. Those are listed in report.tsv and nothing is done to them:
-  uploaded: differs     the cards are not those the converter gives for the page today; "left out" says which
-  uploaded: no file / uploaded: not readable
-Players' own exports are not made from the page, so they are only counted.
+--images FOLDER (the wiki's image folder on this machine): pages with an uploaded file get one from here too, unless the upload is
+an original: a player's own export or an official file (upload_kind). A file made from the page once is out of date as soon as
+the page or GEMP changes; this one is made again each night. Without --images no page with an uploaded file gets one.
 """
 from __future__ import annotations
 
@@ -33,8 +32,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 API = "https://swccg.com/wiki/api.php"
 UPLOADED = re.compile(r"^\* '''GEMP Importable deck:''' \[\[Media:\s*([^|\]\s][^|\]]*)", re.M)
-# The first upload comment of a deck file that is a player's own export from GEMP: it is the source, not made from the page.
+# An uploaded file is an original (a player's own export from GEMP, or an official file) or it was made from the page. The upload
+# comments say which: the first one where the file is from, a later one whether it was made again from the page, or put back.
 EXPORT = re.compile(r"GEMP import (?:20|from )|20\d\d (?:Vegas/Morristown|Vegas|Morristown) GEMP|GEMP xml saved as \.txt|GEMP importable deck file for 2026 European Championship")
+SOURCE = re.compile(r"\.zip|forum t=|official|exact bytes|GEMP importable deck for \[\[|GEMP import of ", re.I)
+REMADE = re.compile(r"regenerat|card versions named on the deck page|as on the deck page", re.I)
+CONVERTER = re.compile(r"Holocron Claude|DeckTech|GPN|DS batch|GEMP importable", re.I)
+LOOKED_AT = "2026-12-26"  # every file uploaded before was looked at: without a comment of the first two kinds it was made from its page
 SHARDS = 64
 GAP = 1.0
 
@@ -244,29 +248,54 @@ def make(i, t, x, G, pages, ids, field, arch_of):
     return xml, name, "ok" if n1 + n2 + sum(q.values()) + sum(other.values()) == deck + out else "count", info
 
 
-def first_comments(known):
-    """{"files": {deck file: comment of its first upload}, "until": time}, from the wiki's upload log; only what is new."""
-    files, k = dict(known.get("files", {})), {"lestart": known["until"]} if known.get("until") else {}
-    until, cont = known.get("until"), {}
+def note_upload(log, n, when, comment):
+    """"last" is the newest comment that says where the file is from; "one card corrected" does not."""
+    log["first"].setdefault(n, [when, comment])
+    if n not in log["last"] or REMADE.search(comment) or SOURCE.search(comment):
+        log["last"][n] = [when, comment]
+
+
+def upload_comments(known):
+    """{"first": {deck file: [time, comment]}, "last": {...}, "until": time}, from the wiki's upload log; only what is new."""
+    log = {"first": dict(known.get("first", {})), "last": dict(known.get("last", {}))}
+    until = known.get("until") if log["first"] else None
+    k, cont = {"lestart": until} if until else {}, {}
     while True:
-        r = api(action="query", list="logevents", leaction="upload/upload", leprop="title|comment|timestamp", lelimit=500, ledir="newer", **k, **cont)
+        r = api(action="query", list="logevents", letype="upload", leprop="title|comment|timestamp", lelimit=500, ledir="newer", **k, **cont)
         for e in r["query"]["logevents"]:
             until = e["timestamp"]
             if e.get("title", "").endswith(".txt"):
-                files.setdefault(e["title"].split(":", 1)[1], e.get("comment", ""))
+                note_upload(log, e["title"].split(":", 1)[1], until, e.get("comment", ""))
         if "continue" not in r:
-            return {"files": files, "until": until}
+            return dict(log, until=until)
         cont = r["continue"]
 
 
-def missing_comments(names):
+def missing_comments(names, log):
     """The same from the files themselves, for those the log has no entry of (a file renamed since, or an entry taken out)."""
-    out, names = {}, sorted(names)
+    names = sorted(names)
     for k in range(0, len(names), 20):
-        for p in api(action="query", titles="|".join("File:" + n for n in names[k:k + 20]), prop="imageinfo", iiprop="comment", iilimit=50)["query"]["pages"]:
-            if p.get("imageinfo"):
-                out[p["title"].split(":", 1)[1]] = p["imageinfo"][-1].get("comment", "")
-    return out
+        for p in api(action="query", titles="|".join("File:" + n for n in names[k:k + 20]), prop="imageinfo", iiprop="comment|timestamp", iilimit=50)["query"]["pages"]:
+            for z in reversed(p.get("imageinfo", [])):
+                note_upload(log, p["title"].split(":", 1)[1], z["timestamp"], z.get("comment", ""))
+
+
+def upload_kind(first, last, text):
+    """"original": the uploaded file stays the page's deck file. "made": it was made from the page, so the one made here every
+    night replaces it. "made, original before": the same, and the older versions of the upload hold an original (see more_cards)."""
+    source = EXPORT.search(first[1]) or SOURCE.search(first[1])
+    ours = 'horizontal="' in text  # as the converter writes it; newer exports from GEMP have it too
+    if ours and last[0] != first[0] and REMADE.search(last[1]):
+        return "made, original before" if source else "made"
+    if not ours or source or SOURCE.search(last[1]):
+        return "original"
+    return "made" if first[0] < LOOKED_AT or CONVERTER.search(first[1]) else "original"
+
+
+def more_cards(upload, xml):
+    """Was the uploaded deck not only the page's? The players' files have their defensive shields, which few pages list."""
+    n = lambda x, tag: len(re.findall("<%s " % tag, x))
+    return any(n(upload, tag) > n(xml, tag) for tag in ("card", "cardOutsideDeck"))
 
 
 def image_path(images, name):
@@ -277,37 +306,6 @@ def image_path(images, name):
     return images / h[0] / h[:2] / n, n.replace("_", " ")
 
 
-def cards_of(xml):
-    return collections.Counter(re.findall(r'<(card|cardOutsideDeck) blueprintId="([^"]+)"', xml))
-
-
-def check_uploaded(decks, images, comments, G, pages, ids, field, arch_of):
-    """(report rows, count by state) for the pages with an uploaded file."""
-    rep, state = [], collections.Counter()
-    for i, (t, _, x) in sorted(decks.items(), key=lambda z: z[1][0]):
-        path, name = image_path(images, UPLOADED.search(x)[1])
-        left = ""
-        if EXPORT.search(comments.get(name, "")):
-            st = "player's own export"
-        elif not path.is_file():
-            st = "no file"
-        else:
-            have = cards_of(path.read_text("utf-8", "replace"))
-            try:
-                xml = make(i, t, x, G, pages, ids, field, arch_of)[0]
-            except Exception as e:
-                xml, left = None, repr(e)
-            want = cards_of(xml or "")
-            st = "not readable" if not have else "page gives no deck" if xml is None else "same" if have == want else "differs"
-            if st == "differs":
-                show = lambda c: ", ".join("%dx %s" % (n, b) for (_, b), n in sorted(c.items())) or "none"
-                left = "only in the file: %s; only on the page: %s" % (show(have - want), show(want - have))
-        state[st] += 1
-        if st not in ("same", "player's own export"):
-            rep.append([t, i, name, "uploaded: " + st, "", "", left])
-    return rep, state
-
-
 def main():
     global GAP
     ap = argparse.ArgumentParser()
@@ -315,7 +313,7 @@ def main():
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--gap", type=float, default=1.0)
     ap.add_argument("--offline", action="store_true", help="use the page copies in WORK as they are")
-    ap.add_argument("--images", type=Path, help="also compare the uploaded files in this wiki image folder with their pages")
+    ap.add_argument("--images", type=Path, help="the wiki's image folder: pages whose uploaded file was made from the page get one from here too")
     ap.add_argument("--hold-local", required=True, type=Path, help="hold list kept on this machine; it must exist and not be empty")
     a = ap.parse_args()
     GAP = a.gap
@@ -333,27 +331,60 @@ def main():
         decks, n = refresh_decks(decks)
         store(a.work / "decks.json.gz", decks)
         print("deck pages %d, read again %d" % (len(decks), n), flush=True)
-    todo = {i: v for i, v in decks.items() if not UPLOADED.search(v[2]) and not held(i, v[0])}
-    uploaded = {i: v for i, v in decks.items() if UPLOADED.search(v[2]) and not held(i, v[0])} if a.images else {}
     if a.images and not (a.images / "0").is_dir():
         raise SystemExit("not a wiki image folder: %s" % a.images)
+    todo, uploads, kinds, rep = {}, {}, collections.Counter(), []
+    uploaded = {i: UPLOADED.search(v[2])[1] for i, v in decks.items() if UPLOADED.search(v[2])}
+    if a.images:
+        log = load(a.work / "uploads.json.gz")
+        if not a.offline:
+            log = upload_comments(log)
+            names = {re.sub(r"[ _]+", " ", html.unescape(n).strip()) for n in uploaded.values()}
+            names = {n[:1].upper() + n[1:] for n in names if not re.search(r"[][{}<>#|]", n)}
+            missing_comments(names - log["first"].keys(), log)
+            store(a.work / "uploads.json.gz", log)
+    for i, v in decks.items():
+        if held(i, v[0]):
+            continue
+        if i not in uploaded:
+            todo[i] = v
+        elif a.images:
+            path, name = image_path(a.images, uploaded[i])
+            if not path.is_file():
+                kind = "no file"
+            elif name not in log["first"]:
+                kind = "original"
+            else:
+                kind = upload_kind(log["first"][name], log["last"][name], path.read_text("utf-8", "replace"))
+            kinds[kind] += 1
+            if kind != "original":
+                todo[i], uploads[i] = v, (re.sub(r"\.txt$", "", name), kind, path)
     if not a.offline:
-        cards, n = refresh_cards(cards, {c for v in [*todo.values(), *uploaded.values()] for c in G.card_titles(v[2])}, G)
+        cards, n = refresh_cards(cards, {c for v in todo.values() for c in G.card_titles(v[2])}, G)
         store(a.work / "cards.json.gz", cards)
         print("card pages %d, read again %d" % (len(cards), n), flush=True)
     pages = {t: (v[0], v[1]) for t, v in cards.items() if v[1]}
     ids = G.article_ids([], pages)
-    rep, index, wrote, state = [], collections.defaultdict(dict), 0, collections.Counter()
+    index, wrote, state = collections.defaultdict(dict), 0, collections.Counter()
     for i, (t, _, x) in sorted(todo.items(), key=lambda z: z[1][0]):
         try:
             xml, name, st, info = make(i, t, x, G, pages, ids, field, arch_of)
         except Exception as e:
             xml, name, st, info = None, "", "error %r" % e, {}
+        up, kind, path = uploads.get(i, ("", "", None))
+        if xml and kind == "made, original before" and more_cards(path.read_text("utf-8", "replace"), xml):
+            kinds[kind] -= 1
+            kinds["remade, with cards the page does not name"] += 1
+            rep.append([t, i, up, "uploaded file kept: it has cards that the page does not name", "", "", ""])
+            state["uploaded file kept"] += 1
+            continue
         state[st] += 1
-        rep.append([t, i, name, st, "%s+%s" % tuple(info.get("page", ["", ""])), "%s+%s" % tuple(info.get("file", ["", ""])), "; ".join(info.get("left", []))])
+        rep.append([t, i, up or name, st + (" (uploaded: %s)" % kind if up else ""), "%s+%s" % tuple(info.get("page", ["", ""])), "%s+%s" % tuple(info.get("file", ["", ""])), "; ".join(info.get("left", []))])
         if xml is None:
             continue
-        index[int(i) % SHARDS][i] = name
+        # A page with an uploaded file that was made from it keeps that name for the download; the 1 says that the older
+        # versions of the upload hold an original, for the button to link to them.
+        index[int(i) % SHARDS][i] = [up, 1] if kind == "made, original before" else up or name
         f = a.out / ("deck-%s.txt" % i)
         if not f.exists() or f.read_text("utf-8") != xml:
             tmp = a.out / (".new-%s" % i)
@@ -380,16 +411,8 @@ def main():
     for n in have - keep:  # the page has an uploaded file now, or is no deck any more
         (a.out / n).unlink()
     print("files %d, written %d, dropped %d, states %s" % (len(keep), wrote, len(have - keep), dict(state)), flush=True)
-    if uploaded:  # last, so that the files above are out even if this fails
-        log = load(a.work / "uploads.json.gz")
-        if not a.offline:
-            log = first_comments(log)
-            names = {image_path(a.images, UPLOADED.search(v[2])[1])[1] for v in uploaded.values()} - log["files"].keys()
-            log["files"].update(missing_comments({n for n in names if not re.search(r"[][{}<>#|]", n)}))
-            store(a.work / "uploads.json.gz", log)
-        more, state = check_uploaded(uploaded, a.images, log.get("files", {}), G, pages, ids, field, arch_of)
-        rep += more
-        print("uploaded files: %s" % dict(state))
+    if a.images:
+        print("uploaded files: %s" % dict(kinds))
     with open(a.work / "report.tsv", "w", encoding="utf-8") as f:
         f.write("\n".join("\t".join(map(str, r)) for r in [["page", "id", "name", "state", "cards on the page", "cards in the file", "left out"]] + rep) + "\n")
 

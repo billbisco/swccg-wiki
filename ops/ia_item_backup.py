@@ -18,6 +18,8 @@ to end before the first upload, and new files stayed only on our server.
 - Order: files archive.org has never had, then changed files, then earlier versions.
 - Deletions have their own time and their own waiting period (deletes.json). A
   refused one is tried again later and counted; it never ends the run.
+- archive.org only queues a deletion and can hold it back for hours. It counts as done
+  when the item no longer lists the file (deletions.json); until then it is waiting.
 - A file on the removal list is never sent. The list is read again before every
   upload, and without a readable list nothing is sent at all.
 - status-<group>.json and history.jsonl say how many files are still only on our server.
@@ -63,6 +65,10 @@ DELETE_RETRY_S = 30
 # and wait less; copies of files that are simply gone can wait longer.
 DELETE_WAIT_S = {"denylist": (15 * 60, 60 * 60), "missing": (30 * 60, 6 * 3600)}
 DELETE_ALERT_S = 24 * 3600
+# An accepted deletion that is still listed is asked for again: after the first period when the
+# item has no task left that could still do it, after the second one in any case.
+DELETE_AGAIN_IDLE_S = 3600
+DELETE_AGAIN_S = 48 * 3600
 
 
 def load_denylist(path: Path | None = None) -> tuple[set, set]:
@@ -386,6 +392,82 @@ def save_deletes(data: dict) -> None:
     tmp.replace(STATE / "deletes.json")
 
 
+def load_accepted() -> dict:
+    """"<item>/<name>" -> deletion archive.org accepted but has not shown to be done yet.
+    An unreadable file is an error: forgetting these would report photographs as removed."""
+    f = STATE / "deletions.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def save_accepted(accepted: dict) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = STATE / "deletions.json.part"
+    tmp.write_text(json.dumps(accepted, indent=0, sort_keys=True))
+    tmp.replace(STATE / "deletions.json")
+
+
+def ask_delete(auth: str, accepted: dict, item: str, name: str, sha1hex: str | None, why: str) -> None:
+    """Send one deletion and remember it until archive.org shows it done. Raises like delete()."""
+    delete(auth, item, name)
+    key = f"{item}/{name}"
+    old = accepted.get(key, {})
+    now = time.time()
+    accepted[key] = {"item": item, "name": name, "sha1": sha1hex, "why": why, "sent": now,
+                     "first": old.get("first", now), "times": old.get("times", 0) + 1}
+    save_accepted(accepted)
+
+
+def item_state(item: str) -> tuple[dict, bool]:
+    """({file name: sha1} the item lists now, True when no task of it is waiting or running)."""
+    with request("GET", f"{META}/{item}", timeout=120) as r:
+        j = json.loads(r.read() or b"{}")
+    if not isinstance(j.get("files"), list):
+        raise ValueError("the item did not list its files")
+    return {f.get("name"): (f.get("sha1") or "").lower() for f in j["files"]}, not (j.get("tasks") or j.get("pending_tasks"))
+
+
+def download_gone(item: str, name: str) -> bool:
+    """A removed file must not be downloadable either."""
+    try:
+        with request("HEAD", f"https://archive.org/download/{item}/{urllib.parse.quote(name)}", timeout=60):
+            return False
+    except urllib.error.HTTPError as e:
+        return e.code in (403, 404, 410)
+
+
+def confirm_deletes(led: dict, accepted: dict) -> tuple[dict, list]:
+    """Look which accepted deletions are done. Returns (stats, keys to ask for again)."""
+    st: dict = {}
+    again: list = []
+    for item in sorted({r["item"] for r in accepted.values()}):
+        try:
+            listed, idle = item_state(item)
+        except (OSError, ValueError) as e:
+            print("IA-DELETE-CHECK skip", item, type(e).__name__, flush=True); continue
+        for key in [k for k, r in accepted.items() if r["item"] == item]:
+            r = accepted[key]
+            now_there, was = listed.get(r["name"]), (r.get("sha1") or "").lower()
+            if now_there is not None and (not was or not now_there or now_there == was):
+                lp = local_path(item, r["name"])
+                if r["why"] == "missing" and (key in led or (lp is not None and lp.exists())):
+                    del accepted[key]  # the file is on the wiki again: it stays
+                    continue
+                age = time.time() - r["sent"]
+                if key not in led and (age >= DELETE_AGAIN_S or (idle and age >= DELETE_AGAIN_IDLE_S)):
+                    again.append(key)
+                continue
+            try:
+                if r["why"] == "denylist" and now_there is None and not download_gone(item, r["name"]):
+                    continue
+            except OSError as e:
+                print("IA-DELETE-CHECK skip", item, type(e).__name__, flush=True); continue
+            del accepted[key]
+            st["deleted_" + r["why"]] = st.get("deleted_" + r["why"], 0) + 1
+        time.sleep(GAP_S)
+    save_accepted(accepted)
+    return st, again
+
+
 def plan_deletes(led: dict, deny: tuple[set, set], prune_missing: bool, unsent_sizes=frozenset()) -> dict:
     """{"denylist": [keys], "missing": [keys]}: (a) every ledger copy on the removal list and
     (b) with prune_missing, copies whose file is gone from disk (deleted or renamed on the wiki).
@@ -416,14 +498,24 @@ def purge_ledger(auth: str, led: dict, deny: tuple[set, set], prune_missing: boo
                  seconds: float = 240, unsent_sizes=frozenset(), removals_only: bool = False,
                  send=None) -> dict:
     """Delete from our image items what plan_deletes() lists, removals first. A refusal starts a
-    waiting period for that kind of deletion and ends only this part. Never raises for a refusal."""
+    waiting period for that kind of deletion and ends only this part. Never raises for a refusal.
+
+    "asked_*" counts requests archive.org took, "deleted_*" files it no longer lists, and
+    "waiting_*" everything in between, with the hours since we first wanted it gone."""
     todo, state, st = plan_deletes(led, deny, prune_missing, unsent_sizes), load_deletes(), {}
     if dry_run:
         return {"would_delete_" + why: len(keys_) for why, keys_ in todo.items() if keys_}
     deadline = time.monotonic() + seconds
+    accepted = load_accepted()
+    again: list = []
+    if accepted:
+        st, again = confirm_deletes(led, accepted)
+        for key in again:
+            todo[accepted[key]["why"]].append(key)
     since, waits = state.get("since", {}), state.get("waits", {})
     now = time.time()
-    state["since"] = since = {k: since.get(k, now) for keys_ in todo.values() for k in keys_}
+    state["since"] = since = {k: since.get(k, now) for keys_ in todo.values() for k in keys_
+                               if k not in accepted}
     done = 0
     try:
         for why in ("denylist", "missing"):
@@ -436,18 +528,19 @@ def purge_ledger(auth: str, led: dict, deny: tuple[set, set], prune_missing: boo
             for number, key in enumerate(todo[why]):
                 if time.monotonic() >= deadline:
                     break
-                r = led[key]
+                r = led.get(key) or accepted[key]
                 try:
                     if number % 25 == 0 and not room(auth, r["item"]):
                         raise DeleteRefused("task queue over limit")
-                    delete(auth, r["item"], r["name"])
+                    ask_delete(auth, accepted, r["item"], r["name"], r.get("sha1"), why)
+                    accepted[key]["first"] = min(accepted[key]["first"], since.get(key, accepted[key]["first"]))
                 except DeleteRefused as e:
                     refused = str(e); break
                 except RuntimeError as e:
                     print("IA-DEL-ERR", why, str(e)[:120], flush=True)
                     st["delete_errors"] = st.get("delete_errors", 0) + 1; continue
                 led.pop(key, None); since.pop(key, None); done += 1
-                st["deleted_" + why] = st.get("deleted_" + why, 0) + 1
+                st["asked_" + why] = st.get("asked_" + why, 0) + 1
                 if done % 25 == 0:
                     save_ledger(led)
                 time.sleep(GAP_S)
@@ -464,18 +557,20 @@ def purge_ledger(auth: str, led: dict, deny: tuple[set, set], prune_missing: boo
         state["waits"] = waits
         if done:
             save_ledger(led)
+        save_accepted(accepted)
         save_deletes(state)
     for why, keys_ in todo.items():
-        left = [k for k in keys_ if k in since]
+        left = [since[k] for k in keys_ if k in since]
+        left += [r["first"] for r in accepted.values() if r["why"] == why]
         if left:
             st["waiting_" + why] = len(left)
-            st["waiting_" + why + "_hours"] = round((time.time() - min(since[k] for k in left)) / 3600, 1)
+            st["waiting_" + why + "_hours"] = round((time.time() - min(left)) / 3600, 1)
     late = st.get("waiting_denylist", 0) and st["waiting_denylist_hours"] * 3600 >= DELETE_ALERT_S
     if late and time.time() - state.get("alerted", 0) >= DELETE_ALERT_S:
         if send is None:
             from wayback_health_alert import notify as send
-        body = (f"archive.org has refused to delete {st['waiting_denylist']} files on the removal list for "
-                f"{st['waiting_denylist_hours']:.0f} hours. The job keeps trying. journalctl -u swccg-ia-backup")
+        body = (f"{st['waiting_denylist']} files on the removal list are not deleted at archive.org yet, the oldest "
+                f"after {st['waiting_denylist_hours']:.0f} hours. The job keeps trying. journalctl -u swccg-ia-backup")
         if send("archive.org: removals are waiting", body):
             state["alerted"] = time.time(); save_deletes(state)
     return st
@@ -485,6 +580,7 @@ def purge_metadata(auth: str, deny: tuple[set, set], dry_run: bool) -> dict:
     """Full sweep: read every image item's public file list and delete each denylisted file,
     including copies the ledger does not know about."""
     st: dict = {}
+    accepted = load_accepted()
     for item in items_for("images"):
         with request("GET", f"{META}/{item}/files", timeout=120) as r:
             files = json.loads(r.read() or b"{}").get("result") or []
@@ -497,8 +593,8 @@ def purge_metadata(auth: str, deny: tuple[set, set], dry_run: bool) -> dict:
                 continue
             if dry_run:
                 st["would_delete"] = st.get("would_delete", 0) + 1; continue
-            delete(auth, item, name)
-            st["deleted"] = st.get("deleted", 0) + 1
+            ask_delete(auth, accepted, item, name, f.get("sha1"), "denylist")
+            st["asked"] = st.get("asked", 0) + 1
             time.sleep(GAP_S)
         time.sleep(2)
     return st
@@ -553,12 +649,31 @@ def unsent(items: dict, led: dict, rej: dict, deny: tuple[set, set], group: str)
     return sorted(out)
 
 
+def held_items(items: dict) -> set:
+    """Items where archive.org holds the queue back behind a failed task. What we send there waits
+    unprocessed and uses up our allowance of queued tasks, so the other items stop too
+    (25 Dec 2026: the virus check failed on all 16 folder items). No answer means not held."""
+    held = set()
+    for item in items:
+        try:
+            with request("GET", f"{META}/{item}/tasks", timeout=60) as r:
+                tasks = json.loads(r.read() or b"{}").get("result") or []
+        except (OSError, ValueError, AttributeError) as e:
+            print("IA-HELD check failed", item, type(e).__name__, flush=True); continue
+        if any(isinstance(t, dict) and t.get("status") in ("error", "paused") for t in tasks):
+            held.add(item)
+    if held:
+        print("IA-HELD", len(held), "of", len(items), "items wait behind a failed task at archive.org:",
+              " ".join(sorted(held)), flush=True)
+    return held
+
+
 def report(group: str, left: list, stats: dict, dry_run: bool) -> None:
     """How many files are only on our server (or there only in an older form) after this run."""
     row = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "group": group,
            "uploaded": stats.get("uploaded", 0), "bytes_left": sum(x[4] for x in left)}
     row.update({"left_" + t: sum(x[0] == i for x in left) for i, t in enumerate(TIERS)})
-    row.update({k: v for k, v in stats.items() if k.startswith(("deleted_", "waiting_"))})
+    row.update({k: v for k, v in stats.items() if k.startswith(("asked_", "deleted_", "waiting_"))})
     print("IA-LEFT", json.dumps(row, sort_keys=True), flush=True)
     if dry_run:
         return
@@ -611,7 +726,8 @@ def main() -> int:
         print("IA-PURGE", json.dumps({**st, **pl}, sort_keys=True), "denylist", len(deny[0]), len(deny[1]), flush=True)
         return 0
     finish = time.monotonic() + a.minutes * 60
-    due = a.group == "images" and any(plan_deletes(led, deny, a.prune_missing).values())
+    due = a.group == "images" and (any(plan_deletes(led, deny, a.prune_missing).values())
+                                    or (STATE / "deletions.json").exists())
     deadline = finish - (min(a.delete_minutes, a.minutes / 2) * 60 if due else 0)
     stop = threading.Event()
     lock = threading.Lock()
@@ -658,6 +774,10 @@ def main() -> int:
 
     items = {item: v for item, v in items_for(a.group).items() if v[0].is_dir()}
     queue = unsent(items, led, rej, deny, a.group)
+    if queue and not a.dry_run:
+        held = held_items({item: items[item] for item in sorted({row[2] for row in queue})})
+        # Still sent, but last in their tier: a file in the queue there is better than none.
+        queue.sort(key=lambda row: (row[0], row[2] in held))
     begun, parked, checks = set(), set(), {}
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
         inflight = []

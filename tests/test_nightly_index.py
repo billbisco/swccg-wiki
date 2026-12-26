@@ -43,6 +43,16 @@ class NightlyIndex(unittest.TestCase):
             with tempfile.TemporaryDirectory() as d, self.assertRaises(SystemExit):
                 N.check(self.write(d, decks), before, lambda i, t, h=held: i == h)
 
+    def test_a_deck_with_a_nightly_file_is_opened_from_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.write(d, [deck(1, gemp="Made.txt"), deck(2, gemp="Export é.txt"), deck(3, gemp=None)])
+            f = Path(d) / "index"
+            f.mkdir()
+            (f / "1.json").write_text('{"1": ["Made", 1], "3": "Name"}', "utf-8")
+            N.prefer_made(p, f)
+            with gzip.open(p, "rt", encoding="utf-8") as g:
+                self.assertEqual([json.loads(l)["gemp"] for l in g], [None, "Export é.txt", None])
+
     def test_install_replaces_in_one_move(self):
         with tempfile.TemporaryDirectory() as d:
             p, t = self.write(d, [deck(1)]), Path(d) / "gemp" / "wiki-decks" / "decks.jsonl.gz"

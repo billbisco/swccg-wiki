@@ -119,7 +119,8 @@ Rollback of the verify change: `/opt/swccg-backups/wayback-worker-<date>/rollbac
 Since 25 Dec 2026 (swccg-guild/work#1359) every run uploads first and deletes afterwards. archive.org keeps both in one task queue, and refused deletions used to end the run before the first upload.
 
 - **Order of uploads:** files archive.org has never had, then changed files, then earlier versions; the oldest first.
-- **Deletions:** 4 minutes at the end of a run, removals first. After a refusal they wait 15 minutes to 1 hour (removals) or 30 minutes to 6 hours (files that are gone from the wiki). A removal refused for 24 hours sends one phone alert a day.
+- **Deletions:** 4 minutes at the end of a run, removals first. After a refusal they wait 15 minutes to 1 hour (removals) or 30 minutes to 6 hours (files that are gone from the wiki). A removal that is not done after 24 hours sends one phone alert a day.
+- **When a deletion counts:** archive.org only queues it and can hold it back for hours. `deleted_*` counts files the item no longer lists; a removed file must also no longer download. `asked_*` are requests it took, `waiting_*` everything not done yet (`deletions.json`). A deletion that is still open is asked for again.
 - **Removal list:** `/etc/swccg-ops/ia-removal-denylist.tsv` is read again before every upload. Without it nothing is sent or deleted.
 - **How much is only on our server:** the `IA-LEFT` line of each run, or `status-images.json` and `history.jsonl` in `/root/.local/state/swccg-ia-items`.
 
