@@ -85,6 +85,7 @@ def norm(s: str, drop: bool = True) -> list[str]:
     """Words of a text. `drop=False` keeps the words in DROP: two texts can differ in those alone."""
     s = html.unescape(s or "").replace("{{!}}", "|").replace("▲", " upload ").replace("▼", " download ")
     s = REF.sub("", s)
+    s = re.sub(r"<br\s*/?>", "\n", s)  # a side's heading ends there, not with the paragraph
     s = s.replace("'''", "").replace("''", "")
     s = re.sub(r"\b\d+ side\s*[—–-]+\s*[^\n]*?(?=\s{2,}|\n|$)", " ", s)
     s = re.sub(r"<[^>]+>", " ", s)

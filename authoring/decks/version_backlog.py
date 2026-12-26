@@ -40,7 +40,7 @@ def main():
         if held(i, t) or not side:
             continue
         for r in (lambda p: p.deck + p.outside)(G.go.split_decklist(x)):
-            c = cards.get(r.title) or cards.get(r.title.replace("•", "").strip())
+            c = (r.hint and cards.get(r.title + " (Dark)")) or cards.get(r.title) or cards.get(r.title.replace("•", "").strip())  # as regen's build()
             if c and c[1]:
                 use[(c[0], side)][i] += r.qty
                 example.setdefault((c[0], side), t)
