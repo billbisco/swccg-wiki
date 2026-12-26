@@ -80087,6 +80087,14 @@
    "sha256": "66d64459dc013597e7239f019fd9b83593d4c5de6bb965a524c93d76c2de301b"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/ebc9263e303ae33382e5ff49e641908363791ec3/authoring/pilots/611/review-gap/drafts/ffa98e02f7ce33fc935f.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-2dc21f65b1fa4e76e8c2fe15452082a0075383d0",
+  "last": "2026-12-26T03:47:07Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/ledwards/swccgvkit/5047de0/db/lightside.cdf": {
   "capture": "https://web.archive.org/web/20261114013824/https://raw.githubusercontent.com/ledwards/swccgvkit/5047de0/db/lightside.cdf",
   "last": "2026-11-14T14:29:49.413003+00:00",
@@ -259963,8 +259971,9 @@
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T01:24:25Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:47:56Z",
+   "defer": "manpc",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   }
  },
  "https://swccg.com/wiki/images/f/f3/Open_HD_Smolarek_DS_2016_EC.txt": {
@@ -263045,12 +263054,14 @@
   "capture": "https://web.archive.org/web/20261125142337/https://swccg.com/wiki/images/f/ff/Open_Deal_Harpster_DS_2015_Worlds.txt",
   "last": "2026-12-04T06:23:54Z",
   "note": "already archived within 30d",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T03:11:08Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T03:47:48Z",
+   "capture_id": "https://web.archive.org/web/20261125142337id_/https://swccg.com/wiki/images/f/ff/Open_Deal_Harpster_DS_2015_Worlds.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/f/ff/Open_NMNPND_Pistone_DS_2015_MPC.txt": {
@@ -263794,6 +263805,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "11caa208c377142163d67f20381373b82333b612f2a1b6903d95cf64e9431c9a"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=326439&action=raw": {
+  "capture": "https://web.archive.org/web/20261226034529/https://swccg.com/wiki/index.php?oldid=326439&action=raw",
+  "job_id": "spn2-04533785053823df2623fa78d49038016875e0e9",
+  "last": "2026-12-26T03:47:23Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T03:47:23Z",
+   "bytes": 1649,
+   "capture_id": "https://web.archive.org/web/20261226034529id_/https://swccg.com/wiki/index.php?oldid=326439&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b19fa75ad35f3642278522bc06c1405fe582db8f6d5ca8e13b3bcb29a7093482"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326440&action=raw": {
@@ -276339,6 +276365,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "5c7d6018bb2826352a51eac52a820c74bdf569da1d5c04f97ae37ffc4ec29a54"
+  }
+ },
+ "https://wiki.swccg.com/index.php?oldid=307353&action=raw": {
+  "capture": "https://web.archive.org/web/20261226034549/https://swccg.com/wiki/index.php?oldid=307353&action=raw",
+  "job_id": "spn2-e3e5fd848c531685e7dca3546227a71def155c74",
+  "last": "2026-12-26T03:47:38Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T03:47:38Z",
+   "bytes": 8768,
+   "capture_id": "https://web.archive.org/web/20261226034549id_/https://swccg.com/wiki/index.php?oldid=307353&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b8f77c286f433d320b17cff096161fff1cb1d15e4277b8e8c6d4885a7dedc645"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307354&action=raw": {
