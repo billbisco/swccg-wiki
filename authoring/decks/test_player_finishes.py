@@ -33,4 +33,8 @@ twice = lambda a: "x\n{|\n|-\n" + D.HEAD + "\n|-\n| June || [[Z]] || O || %s || 
 for a in ("", "1"):
     text, differ = F.fill(twice(a), stand, where)
     assert differ == [] and "[[Z]] || O || %s ||" % a in text and "[[E]] (Day 1) || O || 7 ||" in text
+
+# one sheet for two players: it gives nobody a place, the player's own deck does
+shared = F.stated({"E": "== Day 1 ==\n" + table("Place !! Player !! Dark !! Light", "4 || [[A]] || [[A1|x]] || [[A2|x]]", "— || [[B]] || [[B1|x]] || [[A2|x]]")}, where)
+assert set(shared) == {"A1"}
 print("ok")
