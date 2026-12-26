@@ -106340,17 +106340,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/p1083744.html": {
-  "capture": "https://web.archive.org/web/20261208171520/https://swccg.com/snapshots/forum/p1083744.html",
-  "dead_capture": "https://web.archive.org/web/20261208171520/https://swccg.com/snapshots/forum/p1083744.html",
+  "capture": "https://web.archive.org/web/20261226031649/https://swccg.com/snapshots/forum/p1083744.html",
   "job_id": "spn2-d5018719eb4063221aea2b96c0fc4d012f1ceb1c",
-  "last": "2026-12-26T02:40:33Z",
+  "last": "2026-12-26T03:20:56Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-26T03:10:33Z",
-   "method": "strict",
-   "reason": "redirects to another capture 20261124040940 (no capture at 20261208171520)"
+   "at": "2026-12-26T03:20:56Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/p1084057.html": {
@@ -165456,17 +165454,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html": {
-  "capture": "https://web.archive.org/web/20261224144824/https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html",
-  "dead_capture": "https://web.archive.org/web/20261224144824/https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html",
+  "capture": "https://web.archive.org/web/20261226032029/https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html",
   "job_id": "spn2-d454a6540dd611e5e78a51aafd7f4918f2335759",
-  "last": "2026-12-26T02:39:48Z",
+  "last": "2026-12-26T03:21:04Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-26T03:09:48Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2026-12-26T03:21:04Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ls-obi-wan-communing.html": {
@@ -165530,17 +165526,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html": {
-  "capture": "https://web.archive.org/web/20261224143058/https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html",
-  "dead_capture": "https://web.archive.org/web/20261224143058/https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html",
+  "capture": "https://web.archive.org/web/20261226031913/https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html",
   "job_id": "spn2-6eb10f3eaee155841fdbc313419dee93a1a6aad3",
-  "last": "2026-12-26T02:39:56Z",
+  "last": "2026-12-26T03:21:00Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-26T03:09:56Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2026-12-26T03:21:00Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html": {
@@ -206251,11 +206245,14 @@
   "capture": "https://web.archive.org/web/20261204053022/https://swccg.com/wiki/images/0/09/Open_Deal_Anis_DS_2015_Worlds.txt",
   "job_id": "spn2-90f57467ec25f54c0492e314598f465129477de9",
   "last": "2026-12-04T05:36:45Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T05:36:45Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:21:36Z",
+   "capture_id": "https://web.archive.org/web/20261204053022id_/https://swccg.com/wiki/images/0/09/Open_Deal_Anis_DS_2015_Worlds.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/0/09/POVS1_TIGIH_Seymour_LS_2002_DeckTech.txt": {
@@ -208811,11 +208808,14 @@
   "capture": "https://web.archive.org/web/20261204053248/https://swccg.com/wiki/images/1/15/Open_HD_Gogolen_DS_2015_Worlds.txt",
   "job_id": "spn2-fb74fb2a04d88dd6b404ed8107ec229a0a634b59",
   "last": "2026-12-04T05:36:39Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T05:36:39Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:21:53Z",
+   "capture_id": "https://web.archive.org/web/20261204053248id_/https://swccg.com/wiki/images/1/15/Open_HD_Gogolen_DS_2015_Worlds.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/1/15/Open_WYS_Heine_LS_2015_TMW.txt": {
@@ -218949,11 +218949,14 @@
   "capture": "https://web.archive.org/web/20261204050015/https://swccg.com/wiki/images/4/41/Open_The_Hyperdrive_Generator%27s_Gone_%28V%29.txt",
   "job_id": "spn2-cd088684f624c20691096f7a8ccbfb1a73cb8c9d",
   "last": "2026-12-04T05:07:33Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T05:07:33Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:22:19Z",
+   "capture_id": "https://web.archive.org/web/20261204050015id_/https://swccg.com/wiki/images/4/41/Open_The_Hyperdrive_Generator%27s_Gone_%28V%29.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/4/41/Open_We_Have_A_Plan_Skilton_LS_2016.txt": {
@@ -237691,11 +237694,14 @@
   "capture": "https://web.archive.org/web/20261125203952/https://swccg.com/wiki/images/9/92/Open_Combat_Readiness_%28V%29_Kafer_DS_2015.txt",
   "last": "2026-12-04T06:02:12Z",
   "note": "already archived within 30d",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T06:02:12Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:21:16Z",
+   "capture_id": "https://web.archive.org/web/20261125203952id_/https://swccg.com/wiki/images/9/92/Open_Combat_Readiness_%28V%29_Kafer_DS_2015.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/9/92/Open_Senate_Occupied_DiPaolo_DS_2015.txt": {
@@ -241703,11 +241709,14 @@
   "capture": "https://web.archive.org/web/20261204050323/https://swccg.com/wiki/images/a/a4/Open_EOps_Chu_DS_2015_MPC.txt",
   "job_id": "spn2-bd949d387cc5fa221e48d3ab370baa7098336f94",
   "last": "2026-12-04T05:07:24Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T05:07:24Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:22:31Z",
+   "capture_id": "https://web.archive.org/web/20261204050323id_/https://swccg.com/wiki/images/a/a4/Open_EOps_Chu_DS_2015_MPC.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/a/a4/Open_EOps_Romano_DS_2015_SDGP.txt": {
@@ -250238,11 +250247,14 @@
   "capture": "https://web.archive.org/web/20261204035719/https://swccg.com/wiki/images/c/ca/Open_Vile_Kessling_DS_2016_TMW.txt",
   "job_id": "spn2-e1997bf48e016500f4c0e392090b1cdc4912071c",
   "last": "2026-12-04T04:03:45Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T04:03:45Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:23:36Z",
+   "capture_id": "https://web.archive.org/web/20261204035719id_/https://swccg.com/wiki/images/c/ca/Open_Vile_Kessling_DS_2016_TMW.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/c/ca/Open_Vile_Smith_DS_2016_Worlds.txt": {
@@ -251361,13 +251373,16 @@
  },
  "https://swccg.com/wiki/images/c/cf/Open_The_Hyperdrive_Generator%27s_Gone_3.txt": {
   "capture": "https://web.archive.org/web/20261204050841/https://swccg.com/wiki/images/c/cf/Open_The_Hyperdrive_Generator%27s_Gone_3.txt",
+  "dead_capture": "https://web.archive.org/web/20261204050841/https://swccg.com/wiki/images/c/cf/Open_The_Hyperdrive_Generator%27s_Gone_3.txt",
   "job_id": "spn2-6c72b92a48a175cb3f3899e6f83a2a85d053cd90",
-  "last": "2026-12-04T05:14:37Z",
-  "status": "ok",
-  "tries": 1,
+  "last": "2026-12-26T02:52:02Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-04T05:14:37Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:22:02Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/wiki/images/c/cf/Sam_Tashima_2025_World_Championship_4_October_evening.jpg": {
@@ -255032,11 +255047,14 @@
   "capture": "https://web.archive.org/web/20261204042754/https://swccg.com/wiki/images/d/de/Open_Vile_Kelly_DS_2016_TMW_2.txt",
   "job_id": "spn2-86474988c5d3c0ff2c97f58de00db431a21bd839",
   "last": "2026-12-04T04:33:45Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T04:33:45Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:23:22Z",
+   "capture_id": "https://web.archive.org/web/20261204042754id_/https://swccg.com/wiki/images/d/de/Open_Vile_Kelly_DS_2016_TMW_2.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/d/de/Open_WYS_Tartaglione_LS_2016_Worlds.txt": {
@@ -258259,11 +258277,14 @@
   "capture": "https://web.archive.org/web/20261204043348/https://swccg.com/wiki/images/e/eb/Open_Vile_Meijssen_DS_2016_EC.txt",
   "job_id": "spn2-223e771c771a6fb8462b8f384b9b233126fbcbf9",
   "last": "2026-12-04T04:43:56Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T04:43:56Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:23:01Z",
+   "capture_id": "https://web.archive.org/web/20261204043348id_/https://swccg.com/wiki/images/e/eb/Open_Vile_Meijssen_DS_2016_EC.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/e/ec/2003_Wisconsin_State_Championship_-_P1010032.jpg": {
@@ -259121,11 +259142,14 @@
   "capture": "https://web.archive.org/web/20261204044604/https://swccg.com/wiki/images/e/ef/Open_Deal_Schwarz_DS_2015_MPC.txt",
   "job_id": "spn2-834ccf6865c3d839248665f8ac4cc061cdb4e712",
   "last": "2026-12-04T04:49:44Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T04:49:44Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T03:22:48Z",
+   "capture_id": "https://web.archive.org/web/20261204044604id_/https://swccg.com/wiki/images/e/ef/Open_Deal_Schwarz_DS_2015_MPC.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/e/ef/Open_Senate_Occupied_Erisman_DS_2016_EGP.txt": {
@@ -291651,16 +291675,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17313/": {
-  "capture": "https://web.archive.org/web/20261225085045/https://www.stephenskilton.com/decktech_archives/17313/",
+  "capture": "https://web.archive.org/web/20261026011450/https://www.stephenskilton.com/decktech_archives/17313/",
   "job_id": "spn2-ce412907333956885350d7d2a3760f59754de3ec",
   "last": "2026-12-25T08:55:20Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T08:55:20Z",
-   "capture_id": "https://web.archive.org/web/20261225085045id_/https://www.stephenskilton.com/decktech_archives/17313/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026011450 (no capture at 20261225085045)"
+   "adopted_from": "https://web.archive.org/web/20261225085045/https://www.stephenskilton.com/decktech_archives/17313/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T03:24:25Z",
+   "bytes": 11853,
+   "capture_id": "https://web.archive.org/web/20261026011450id_/https://www.stephenskilton.com/decktech_archives/17313/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "f5d2983192bae3aa51e5a6688dac09b142ab775fb97bdb9c130dc06acbf2a251"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17316/": {
@@ -291831,16 +291859,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17363/": {
-  "capture": "https://web.archive.org/web/20261225085817/https://www.stephenskilton.com/decktech_archives/17363/",
+  "capture": "https://web.archive.org/web/20261026015146/https://www.stephenskilton.com/decktech_archives/17363/",
   "job_id": "spn2-a41daf864b37b108f2dd7e509409f9c97f689ad1",
   "last": "2026-12-25T09:06:56Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T09:06:56Z",
-   "capture_id": "https://web.archive.org/web/20261225085817id_/https://www.stephenskilton.com/decktech_archives/17363/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026015146 (no capture at 20261225085817)"
+   "adopted_from": "https://web.archive.org/web/20261225085817/https://www.stephenskilton.com/decktech_archives/17363/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T03:24:01Z",
+   "bytes": 12536,
+   "capture_id": "https://web.archive.org/web/20261026015146id_/https://www.stephenskilton.com/decktech_archives/17363/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "a88571473152cb18fb868f86918631849285ec3d36860c2bb5c557a43c55fcf8"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17365/": {
