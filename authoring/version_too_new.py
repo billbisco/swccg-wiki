@@ -9,8 +9,14 @@ The other half of version_outdated.py. Two kinds of findings:
                The event's last day is the later one of the index and the event page (event-dates-all.json).
   not-a-shield a card under the starting Effect whose linked version is no Defensive Shield, though that title has one. The
                title is right and the version is wrong: "Crossfire (V)", an Effect of 2009, stood for the Defensive Shield
-               "Crossfire" in decks of 2015, and GEMP took the shield of 2021 for it. A card whose title never was a shield is
-               not listed: older rules let other cards be placed there.
+               "Crossfire" in decks of 2015, and GEMP took the shield of 2021 for it.
+               Not listed, because the deck can be right: a card whose title never was a shield, and, before 16 November 2016, a
+               card without (V) or one whose title had no shield yet. Until that day the starting Effects took any cards from
+               outside the deck ("with up to 10 cards", 2001; 12 in 2008; 15 in 2013), and players filled up with other cards. In 2008
+               Anger, Fear, Aggression (V) even played The Professor (V) of Virtual Set 9, an Effect, from there. A sheet that names
+               "Chasm" and not "Chasm (V)" means the Decipher card.
+Findings that somebody looked at and that are right, or can't be settled, are in version-too-new-known.tsv (deck page, linked version,
+reason) and are left out; --all lists them too.
 decks.jsonl.gz is the index (authoring/decks). A date without a day allows the whole month or year. A version without a date is not
 listed. A finding is a question, not an error: look at the deck's source before a link is changed.
 Columns: kind, page id, deck page, date, format, linked version, its first day, a version of that title from before (or empty).
@@ -24,6 +30,8 @@ from version_outdated import day_range  # noqa: E402
 
 SHIELD = "Defensive Shield"
 UNDER_START = "Under the Starting Effect"
+ONLY_SHIELDS = "2016-11-16"   # from this day the starting Effects take Defensive Shields only (errata of both (V) cards)
+KNOWN = Path(__file__).resolve().parent / "version-too-new-known.tsv"
 
 
 def first_day(row: list) -> str | None:
@@ -55,6 +63,15 @@ def has_shield(vs: V.Versions, page: str) -> bool:
     return any(s[2] == SHIELD and same_title(vs.rows[page], s) for s in vs.rows.values())
 
 
+def may_lie_there(row: list, last: str, shield: str) -> bool:
+    """A card that is no shield could be put under the starting Effect of that time."""
+    return last < ONLY_SHIELDS and not (shield and row[0].endswith("(V)"))
+
+
+def known(path: Path = KNOWN) -> set[tuple[str, str]]:
+    return {tuple(line.split("\t")[:2]) for line in path.read_text("utf-8").splitlines() if line and not line.startswith("#")}
+
+
 def findings(vs: V.Versions, deck: dict, events: dict) -> list[tuple[str, str, str, str]]:
     """[(kind, page, first day, earlier version)] of a deck of the index."""
     if not deck["date"]:
@@ -69,17 +86,23 @@ def findings(vs: V.Versions, deck: dict, events: dict) -> list[tuple[str, str, s
     for card in deck["outside"]:
         row = vs.rows.get(card[0]) if card[0] else None
         if row and card[2] == UNDER_START and row[2] != SHIELD and card[0] not in out and has_shield(vs, card[0]):
-            out[card[0]] = ("not-a-shield", card[0], first_day(row) or "", earlier(vs, card[0], last, shield=True))
+            before = earlier(vs, card[0], last, shield=True)
+            if not may_lie_there(row, last, before):
+                out[card[0]] = ("not-a-shield", card[0], first_day(row) or "", before)
     return list(out.values())
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("decks")
-    vs = V.Versions.load()
-    with gzip.open(ap.parse_args().decks, "rt", encoding="utf-8") as f:
+    ap.add_argument("--all", action="store_true", help="with the findings of version-too-new-known.tsv")
+    args = ap.parse_args()
+    vs, skip = V.Versions.load(), set() if args.all else known()
+    with gzip.open(args.decks, "rt", encoding="utf-8") as f:
         for deck in map(json.loads, f):
             for kind, page, day, before in findings(vs, deck, V.event_dates()):
+                if (deck["page"], page) in skip:
+                    continue
                 print(kind, deck["id"], deck["page"], deck["date"], (deck["format"] or {}).get("page") or "", page, day, before, sep="\t")
     return 0
 
