@@ -85,6 +85,7 @@ def norm(s: str, drop: bool = True) -> list[str]:
     """Words of a text. `drop=False` keeps the words in DROP: two texts can differ in those alone."""
     s = html.unescape(s or "").replace("{{!}}", "|").replace("▲", " upload ").replace("▼", " download ")
     s = REF.sub("", s)
+    s = re.sub(r"<br\s*/?>", "\n", s)  # a side's heading ends there, not with the paragraph
     s = s.replace("'''", "").replace("''", "")
     s = re.sub(r"\b\d+ side\s*[—–-]+\s*[^\n]*?(?=\s{2,}|\n|$)", " ", s)
     s = re.sub(r"<[^>]+>", " ", s)
@@ -128,7 +129,7 @@ def page_text(fields: dict[str, str], drop: bool = True) -> list[str]:
 # ---------------------------------------------------------------------------------------------- swccg-gemp
 def _grab(src: str, fn: str) -> list[str]:
     out = []
-    for m in re.finditer(fn + r'\(\s*((?:"(?:[^"\\]|\\.)*"\s*\+?\s*)+)\)', src):
+    for m in re.finditer(fn + r'\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*\+?\s*)+)\)', src):
         out.append("".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))))
     return out
 
