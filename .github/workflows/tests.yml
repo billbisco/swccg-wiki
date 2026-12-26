@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install --quiet pytest==9.1.1 Pillow requests
+      - run: python -m pip install --quiet pytest==9.1.1 Pillow requests beautifulsoup4
       - name: Converter, deck tools and page checks
         env:
           GEMP_FORK: ${{ github.workspace }}/.gemp
