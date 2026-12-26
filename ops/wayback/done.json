@@ -77235,6 +77235,14 @@
    "sha256": "3301949565e487d012e97efdd9f225741454957fec8dccbfdf18e1b07ed17f0a"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/773c47cf63ced0c73ea0.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-88b5a8811108a7f31958edc2921503f96349c6ea",
+  "last": "2026-12-26T02:55:55Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/7889b97f91bea43cebdb.wiki": {
   "capture": "https://web.archive.org/web/20261130053230/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/7889b97f91bea43cebdb.wiki",
   "job_id": "spn2-f993120fb48dc1e20a9430fffdb5f811d23275fe",
@@ -81894,9 +81902,9 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-25T20:09:43Z",
+   "at": "2026-12-26T02:59:12Z",
    "defer": "manpc",
-   "error": "capture HTTP 504"
+   "error": "no complete answer in 150 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
@@ -268012,6 +268020,21 @@
    "sha256": "a2a740e37449cbccf0cda195302fc7d9efe07a86c8a02763a2b19e3eea50557a"
   }
  },
+ "https://swccg.com/wiki/index.php?oldid=332531&action=raw": {
+  "capture": "https://web.archive.org/web/20261226025341/https://swccg.com/wiki/index.php?oldid=332531&action=raw",
+  "job_id": "spn2-71982d2b53a43e7a26ddc4c8567a7d357f18a0af",
+  "last": "2026-12-26T02:56:13Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T02:56:13Z",
+   "bytes": 531,
+   "capture_id": "https://web.archive.org/web/20261226025341id_/https://swccg.com/wiki/index.php?oldid=332531&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "af0c071bd280a5f37447366364031dcccccf721946535583a129e6626916f762"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=332538&action=raw": {
   "capture": "https://web.archive.org/web/20261129083705/https://swccg.com/wiki/index.php?oldid=332538&action=raw",
   "job_id": "spn2-38bd6fee990ccfcf84a1ce528230db25c1835fcc",
@@ -278114,6 +278137,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "388f15449ba5e8d18bdf9abee543b5b9165dfe4972965e5c4ac4d3d988a2d998"
+  }
+ },
+ "https://wiki.swccg.com/index.php?title=Prophetess_%28V%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306913&action=raw": {
+  "capture": "https://web.archive.org/web/20261226025430/https://swccg.com/wiki/index.php?title=Prophetess_%28V%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306913&action=raw",
+  "job_id": "spn2-e0a602b14f6a08656bc060a7e5d97b0fc88544c0",
+  "last": "2026-12-26T02:56:39Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T02:56:39Z",
+   "bytes": 4665,
+   "capture_id": "https://web.archive.org/web/20261226025430id_/https://swccg.com/wiki/index.php?title=Prophetess_%28V%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306913&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b859943166b863695036aac494d59ad5c7e7824eec9b8447fde7a5d02a94952a"
   }
  },
  "https://wiki.swccg.com/index.php?title=Prophetess_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306873&action=raw": {
@@ -291889,16 +291927,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17437/": {
-  "capture": "https://web.archive.org/web/20261225090108/https://www.stephenskilton.com/decktech_archives/17437/",
+  "capture": "https://web.archive.org/web/20261027133435/https://www.stephenskilton.com/decktech_archives/17437/",
   "job_id": "spn2-bee4e099997a5915876aedbc1008b8794518205c",
   "last": "2026-12-25T09:07:17Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T09:07:17Z",
-   "capture_id": "https://web.archive.org/web/20261225090108id_/https://www.stephenskilton.com/decktech_archives/17437/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261027133435 (no capture at 20261225090108)"
+   "adopted_from": "https://web.archive.org/web/20261225090108/https://www.stephenskilton.com/decktech_archives/17437/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T02:59:31Z",
+   "bytes": 11409,
+   "capture_id": "https://web.archive.org/web/20261027133435id_/https://www.stephenskilton.com/decktech_archives/17437/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "5f8a8d705dc29e3d31305c005a01ccbd0cf331233ff2be2defd463c196b7cc1a"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17444/": {
