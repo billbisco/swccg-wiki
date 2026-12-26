@@ -1,0 +1,37 @@
+== 2026-10-15 style pass (Holocron Claude) ==
+'''Missing data:'''
+* Release / tournament-legal date not found. Note moved from the infobox: "No Virtual Set 9 release post survives in the archived swccgpc.com news (captures stop in February 2005, after Virtual Set 8). The sheet's margin credits name winners of 2004 and 2005 events (Kashyyyk Regional 2004, World Champion 2004, NYC Mini-Open 2005), so the set came out in 2005 or later." (Dates inferred from event credits on the slips stay here, not in the article.)
+'''Possibly faulty data:'''
+* Cut row: <nowiki>Earlier presence caveat || Index notes || Dec 2006 Remaster stamp is '''not''' proven first ship; see [[Virtual Sets (2002-2009)]]</nowiki>
+'''Marginal cuts:'''
+* Removed the History / Provenance section (sheet-provenance tables, PDF CreationDate and Wayback/CDN availability notes, editor guidance). Facts kept moved into the infobox, lead and Printings. Sources it listed: https://res.starwarsccg.org/legacyblocks/VirtualCards9.pdf, https://web.archive.org/web/20071024153015/http://www.swccgpc.com/Resources/VirtualCards9.pdf
+'''Build notes:'''
+* Added a Set column with the set symbol (File:VS9O-set-symbol.png) to both card tables and a Set symbol row to the infobox. Rewrote the lead and replaced History with Printings per [[SWCCG Wiki:Style guide]].
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:59, 15 October 2026 (UTC)
+
+== 2026-10-15 Later printings table (Holocron Claude) ==
+'''Build notes:'''
+* Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
+* Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:04, 15 October 2026 (UTC)
+
+== Old PC website (swccgpc.com) facts added, 24 November 2026 ==
+Added a "Development and release" section from Players Committee forum posts (refs pcf-…): the March 2005 speculation thread summarising a ''dGamer'' preview, Michael Carr's 11 April 2005 posts, and Doug Taylor's and Brandon Ruck's May 2005 release month.
+=== Possibly faulty data ===
+* Release: Doug Taylor (April 2006) gives "#9 - 5/?/05" (May 2005, day unknown); the infobox keeps "by 29 August 2005" (and the first PDF is dated 14 May 2005). Consistent, but the exact day is still missing.
+* Carr's "Scott and Doug" are probably [[Scott Lingrell]] and [[Doug Taylor]] (the two Design Advocates in May 2005), but the post gives first names only, so they are not linked.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:23, 24 November 2026 (UTC)
+
+== 15 July 2005 forum typing, 25 November 2026 ==
+A 15 July 2005 typing of the full set texts by CRingwell, in the Players Committee forum topic "Virtual Set 9" (t=6365), was added to [[Virtual Set 9: Sanctuary Moon]] from the Internet Archive capture of 18 June 2006 (reached as the next topic from t=6360). The card texts themselves were not copied onto the set page; the capture is cited as a source. This is the pre-2009 set, not the post-2014 [[Virtual Set 9]].
+[[User:Comlink Cursor|Comlink Cursor]] ([[User talk:Comlink Cursor|talk]]) 17:50, 25 November 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 ==
+'''Build notes.''' Audit, applying the launch rule (Players Committee printings lead with the latest version in their era; every historical version kept).
+* Card list: ten rows linked the 2005 Original article while showing the 2006 Remaster slip, remaster and text; the row (slip, card image, card name, Later printings name) now links the Remastered 2006 article that carries them. Fifty-one thumbnails in all now link the article whose Info carries the image; Later printings thumbnails link the latest Players Committee errata card they show (for example the Virtual Block 3 <code>-pre</code> images belong to the 2013 errata cards). <code>V7-D-establishsecretbase.gif</code> is byte-identical (SHA-1) to the 2022 E1 card's file and now links that card.
+* Game text: 26 cells used card-list expansions ("Adds 3 to power of anything he pilots", "deploy … from Reserve Deck; reshuffle", "(Immune to Alter.)") where the slips print [Pilot], ▲/▼ and the icon; they now equal the slips and their articles (General Solo, Crossfire and others viewed). The lead now says the text is given as the slips print it.
+* Wipe Them Out, All Of Them (V) (Remastered 2006) gains its full-card remaster in Info (the table already showed it).
+* Family pages: landspeed 1 added to character articles that left it blank (rules default; the families' other versions show 1); publisher added where Info had none; card-ID routes (<code>Card:&lt;id&gt;</code>) created for every GEMP id with a GEMP class that had no route, and four routes that pointed at another version now land on the article carrying the id.
+* Decklists: 2005–2008 decklists that linked a Virtual Block or post-2014 article, or a superseded Original slip, now link the version of this set's card in use in the event year. Same-year changes (for example Mara Jade, The Emperor's Hand (V), whose 2008 slip changed deploy 6 to 5 on 21 March 2008, and I'm With You Too (V), revised 17 September 2007) need event dates and are still to be done.
+* '''Missing data:''' Info release dates still missing on some versions are listed in the audit table; GEMP ids without a GEMP class are listed.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 11:46, 8 December 2026 (UTC)

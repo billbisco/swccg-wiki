@@ -1,0 +1,34 @@
+== 2026-10-15 style pass (Holocron Claude) ==
+'''Missing data:'''
+* Release / tournament-legal date not found. Note moved from the infobox: "No Virtual Set 12 release post survives in the archived swccgpc.com news (captures stop in February 2005). The sheet is dated 9 January 2007 (official text); its slips credit winners of 2006 events (Norwegian Nationals 2006, Tennessee States 2006, PC Volunteer Award 2006)." (Dates inferred from event credits on the slips stay here, not in the article.)
+'''Marginal cuts:'''
+* Removed the History / Provenance section (sheet-provenance tables, PDF CreationDate and Wayback/CDN availability notes, editor guidance). Facts kept moved into the infobox, lead and Printings. Sources it listed: https://res.starwarsccg.org/legacyblocks/VirtualCards12.pdf, https://web.archive.org/web/20071024154830/http://www.swccgpc.com/Resources/VirtualCards12.pdf
+'''Build notes:'''
+* Added a Set column with the set symbol (File:VS12O-set-symbol.png) to both card tables and a Set symbol row to the infobox. Rewrote the lead and replaced History with Printings per [[SWCCG Wiki:Style guide]].
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:59, 15 October 2026 (UTC)
+
+== 2026-10-15 Later printings table (Holocron Claude) ==
+'''Build notes:'''
+* Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
+* Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:04, 15 October 2026 (UTC)
+
+== Style pass (2026-10-15) ==
+=== Missing data ===
+* Release/legal date unknown; infobox Released cell is blank. Earlier ref note: "No Virtual Set 12 release post survives in the archived swccgpc.com news (captures stop in February 2005). The sheet is dated 9 January 2007 (official text); its slips credit winners of 2006 events (Norwegian Nationals 2006, Tennessee States 2006, PC Volunteer Award 2006)."
+=== Marginal cuts ===
+Removed from the page in an earlier revision; kept for reference:
+* Sheet footer detail: "footer: SWCCG Player's Committee 2006 on Dec 2006 family sheets" (VirtualCards12.pdf).
+* "Narrative tip: PC remade Virtual cards to look nicer for this Remaster / Re-edit wave — launch-vs-remaster framing matches Virtual Set 1: Legacy Legacy sheet treatment. Do not invent symbol meanings beyond the PDF ICON KEY / cover (see Virtual card icons)."
+* Provenance list: the res.starwarsccg.org copy (https://res.starwarsccg.org/legacyblocks/VirtualCards12.pdf) is now in the "ia" ref.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 18:29, 15 October 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 ==
+'''Build notes.''' Audit, applying the launch rule (Players Committee printings lead with the latest version in their era; every historical version kept).
+* Card list: 22 rows showed the January 2007 slip (side-margin design credit) and its remaster but linked the August 2008 reissue; slips viewed (for example Anakin's Lightsaber (V) and Mara Jade, The Emperor's Hand (V), whose January slip has deploy 6). The rows now link the Original (January 2007) article that carries those images; the 2008 reissue articles are unchanged and listed under Versions. Later printings thumbnails link the latest errata card they show.
+* Game text: 21 cells used card-list expansions where the slips print [Pilot], ▲/▼ and the icons; they now equal the slips and their articles. The lead now says the text is given as the slips print it.
+* Mara Jade, The Emperor's Hand (V) (Original) gains the set sheet's slip image and its remaster in Info.
+* Family pages: landspeed 1 added to character articles that left it blank (rules default; the families' other versions show 1); publisher added where Info had none; card-ID routes (<code>Card:&lt;id&gt;</code>) created for every GEMP id with a GEMP class that had no route, and four routes that pointed at another version now land on the article carrying the id.
+* Decklists: 2005–2008 decklists that linked a Virtual Block or post-2014 article, or a superseded Original slip, now link the version of this set's card in use in the event year. Same-year changes (for example Mara Jade, The Emperor's Hand (V), whose 2008 slip changed deploy 6 to 5 on 21 March 2008, and I'm With You Too (V), revised 17 September 2007) need event dates and are still to be done.
+* '''Missing data:''' Info release dates still missing on some versions are listed in the audit table; GEMP ids without a GEMP class are listed.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 11:47, 8 December 2026 (UTC)

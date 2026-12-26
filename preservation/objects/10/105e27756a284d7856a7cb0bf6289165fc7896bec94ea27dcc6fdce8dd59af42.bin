@@ -1,0 +1,36 @@
+== 2026-10-15 style pass (Holocron Claude) ==
+'''Missing data:'''
+* Release / tournament-legal date not found. Note moved from the infobox: "No Virtual Set 15 release post survives in the archived swccgpc.com news (captures stop in February 2005). The sheet's official text is dated 21 March 2008; its slips credit winners of events up to 2007 (Norwegian Open 2007, Australia Nationals 2007, PC Volunteer Award 2007)." (Dates inferred from event credits on the slips stay here, not in the article.)
+'''Marginal cuts:'''
+* Removed the History / Provenance section (sheet-provenance tables, PDF CreationDate and Wayback/CDN availability notes, editor guidance). Facts kept moved into the infobox, lead and Printings. Sources it listed: https://res.starwarsccg.org/legacyblocks/VirtualCards15.pdf
+* Cut row: <nowiki>Players Committee printed Virtual set covers with pack mockups and set marks for the later numbered Virtual sheets (same visual family as the Dec 2006 Remaster / Re-edit covers for earlier sets). Cover pack art and circular set symbol from the same printable sheet. IA Resources/VirtualCards15.pdf CDX empty; CDN legacyblocks used.</nowiki>
+* Cut row: <nowiki>* Wayback Resources/VirtualCards15.pdf: no application/pdf binary recovered (see hunt notes on [[Virtual Sets (2002-2009)]] / Alpha1 VC Original packs report)</nowiki>
+'''Build notes:'''
+* Added a Set column with the set symbol (File:VS15O-set-symbol.png) to both card tables and a Set symbol row to the infobox. Rewrote the lead and replaced History with Printings per [[SWCCG Wiki:Style guide]].
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 17:00, 15 October 2026 (UTC)
+
+== 2026-10-15 Later printings table (Holocron Claude) ==
+'''Build notes:'''
+* Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
+* Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:04, 15 October 2026 (UTC)
+
+== Old PC website (swccgpc.com) facts added, 24 November 2026 ==
+Added a Design section from the release post already cited ([https://web.archive.org/web/20080712072006/http://www.swccgpc.com:80/modules.php?name=News&file=article&sid=81 sid=81], 28 March 2008): the V15 contest, the set's aims, the Dark Side and Light Side objective themes, the Mistryl theme and the first re-virtualized card, the farming, creature, skill-training and Fixer themes, Wes Janson as unofficial mascot, and the rules-and-interactions list.
+=== Missing data ===
+* The essay does not name the Tatooine Blockade and Rebel Cell objective cards, the Republic capital starship, the first Republic trooper, the creature interrupts or the skill-training cards, so the section does not link them.
+=== Deferred ===
+* The individual rulings in the post belong on the card articles; card articles are outside the scope of this edit.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 08:50, 24 November 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 ==
+'''Build notes.''' Repeat-audit of all 67 card families of this set (every article in their shared Versions navigators), applying the launch rule.
+* Set page: 56 later-printings thumbnails linked the first article or a Virtual Block / Virtual Set page instead of the article whose Info shows that image; they now link that article. 35 card-table game-text cells used card-list expansions ("Adds N to power of anything he pilots", "… from Reserve Deck; reshuffle", "(Immune to Alter.)") where the slips print [Pilot], ▲/▼ and the [Immune to Alter] icon; the cells now equal the slips and their articles.
+* Family articles: landspeed filled on 142 character articles (rules default 1; 2 where the text says so).
+* Publisher added to 20 articles that had none.
+* Card-ID routes: 102 <code>Card:&lt;id&gt;</code> pages created or repointed to the article that carries the GEMP id.
+* Decklists: 5 decklists from 2007–2008 linked a Virtual Block or later article for a card of this set; they now link the Original-era article.
+* Insurrection (V): the article printed "No Disintegrations!."; the VirtualCards15 slip has no full stop after the title.
+* The two objective rows (Hidden Base / Systems Will Slip Through Your Fingers, Imperial Entanglements / No One To Stop Us This Time) keep their sheet-slip thumbnails linked to the Original article that the slips belong to; that article's Info shows the two Remastered faces.
+* '''Open:''' articles without a release date, the Japanese and Death Star II Starter pages without transcribed game text, and GEMP ids without a GEMP class are listed in the audit table. Decklists from 2007–2008 whose card predates this set's version are still to be done.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 12:18, 8 December 2026 (UTC)

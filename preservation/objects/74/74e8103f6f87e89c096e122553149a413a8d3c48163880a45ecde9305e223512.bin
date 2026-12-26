@@ -1,0 +1,24 @@
+== 2026-10-15 style pass (Holocron Claude) ==
+'''Missing data:'''
+* Release / tournament-legal date not found. Note moved from the infobox: "No Virtual Set 11 release post survives in the archived swccgpc.com news (captures stop in February 2005). The slips credit winners of 2005 events (CanCon 2005, Bespin Regionals 2005, PC Volunteer Award 2005), so the set came out in 2005 or later." (Dates inferred from event credits on the slips stay here, not in the article.)
+'''Possibly faulty data:'''
+* Cut row: <nowiki>Earlier presence caveat || Index notes || Dec 2006 Remaster stamp is '''not''' proven first ship; see [[Virtual Sets (2002-2009)]]</nowiki>
+'''Marginal cuts:'''
+* Removed the History / Provenance section (sheet-provenance tables, PDF CreationDate and Wayback/CDN availability notes, editor guidance). Facts kept moved into the infobox, lead and Printings. Sources it listed: https://res.starwarsccg.org/legacyblocks/VirtualCards11.pdf, https://web.archive.org/web/20071024154617/http://www.swccgpc.com/Resources/VirtualCards11.pdf
+'''Build notes:'''
+* Added a Set column with the set symbol (File:VS11O-set-symbol.png) to both card tables and a Set symbol row to the infobox. Rewrote the lead and replaced History with Printings per [[SWCCG Wiki:Style guide]].
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:59, 15 October 2026 (UTC)
+
+== 2026-10-15 Later printings table (Holocron Claude) ==
+'''Build notes:'''
+* Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
+* Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:04, 15 October 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 ==
+'''Build notes.''' Audit, applying the launch rule (Players Committee printings lead with the latest version in their era; every historical version kept).
+* Fourteen Later printings thumbnails now link the article whose Info carries the image (latest Players Committee errata cards; <code>V5-D-simaloo.gif</code> is byte-identical to the 2023 card's file; <code>VB4-D-heisnotready-pre.gif</code> is byte-identical to this set's Holotable image of He Is Not Ready (V), so it links that article). The card list already matched the slips.
+* Family pages: landspeed 1 added to character articles that left it blank (rules default; the families' other versions show 1); publisher added where Info had none; card-ID routes (<code>Card:&lt;id&gt;</code>) created for every GEMP id with a GEMP class that had no route, and four routes that pointed at another version now land on the article carrying the id.
+* Decklists: 2005–2008 decklists that linked a Virtual Block or post-2014 article, or a superseded Original slip, now link the version of this set's card in use in the event year. Same-year changes (for example Mara Jade, The Emperor's Hand (V), whose 2008 slip changed deploy 6 to 5 on 21 March 2008, and I'm With You Too (V), revised 17 September 2007) need event dates and are still to be done.
+* '''Missing data:''' Info release dates still missing on some versions are listed in the audit table; GEMP ids without a GEMP class are listed.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 11:47, 8 December 2026 (UTC)
