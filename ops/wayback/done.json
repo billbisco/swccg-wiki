@@ -5254,17 +5254,20 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/previous_day.png": {
-  "capture": "https://web.archive.org/web/20261216070843/http://forfeitzero.comicgenesis.com/images/previous_day.png",
+  "capture": "https://web.archive.org/web/20261216122853/http://forfeitzero.comicgenesis.com/images/previous_day.png",
   "job_id": "spn2-1514af9894e5d62b48e81356d0ca203f1143a2df",
   "last": "2026-12-16T07:31:42Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "adopt_wait": "2026-12-26T14:02:07Z",
-   "at": "2026-12-16T07:31:42Z",
-   "capture_id": "https://web.archive.org/web/20261216070843id_/http://forfeitzero.comicgenesis.com/images/previous_day.png",
-   "method": "strict",
-   "reason": "redirects to another capture 20261102202837 (no capture at 20261216070843)"
+   "adopted_from": "https://web.archive.org/web/20261216070843/http://forfeitzero.comicgenesis.com/images/previous_day.png",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T20:09:03Z",
+   "bytes": 30748,
+   "capture_id": "https://web.archive.org/web/20261216122853id_/http://forfeitzero.comicgenesis.com/images/previous_day.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b1b08bc50e32763b2a8913a7e478ffbf8b7e072189140bf4d789398ebcd0e401"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/pvp_banner.gif": {
@@ -124601,26 +124604,47 @@
    "defer": "cdx-batch"
   }
  },
- "https://swccg.com/snapshots/pc/2019-nac-day-1-matt-scott-ds-aobs.html": {
-  "capture": "https://web.archive.org/web/20261226113256/https://swccg.com/snapshots/pc/2019-nac-day-1-matt-scott-ds-aobs.html",
-  "job_id": "spn2-8ab098b4048a91d6f8c2b0ed31235ea03454a0e3",
-  "last": "2026-12-26T11:36:04Z",
+ "https://swccg.com/snapshots/pc/2019-nac-day-1-mark-walseth-ls-yavin-4-ops.html": {
+  "capture": "https://web.archive.org/web/20261226200354/https://swccg.com/snapshots/pc/2019-nac-day-1-mark-walseth-ls-yavin-4-ops.html",
+  "job_id": "spn2-c95e0236c650749b04651f6f0649791b48d15c1c",
+  "last": "2026-12-26T20:08:39Z",
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T11:36:04Z",
+   "at": "2026-12-26T20:08:39Z",
    "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2019-nac-day-1-matt-scott-ds-aobs.html": {
+  "capture": "https://web.archive.org/web/20261226113256/https://swccg.com/snapshots/pc/2019-nac-day-1-matt-scott-ds-aobs.html",
+  "job_id": "spn2-8ab098b4048a91d6f8c2b0ed31235ea03454a0e3",
+  "last": "2026-12-26T19:59:58Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T19:46:47Z",
+   "bytes": 7120649,
+   "capture_id": "https://web.archive.org/web/20261226113256id_/https://swccg.com/snapshots/pc/2019-nac-day-1-matt-scott-ds-aobs.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "014b630d09961c3c0efe883c821637878f329fdbe9324e874480acac8bb96a40"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-matt-thornton-ls-trm.html": {
   "capture": "https://web.archive.org/web/20261226190537/https://swccg.com/snapshots/pc/2019-nac-day-1-matt-thornton-ls-trm.html",
   "job_id": "spn2-76777816ad11c658316da6fe5b4fd96c57d2b978",
-  "last": "2026-12-26T19:10:29Z",
-  "status": "ok",
+  "last": "2026-12-26T19:59:58Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T19:10:29Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T19:47:24Z",
+   "bytes": 7120840,
+   "capture_id": "https://web.archive.org/web/20261226190537id_/https://swccg.com/snapshots/pc/2019-nac-day-1-matt-thornton-ls-trm.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "65d7efe1aab8a77c079cab4ab93114eeee369d11fe4db70e0d9f1752cea9c1b6"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-michael-pistone-ls-trm.html": {
@@ -130291,6 +130315,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-hayes-hunter-ls-no-idea.html": {
+  "capture": "https://web.archive.org/web/20261226200616/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-hayes-hunter-ls-no-idea.html",
+  "job_id": "spn2-81de0066c0930508d7d5bec1c00423b924b9bb65",
+  "last": "2026-12-26T20:08:43Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T20:08:43Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-kevin-shannon-ds-sycfa.html": {
   "capture": "https://web.archive.org/web/20261226194310/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-kevin-shannon-ds-sycfa.html",
   "job_id": "spn2-4bc13e1dcce2d0a469c7fc75d5f6f63a500c9c74",
@@ -130584,6 +130619,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T17:26:09Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-vikram-bali-ds-eops.html": {
+  "capture": "https://web.archive.org/web/20261226200128/https://swccg.com/snapshots/pc/2021-us-nationals-vikram-bali-ds-eops.html",
+  "job_id": "spn2-0f963dd22fdd61e246ca7ad468da8d0e455650a2",
+  "last": "2026-12-26T20:08:36Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T20:08:36Z",
    "defer": "cdx-batch"
   }
  },
