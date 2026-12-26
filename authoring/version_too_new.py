@@ -12,7 +12,9 @@ The other half of version_outdated.py. Two kinds of findings:
                "Crossfire" in decks of 2015, and GEMP took the shield of 2021 for it.
                Not listed, because the deck can be right: a card whose title never was a shield, and, before 16 November 2016, a
                card without (V) or one whose title had no shield yet. Until that day the starting Effects took any cards from
-               outside the deck ("with up to 10 cards", 2001; 12 in 2008; 15 in 2013), and players filled up with other cards. In 2008
+               outside the deck ("with up to 10 cards", 2001; 12 in 2008; 15 in 2013), and players filled up with other cards. The two
+               exceptions are Thrown Back (V) and Drop! (V) of Virtual Set 8 ("with 12 Defensive Shields"): there a card without (V) is
+               listed too when a shield of its title was already there. In 2008
                Anger, Fear, Aggression (V) even played The Professor (V) of Virtual Set 9, an Effect, from there. A sheet that names
                "Chasm" and not "Chasm (V)" means the Decipher card.
 Findings that somebody looked at and that are right, or can't be settled, are in version-too-new-known.tsv (deck page, linked version,
@@ -31,6 +33,8 @@ from version_outdated import day_range  # noqa: E402
 SHIELD = "Defensive Shield"
 UNDER_START = "Under the Starting Effect"
 ONLY_SHIELDS = "2016-11-16"   # from this day the starting Effects take Defensive Shields only (errata of both (V) cards)
+# the starting Effects of 2004 to 2008 that say "with 12 Defensive Shields"
+TWELVE_SHIELDS = ("Thrown Back (V) (Virtual Set 8", "Drop! (V) (Virtual Set 8")
 KNOWN = Path(__file__).resolve().parent / "version-too-new-known.tsv"
 
 
@@ -63,8 +67,10 @@ def has_shield(vs: V.Versions, page: str) -> bool:
     return any(s[2] == SHIELD and same_title(vs.rows[page], s) for s in vs.rows.values())
 
 
-def may_lie_there(row: list, last: str, shield: str) -> bool:
+def may_lie_there(row: list, last: str, shield: str, deck: dict) -> bool:
     """A card that is no shield could be put under the starting Effect of that time."""
+    if shield and any(c[0] and c[0].startswith(TWELVE_SHIELDS) for c in deck["cards"]):
+        return False
     return last < ONLY_SHIELDS and not (shield and row[0].endswith("(V)"))
 
 
@@ -87,7 +93,7 @@ def findings(vs: V.Versions, deck: dict, events: dict) -> list[tuple[str, str, s
         row = vs.rows.get(card[0]) if card[0] else None
         if row and card[2] == UNDER_START and row[2] != SHIELD and card[0] not in out and has_shield(vs, card[0]):
             before = earlier(vs, card[0], last, shield=True)
-            if not may_lie_there(row, last, before):
+            if not may_lie_there(row, last, before, deck):
                 out[card[0]] = ("not-a-shield", card[0], first_day(row) or "", before)
     return list(out.values())
 
