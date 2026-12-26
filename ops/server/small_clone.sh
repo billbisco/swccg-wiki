@@ -12,7 +12,7 @@
 # Run a copy, not the file inside the clone that is being replaced:
 #   cp /opt/swccg-ops/repos/swccg-wiki/ops/server/small_clone.sh /root/ && bash /root/small_clone.sh prepare
 set -euo pipefail
-FOLDERS="ops tools chrome wiki tests authoring/infobox_daily authoring/characteristics authoring/card_links authoring/capacity authoring/groups"
+FOLDERS="ops tools chrome wiki tests authoring/infobox_daily authoring/characteristics authoring/card_links authoring/capacity authoring/groups authoring/error_lists"
 REPO=${SMALL_CLONE_REPO:-/opt/swccg-ops/repos/swccg-wiki}
 SOURCE=${SMALL_CLONE_SOURCE:-https://github.com/billbisco/swccg-wiki.git}
 NEW=$REPO.new OLD=$REPO.full
