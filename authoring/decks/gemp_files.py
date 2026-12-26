@@ -21,7 +21,8 @@ is kept on the server and must exist). Pages on a hold list are in no output, re
 
 --images FOLDER (the wiki's image folder on this machine): pages with an uploaded file get one from here too, unless the upload is
 an original: a player's own export or an official file (upload_kind). A file made from the page once is out of date as soon as
-the page or GEMP changes; this one is made again each night. Without --images no page with an uploaded file gets one.
+the page or GEMP changes; this one is made again each night. An original keeps its cards, and gets the versions that the page
+links (with_versions): the page is corrected, the upload never is. Without --images no page with an uploaded file gets one.
 """
 from __future__ import annotations
 
@@ -201,7 +202,56 @@ def gi_ascii(s):
     return gi.ascii_name(s)
 
 
-def make(i, t, x, G, pages, ids, field, arch_of):
+def printing(cid):
+    """The card whatever its text: 200_47 for 200_47 and 200_47o, 1291_9 for 1291_9 and 2291_9 (the sheet before its errata)."""
+    import gemp_version as gv
+    m = re.match(r"(\d+)_(\d+)((?:ai)?)(?:o\d*|d)?$", gv.class_of(cid) or cid)
+    if not m:
+        return cid
+    a, b = int(m[1]), int(m[2])
+    return "%d_%d%s" % ((a - 1000, b % 1000, m[3]) if 2200 <= a <= 2299 else (a, b, m[3]))
+
+
+def page_versions(log):
+    """{printing: id} of the lines whose linked version GEMP has. A printing that the page has in two versions is not in it."""
+    v = collections.defaultdict(set)
+    for _, _, cid, _, own in log:
+        if cid:
+            v[printing(cid)].add(cid if own else None)
+    return {k: next(iter(c)) for k, c in v.items() if len(c) == 1 and None not in c}
+
+
+def with_versions(upload, versions, t):
+    """An original with the versions that the page links, or None when there is nothing to change. The page is what gets
+    corrected, by the texts in force on the day of the event; an export from GEMP has the texts of its own day. Only another text
+    of the same printing is written: which cards the deck has, and how many, stays as in the original. Nor does today's text make
+    room for one that was replaced before the year of the event, or in that year when both have the same words: such a page
+    links the first version because the later one is no more than a new picture."""
+    import gemp_version as gv
+    changed, year = {}, re.search(r"\b(?:19|20)\d\d\b", t)
+
+    def outdated(new, old):
+        until = lambda c: gv.classes().get(gv.class_of(c) or "", {}).get("until", "")
+        if not year or not until(new) or until(old):
+            return False
+        return until(new)[:4] < year[0] or until(new)[:4] == year[0] and gv.class_texts(new, False) == gv.class_texts(old, False)
+
+    def f(m):
+        old = m[2].rstrip("^*~")
+        new = versions.get(printing(old))
+        if not new or new == old or outdated(new, old):
+            return m[0]
+        changed[old] = new
+        return m[1] + new + m[3]
+    xml = re.sub(r'(<card(?:OutsideDeck)? [^>]*?blueprintId=")([^"]+)(")', f, upload)
+    if not changed:
+        return None
+    note = ["page: https://swccg.com/wiki/" + urllib.parse.quote(t.replace(" ", "_"), safe="/:',!().;@$*"), "the uploaded deck, with the card versions that the page links"]
+    note += ["version: %s for %s" % (b, a) for a, b in sorted(changed.items())]
+    return re.sub(r"<deck\b[^>]*>", lambda m: m[0] + "".join("\n    <!-- %s -->" % z.replace("--", "- -") for z in note), xml, count=1)
+
+
+def make(i, t, x, G, pages, ids, field, arch_of, log=None):
     """(file text or None, name, state, info)"""
     side = G.side_of(x)
     if not side:
@@ -211,7 +261,7 @@ def make(i, t, x, G, pages, ids, field, arch_of):
         x = "* '''Side:''' %s\n%s" % (side, x)
     if re.search(r"^== *Known cards|^\* '''Known cards:'''", x, re.M | re.I):
         return None, "", "known cards only", {}
-    xml, omitted, err = G.build(x, ids, pages, [])
+    xml, omitted, err = G.build(x, ids, pages, [] if log is None else log)
     if err:
         return None, "", err[0], {}
     xml = quiet(xml, pages)
@@ -306,6 +356,18 @@ def image_path(images, name):
     return images / h[0] / h[:2] / n, n.replace("_", " ")
 
 
+def put(out, i, xml):
+    """Writes the page's file when it is new or changed."""
+    f = out / ("deck-%s.txt" % i)
+    if f.exists() and f.read_text("utf-8") == xml:
+        return 0
+    tmp = out / (".new-%s" % i)
+    tmp.write_text(xml, "utf-8")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, f)
+    return 1
+
+
 def main():
     global GAP
     ap = argparse.ArgumentParser()
@@ -357,8 +419,7 @@ def main():
             else:
                 kind = upload_kind(log["first"][name], log["last"][name], path.read_text("utf-8", "replace"))
             kinds[kind] += 1
-            if kind != "original":
-                todo[i], uploads[i] = v, (re.sub(r"\.txt$", "", name), kind, path)
+            todo[i], uploads[i] = v, (re.sub(r"\.txt$", "", name), kind, path)
     if not a.offline:
         cards, n = refresh_cards(cards, {c for v in todo.values() for c in G.card_titles(v[2])}, G)
         store(a.work / "cards.json.gz", cards)
@@ -367,16 +428,28 @@ def main():
     ids = G.article_ids([], pages)
     index, wrote, state = collections.defaultdict(dict), 0, collections.Counter()
     for i, (t, _, x) in sorted(todo.items(), key=lambda z: z[1][0]):
+        rows = []
         try:
-            xml, name, st, info = make(i, t, x, G, pages, ids, field, arch_of)
+            xml, name, st, info = make(i, t, x, G, pages, ids, field, arch_of, rows)
         except Exception as e:
             xml, name, st, info = None, "", "error %r" % e, {}
         up, kind, path = uploads.get(i, ("", "", None))
-        if xml and kind == "made, original before" and more_cards(path.read_text("utf-8", "replace"), xml):
+        keep_upload = ""
+        if kind == "original":
+            keep_upload = "an original"
+        elif xml and kind == "made, original before" and more_cards(path.read_text("utf-8", "replace"), xml):
             kinds[kind] -= 1
             kinds["remade, with cards the page does not name"] += 1
-            rep.append([t, i, up, "uploaded file kept: it has cards that the page does not name", "", "", ""])
-            state["uploaded file kept"] += 1
+            keep_upload = "it has cards that the page does not name"
+        if keep_upload:
+            xml = with_versions(path.read_text("utf-8", "replace"), page_versions(rows), t)
+            st, kind = "uploaded file kept: " + keep_upload, "original"
+            state["uploaded file kept" + (", versions as on the page" if xml else "")] += 1
+            rep.append([t, i, up, st + ("; versions as on the page: %d" % xml.count("<!-- version: ") if xml else ""), "", "", ""])
+            if xml is None:
+                continue
+            index[int(i) % SHARDS][i] = [up, 1]
+            wrote += put(a.out, i, xml)
             continue
         state[st] += 1
         rep.append([t, i, up or name, st + (" (uploaded: %s)" % kind if up else ""), "%s+%s" % tuple(info.get("page", ["", ""])), "%s+%s" % tuple(info.get("file", ["", ""])), "; ".join(info.get("left", []))])
@@ -385,13 +458,7 @@ def main():
         # A page with an uploaded file that was made from it keeps that name for the download; the 1 says that the older
         # versions of the upload hold an original, for the button to link to them.
         index[int(i) % SHARDS][i] = [up, 1] if kind == "made, original before" else up or name
-        f = a.out / ("deck-%s.txt" % i)
-        if not f.exists() or f.read_text("utf-8") != xml:
-            tmp = a.out / (".new-%s" % i)
-            tmp.write_text(xml, "utf-8")
-            os.chmod(tmp, 0o644)
-            os.replace(tmp, f)
-            wrote += 1
+        wrote += put(a.out, i, xml)
     have = {f.name for f in a.out.glob("deck-*.txt")}
     keep = {"deck-%s.txt" % i for d in index.values() for i in d}
     on_hold = {n for n in have - keep if held(n[5:-4], decks.get(n[5:-4], ("",))[0])}

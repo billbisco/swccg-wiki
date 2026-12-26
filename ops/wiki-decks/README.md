@@ -3,7 +3,9 @@
 Work: swccg-guild/work#1797. Every deck page of the wiki that has a complete list gets a GEMP file from here, made again each
 night. The exception is a page whose uploaded file is an original (a player's own export from GEMP or an official file): there
 the button and the Download link use the upload. So they do where the upload has cards that the page does not name, mostly
-defensive shields. Uploads that were made from the page are no longer used, but nothing deletes them. Nothing is uploaded to
+defensive shields. One thing is taken from the page there too: when the page links another text of the same card than the
+upload has, the night's file is the uploaded deck with the page's versions, and the button, the Download link and GEMP's catalogue
+use that ("Original file" leads to the upload, which stays as it is). A correction of a page so always reaches GEMP. Uploads that were made from the page are no longer used, but nothing deletes them. Nothing is uploaded to
 the wiki and no deck page is edited. The same run keeps the data pages of the card pages' Decks section, which are the only
 wiki pages it writes.
 
@@ -16,7 +18,7 @@ wiki pages it writes.
 | Which decks have one | `https://swccg.com/wikidecks/index/<page id mod 64>.json` |
 | What was left out, and why a page has no file | `/mnt/HC_Volume_107153504/wiki-decks/work/report.tsv` |
 | Which uploads are originals | `upload_kind` in the program: from the comments of the upload log. A new upload counts as an original unless its comment says that it was made from the page |
-| Pages where an original was replaced by a file made from the page | `["name", 1]` in the index; the wiki page then links to the file's history as "Original file" |
+| Pages where an original was replaced by a file made from the page, or got the page's versions | `["name", 1]` in the index; the wiki page then links to the file's history as "Original file" |
 | Index of all wiki decklists (#1779) | `authoring/decks/nightly_index.py`, format `authoring/decks/SCHEMA.md` |
 | Where GEMP reads it | `replays/wiki-decks/decks.jsonl.gz` of Test and Play (`docs/find-a-deck.md` in swccg-gemp) |
 | GEMP's deck catalogue, filled last, Test before Play | `run.sh`, with `tools/deck-catalog-join.py` and `DeckCatalogImport` of swccg-gemp (`docs/deck-catalogue.md` there) |
