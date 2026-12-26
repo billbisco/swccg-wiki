@@ -1,0 +1,9 @@
+<includeonly>{{#switch:{{{part|}}}|covered={{#ifeq:{{{list|}}}|covered|1}}|#default={{#switch:{{{s1|}}}|none|=|#default=<tr><th>[[Species]]</th><td>[[{{{s1}}} (species)|{{{s1}}}]]{{#if:{{{s2|}}}|<br />[[{{{s2}}} (species)|{{{s2}}}]]}}{{#if:{{{s3|}}}|<br />[[{{{s3}}} (species)|{{{s3}}}]]}}</td></tr>}}{{#switch:{{{c1|}}}|none|=|#default=<tr><th>{{#if:{{{c2|}}}|[[Characteristic|Characteristics]]|[[Characteristic]]}}</th><td>[[{{ucfirst:{{{c1}}}}}|{{{c1}}}]]{{#if:{{{c2|}}}|<br />[[{{ucfirst:{{{c2}}}}}|{{{c2}}}]]}}{{#if:{{{c3|}}}|<br />[[{{ucfirst:{{{c3}}}}}|{{{c3}}}]]}}{{#if:{{{c4|}}}|<br />[[{{ucfirst:{{{c4}}}}}|{{{c4}}}]]}}{{#if:{{{c5|}}}|<br />[[{{ucfirst:{{{c5}}}}}|{{{c5}}}]]}}{{#if:{{{c6|}}}|<br />[[{{ucfirst:{{{c6}}}}}|{{{c6}}}]]}}</td></tr>}}}}</includeonly><noinclude>
+Infobox rows for [[Template:Card]]: '''Species''' and '''Characteristic''' / '''Characteristics''', each value linked to its page. Parameters: <code>s1</code> to <code>s3</code> are species names (the page title without " (species)"); <code>c1</code> to <code>c6</code> are characteristics as the [[Characteristic]] page writes them. <code>none</code> in <code>s1</code> or <code>c1</code> leaves that row out. <code>part=covered</code> prints 1 when <code>list=covered</code> is set, which tells Template:Card that the rows already show everything in the article's Characteristics list.
+
+Template:Card calls it from the article's <code>|species=</code> / <code>|characteristic=</code> fields or, when the article sets neither, from [[Template:Card characteristic/data]].
+
+Example: <code><nowiki>{{Card characteristic row|s1=Mon Calamari|c1=admiral|c2=leader}}</nowiki></code>
+
+[[Category:Templates]]
+</noinclude>
