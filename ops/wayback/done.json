@@ -78537,9 +78537,10 @@
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/e7a603a4c5f25d635223.wiki": {
   "capture": "",
+  "error": "error:not-found",
   "job_id": "spn2-b7b6615e9f3c65f26ac6abd60facc2fb8daf97e8",
-  "last": "2026-12-26T07:41:04Z",
-  "status": "pending",
+  "last": "2026-12-26T07:46:39Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/e8b4fdd64aa33ad923f5.wiki": {
@@ -266509,11 +266510,16 @@
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326839&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261226074040/https://swccg.com/wiki/index.php?oldid=326839&action=raw",
   "job_id": "spn2-8c775cabd4be739438dcdb3a3100cbf11de83ff8",
-  "last": "2026-12-26T07:40:06Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T07:46:51Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T07:46:51Z",
+   "defer": "manpc",
+   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+  }
  },
  "https://swccg.com/wiki/index.php?oldid=326843&action=raw": {
   "capture": "https://web.archive.org/web/20261201095759/https://swccg.com/wiki/index.php?oldid=326843&action=raw",
@@ -277410,11 +277416,19 @@
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307397&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261226074036/https://swccg.com/wiki/index.php?oldid=307397&action=raw",
   "job_id": "spn2-fe58024096f75a06ad552028a6e0f222669bedfd",
-  "last": "2026-12-26T07:40:36Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T07:46:46Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T07:46:46Z",
+   "bytes": 4950,
+   "capture_id": "https://web.archive.org/web/20261226074036id_/https://swccg.com/wiki/index.php?oldid=307397&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "bfea20505c0ade4314c4e35bc16797d4d517ff645e678a3e0616e7223a5bfdcc"
+  }
  },
  "https://wiki.swccg.com/index.php?oldid=307398&action=raw": {
   "capture": "https://web.archive.org/web/20261201214426/https://swccg.com/wiki/index.php?oldid=307398&action=raw",
