@@ -67,3 +67,9 @@ def test_words_that_only_the_strict_reading_keeps():
 
 def test_arrow_is_a_word():
     assert gv.norm("may ▼ Jabba", drop=False) == gv.norm("may [download] Jabba", drop=False)
+
+
+def test_back_side_text_is_inherited():
+    # Card204_032o1_BACK has no text of its own: it extends the back of the first printing
+    front, both = sorted({len(t) for t in gv.class_texts("204_32o1")})
+    assert both > front

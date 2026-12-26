@@ -57,27 +57,37 @@ def day_range(date: str) -> tuple[str, str]:
     return date + "-01-01", date + "-12-31"
 
 
-def successor(vs: V.Versions, page: str, first_day: str) -> tuple[str, str] | None:
+def in_force_by(cards: dict, page: str, day: str) -> bool:
+    """A version announced before it took effect ("|effective=15 August 2022") counts from that day."""
+    eff = gv.REF.sub("", cards.get(page, {}).get("effective") or "")
+    iv = V.interval(eff) if eff else None
+    return not iv or iv[0] <= day
+
+
+def successor(vs: V.Versions, page: str, first_day: str, cards: dict | None = None) -> tuple[str, str] | None:
     """The version in force on that day, when it is a younger one than the linked page; None when that is not sure."""
     r = vs.rows.get(page)
     if not r or not r[4]:
         return None
+    cards = cards or {}
     best = []
     for q in vs.fam.get(r[3], []):
         s = vs.rows[q]
         if q == page or not s[4] or not V.LATE_RX.search(q) or REPRINT_RX.search(q) or V.VARIANT_RX.search(q) or V.norm_title(s[0]) != V.norm_title(r[0]) or s[1] != r[1] or s[2] != r[2] or s[8] != r[8]:
             continue
-        if s[5] <= first_day and s[4] > r[5]:  # surely there by then, and surely younger than the linked one
-            best.append((s[5], q))
-    best.sort()
-    # Two of the same day (the card and its slip) say the same: the card
-    top = [q for d, q in best if best and d == best[-1][0]]
-    return (next((q for q in top if q.endswith("card)")), top[0]), best[-1][0]) if top else None
+        if s[5] <= first_day and s[4] > r[5] and in_force_by(cards, q, first_day):  # surely there by then, and surely younger than the linked one
+            best.append((s[5], s[4], q))
+    if not best:
+        return None
+    last = max(best)
+    # "in 2022, by 12 December" and "12 December 2022": the second is the younger one. A slip and a card with the same words: the card
+    same = [b for b in best if b[2] == last[2] or b[:2] == last[:2] or same_print(cards, b[2], last[2])]
+    return max(same, key=lambda b: (b[2].endswith("card)"), b))[2], last[0]
 
 
 def outdated(vs: V.Versions, cards: dict, page: str, first_day: str) -> tuple[str, str] | None:
     """successor(), when it prints something else than the linked version."""
-    s = successor(vs, page, first_day)
+    s = successor(vs, page, first_day, cards)
     return None if s and same_print(cards, page, s[0]) else s
 
 

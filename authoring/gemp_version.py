@@ -194,7 +194,7 @@ def class_texts(cid: str, drop: bool = True) -> tuple:
     if not c:
         return ()
     v = []
-    back = classes().get(cid + "_BACK")
+    back = _resolved(cid + "_BACK")  # a state can inherit its back side's text
     if back and back["gt"]:
         v.append(norm(c["gt"] + " " + back["gt"], drop))
     if c["gt"]:

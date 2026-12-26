@@ -58,6 +58,26 @@ def test_before_the_successor():
     assert in_force({"text": "Other."}, "2022-07-01") is None
 
 
+def test_same_words_as_a_slip_gives_the_card():
+    vs = V.Versions(VS.rows | {"X (V) (PC Errata 2022 slip)": ["X (V)", "Dark", "Effect", "F", "2022-07-01", "2022-08-31", False, "t", "M", False]})
+    c = cards(text="Other.") | {"X (V) (PC Errata 2022 slip)": card("Other.")}
+    assert vo.outdated(vs, c, "X (V)", "2023-05-01")[0] == "X (V) (PC Errata 2022 card)"
+    c["X (V) (PC Errata 2022 slip)"] = card("Later words.")
+    assert vo.outdated(vs, c, "X (V)", "2023-05-01")[0] == "X (V) (PC Errata 2022 slip)"
+
+
+def test_the_exact_day_is_younger_than_by_that_day():
+    vs = V.Versions(VS.rows | {"X (V) (PC Errata 2022 E1 card)": ["X (V)", "Dark", "Effect", "F", "2022-01-01", "2022-07-31", True, "t", "M", False]})
+    c = cards(text="Other.") | {"X (V) (PC Errata 2022 E1 card)": card("First words.")}
+    assert vo.outdated(vs, c, "X (V)", "2023-05-01")[0] == "X (V) (PC Errata 2022 card)"
+
+
+def test_announced_text_counts_from_its_day():
+    c = cards(text="Other.", effective="15 August 2022<ref>post</ref>")
+    assert vo.outdated(VS, c, "X (V)", "2022-08-10") is None
+    assert vo.outdated(VS, c, "X (V)", "2022-08-15")[0] == "X (V) (PC Errata 2022 card)"
+
+
 def test_white_border_reprint_is_no_successor():
     assert vo.outdated(VS, {}, "Y", "2005-01-01") is None
 
