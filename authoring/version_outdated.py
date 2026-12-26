@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Decklists that link a card version which was already replaced on the day of the event. Reads only; writes a list.
 
-  python3 version_outdated.py decks.jsonl.gz [--formats open,jawa] > links.tsv
+  python3 version_outdated.py decks.jsonl.gz --cards wiki_cards.jsonl > links.tsv
 
-A reprint is no successor: only errata, slips, remasters and the like count (LATE_RX). Two versions can still have the same words.
+A reprint is no successor: only errata, slips, remasters and the like count (LATE_RX), and a white-border "(Revised)" printing doesn't.
+Neither is a new picture of the same card: the version in force must have other words or other printed values than the linked one.
+wiki_cards.jsonl is a fresh dump from characteristics/dump_wk.py; a version it lacks, or one without a text there, is listed.
 The other half of version_after_event.py, and for the same folder: that one finds versions younger than the event, this one versions
 that had a successor by then. A line that links "Force Push (V)" (2014) in a deck of 2026 is found, because "Force Push (V) (PC
 Errata 2024 E1 card)" is another version of the same family, title, side, type and line that is surely dated by the event's first day.
@@ -12,13 +14,38 @@ decks.jsonl.gz is the index (authoring/decks). Only formats played with the text
 the novelties. A "Premiere - ..." or other format of a certain time has texts of its own.
 Columns: page id, deck page, date, linked version, version in force then, its date.
 """
-import calendar, gzip, json, sys
+import argparse, calendar, gzip, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gemp_version as gv  # noqa: E402
 import version_after_event as V  # noqa: E402
 
 DAILY = ("Open", "Open (no Episode VII)", "Legacy Open", "Classic", "Jawa Format", "Jawa", "Ewok")
+
+# A white-border reprint of Decipher: the black-border card stayed legal with its own words
+REPRINT_RX = re.compile(r"\(Revised\)$")
+VALUES = ("destiny", "power", "ability", "politics", "deploy", "forfeit", "armor", "maneuver", "hyperspeed", "landspeed", "ferocity", "uniqueness")
+ICONS = ("icons", "light_icons", "dark_icons")
+
+
+def printed(card: dict) -> tuple | None:
+    """What a card page says the card prints: its words, values and icons. None when the page has no game text."""
+    words = gv.page_text(card, drop=False)
+    if not words:
+        return None
+    plain = lambda k: gv.norm(card.get(k) or "", drop=False)  # noqa: E731
+    return tuple(words), tuple(tuple(plain(k)) for k in VALUES), tuple(tuple(sorted(plain(k))) for k in ICONS)
+
+
+def same_print(cards: dict, a: str, b: str) -> bool:
+    pa, pb = (printed(cards[p]) if p in cards else None for p in (a, b))
+    return pa is not None and pa == pb
+
+
+def load_cards(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return {c["page"]: c for c in map(json.loads, f)}
 
 
 def day_range(date: str) -> tuple[str, str]:
@@ -38,7 +65,7 @@ def successor(vs: V.Versions, page: str, first_day: str) -> tuple[str, str] | No
     best = []
     for q in vs.fam.get(r[3], []):
         s = vs.rows[q]
-        if q == page or not s[4] or not V.LATE_RX.search(q) or V.VARIANT_RX.search(q) or V.norm_title(s[0]) != V.norm_title(r[0]) or s[1] != r[1] or s[2] != r[2] or s[8] != r[8]:
+        if q == page or not s[4] or not V.LATE_RX.search(q) or REPRINT_RX.search(q) or V.VARIANT_RX.search(q) or V.norm_title(s[0]) != V.norm_title(r[0]) or s[1] != r[1] or s[2] != r[2] or s[8] != r[8]:
             continue
         if s[5] <= first_day and s[4] > r[5]:  # surely there by then, and surely younger than the linked one
             best.append((s[5], q))
@@ -48,10 +75,20 @@ def successor(vs: V.Versions, page: str, first_day: str) -> tuple[str, str] | No
     return (next((q for q in top if q.endswith("card)")), top[0]), best[-1][0]) if top else None
 
 
+def outdated(vs: V.Versions, cards: dict, page: str, first_day: str) -> tuple[str, str] | None:
+    """successor(), when it prints something else than the linked version."""
+    s = successor(vs, page, first_day)
+    return None if s and same_print(cards, page, s[0]) else s
+
+
 def main() -> int:
-    vs = V.Versions.load()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("decks")
+    ap.add_argument("--cards", required=True)
+    a = ap.parse_args()
+    vs, cards = V.Versions.load(), load_cards(a.cards)
     known: dict = {}
-    for line in gzip.open(sys.argv[1], "rt", encoding="utf-8"):
+    for line in gzip.open(a.decks, "rt", encoding="utf-8"):
         d = json.loads(line)
         if not d["date"] or not d["format"] or d["format"].get("page") not in DAILY:
             continue
@@ -59,7 +96,7 @@ def main() -> int:
         for page in dict.fromkeys(c[0] for c in d["cards"] + d["outside"] if c[0]):
             key = (page, first)
             if key not in known:
-                known[key] = successor(vs, page, first)
+                known[key] = outdated(vs, cards, page, first)
             if known[key]:
                 print(d["id"], d["page"], d["date"], page, *known[key], sep="\t")
     return 0
