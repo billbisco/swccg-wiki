@@ -1446,13 +1446,21 @@ def item_copy_covered(ia_covered: set[str] | None):
     return covered
 
 
+def snapshot_page(url: str) -> bool:
+    """An HTML page among our snapshots. archive.org shows the copy in our item as plain text, so
+    only a Wayback capture can serve as its Preserved copy (swccg-guild/work#1565)."""
+    parts = urllib.parse.urlsplit(url)
+    return ((parts.hostname or "").lower() in SNAPSHOT_HOSTS and parts.path.startswith("/snapshots/")
+            and parts.path.lower().endswith((".html", ".htm")))
+
+
 def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None) -> list[str]:
     """Walk order for saves (swccg-guild/work#1340, #1375 D3, #1515).
 
     1. Outside sources first (other sites, and our swccg.com snapshots of
        outside pages), then our own content (wiki, our GitHub repos), then
        anything that already has a verified archive.org item copy
-       (ia_covered, ledger keys). (#1515): back up outside
+       (ia_covered, ledger keys), except HTML snapshots. (#1515): back up outside
        sites before our own wiki. Within each group, never-saved URLs come
        before retries. A row demoted for a dead cited capture (recapture)
        goes before everything else (#1530): the wiki links a dead capture now.
@@ -1473,7 +1481,7 @@ def order_queue(urls: list[str], done: dict, ia_covered: set[str] | None = None)
             continue
         host = (urllib.parse.urlsplit(url).hostname or "").lower()
         rank = 1 if own_wiki_url(url) else 0
-        if key_for and key_for(url) in ia_covered:
+        if key_for and key_for(url) in ia_covered and not snapshot_page(url):
             rank = 2
         tier = 9 if banned(url) else rank * 2 + (0 if url not in done else 1)
         if tier != 9 and (done.get(url) or {}).get("recapture"):
@@ -1716,6 +1724,34 @@ def demote(url: str, e: dict, why: str, root: Path | None = None) -> None:
     else:
         e["status"] = "unverified"  # staging file gone or banned host: needs a person/bot
     print("DEMOTED", e["status"], url, why[:80], flush=True)
+
+
+BATCH_WAIT = timedelta(hours=24)  # time the daily CDX check gets for a capture of our own files
+
+
+def backlog_rows(done: dict, scope=None) -> list[str]:
+    """Loaded captures that step 4 may verify now, newest first.
+
+    Our own files are left to the daily CDX check, but only for BATCH_WAIT. That check can only
+    confirm a capture it finds. Save Page Now sometimes reports a capture that never existed, and
+    such rows stayed "ok" for weeks (37 on 26 Dec 2026, swccg-guild/work#1565)."""
+    def due(url, e):
+        v = e.get("verify") or {}
+        if batch_checked(url) and v.get("defer") == "cdx-batch":
+            return now() - parse(e["last"]) >= BATCH_WAIT
+        # transient verify errors wait RETRY_AFTER before the next try
+        return not (v.get("error") and v.get("at") and now() - parse(v["at"]) < RETRY_AFTER)
+    return sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "ok"
+                   and e.get("capture") and due(u, e)), key=lambda u: done[u].get("last", ""), reverse=True)
+
+
+def verify_backlog_row(url: str, e: dict) -> bool:
+    """verify_entry; one of our own files whose capture is missing or outdated is saved again."""
+    if not verify_entry(url, e):
+        return False
+    if e["status"] == "unverified" and batch_checked(url):
+        demote(url, e, str((e.get("verify") or {}).get("reason") or "capture does not match"))
+    return True
 
 
 def recheck_replay_only(done: dict, changed: dict, deadline: float) -> None:
@@ -2294,17 +2330,12 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
 
     # 4. verify older loaded captures ("ok"), newest first, in the time left
     stop = min(deadline - 60, time.monotonic() + BACKLOG_SECONDS)
-    def due(e: dict) -> bool:  # transient verify errors wait RETRY_AFTER before the next try
-        v = e.get("verify") or {}
-        return not (v.get("error") and v.get("at") and now() - parse(v["at"]) < RETRY_AFTER)
-    backlog = sorted((u for u, e in done.items() if (scope is None or u in scope) and e.get("status") == "ok" and e.get("capture") and due(e)
-                      and not (batch_checked(u) and (e.get("verify") or {}).get("defer") == "cdx-batch")),
-                     key=lambda u: done[u].get("last", ""), reverse=True)
+    backlog = backlog_rows(done, scope)
     for url in backlog:
         if time.monotonic() > stop:
             break
         try:
-            if verify_entry(url, done[url]):
+            if verify_backlog_row(url, done[url]):
                 changed[url] = done[url]
         except VerifyRetry as ex:
             if ex.side == "capture":

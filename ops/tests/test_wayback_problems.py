@@ -197,7 +197,8 @@ class RecaptureOrder(unittest.TestCase):
         self.assertEqual([snap, outside], W.order_queue([wiki, snap, outside], done, covered)[:2])
         self.assertEqual(wiki, W.order_queue([wiki, snap, outside], done, covered)[-1])
         done[snap].pop("recapture")
-        self.assertEqual(snap, W.order_queue([wiki, snap, outside], done, covered)[-1])
+        # Without the mark it is an ordinary retry: after the new outside page, before our own files (#1565).
+        self.assertEqual([outside, snap, wiki], W.order_queue([wiki, snap, outside], done, covered))
 
     def test_dead_capture_row_on_a_banned_host_stays_last(self):
         url = "https://forum.starwarsccg.org/viewtopic.php?p=1"

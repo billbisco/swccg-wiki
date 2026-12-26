@@ -143,5 +143,53 @@ class AdoptSlot(unittest.TestCase):
         self.assertEqual([page(4)], asked)
 
 
+class OwnFiles(unittest.TestCase):
+    """swccg-guild/work#1565: captures of our own files that never existed stayed "ok" for ever."""
+    URL = "https://swccg.com/snapshots/pc/2026-world-championship-example.html"
+
+    def own(self, hours, url=None, **extra):
+        return {"capture": "https://web.archive.org/web/20261224144824/" + (url or self.URL), "status": "ok",
+                "last": W.iso(W.now() - timedelta(hours=hours)), "tries": 1,
+                "verify": {"at": W.iso(W.now()), "defer": "cdx-batch"}, **extra}
+
+    def test_daily_check_has_a_day_then_the_row_is_checked_directly(self):
+        self.assertEqual([], W.backlog_rows({self.URL: self.own(23)}))
+        self.assertEqual([self.URL], W.backlog_rows({self.URL: self.own(25)}))
+        self.assertEqual([], W.backlog_rows({self.URL: self.own(25)}, scope=set()))
+
+    def test_missing_capture_is_saved_again_and_goes_first(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            (Path(root) / "pc").mkdir()
+            (Path(root) / "pc/2026-world-championship-example.html").write_text("page")
+            e = self.own(30)
+            with patch.dict(_os.environ, SWCCG_SNAPSHOT_ROOT=root), \
+                    patch.object(W, "strict_check", return_value=(False, "capture HTTP 404")):
+                self.assertTrue(W.verify_backlog_row(self.URL, e))
+        self.assertEqual(("retry", 0, True), (e["status"], e["tries"], e["recapture"]))
+        self.assertGreaterEqual(W.now() - W.parse(e["last"]), W.RETRY_AFTER - timedelta(seconds=5))
+        self.assertIn("404", e["verify"]["reason"])
+        self.assertEqual(self.URL, W.order_queue([page(1), self.URL], {self.URL: e})[0])
+
+    def test_matching_capture_becomes_verified(self):
+        same = {"status": 200, "ctype": "text/html", "sha256": "a" * 64, "size": 4, "body": b"page"}
+        e = self.own(30)
+        with patch.multiple(W, strict_check=lambda c: (True, "ok"), fetch=lambda u: same):
+            W.verify_backlog_row(self.URL, e)
+        self.assertEqual("verified", e["status"])
+
+    def test_other_sites_are_not_saved_again_from_here(self):
+        e = row(1, "ok")
+        with patch.object(W, "strict_check", return_value=(False, "capture HTTP 404")):
+            W.verify_backlog_row(page(1), e)
+        self.assertEqual("unverified", e["status"])
+
+    def test_html_snapshot_does_not_wait_behind_files_with_an_item_copy(self):
+        image = "https://swccg.com/snapshots/pc/picture.png"
+        covered = {"swccg-com-snapshots/pc/2026-world-championship-example.html", "swccg-com-snapshots/pc/picture.png"}
+        order = W.order_queue([image, "https://swccg.com/wiki/Deck", self.URL], {}, covered)
+        self.assertEqual([self.URL, "https://swccg.com/wiki/Deck", image], order)
+
+
 if __name__ == "__main__":
     unittest.main()
