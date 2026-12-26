@@ -36,24 +36,32 @@ class GempFiles(unittest.TestCase):
         self.assertTrue(F.UPLOADED.search("* '''GEMP Importable deck:''' [[Media:PANH X.txt |Download]]"))
         self.assertFalse(F.UPLOADED.search("* '''GEMP Importable deck:''' [[Media:|Download]]"))
 
-    def test_uploaded_files_are_compared_and_exports_are_not(self):
-        deck = lambda n: '<deck><card blueprintId="1_1" title="A"/>%s</deck>' % ('<card blueprintId="1_2" title="B"/>' * n)
-        page = "* '''GEMP Importable deck:''' [[Media:%s |Download]]"
-        with tempfile.TemporaryDirectory() as d:
-            for n, xml in (("Same.txt", deck(1)), ("Old one.txt", deck(2)), ("Export.txt", deck(5)), ("Plain.txt", "1x Luke")):
-                f, title = F.image_path(Path(d), n)
-                self.assertEqual(title, n)
-                f.parent.mkdir(parents=True, exist_ok=True)
-                f.write_text(xml, "utf-8")
-            decks = {str(i): ["Page %s" % n, 1, page % n] for i, n in enumerate(("Same.txt", "old_one.txt", "Export.txt", "Plain.txt", "Gone.txt"))}
-            made, F.make = F.make, lambda *a: (deck(1), "x", "ok", {})
-            try:
-                rep, state = F.check_uploaded(decks, Path(d), {"Export.txt": "== Summary ==\n2025 Vegas/Morristown GEMP"}, None, {}, {}, None, None)
-            finally:
-                F.make = made
-        self.assertEqual(state, {"same": 1, "differs": 1, "player's own export": 1, "not readable": 1, "no file": 1})
-        self.assertEqual(sorted(r[3] for r in rep), ["uploaded: differs", "uploaded: no file", "uploaded: not readable"])
-        self.assertIn("only in the file: 1x 1_2; only on the page: none", [r[6] for r in rep])
+    def test_originals_and_files_made_from_the_page(self):
+        ours, plain = '<card blueprintId="1_1" horizontal="false" title="A"/>', '<card blueprintId="1_1" title="A"/>'
+        old, new, later = "2026-10-01T00:00:00Z", "2026-12-20T00:00:00Z", "2027-02-01T00:00:00Z"
+        kind = lambda text, *uploads: F.upload_kind(*self.noted(*uploads), text)
+        self.assertEqual(kind(plain, (old, "GEMP import 2019-2021 tournament decks")), "original")
+        self.assertEqual(kind(plain, (old, "GEMP import 2019-2021 tournament decks"), (new, "GEMP importable corrected: the id of the card")), "original")
+        self.assertEqual(kind(plain, (old, "GEMP import 2025 Worlds"), (new, "Regenerate GEMP importable with blueprint 1_1")), "original")
+        self.assertEqual(kind(ours, (old, "GEMP import from 2026 Retro Gempc Fixed.zip")), "original")
+        self.assertEqual(kind(ours, (old, "GEMP import 2022-2024"), (new, "GEMP importable regenerated: errata"), (new, "One card corrected")), "made, original before")
+        self.assertEqual(kind(ours, (old, "PC deck post"), (new, "regenerated"), (later, "Replace with the exact bytes of the official file")), "original")
+        self.assertEqual(kind(ours, (old, "DeckTech batch 5")), "made")
+        self.assertEqual(kind(ours, (later, "My deck")), "original")
+        self.assertEqual(kind(ours, (later, "GEMP importable decklist (Holocron Claude)")), "made")
+
+    def test_an_upload_with_shields_the_page_does_not_name_is_kept(self):
+        card, shield = '<card blueprintId="%s"/>', '<cardOutsideDeck blueprintId="13_51"/>'
+        self.assertTrue(F.more_cards(card % "1_1" + shield, card % "1_1"))
+        self.assertTrue(F.more_cards(card % "1_1" * 2, card % "1_1"))
+        self.assertFalse(F.more_cards(card % "1_1" + shield, card % "1_1o" + shield))
+
+    @staticmethod
+    def noted(*uploads):
+        log = {"first": {}, "last": {}}
+        for when, comment in uploads:
+            F.note_upload(log, "X.txt", when, comment)
+        return log["first"]["X.txt"], log["last"]["X.txt"]
 
     def test_hold_lists(self):
         with tempfile.TemporaryDirectory() as d:

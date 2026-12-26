@@ -104,6 +104,20 @@ def check(path, before, held):
     return n
 
 
+def prefer_made(path, folder):
+    """Takes the name of the uploaded file out of the decks that have a file made each night: GEMP then opens that one."""
+    made = {i for f in folder.glob("*.json") for i in json.load(open(f, encoding="utf-8"))}
+    new = path.with_name("made.jsonl.gz")
+    with gzip.open(path, "rt", encoding="utf-8") as f, gzip.open(new, "wt", encoding="utf-8") as o:
+        for l in f:
+            d = json.loads(l)
+            if d["gemp"] and str(d["id"]) in made:
+                d["gemp"] = None
+                l = json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n"
+            o.write(l)
+    os.replace(new, path)
+
+
 def install(path, target):
     target.parent.mkdir(parents=True, exist_ok=True)
     new = target.with_name("new")
@@ -118,6 +132,7 @@ def main():
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--hold-local", required=True, type=Path)
     ap.add_argument("--install", action="append", default=[], type=Path)
+    ap.add_argument("--made", type=Path, help="folder of the deck files made each night: a page in its index/ is opened from there, not from its uploaded file")
     ap.add_argument("--gap", type=float, default=1.0)
     a = ap.parse_args()
     F.GAP = a.gap
@@ -147,6 +162,8 @@ def main():
             with open(work / (s + ".log"), "w") as log:
                 if subprocess.run([sys.executable, s + ".py"], cwd=HERE / "src", env=env, stdout=log, stderr=subprocess.STDOUT).returncode:
                     raise SystemExit("%s.py failed: %s" % (s, " / ".join(open(work / (s + ".log")).read().splitlines()[-3:])))
+        if a.made:
+            prefer_made(done, a.made / "index")
         n = check(done, before, held)
     except SystemExit:
         if before:  # the next run compares with the last good one
