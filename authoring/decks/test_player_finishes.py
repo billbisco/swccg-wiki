@@ -27,4 +27,10 @@ assert F.fill(page("#3", "7th"), stand, where) == (page("#3", "7th"), [("E", "To
 # one place for all rounds of a row: only the last round gets it
 both = F.stated({"E": table("Finish !! Player !! Day 1 !! Day 2", "4 || [[A]] || [[A1|x]] || [[A2|x]]")}, where)
 assert F.fill(page("", ""), both, where)[0] == page("4", "")
+
+# one deck linked at two events: the place belongs to the event of the deck, so the row of the other event is neither filled nor named
+twice = lambda a: "x\n{|\n|-\n" + D.HEAD + "\n|-\n| June || [[Z]] || O || %s || [[A1|x]] || —\n|-\n| May || [[E]] (Day 1) || O || || [[A1|x]] || —\n|}\ny" % a
+for a in ("", "1"):
+    text, differ = F.fill(twice(a), stand, where)
+    assert differ == [] and "[[Z]] || O || %s ||" % a in text and "[[E]] (Day 1) || O || 7 ||" in text
 print("ok")
