@@ -5040,6 +5040,7 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
+   "adopt_wait": "2026-12-26T14:11:27Z",
    "at": "2026-12-16T04:59:04Z",
    "capture_id": "https://web.archive.org/web/20261216043508id_/http://forfeitzero.comicgenesis.com/images/mike_cake.gif",
    "method": "strict",
@@ -5050,26 +5051,30 @@
   "capture": "https://web.archive.org/web/20261216050648/http://forfeitzero.comicgenesis.com/images/mike_dance.gif",
   "job_id": "spn2-fbe2ec2a2a75909853a3b66dd2be0c94ffda9f84",
   "last": "2026-12-16T05:27:40Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-16T05:27:40Z",
+   "at": "2026-12-26T14:11:23Z",
+   "bytes": 173509,
    "capture_id": "https://web.archive.org/web/20261216050648id_/http://forfeitzero.comicgenesis.com/images/mike_dance.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101212439 (no capture at 20261216050648)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8650480557900d88d2b5d69c3e245a3d2aeec1972f0b22d8b4523ab091e975bb"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/mike_entrance.gif": {
   "capture": "https://web.archive.org/web/20261216053447/http://forfeitzero.comicgenesis.com/images/mike_entrance.gif",
   "job_id": "spn2-150140eb93dbed4924a7d179210cdca245272d11",
   "last": "2026-12-16T05:59:14Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-16T05:59:14Z",
+   "at": "2026-12-26T14:11:14Z",
+   "bytes": 197192,
    "capture_id": "https://web.archive.org/web/20261216053447id_/http://forfeitzero.comicgenesis.com/images/mike_entrance.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101212439 (no capture at 20261216053447)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "996780f44b07cb9d99df7691a5c33c173f5aaebc7c9d60f912b26b55306eb3b6"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/mike_hug.gif": {
@@ -5133,29 +5138,35 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/images/next_day.png": {
-  "capture": "https://web.archive.org/web/20261216060805/http://forfeitzero.comicgenesis.com/images/next_day.png",
+  "capture": "https://web.archive.org/web/20261216122853/http://forfeitzero.comicgenesis.com/images/next_day.png",
   "job_id": "spn2-7165b46cb7b64b77ee17be0d7220645f79497f71",
   "last": "2026-12-16T06:28:56Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-16T06:28:56Z",
-   "capture_id": "https://web.archive.org/web/20261216060805id_/http://forfeitzero.comicgenesis.com/images/next_day.png",
-   "method": "strict",
-   "reason": "redirects to another capture 20261208023152 (no capture at 20261216060805)"
+   "adopted_from": "https://web.archive.org/web/20261216060805/http://forfeitzero.comicgenesis.com/images/next_day.png",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T14:11:04Z",
+   "bytes": 30762,
+   "capture_id": "https://web.archive.org/web/20261216122853id_/http://forfeitzero.comicgenesis.com/images/next_day.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "e4f2e9ef75e55bd61a326155b6c8876865d3ed28f57ce8505964848388aa9797"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/pawangbanner.gif": {
   "capture": "https://web.archive.org/web/20261216063627/http://forfeitzero.comicgenesis.com/images/pawangbanner.gif",
   "job_id": "spn2-cd3834a302df2c3a0adb0a6657303ffb2072e52a",
   "last": "2026-12-16T07:00:16Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-16T07:00:16Z",
+   "at": "2026-12-26T14:10:47Z",
+   "bytes": 8284,
    "capture_id": "https://web.archive.org/web/20261216063627id_/http://forfeitzero.comicgenesis.com/images/pawangbanner.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261102140631 (no capture at 20261216063627)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b239a831dba7f10e79ac1bf234def882e4b2206d8863cd390ba74d5888625215"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/previous_day.png": {
@@ -77002,6 +77013,14 @@
    "sha256": "5484e3a29995fc8bdf10a5a7c7f09bdc894af27632c3489667228c202e36f63b"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/365e994dfd2ccf379349.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-8574d5b79f8fe3f679ecd675a923518730fa154d",
+  "last": "2026-12-26T14:10:25Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/38af5b5da4de6c2fa94d.wiki": {
   "capture": "https://web.archive.org/web/20261201100339/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/38af5b5da4de6c2fa94d.wiki",
   "job_id": "spn2-4fef06098b15491c016540fe9ef1bca0b606b8c2",
@@ -124390,6 +124409,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2019-nac-day-1-vikram-bali-ls-qmc.html": {
+  "capture": "https://web.archive.org/web/20261226140635/https://swccg.com/snapshots/pc/2019-nac-day-1-vikram-bali-ls-qmc.html",
+  "job_id": "spn2-f5af4b494e74c5379c1b86c5ddda2d97f94d7735",
+  "last": "2026-12-26T14:10:16Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:10:16Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261226130705/https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html",
   "job_id": "spn2-e6f9d7657cdfeda313302d72ffa8869bc9f24b82",
@@ -129277,6 +129307,28 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T13:30:41Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-chong-ds-cct.html": {
+  "capture": "https://web.archive.org/web/20261226140730/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-chong-ds-cct.html",
+  "job_id": "spn2-7fc62d7de448610bdc3fd2d969e84497c11b864c",
+  "last": "2026-12-26T14:10:20Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:10:20Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-cal-aldred-ls-ltww-mains.html": {
+  "capture": "https://web.archive.org/web/20261226140541/https://swccg.com/snapshots/pc/2021-us-nationals-cal-aldred-ls-ltww-mains.html",
+  "job_id": "spn2-3f67e39283a6bb8624e486332543620fb1c1e49d",
+  "last": "2026-12-26T14:10:12Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:10:12Z",
    "defer": "cdx-batch"
   }
  },
@@ -265725,6 +265777,21 @@
   "last": "2026-11-26T16:37:50Z",
   "status": "pending",
   "tries": 1
+ },
+ "https://swccg.com/wiki/index.php?oldid=326446&action=raw": {
+  "capture": "https://web.archive.org/web/20261226140944/https://swccg.com/wiki/index.php?oldid=326446&action=raw",
+  "job_id": "spn2-763956efa10217f6bec1b815595ee8d7744e5c71",
+  "last": "2026-12-26T14:10:39Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:10:39Z",
+   "bytes": 2238,
+   "capture_id": "https://web.archive.org/web/20261226140944id_/https://swccg.com/wiki/index.php?oldid=326446&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c8f34babec0a5095d2ea1b849ec1943e40aacc28f0243fce90b708a63c934508"
+  }
  },
  "https://swccg.com/wiki/index.php?oldid=326447&action=raw": {
   "capture": "https://web.archive.org/web/20261128081101/https://swccg.com/wiki/index.php?oldid=326447&action=raw",
