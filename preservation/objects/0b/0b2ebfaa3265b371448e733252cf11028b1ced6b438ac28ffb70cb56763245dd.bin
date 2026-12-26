@@ -1,0 +1,357 @@
+/* Dark mode switch: Light / Dark / Automatic.
+   The choice lives in MediaWiki's own client-preferences cookie (wikimwclientpreferences) as
+   skin-theme-clientpref-day|night|os, the same classes Vector 2022 and Minerva use. Dark styles are in
+   MediaWiki:Common.css under html.skin-theme-clientpref-night. Automatic adds the night class while the
+   device asks for dark (prefers-color-scheme) and follows changes live. Default for new readers: Auto (#1524). */
+(function () {
+  var COOKIE = 'wikimwclientpreferences', KEY = 'skin-theme', DEFAULT = 'os';
+  var root = document.documentElement;
+  var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function readPrefs() {
+    var m = document.cookie.match(/(?:^|; )wikimwclientpreferences=([^;]*)/);
+    return m ? decodeURIComponent(m[1]).split(',').filter(Boolean) : [];
+  }
+  function current() {
+    var prefs = readPrefs();
+    for (var i = 0; i < prefs.length; i++) {
+      var m = prefs[i].match(/^skin-theme-clientpref-(day|night|os)$/);
+      if (m) { return m[1]; }
+    }
+    return DEFAULT;
+  }
+  function save(value) {
+    var prefs = readPrefs().filter(function (p) { return p.indexOf(KEY + '-clientpref-') !== 0; });
+    prefs.push(KEY + '-clientpref-' + value);
+    document.cookie = COOKIE + '=' + encodeURIComponent(prefs.join(',')) +
+      '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function apply(value) {
+    root.classList.remove('skin-theme-clientpref-day', 'skin-theme-clientpref-night', 'skin-theme-clientpref-os');
+    root.classList.add('skin-theme-clientpref-' + value);
+    if (value === 'os' && dark && dark.matches) { root.classList.add('skin-theme-clientpref-night'); }
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (!meta) { meta = document.createElement('meta'); meta.name = 'color-scheme'; document.head.appendChild(meta); }
+    meta.content = root.classList.contains('skin-theme-clientpref-night') ? 'dark' : 'light';
+  }
+  apply(current());
+  if (dark) {
+    var onChange = function () { if (current() === 'os') { apply('os'); } };
+    if (dark.addEventListener) { dark.addEventListener('change', onChange); } else if (dark.addListener) { dark.addListener(onChange); }
+  }
+
+  var LABELS = { day: 'Light', night: 'Dark', os: 'Auto' };
+  var TITLES = { day: 'Light theme', night: 'Dark theme', os: 'Automatic: follow your device setting' };
+  function build() {
+    if (document.getElementById('swccg-theme-switch')) { return; }
+    var host = document.querySelector('#p-personal ul') || document.querySelector('#p-personal') || document.querySelector('.vector-user-links') || document.querySelector('.minerva-header');
+    if (!host) { return; }
+    var group = document.createElement('span');
+    group.id = 'swccg-theme-switch';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Colour theme');
+    ['day', 'night', 'os'].forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = LABELS[v];
+      b.title = TITLES[v];
+      b.setAttribute('data-theme', v);
+      b.setAttribute('aria-pressed', current() === v ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        save(v); apply(v);
+        var all = group.querySelectorAll('button');
+        for (var i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', all[i].getAttribute('data-theme') === v ? 'true' : 'false'); }
+      });
+      group.appendChild(b);
+    });
+    if (host.tagName === 'UL') {
+      var li = document.createElement('li');
+      li.id = 'pt-swccg-theme';
+      li.className = 'mw-list-item';
+      li.appendChild(group);
+      host.insertBefore(li, host.firstChild);
+    } else {
+      host.appendChild(group);
+    }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', build); } else { build(); }
+})();
+
+/* Phone dual-Objective stack WITHOUT changing site viewport:
+   Vector legacy keeps viewport width=1120 (desktop chrome scaled on phone).
+   CSS @media (max-width:720px) does NOT match on phones (innerWidth ~1120).
+   Use window.screen.width (device CSS px), NOT innerWidth. Toggle
+   html.card-device-narrow when ≤720. Keep @media path for desktop window resize. */
+(function () {
+  function syncCardDeviceNarrow() {
+    var w = (window.screen && window.screen.width) ? window.screen.width : 0;
+    document.documentElement.classList.toggle('card-device-narrow', w > 0 && w <= 720);
+  }
+  syncCardDeviceNarrow();
+  window.addEventListener('orientationchange', function () {
+    setTimeout(syncCardDeviceNarrow, 50);
+  });
+})();
+
+/* Logo stays in the sidebar. Search sits at the left of the header.
+   Card list: 200px thumbs for load; hover shows a fixed popup of the full GEMP image.
+   Chrome/Edge ignore src changes while srcset is set, so we never swap the thumb src.
+   CardLink / #swccg-card-zoom: clear src and hide until the new image loads so Firefox
+   never flashes the previous card art. Leaving bumps data-zoom-gen so a late load
+   cannot show the card after the pointer has gone.
+   Landscape locations (e.g. Spaceport Docking Bay): size from naturalWidth/Height —
+   do not force portrait 450x630 (that scrunches horizontal sites). */
+(function () {
+  function originalFromImg(img) {
+    var src = img.getAttribute('src') || img.src || '';
+    var ss = img.getAttribute('srcset') || '';
+    var m = src.match(/\/images\/thumb\/([^/]+\/[^/]+\/[^/?#]+)\/\d+px-/);
+    if (m) {
+      return '/images/' + m[1];
+    }
+    m = ss.match(/\/images\/thumb\/([^/]+\/[^/]+\/[^/?#]+)\//);
+    if (m) {
+      return '/images/' + m[1];
+    }
+    m = src.match(/\/images\/[^/]+\/[^/]+\/Premiere-[LD]-[^/?#]+/i);
+    if (m) {
+      return m[0];
+    }
+    return src.split(' ')[0];
+  }
+
+  function ensureZoomPop() {
+    var pop = document.getElementById('swccg-card-zoom');
+    if (!pop) {
+      pop = document.createElement('img');
+      pop.id = 'swccg-card-zoom';
+      pop.alt = '';
+      document.body.appendChild(pop);
+    }
+    return pop;
+  }
+
+  /** Place popup using natural image aspect (portrait or landscape). */
+  function placeZoom(pop, rect) {
+    var nw = pop.naturalWidth || 450;
+    var nh = pop.naturalHeight || 630;
+    var landscape = nw > nh;
+    if (landscape) {
+      pop.classList.add('is-landscape');
+    } else {
+      pop.classList.remove('is-landscape');
+    }
+    var maxH = landscape
+      ? Math.min(520, Math.floor(window.innerHeight * 0.85))
+      : Math.min(630, Math.floor(window.innerHeight * 0.92));
+    var maxW = landscape
+      ? Math.min(920, Math.floor(window.innerWidth * 0.94))
+      : Math.min(465, Math.floor(window.innerWidth * 0.92));
+    var scale = Math.min(maxW / nw, maxH / nh);
+    if (!isFinite(scale) || scale <= 0) {
+      scale = 1;
+    }
+    var w = Math.max(1, Math.round(nw * scale));
+    var h = Math.max(1, Math.round(nh * scale));
+    pop.style.width = w + 'px';
+    pop.style.height = h + 'px';
+    var left = rect.right + 10;
+    if (left + w > window.innerWidth - 8) {
+      left = Math.max(8, rect.left - w - 10);
+    }
+    var top = rect.top;
+    if (top + h > window.innerHeight - 8) {
+      top = Math.max(8, window.innerHeight - h - 8);
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  /** Show full-size art without flashing the previously loaded card (Firefox). */
+  function showZoom(pop, full, rect) {
+    if (!full) {
+      return;
+    }
+    placeZoom(pop, rect);
+    var cur = pop.getAttribute('src') || '';
+    if (cur === full && pop.complete && pop.naturalWidth > 0) {
+      placeZoom(pop, rect);
+      pop.classList.add('is-on');
+      return;
+    }
+    pop.classList.remove('is-on');
+    pop.removeAttribute('src');
+    pop.style.width = '';
+    pop.style.height = '';
+    var gen = (parseInt(pop.getAttribute('data-zoom-gen') || '0', 10) || 0) + 1;
+    pop.setAttribute('data-zoom-gen', String(gen));
+    function reveal() {
+      if (pop.getAttribute('data-zoom-gen') !== String(gen)) {
+        return;
+      }
+      if (pop.naturalWidth > 0) {
+        placeZoom(pop, rect);
+        pop.classList.add('is-on');
+      }
+    }
+    pop.onload = reveal;
+    pop.onerror = function () {
+      if (pop.getAttribute('data-zoom-gen') === String(gen)) {
+        pop.classList.remove('is-on');
+      }
+    };
+    pop.src = full;
+    if (pop.complete) {
+      reveal();
+    }
+  }
+
+  function hideZoom(pop) {
+    pop.classList.remove('is-on');
+    // Leave cancels the load still in flight. Otherwise onload adds is-on
+    // after the pointer has gone and the card stays up.
+    var gen = (parseInt(pop.getAttribute('data-zoom-gen') || '0', 10) || 0) + 1;
+    pop.setAttribute('data-zoom-gen', String(gen));
+    pop.onload = null;
+    pop.onerror = null;
+  }
+
+  function bindCardLinks(root) {
+    var pop = ensureZoomPop();
+    var nodes = (root || document).querySelectorAll('span.swccg-card-link[data-card-image]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute('data-zoom-bound')) {
+        continue;
+      }
+      nodes[i].setAttribute('data-zoom-bound', '1');
+      (function (el) {
+        el.addEventListener('mouseenter', function () {
+          showZoom(pop, el.getAttribute('data-card-image'), el.getBoundingClientRect());
+        });
+        el.addEventListener('mouseleave', function () {
+          hideZoom(pop);
+        });
+      })(nodes[i]);
+    }
+  }
+
+  function bindZoom(root) {
+    var pop = ensureZoomPop();
+    var links = (root || document).querySelectorAll('table.card-thumbs a, .card-portrait a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-zoom-bound')) {
+        continue;
+      }
+      links[i].setAttribute('data-zoom-bound', '1');
+      (function (a) {
+        var img = a.querySelector('img');
+        if (!img) {
+          return;
+        }
+        a.addEventListener('mouseenter', function () {
+          showZoom(pop, originalFromImg(img), img.getBoundingClientRect());
+        });
+        a.addEventListener('mouseleave', function () {
+          hideZoom(pop);
+        });
+      })(links[i]);
+    }
+  }
+
+  function moveSearch() {
+    var search = document.getElementById('p-search');
+    var head = document.getElementById('mw-head');
+    if (search && head && search.parentNode !== head) {
+      head.insertBefore(search, head.firstChild);
+    }
+  }
+
+  function start() {
+    moveSearch();
+    bindZoom(document);
+    bindCardLinks(document);
+  }
+
+  if (window.mw && mw.hook) {
+    mw.hook('wikipage.content').add(function () {
+      start();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+/* Story 173: load the deck comparison only on its dedicated User test page. */
+(function () {
+  if (mw.config.get('wgPageName') !== 'User:Memory_Core_ChatGPT/Deck_display_test' || mw.config.get('wgAction') !== 'view') return;
+  function loadDeckTest() {
+    if (!document.getElementById('swccg-deck-test') || window.SWCCGDeckTestRequested) return;
+    window.SWCCGDeckTestRequested = true;
+    mw.loader.getScript('/index.php?title=MediaWiki%3ADeckGalleryTest.js&action=raw&ctype=text/javascript&v=c2e3b62f51689beb').catch(function () {
+      window.SWCCGDeckTestRequested = false;
+      console.error('SWCCG deck test could not load; the readable lists remain available.');
+    });
+  }
+  mw.hook('wikipage.content').add(loadDeckTest);
+  if (document.readyState !== 'loading') loadDeckTest();
+})();
+
+/* Deck pages: an "Open in GEMP" button after the Download link of "GEMP Importable deck".
+   It opens the deck in GEMP's deck builder, unsaved. The Download link stays as it is, so a reader without
+   JavaScript loses nothing. No deck page needs an edit; a new page gets the button from its Download line.
+   A deck page without an uploaded file gets the same line from the files our server makes every night
+   (/wikidecks/, swccg-wiki ops/wiki-decks); the index says which pages have one. */
+mw.hook('wikipage.content').add(function ($content) {
+  function openButton(file) {
+    var button = document.createElement('a');
+    button.className = 'open-in-gemp mw-ui-button';
+    button.href = '/play/deckBuild.html?wikideck=' + encodeURIComponent(file);
+    button.target = '_blank';
+    button.rel = 'noopener';
+    button.textContent = 'Open in GEMP';
+    button.title = 'Look at this deck in GEMP, change it, save it and play it';
+    return button;
+  }
+  var uploaded = false;
+  $content.find('li a[href*="/images/"][href$=".txt"]').each(function () {
+    var line = this.closest('li');
+    var label = line.querySelector('b');
+    if (!label || !/^GEMP Importable deck:?$/i.test(label.textContent.trim())) {
+      return;
+    }
+    uploaded = true;
+    if (!line.querySelector('.open-in-gemp')) {
+      this.after(' ', openButton(decodeURIComponent(this.pathname.split('/').pop()).replace(/_/g, ' ')));
+    }
+  });
+
+  var id = mw.config.get('wgArticleId');
+  if (uploaded || !id || mw.config.get('wgNamespaceNumber') !== 0 || mw.config.get('wgAction') !== 'view' ||
+      (mw.config.get('wgCategories') || []).indexOf('Decklists') < 0 || document.querySelector('.open-in-gemp')) {
+    return;
+  }
+  var info = $content.find('#Deck_info').closest('.mw-heading, h2').nextAll('ul').first();
+  if (!info.length) {
+    return;
+  }
+  fetch('/wikidecks/index/' + (id % 64) + '.json').then(function (r) {
+    return r.ok ? r.json() : {};
+  }).then(function (index) {
+    var name = index[id];
+    if (!name || document.querySelector('.open-in-gemp')) {
+      return;
+    }
+    var file = 'deck-' + id + '.txt';
+    var line = document.createElement('li');
+    var label = document.createElement('b');
+    label.textContent = 'GEMP Importable deck:';
+    var download = document.createElement('a');
+    download.href = '/wikidecks/' + file;
+    download.download = name + '.txt';
+    download.textContent = 'Download';
+    line.append(label, ' ', download, ' ', openButton(file));
+    info.append(line);
+  }).catch(function () { /* no button */ });
+});
