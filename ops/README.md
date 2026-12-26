@@ -262,6 +262,23 @@ journalctl -u swccg-wayback -u swccg-backup -u swccg-ia-backup --since -1d | gre
 # undo: rm /etc/systemd/system/swccg-{wayback,backup,ia-backup}.service.d/memory.conf && systemctl daemon-reload
 ```
 
+### Staging sleeps when nobody tests
+
+The staging wiki, its sign-in and their two databases held about 570 MB of swap on 26 December 2026. Its log, which begins on 25 December, shows nearly only our own test programs. `server/staging.sh` stops and starts all four together; data, thumbnails and settings stay. While it sleeps, `https://test.swccg.com/wiki/` answers with an error. GEMP's Test is not affected.
+
+```
+cd /opt/swccg-ops/repos/swccg-wiki/ops
+install -m 755 server/staging.sh /usr/local/sbin/swccg-staging
+install -m 644 systemd/swccg-staging-tidy.{service,timer} /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now swccg-staging-tidy.timer
+swccg-staging sleep
+swccg-staging wake        # before a test; one command, it says when the wiki answers
+swccg-staging sleep       # after it
+# undo: swccg-staging wake; systemctl disable --now swccg-staging-tidy.timer
+```
+
+The hourly job that blanks IP addresses older than 30 days skips databases that sleep. So `wake` starts it, and the timer wakes a sleeping staging once a week just for that.
+
 ## Where the wiki's data lives on gemp (moved 2026-12-08, #1504)
 
 Everything the live and staging wiki keep on disk is on gemp's 200 GB Hetzner volume (`/mnt/HC_Volume_107153504`, `/dev/sdb`), bind-mounted back onto the old paths by `/etc/fstab` (`bind,nofail,x-systemd.requires-mounts-for=...`). Containers, compose files and nginx did not change; the paths are the same, only the disk under them moved ([swccg-guild/work#1504](https://github.com/swccg-guild/work/issues/1504)).

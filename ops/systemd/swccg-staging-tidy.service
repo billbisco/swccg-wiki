@@ -1,0 +1,7 @@
+[Unit]
+Description=Blank old IP addresses in the staging databases while staging sleeps
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/swccg-staging tidy
+TimeoutStartSec=20min
