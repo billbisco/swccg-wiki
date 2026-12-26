@@ -1,0 +1,16 @@
+<includeonly>{{Hatnote|{{{1}}}}}</includeonly><noinclude>
+'''Also titled''' draws the short hatnote at the top of a card article that points to the other, different cards with the same game title. It uses the site's [[Template:Hatnote]] style.
+
+* [[Template:Card]] shows it on every card article through <code><nowiki>{{Also titled/data|page={{FULLPAGENAME}}}}</nowiki></code>. Set <code>also_titled=no</code> on a card to hide it.
+* [[Template:Also titled/data]] picks the bucket <code>Template:Also titled/data/</code>''first letter'', which maps each article to its hatnote. The buckets are generated from card data; do not edit them by hand.
+* Wording:
+** Other side: ''For the Light Side location, see [[Alderaan]].'' Several: ''For the Dark Side Interrupts, see …'' and ''…''.
+** Same side, a different card: ''For the other Dark Side Interrupt titled Alter, see …''.
+** Same side, the cards share a persona page: ''For other cards titled Boba Fett, see [[Boba Fett (persona)]].''
+* Each link goes to the other card's family head page (its first printing). Every version of a card shows the hatnote.
+* A same-title card that is a remake or type change of this card (for example a Virtual Defensive Shield that remakes an Effect) is in this card's Versions family and gets no hatnote.
+
+Example: {{Also titled|1=For the Light Side location, see [[Alderaan]].}}
+
+[[Category:Templates]]
+</noinclude>
