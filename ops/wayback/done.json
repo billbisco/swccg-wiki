@@ -4994,13 +4994,15 @@
   "capture": "https://web.archive.org/web/20261216034317/http://forfeitzero.comicgenesis.com/images/machall_banner.jpg",
   "job_id": "spn2-f9ac2f4ecf02d994d4fdbb95cbbce69fe1813a8b",
   "last": "2026-12-16T04:07:02Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-16T04:07:02Z",
+   "at": "2026-12-26T14:21:30Z",
+   "bytes": 14985,
    "capture_id": "https://web.archive.org/web/20261216034317id_/http://forfeitzero.comicgenesis.com/images/machall_banner.jpg",
-   "method": "strict",
-   "reason": "redirects to another capture 20261102140631 (no capture at 20261216034317)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "12480693d7cf7d9a0459a698dbe9b7ac299a949f12301ec0e908a9ed857099d7"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/mct.jpg": {
@@ -75373,6 +75375,14 @@
    "sha256": "02c0c12e95e7b3b16922160202c03736fa00698a20ec915cd9001cc70804befb"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/7878c92898858210daa9.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-f5c0dc5c7ea1dea372fe85d6d50b1423a6c8e843",
+  "last": "2026-12-26T14:20:20Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/7ece93f96095c19ae593.wiki": {
   "capture": "https://web.archive.org/web/20261130094237/https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/7ece93f96095c19ae593.wiki",
   "job_id": "spn2-b68da79613a6d190823867e5818cc99d7f5f52e5",
@@ -129027,6 +129037,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ls-rescue-the-princess-v.html": {
+  "capture": "https://web.archive.org/web/20261226141710/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ls-rescue-the-princess-v.html",
+  "job_id": "spn2-9336a1f782ddaebd6c196faecc189ffbdcf74d65",
+  "last": "2026-12-26T14:20:13Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:20:13Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-jonathon-murray-ds-bhbm.html": {
   "capture": "https://web.archive.org/web/20261226113355/https://swccg.com/snapshots/pc/2021-dagobah-regionals-jonathon-murray-ds-bhbm.html",
   "job_id": "spn2-9e236d8ec27d7559f65346b0249eaf70b18a4455",
@@ -129035,6 +129056,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T11:36:15Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-endor-regional-joe-phillips-ds-cct-flip.html": {
+  "capture": "https://web.archive.org/web/20261226141508/https://swccg.com/snapshots/pc/2021-endor-regional-joe-phillips-ds-cct-flip.html",
+  "job_id": "spn2-04ff7d169ac11a619e3a7e51a8221cd9b0d0798e",
+  "last": "2026-12-26T14:20:05Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:20:05Z",
    "defer": "cdx-batch"
   }
  },
@@ -129340,6 +129372,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T12:43:26Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-drew-lichtenstein-ls-wys.html": {
+  "capture": "https://web.archive.org/web/20261226141810/https://swccg.com/snapshots/pc/2021-us-nationals-drew-lichtenstein-ls-wys.html",
+  "job_id": "spn2-bb244b96f54f0720017cab02bf38aaf56c997099",
+  "last": "2026-12-26T14:20:16Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:20:16Z",
    "defer": "cdx-batch"
   }
  },
@@ -131774,6 +131817,17 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "2475922e434c4da6a39c01dcc4f852485a30d6df7d33a2d6aeb276c8288165d6"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ds-shadow-collective.html": {
+  "capture": "https://web.archive.org/web/20261226141650/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ds-shadow-collective.html",
+  "job_id": "spn2-bf32cc3b558548cbb95d7a8b09edba4ee2386489",
+  "last": "2026-12-26T14:20:09Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T14:20:09Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-chris-westergard-ls-wys.html": {
