@@ -83020,9 +83020,9 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T18:09:02Z",
+   "at": "2026-12-26T18:41:37Z",
    "defer": "manpc",
-   "error": "no complete answer in 150 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
+   "error": "no complete answer in 103 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
@@ -129960,6 +129960,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-tatooine-regionals-mark-billings-ls-wys.html": {
+  "capture": "https://web.archive.org/web/20261226183425/https://swccg.com/snapshots/pc/2021-tatooine-regionals-mark-billings-ls-wys.html",
+  "job_id": "spn2-fad17b4a29bc2dc5624196cb1b26a1a915649d97",
+  "last": "2026-12-26T18:39:47Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:39:47Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-tatooine-regionals-paul-coggins-ls-communing-yoda.html": {
   "capture": "https://web.archive.org/web/20261226115400/https://swccg.com/snapshots/pc/2021-tatooine-regionals-paul-coggins-ls-communing-yoda.html",
   "job_id": "spn2-a699b38b9589115d48dcf71ffb9cd1efe5629b07",
@@ -130287,6 +130298,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T13:21:10Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ls-old-allies.html": {
+  "capture": "https://web.archive.org/web/20261226183735/https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ls-old-allies.html",
+  "job_id": "spn2-f4c8aa6d0b7d298849fbfc273d143a59838d596e",
+  "last": "2026-12-26T18:39:51Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:39:51Z",
    "defer": "cdx-batch"
   }
  },
@@ -249075,18 +249097,18 @@
   }
  },
  "https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Kirkpatrick_DS.txt": {
-  "capture": "https://web.archive.org/web/20261204065758/https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Kirkpatrick_DS.txt",
+  "capture": "https://web.archive.org/web/20261226183141/https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Kirkpatrick_DS.txt",
   "job_id": "spn2-13ecff3cd06f494f436f88efeb756a51ea0790e2",
-  "last": "2026-12-07T01:22:07Z",
-  "status": "verified",
+  "last": "2026-12-26T18:39:44Z",
+  "previous_capture": "https://web.archive.org/web/20261204065758/https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Kirkpatrick_DS.txt",
+  "recapture": true,
+  "registered_payload_sha256": "ec7241dce801d2742aae17871f0849027f57f3b0e3af323507c8fa8918bed37a",
+  "registry_job_id": "payload:ec7241dce801d2742aae17871f0849027f57f3b0e3af323507c8fa8918bed37a",
+  "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-07T01:20:56Z",
-   "capture_id": "https://web.archive.org/web/20261204065758id_/https://swccg.com/wiki/images/b/b8/Open_Combat_Readiness_%28V%29_Kirkpatrick_DS.txt",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "J7SHMYSADHEKMF4LX6Y2RO4FQPLQ3BTU"
+   "at": "2026-12-26T18:39:44Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/wiki/images/b/b8/Open_NMNPND_Dearing_DS_2015_SDGP.txt": {
