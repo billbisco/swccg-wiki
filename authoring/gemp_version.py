@@ -128,7 +128,7 @@ def page_text(fields: dict[str, str], drop: bool = True) -> list[str]:
 # ---------------------------------------------------------------------------------------------- swccg-gemp
 def _grab(src: str, fn: str) -> list[str]:
     out = []
-    for m in re.finditer(fn + r'\(\s*((?:"(?:[^"\\]|\\.)*"\s*\+?\s*)+)\)', src):
+    for m in re.finditer(fn + r'\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*\+?\s*)+)\)', src):
         out.append("".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))))
     return out
 
