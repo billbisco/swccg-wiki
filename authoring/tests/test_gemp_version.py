@@ -216,3 +216,12 @@ def test_every_judged_version_names_one_card_and_no_page_twice():
 def test_a_judged_card_that_swccg_gemp_lacks_is_ignored(monkeypatch):
     monkeypatch.setattr(gv, "verdicts", lambda: {("Blizzard 1", "D"): "3_154o9"})
     assert gv.pick("Blizzard 1", {"title": "Blizzard 1", "side": "Dark", "game_text": "x"}, "Dark", "3_154").how != "verdict"
+
+
+def test_a_side_heading_on_the_line_of_its_text_takes_only_the_heading_away():
+    """Objectives of the Original Virtual sets write "0 side – X<br />text": the whole side was dropped (#1574)."""
+    assert gv.norm("'''0 side – Local Uprising (V)'''<br />''Deploy Hoth system.'' Flip this card.") == gv.norm("Deploy Hoth system. Flip this card.")
+
+
+def test_a_game_text_set_with_a_space_before_the_bracket_is_read():
+    assert "download" in " ".join(gv.class_texts("209_43", False)[0]) and "use 1" in " ".join(gv.class_texts("209_43", False)[0])
