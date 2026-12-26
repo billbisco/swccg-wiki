@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Puts the decks of an event that are missing from their player's page into the results table there. See PLAYER-DECKS.md.
 
-  python3 player_decks.py --index DATA/index/decks.jsonl.gz --hold FILE [--out pages.jsonl]
+  python3 player_decks.py --index DATA/index/decks.jsonl.gz --hold-local FILE [--list missing.tsv] [--out pages.jsonl]
 
-Reads the wiki and writes nothing to it: it prints what is missing, and --out gets the new text of the pages, one JSON object a line,
-{"title", "text", "base": the revision the text replaces}. --hold: a file kept off the repository, one player page a line; those are left out.
+Reads the wiki and writes nothing to it: it prints what is missing. --list gets the missing decks, one a line. --out gets the new text of the
+pages, one JSON object a line, {"title", "text", "base": the revision the text replaces}. --hold-local is the hold list of gemp_files.py.
 
 Only adds: a link into an empty Dark or Light cell of the row for the same event and round, or a new row in the order of the dates.
 Whatever does not fit the usual table is left alone and named, for somebody to do by hand.
 The date, the round and the format are written as on the pages of the other players of the event, so nothing is made up here.
 """
-import argparse, collections, gzip, json, re, sys
+import argparse, collections, gzip, json, os, re, sys
 from pathlib import Path
 
 HEAD = "! Date !! Event !! Format !! Finish !! Dark !! Light"
@@ -234,13 +234,13 @@ def labels_of(texts, wanted):
     return {k: c.most_common(1)[0][0] for k, c in seen.items()}
 
 
-def absent(pages, decks, moved, held):
-    """{player page: [decks that the page does not link]}"""
+def absent(pages, decks, moved, held=lambda title: False):
+    """{player page: [decks that the page does not link]}. held(title): whether a page stays as it is"""
     have, out = {n: links(t) for n, t in pages.items()}, collections.OrderedDict()
     for d in decks:
         for p in d["players"]:
             n = p.get("page") and norm(moved.get(p["page"], p["page"]))
-            if n in have and n not in held and norm(d["page"]) not in have[n]:
+            if n in have and not held(n) and norm(d["page"]) not in have[n]:
                 out.setdefault(n, []).append(d)
     return out
 
@@ -265,17 +265,17 @@ def read(api, titles):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--index", required=True, type=Path); ap.add_argument("--hold", required=True, type=Path); ap.add_argument("--out", type=Path)
+    ap.add_argument("--index", required=True, type=Path); ap.add_argument("--hold-local", required=True, type=Path)
+    ap.add_argument("--list", type=Path); ap.add_argument("--out", type=Path)
     a = ap.parse_args()
-    held = {norm(l) for l in a.hold.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
-    if not held:
-        sys.exit("the hold list is empty: nothing done")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import gemp_files as F
+    held = F.holds(a.hold_local)      # stops when the list is not there
     decks = [json.loads(l) for l in gzip.open(a.index, "rt", encoding="utf-8")]
+    decks = [d for d in decks if not held(str(d["id"]), d["page"])]
     now, moved = read(F.api, sorted({p["page"] for d in decks for p in d["players"] if p.get("page")}))
     pages = {n: t for n, (t, _) in now.items()}
-    todo = absent(pages, decks, moved, held)
+    todo = absent(pages, decks, moved, lambda title: held("", title))
     event = lambda d: (d.get("event") or {}).get("page")
     events, _ = read(F.api, sorted({event(d) for ds in todo.values() for d in ds if event(d)}))
     labels = labels_of([t for t, _ in events.values()], {norm(d["page"]) for ds in todo.values() for d in ds})
@@ -294,6 +294,10 @@ def main():
         sum(map(len, todo.values())), len(todo), len(new), len(left)))
     for n, d, why in left:
         print("  by hand: %s | %s | %s" % (n, d["page"], why))
+    if a.list:
+        tmp = a.list.with_suffix(".tmp")
+        tmp.write_text("".join("%s\t%s\n" % (n, d["page"]) for n, ds in todo.items() for d in ds), encoding="utf-8")
+        os.replace(tmp, a.list)
     if a.out:
         a.out.write_text("".join(json.dumps({"title": n, "text": t, "base": now[n][1]}, ensure_ascii=False) + "\n" for n, t in new.items()), encoding="utf-8")
 

@@ -15,8 +15,21 @@ It never takes anything out. Where a table is not as usual, two rows fit, or a d
 nothing and names the deck for somebody to do by hand. So it does with decks without an event. One thing it adds to a row
 that is there: "(Top 8)" and the like, when that row names no round and a second row of the event goes next to it.
 
-    python3 player_decks.py --index D/index/decks.jsonl.gz --hold FILE              # what is missing
-    python3 player_decks.py --index D/index/decks.jsonl.gz --hold FILE --out NEW    # and the new text of the pages
+    python3 player_decks.py --index D/index/decks.jsonl.gz --hold-local D/hold-local.txt                  # what is missing
+    python3 player_decks.py --index D/index/decks.jsonl.gz --hold-local D/hold-local.txt --out NEW        # and the new text of the pages
 
-It writes nothing to the wiki. `--hold` is a list of player pages that stay as they are, one a line. It is not in this repository; without it, or
-when it is empty, the program stops. Test: `python3 test_player_decks.py`.
+It writes nothing to the wiki. The hold list is the one of the deck files, kept on the server; without it the program stops.
+
+Once a week the nightly deck job (`ops/wiki-decks/run.sh`) runs it and writes the missing decks to `player-decks-missing.tsv` in its data
+folder: player, tab, deck page. With more than 5 a line goes to the phone. Nothing is filled in by that job: after a new batch of decks
+somebody runs the program, looks at the pages and saves them.
+
+## Places
+
+`player_finishes.py` fills empty Finish cells with the place that the event page states. A number or a range in a column called Finish or Place counts. A column
+called "Day 1" counts only when the text above the table says that these are the standings. On many event pages it only numbers the published
+list: the Top 8 first, then everyone by the alphabet. A cell that holds something is never changed.
+
+    python3 player_finishes.py --index D/index/decks.jsonl.gz --hold-local D/hold-local.txt --out NEW
+
+Tests: `python3 test_player_decks.py`, `python3 test_player_finishes.py`.
