@@ -42,4 +42,12 @@ if [ $index = new ]; then
     > "$DATA/card-decks.log" 2>&1 || { rc=1; tail -c 3000 "$DATA/card-decks.log" | /usr/local/sbin/swccg-ntfy-send "Wiki daily check: Decks section of the card pages" || true; }
   cat "$DATA/card-decks.log"
 fi
+# Once a week: which decks are missing from the page of their player (authoring/decks/PLAYER-DECKS.md). Only a list; nothing is written to the wiki.
+MISSING="$DATA/player-decks-missing.tsv"
+if [ $index = new ] && [ -z "$(find "$MISSING" -mtime -6 2>/dev/null)" ]; then
+  if timeout 15m python3 "$BASE/repo/authoring/decks/player_decks.py" --index "$DATA/index/decks.jsonl.gz" --hold-local "$DATA/hold-local.txt" --list "$MISSING"; then
+    n=$(wc -l < "$MISSING")
+    [ "$n" -le 5 ] || echo "$n decks are missing from the page of their player. The list: $MISSING" | /usr/local/sbin/swccg-ntfy-send "Wiki weekly check: player pages" || true
+  else rc=1; fi
+fi
 exit $rc

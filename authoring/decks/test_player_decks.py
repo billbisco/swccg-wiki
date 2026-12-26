@@ -53,6 +53,6 @@ except ValueError:
 
 # what is missing: not the held players, and a link counts whatever the case of its first letter
 pages = {"A": "[[e1 Day 1 A DS x|x]]", "B": ""}
-assert len(D.absent({"A": ""}, ALL, {}, set())["A"]) == len(ALL)
-assert len(D.absent(pages, ALL, {}, {"B"})["A"]) == len(ALL) - 1 and not D.absent(pages, ALL, {}, {"A", "B"})
+assert len(D.absent({"A": ""}, ALL, {})["A"]) == len(ALL)
+assert len(D.absent(pages, ALL, {}, lambda t: t == "B")["A"]) == len(ALL) - 1 and not D.absent(pages, ALL, {}, lambda t: True)
 print("ok")
