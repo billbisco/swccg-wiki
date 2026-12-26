@@ -83,7 +83,7 @@ def fill(text, given, where):
         c = D.cells(row)
         if c and len(c) == 6 and not D.crossed(row, where):
             for t in D.links(c[4] + c[5]):
-                if t in given:
+                if t in given and D.event_of(row) == D.norm(given[t][0]):      # one deck can be linked at two events
                     mine.setdefault((given[t][0], given[t][1], frozenset(given[t][2])), {})[i] = max(D.rank(where[t][1]), D.rank(D.round_of(c[1])))
     for (event, p, _), at in mine.items():
         top = max(at.values())
