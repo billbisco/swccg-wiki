@@ -91,6 +91,45 @@ class WorkerRun(unittest.TestCase):
         self.assertEqual("network_refused", self.state()["provider_event"])
         self.assertEqual("paused", self.health()["outcome"])
 
+    def order_of_a_run(self, minutes=10, **behaviour):
+        """One run with a new page to save, one of our own files with an overdue check and an old
+        row whose capture redirects. Returns what the run did, in order."""
+        new, own, old = "https://example.org/new", "https://swccg.com/snapshots/pc/x.html", "https://example.org/old"
+        long_ago, wb = "2026-12-20T00:00:00Z", "https://web.archive.org/web/20261220000000/"
+        (self.repo / W.QUEUE).write_text(new + "\n")
+        (self.repo / W.DONE).write_text(json.dumps({
+            own: {"status": "ok", "capture": wb + own, "last": long_ago, "tries": 1, "verify": {"at": long_ago, "defer": "cdx-batch"}},
+            old: {"status": "unverified", "capture": wb + old, "last": long_ago, "tries": 1, "verify": {
+                "method": "strict", "reason": "redirects to another capture 20261026000000 (no capture at 20261220000000)"}}}))
+        log = []
+        def step(name, url):
+            log.append((name, url))
+            if name in behaviour:
+                raise behaviour[name]
+        def submit(url, entry, session):
+            step("save", url)
+            return {"job_id": "job"}
+        def confirm(url, e):
+            step("confirm", url); e.update(status="ok", capture=wb + url)
+            return True
+        def verify_entry(url, e, get=None):
+            step("check", url); e.update(status="verified", verify={"method": "sha256"})
+            return True
+        with patch.multiple(W, submit_capture=submit, confirm=confirm, verify_entry=verify_entry,
+                            ensure_capacity=lambda c: None, consume_capacity=lambda c: None):
+            W.run(self.repo, minutes)
+        return log, new, own, old
+
+    def test_saves_come_before_the_checks_of_older_rows(self):
+        log, new, own, old = self.order_of_a_run()
+        self.assertEqual([("save", new), ("confirm", new), ("check", own), ("check", old)], log)
+
+    def test_refusal_during_the_checks_keeps_the_save_and_ends_them(self):
+        log, new, _, _ = self.order_of_a_run(check=refused_verify_retry())
+        self.assertEqual(["save", "confirm", "check"], [name for name, _ in log])
+        done = json.loads((self.repo / W.DONE).read_text())
+        self.assertEqual("ok", done[new]["status"])
+
     def test_timeout_escaping_the_run_defers_without_cooldown(self):
         self.stack.enter_context(patch.object(W, "reconcile_recovery_probe",
                                               side_effect=W.VerifyRetry("TimeoutError: timed out", side="capture")))
