@@ -649,6 +649,25 @@ def unsent(items: dict, led: dict, rej: dict, deny: tuple[set, set], group: str)
     return sorted(out)
 
 
+def held_items(items: dict) -> set:
+    """Items where archive.org holds the queue back behind a failed task. What we send there waits
+    unprocessed and uses up our allowance of queued tasks, so the other items stop too
+    (25 Dec 2026: the virus check failed on all 16 folder items). No answer means not held."""
+    held = set()
+    for item in items:
+        try:
+            with request("GET", f"{META}/{item}/tasks", timeout=60) as r:
+                tasks = json.loads(r.read() or b"{}").get("result") or []
+        except (OSError, ValueError, AttributeError) as e:
+            print("IA-HELD check failed", item, type(e).__name__, flush=True); continue
+        if any(isinstance(t, dict) and t.get("status") in ("error", "paused") for t in tasks):
+            held.add(item)
+    if held:
+        print("IA-HELD", len(held), "of", len(items), "items wait behind a failed task at archive.org:",
+              " ".join(sorted(held)), flush=True)
+    return held
+
+
 def report(group: str, left: list, stats: dict, dry_run: bool) -> None:
     """How many files are only on our server (or there only in an older form) after this run."""
     row = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "group": group,
@@ -755,6 +774,10 @@ def main() -> int:
 
     items = {item: v for item, v in items_for(a.group).items() if v[0].is_dir()}
     queue = unsent(items, led, rej, deny, a.group)
+    if queue and not a.dry_run:
+        held = held_items({item: items[item] for item in sorted({row[2] for row in queue})})
+        # Still sent, but last in their tier: a file in the queue there is better than none.
+        queue.sort(key=lambda row: (row[0], row[2] in held))
     begun, parked, checks = set(), set(), {}
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
         inflight = []

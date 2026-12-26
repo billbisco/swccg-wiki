@@ -21,7 +21,7 @@ class Fixture(unittest.TestCase):
             (self.root / "a" / f"f{i}.txt").write_text(str(i))
         (self.root / "thumb").mkdir(); (self.root / "thumb" / "skip.png").write_text("x")
         self.state = Path(self.t.name) / "state"
-        self.p = [patch.object(B, "STATE", self.state),
+        self.p = [patch.object(B, "STATE", self.state), patch.object(B, "held_items", return_value=set()),
                   patch.object(B, "items_for", return_value={"it": (self.root, "T", "D")}),
                   patch.object(B, "keys", return_value="LOW a:b"),
                   patch.object(B, "item_owner_ok", return_value=True),
@@ -368,6 +368,30 @@ class UploadBeforeDeleteTests(Fixture):
         with self.deletes(), self.assertRaises(ValueError):
             self.run_main("--prune-missing")
         self.assertEqual([("put", "a/00/new.png")], self.log)  # after the uploads
+
+
+    def test_items_held_back_by_archive_org_go_last_in_their_tier(self):
+        self.ledger(changed__png=("b", "before"))
+        self.file("a", "old.png", "1", 100); self.file("a", "older.png", "22", 50)
+        self.file("b", "new.png", "333", 300); self.file("b", "changed.png", "after it", 10)
+        with self.deletes(), patch.object(B, "held_items", return_value={"swccg-wiki-images-a"}):
+            self.run_main("--workers", "1")
+        self.assertEqual(["b/00/new.png", "a/00/older.png", "a/00/old.png", "b/00/changed.png"],
+                         [name for _, name in self.log])
+
+
+class HeldItemsTests(unittest.TestCase):
+    def test_failed_or_paused_tasks_mean_held_and_no_answer_does_not(self):
+        answers = {"ok": [{"status": "queued"}, {"status": "running"}], "red": [{"status": "error"}],
+                   "paused": [{"status": "paused"}], "empty": None}
+        def request(_method, url, **_):
+            item = url.split("/")[-2]
+            if item == "down":
+                raise OSError("reset")
+            return io.BytesIO(json.dumps({"result": answers[item]} if answers[item] else {}).encode())
+        with patch.object(B, "request", side_effect=request), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual({"red", "paused"}, B.held_items({**answers, "down": None}))
+        self.assertIn("IA-HELD 2 of 5 items", out.getvalue())
 
 
 class ItemStateTests(unittest.TestCase):
