@@ -9,6 +9,8 @@ therefore writes the blueprint of the version the deck page links, not the curre
      `Card110_012o`, `Card2_045d`), or a `blueprintMapping.txt` alias line (gemp_map);
   3. the class's game text (setGameText / location side texts, inherited through `extends`) must match the version
      page's `game_text` (ratio >= 0.95 after the coverage study's normaliser, /mnt/user-data/outputs/gemp-coverage/tools);
+     a page that shows a new picture with the words of an older text ("Rey (PC Errata 2022 card)") gets that text's
+     id: a state of the same printing that has exactly the page's words comes before an id that only comes close;
   4. otherwise another class of the same printing family or of the same game title and side whose text matches;
   5. no class has the version's text: the nearest card of the same title and line (Decipher, Original Virtual,
      Legacy, Modern) stands in and the importable gets a comment line naming the version played. These fallbacks are
@@ -77,8 +79,9 @@ DROP = {"take", "into", "hand", "from", "reserve", "deck", "reshuffle", "deploy"
         "uploaded", "a", "an", "the", "force", "your", "to", "of"}
 
 
-def norm(s: str) -> list[str]:
-    s = html.unescape(s or "").replace("{{!}}", "|")
+def norm(s: str, drop: bool = True) -> list[str]:
+    """Words of a text. `drop=False` keeps the words in DROP: two texts can differ in those alone."""
+    s = html.unescape(s or "").replace("{{!}}", "|").replace("▲", " upload ").replace("▼", " download ")
     s = REF.sub("", s)
     s = s.replace("'''", "").replace("''", "")
     s = re.sub(r"\b\d+ side\s*[—–-]+\s*[^\n]*?(?=\s{2,}|\n|$)", " ", s)
@@ -101,7 +104,7 @@ def norm(s: str) -> list[str]:
         s = re.sub(r"\b" + a + r"\b", b, s)
     s = re.sub(r"([<>=])", r" \1 ", s)
     s = re.sub(r"[^a-z0-9<>=+]+", " ", s)
-    return [w for w in s.split() if w not in DROP]
+    return [w for w in s.split() if not drop or w not in DROP]
 
 
 def ratio(a: list[str], b: list[str]) -> float | None:
@@ -112,12 +115,12 @@ def ratio(a: list[str], b: list[str]) -> float | None:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
-def page_text(fields: dict[str, str]) -> list[str]:
+def page_text(fields: dict[str, str], drop: bool = True) -> list[str]:
     parts = [fields.get("game_text", "")]
     for k in ("light_game_text", "dark_game_text", "front_game_text", "back_game_text"):
         if fields.get(k):
             parts.append(fields[k])
-    return norm(" ".join(parts))
+    return norm(" ".join(parts), drop)
 
 
 # ---------------------------------------------------------------------------------------------- swccg-gemp
@@ -186,25 +189,34 @@ def _resolved(cid: str, depth: int = 0) -> dict | None:
 
 
 @lru_cache(maxsize=None)
-def class_texts(cid: str) -> tuple:
+def class_texts(cid: str, drop: bool = True) -> tuple:
     c = _resolved(cid)
     if not c:
         return ()
     v = []
-    back = classes().get(cid + "_BACK")
+    back = _resolved(cid + "_BACK")  # a state can inherit its back side's text
     if back and back["gt"]:
-        v.append(norm(c["gt"] + " " + back["gt"]))
+        v.append(norm(c["gt"] + " " + back["gt"], drop))
     if c["gt"]:
-        v.append(norm(c["gt"]))
+        v.append(norm(c["gt"], drop))
     if c["ls"] or c["ds"]:
-        v += [norm(c["ls"] + " " + c["ds"]), norm(c["ds"] + " " + c["ls"])]
+        v += [norm(c["ls"] + " " + c["ds"], drop), norm(c["ds"] + " " + c["ls"], drop)]
     return tuple(tuple(x) for x in v if x)
 
 
-def text_ratio(words: list[str], cid: str | None) -> float | None:
+def text_ratio(words: list[str], cid: str | None, drop: bool = True) -> float | None:
     k = class_of(cid)
-    rs = [r for r in (ratio(words, list(g)) for g in class_texts(k)) if r is not None] if k else []
+    rs = [r for r in (ratio(words, list(g)) for g in class_texts(k, drop)) if r is not None] if k else []
     return max(rs) if rs else None
+
+
+def exact_state(fields: dict[str, str], cid: str) -> str | None:
+    """The state of the same printing with exactly the page's words, when `cid` itself has other words."""
+    full = page_text(fields, drop=False)
+    if not full or text_ratio(full, cid, False) == 1.0:
+        return None
+    same = [c for c in family(cid) if _in_target(c) and class_of(c) and text_ratio(full, c, False) == 1.0]
+    return min(same, key=lambda c: (gemp_map.is_text_state(c), c)) if same else None
 
 
 def _tn(t: str) -> str:
@@ -312,6 +324,9 @@ def pick(page_title: str, fields: dict[str, str], side: str, current: str | None
     for i in own_ids:
         r = text_ratio(words, i)
         if r is None or r >= MATCH:
+            better = exact_state(fields, i) if r is not None else None
+            if better:
+                return Pick(better, True, f"same words as {better}, not as {i}")
             return Pick(i, True, "page id" + (" (no text to check)" if r is None else ""))
     # 2. a class with this version's text: family of the page ids, same title and side, the resolver's pick
     cands: list[str] = []
@@ -326,9 +341,10 @@ def pick(page_title: str, fields: dict[str, str], side: str, current: str | None
             break
     if current and _in_target(current):
         cands.append(current)
-    cands = list(dict.fromkeys(cands))
     aff = AFFINITY.get(line, ["D", "M", "L", "O"])
     cands = [c for c in cands if line_of(c) in aff]  # a Virtual version never becomes a Decipher card, nor back
+    # a text state without a "* Title:" header is in no title index: it comes with its printing (never as a stand-in)
+    states = [y for y in dict.fromkeys(y for x in cands for y in family(x)) if y not in cands and _in_target(y) and line_of(y) in aff]
     scored = [(text_ratio(words, c), c) for c in cands]
     fam = set(family(ids[0])) if ids else set()
 
@@ -336,11 +352,14 @@ def pick(page_title: str, fields: dict[str, str], side: str, current: str | None
         return max(xs, key=lambda x: (on_line(x[1], line), -aff.index(line_of(x[1])), round(x[0] or 0, 3), x[1] in fam,
                                       not gemp_map.is_text_state(x[1]), x[1] == current, x[1]))
 
-    good = [(r, c) for r, c in scored if r is not None and r >= MATCH]
+    good = [(r, c) for r, c in scored + [(text_ratio(words, c), c) for c in states] if r is not None and r >= MATCH]
     same = [(r, c) for r, c in good if on_line(c, line)]
     if same:  # the closest text first, then the version's own line and printing family
         r, c = max(same, key=lambda x: (round(x[0], 3), line_of(x[1]) == line, x[1] in fam,
                                         not gemp_map.is_text_state(x[1]), x[1] == current, x[1]))
+        better = exact_state(fields, c)
+        if better:
+            r, c = 1.0, better
         return Pick(c, True, f"text match {r:.2f}" + ("" if line_of(c) == line or line is None else " (601)"))
     twin = best(good)[1] if good else None  # same text on another Virtual line: named in the comment
     if not words and not own_ids:
