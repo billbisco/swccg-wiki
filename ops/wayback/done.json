@@ -83036,9 +83036,9 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T19:57:42Z",
+   "at": "2026-12-26T20:32:20Z",
    "defer": "manpc",
-   "error": "no complete answer in 104 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
+   "error": "no complete answer in 103 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
@@ -130483,23 +130483,33 @@
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ls-ebo.html": {
   "capture": "https://web.archive.org/web/20261226143846/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ls-ebo.html",
   "job_id": "spn2-4aa62eab6d1abb743dfd33ce526397f943671daa",
-  "last": "2026-12-26T14:42:48Z",
-  "status": "ok",
+  "last": "2026-12-26T20:21:50Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T14:42:48Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T20:16:32Z",
+   "bytes": 7120983,
+   "capture_id": "https://web.archive.org/web/20261226143846id_/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ls-ebo.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "2f17d63f279e1ac9b900808f4b7a42114ffc1f89ff11282081e9e4d1de89ad50"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ds-map.html": {
   "capture": "https://web.archive.org/web/20261226123959/https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ds-map.html",
   "job_id": "spn2-01941b7a70b13cd944989805b5a8a3dc43b911bf",
-  "last": "2026-12-26T12:43:19Z",
-  "status": "ok",
+  "last": "2026-12-26T20:21:50Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T12:43:19Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T20:16:41Z",
+   "bytes": 7120845,
+   "capture_id": "https://web.archive.org/web/20261226123959id_/https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ds-map.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "1058737bb518dd1ea2c0c2ac909dcf4aba53437719aca8c82d952fdff29f5365"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ls-old-allies.html": {
@@ -260421,33 +260431,33 @@
   }
  },
  "https://swccg.com/wiki/images/e/e7/Open_SYCFA_Alperstein_DS_2015_MPC.txt": {
-  "capture": "https://web.archive.org/web/20261204090303/https://swccg.com/wiki/images/e/e7/Open_SYCFA_Alperstein_DS_2015_MPC.txt",
+  "capture": "https://web.archive.org/web/20261226202822/https://swccg.com/wiki/images/e/e7/Open_SYCFA_Alperstein_DS_2015_MPC.txt",
   "job_id": "spn2-e5936d97abfd756417d8d94f2e4ebcbc559cf3a5",
-  "last": "2026-12-05T07:23:21Z",
-  "status": "verified",
+  "last": "2026-12-26T20:30:34Z",
+  "previous_capture": "https://web.archive.org/web/20261204090303/https://swccg.com/wiki/images/e/e7/Open_SYCFA_Alperstein_DS_2015_MPC.txt",
+  "recapture": true,
+  "registered_payload_sha256": "cbe5982a265b8276a113c207a10e275f4d2683998b6a91203b438d0f51a9729a",
+  "registry_job_id": "payload:cbe5982a265b8276a113c207a10e275f4d2683998b6a91203b438d0f51a9729a",
+  "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-05T07:21:54Z",
-   "capture_id": "https://web.archive.org/web/20261204090303id_/https://swccg.com/wiki/images/e/e7/Open_SYCFA_Alperstein_DS_2015_MPC.txt",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "XWCLNLEDO7CSFXJVAZ2CPXBBSE3GSREB"
+   "at": "2026-12-26T20:30:34Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/wiki/images/e/e7/Open_WYS_Westergard_LS_2015_TMW.txt": {
-  "capture": "https://web.archive.org/web/20261204005903/https://swccg.com/wiki/images/e/e7/Open_WYS_Westergard_LS_2015_TMW.txt",
+  "capture": "https://web.archive.org/web/20261226202325/https://swccg.com/wiki/images/e/e7/Open_WYS_Westergard_LS_2015_TMW.txt",
   "job_id": "spn2-78c2cf884a3aff81b5a34dce0190a1d4eb04399f",
-  "last": "2026-12-04T13:25:00Z",
-  "status": "verified",
+  "last": "2026-12-26T20:30:26Z",
+  "previous_capture": "https://web.archive.org/web/20261204005903/https://swccg.com/wiki/images/e/e7/Open_WYS_Westergard_LS_2015_TMW.txt",
+  "recapture": true,
+  "registered_payload_sha256": "6f094cedc6b193c33de94fe95fdfb972c69703ca1fd3150adb0857723c1f16ed",
+  "registry_job_id": "payload:6f094cedc6b193c33de94fe95fdfb972c69703ca1fd3150adb0857723c1f16ed",
+  "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-04T13:24:50Z",
-   "capture_id": "https://web.archive.org/web/20261204005903id_/https://swccg.com/wiki/images/e/e7/Open_WYS_Westergard_LS_2015_TMW.txt",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "SQ4SUQ3JEX3KPCEI4ZAQLLHIPGHG26GE"
+   "at": "2026-12-26T20:30:26Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/wiki/images/e/e7/Set-V1-title.gif": {
@@ -261787,18 +261797,18 @@
   }
  },
  "https://swccg.com/wiki/images/e/ec/Open_Vile_Wadden_DS_2016_TMW.txt": {
-  "capture": "https://web.archive.org/web/20261204061135/https://swccg.com/wiki/images/e/ec/Open_Vile_Wadden_DS_2016_TMW.txt",
+  "capture": "https://web.archive.org/web/20261226202523/https://swccg.com/wiki/images/e/ec/Open_Vile_Wadden_DS_2016_TMW.txt",
   "job_id": "spn2-025261c347f2bb9e9d1fd40f48aeaa4c197608e4",
-  "last": "2026-12-13T20:54:11Z",
-  "status": "verified",
+  "last": "2026-12-26T20:30:30Z",
+  "previous_capture": "https://web.archive.org/web/20261204061135/https://swccg.com/wiki/images/e/ec/Open_Vile_Wadden_DS_2016_TMW.txt",
+  "recapture": true,
+  "registered_payload_sha256": "3d3209a3ca26ae2ec506ced45d3fdcf393dc85ed9de750d978526a72bd3910d8",
+  "registry_job_id": "payload:3d3209a3ca26ae2ec506ced45d3fdcf393dc85ed9de750d978526a72bd3910d8",
+  "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-12T22:32:10Z",
-   "capture_id": "https://web.archive.org/web/20261204061135id_/https://swccg.com/wiki/images/e/ec/Open_Vile_Wadden_DS_2016_TMW.txt",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "ODXOPW7IUHLZRIM74Q7CUIBHVHUDLM3I"
+   "at": "2026-12-26T20:30:30Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/wiki/images/e/ec/Open_We_Have_A_Plan_Menzel_LS_2015.txt": {
