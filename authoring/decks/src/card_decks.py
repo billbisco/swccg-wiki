@@ -75,7 +75,7 @@ def page_text(rows):
 
 CARD_DECKS = """<includeonly><nowiki />
 <h2>Decks</h2>
-{{#ifeq:{{{n}}}|0|No decklist on this wiki names this version. Other versions of the card are in '''{{formatnum:{{{all}}}}}''' [[Decklists|{{#ifeq:{{{all}}}|1|decklist|decklists}}]].|This card is in '''{{formatnum:{{{n}}}}}''' [[Decklists|{{#ifeq:{{{n}}}|1|decklist|decklists}}]] on this wiki, {{#if:{{{to|}}}|from {{{from}}} to {{{to}}}|{{#ifeq:{{{n}}}|1||all }}from {{{from}}}}}{{#if:{{{all|}}}|&#32;({{formatnum:{{{all}}}}} counting its other versions)}}.{{#ifexpr:{{{n}}}>5|&#32;Among them:}}
+{{#ifeq:{{{n}}}|0|No decklist on this wiki names this version. Other versions of the card are in '''{{formatnum:{{{all}}}}}''' [[Decklists|{{#ifeq:{{{all}}}|1|decklist|decklists}}]].|This card is in '''{{formatnum:{{{n}}}}}''' [[Decklists|{{#ifeq:{{{n}}}|1|decklist|decklists}}]] on this wiki, {{#if:{{{to|}}}|from {{{from}}} to {{{to}}}|{{#ifeq:{{{n}}}|1|from|all from}} {{{from}}}}}{{#if:{{{all|}}}|&#32;({{formatnum:{{{all}}}}} counting its other versions)}}.{{#ifexpr:{{{n}}}>5|&#32;Among them:}}
 * {{{1}}}}}{{#if:{{{2|}}}|
 * {{{2}}}}}{{#if:{{{3|}}}|
 * {{{3}}}}}{{#if:{{{4|}}}|
@@ -131,7 +131,7 @@ def main():
     a = ap.parse_args()
     ids = json.load(open(a.ids)); now = {int(k): t for k, t in json.load(open(a.now)).items()} if a.now else {}
     titles = gtitle.titles(a.gemp)
-    if len(titles) < 3000:
+    if len(titles) < 6000:
         sys.exit("only %d card titles in %s" % (len(titles), a.gemp))
     want, lost = wanted(ids, titles, a.others)
     todo = plan(want, now, "all" if a.all else "weekly")

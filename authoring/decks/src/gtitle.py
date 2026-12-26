@@ -3,18 +3,22 @@ import re,unicodedata,collections
 from pathlib import Path
 def norm(t):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',t.lower()).encode('ascii','ignore').decode().replace('&','and'))
 def titles(src):
-    """{(normalized title, side): GEMP's title} from the card classes; the constants of Title.java too"""
-    root=Path(src)/'src';const={}
+    """{(normalized title, side): GEMP's title} from the card classes; the constants of Title.java too. Of several spellings the one that most
+    classes have, then the oldest set. Also {("=" + title, side): title} for each spelling:
+    "Han Solo" and "Han... Solo" are two cards, and the finder keeps spellings apart."""
+    root=Path(src)/'src';const={};seen=collections.defaultdict(collections.Counter)
     for f in root.glob('**/common/Title.java'):const.update(re.findall(r'String\s+(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"',f.read_text(encoding='utf-8')))
-    out={}
-    for f in root.glob('gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set*/*/Card*.java'):
+    F=root.glob('gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set*/*/Card*.java')
+    for f in sorted(F,key=lambda f:(int(re.sub(r'\D','',f.parts[-3]) or 0),f.name)):
         x=f.read_text(encoding='utf-8');side='Light' if '/light/' in str(f) else 'Dark'
         i=x.find('super(')
         if i<0:continue
         s=x[i:x.find(');',i)];m=re.search(r'"((?:[^"\\]|\\.)*)"|\bTitle\.(\w+)',s)
         if not m:continue
         t=m[1].replace('\\"','"').replace("\\'","'") if m[1] is not None else const.get(m[2])
-        if t:out.setdefault((norm(t),side),t)
+        if t:seen[norm(t),side][t]+=1
+    out={k:max(c,key=c.get) for k,c in seen.items()}   # of equal numbers max takes the first
+    out.update({('='+t,side):t for (n,side),c in seen.items() for t in c})
     return out
 def forms(page):
     t=re.sub(r'\s*\(V\)','',page);yield t
@@ -25,4 +29,5 @@ def forms(page):
         f=g;yield f
 def gemp_title(page,side,T):
     for f in forms(page):
-        if (norm(f),side) in T:return T[norm(f),side]
+        for k in ('='+f,norm(f)):
+            if (k,side) in T:return T[k,side]
