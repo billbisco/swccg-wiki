@@ -4,6 +4,9 @@
 
 - **Species and characteristics**: the data behind the infobox rows equals what the card articles give now.
 - **Capacity and permanent pilots**, **Card groups**: the same for the starship, vehicle, weapon, device and creature rows.
+- **Error lists of the wiki** (`../error_lists/error_lists.py`): reference errors, doubled template fields, missing templates,
+  categories without a page, pages without a category, double and broken redirects. The lists are kept empty, so each title in
+  the report is new. It also reports when more than 200 missing pages are linked.
 - **Card addresses used by GEMP**: every card GEMP can show has a `Card:<id>` address that opens the right article.
 
 ```
