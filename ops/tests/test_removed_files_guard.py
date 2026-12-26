@@ -7,6 +7,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import removed_files_guard as guard  # noqa: E402
 
+ALERT = guard.alert      # setUp puts a stand-in there
 SECRET, OTHER = b"made-up picture one" * 90, b"made-up picture two" * 90
 GIT = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org",
        "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.org"}
@@ -148,9 +149,8 @@ class RemovedFiles(unittest.TestCase):
         for path in self.state.iterdir(): self.assertEqual(0o600, stat.S_IMODE(path.stat().st_mode), path.name)
 
     def test_the_alert_has_a_count_and_nothing_else(self):
-        mock.patch.stopall()
         with mock.patch.object(guard.subprocess, "run", return_value=mock.Mock(returncode=0)) as run:
-            guard.alert(20, 3)
+            ALERT(20, 3)
         self.assertEqual([guard.NOTIFY, "Removed files still public"], run.call_args.args[0])
         self.assertEqual(b"Public backup: 20 copies of removed files, 3 places with only the name of one. Details on the server, for root only.", run.call_args.kwargs["input"])
 
