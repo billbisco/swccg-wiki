@@ -1047,6 +1047,10 @@ def adopt_other_capture(url: str, e: dict, status: str, info: dict, get=None) ->
     return status, info
 
 
+# archive.org refuses our address after a handful of page requests, and a refusal ends the run. While
+# the checks of older rows came first, 11 of 31 runs ended without a single save (25 Dec 2026, 18:00
+# to 26 Dec, 01:46 UTC). So saves go first and the checks keep this much time at the end (#1359).
+CHECK_RESERVE_S = 180
 ADOPT_SECONDS = 60           # per run: unverified rows that may adopt another capture (#1340)
 
 
@@ -1066,9 +1070,9 @@ def adoption_candidates(done: dict) -> list[str]:
 
 
 def adopt_slot(control, done: dict, changed: dict, deadline: float) -> None:
-    """Step 1b: one adoption try per row, for ADOPT_SECONDS. Every row is saved before the next one,
+    """Step 4a: one adoption try per row, for ADOPT_SECONDS. Every row is saved before the next one,
     and a row without an answer waits ADOPT_WAIT, so the same page can't take every run."""
-    stop = min(deadline - 120, time.monotonic() + ADOPT_SECONDS)
+    stop = min(deadline - 45, time.monotonic() + ADOPT_SECONDS)
     for url in adoption_candidates(done):
         if time.monotonic() > stop:
             break
@@ -2132,10 +2136,9 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             changed[url] = done[url]
             control.checkpoint(done, control.initial_done)
 
-    # 1b. #1340: unverified rows whose capture only redirected to another capture of the URL get one
-    #     adoption try, in a short slot of their own (the backlog in step 4 rarely gets time)
-    if scope is None and getattr(control, "state", {}).get("mode", "healthy") == "healthy":
-        adopt_slot(control, done, changed, deadline)
+    # Older rows are checked in steps 4 and 4a, after the saves; leave them their time.
+    checks_wait = scope is None and bool(backlog_rows(done) or adoption_candidates(done))
+    save_end = deadline - (min(CHECK_RESERVE_S, minutes * 60 / 3) if checks_wait else 0)
 
     # 2. save what is new or due a retry
     submitted: list[str] = []
@@ -2145,7 +2148,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     if stats is not None:
         # Spread the allowance over the time actually left for submits. This is
         # only our own spacing; provider cooldowns raise Paused before a submit.
-        gap = pace.plan_gap(submit_limit, deadline - pace.SUBMIT_RESERVE_S - time.monotonic(),
+        gap = pace.plan_gap(submit_limit, save_end - pace.SUBMIT_RESERVE_S - time.monotonic(),
                             stats["plan"]["bounds"]["gap_min_s"],
                             GAP_S if stats["plan"].get("fresh") else 0.0)
         stats["gap_s"] = gap
@@ -2168,7 +2171,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             print("retry-walk", len(extra), "open rows outside queue.txt", flush=True)
         urls=order_queue(urls + extra,done,ia_covered)
     for url in urls:
-        if time.monotonic() > deadline - 90 or errors_in_row >= 5:
+        if time.monotonic() > save_end - 90 or errors_in_row >= 5:
             break
         if suppressed_url(control.directory / "registry", url):
             continue
@@ -2300,7 +2303,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
         time.sleep(gap)
 
     # 3. poll this run's jobs until done or out of time
-    while submitted and time.monotonic() < deadline:
+    while submitted and time.monotonic() < save_end:
         for url in list(submitted):
             try:
                 if confirm(url, done[url]):
@@ -2331,6 +2334,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     # 4. verify older loaded captures ("ok"), newest first, in the time left
     stop = min(deadline - 60, time.monotonic() + BACKLOG_SECONDS)
     backlog = backlog_rows(done, scope)
+    refused_now = False
     for url in backlog:
         if time.monotonic() > stop:
             break
@@ -2345,6 +2349,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             print("VERIFY-DEFER backlog", url, str(ex)[:80], flush=True)
             if isinstance(ex, CheckTimeout):
                 continue  # only this page; it waits RETRY_AFTER
+            refused_now = True
             break
         except Paused:
             raise
@@ -2353,6 +2358,11 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             changed[url] = done[url]
         control.checkpoint(done, control.initial_done)
         time.sleep(VERIFY_GAP_S)
+
+    # 4a. #1340: unverified rows whose capture only redirected to another capture of the URL get one
+    #     adoption try, in a short slot of their own
+    if scope is None and not refused_now and getattr(control, "state", {}).get("mode", "healthy") == "healthy":
+        adopt_slot(control, done, changed, deadline)
 
     # 4b. re-check verified captures that CDX did not list yet
     selected_done = done if scope is None else {u: e for u, e in done.items() if u in scope}
