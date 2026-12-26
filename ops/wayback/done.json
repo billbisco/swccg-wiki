@@ -6006,13 +6006,15 @@
   "capture": "https://web.archive.org/web/20261216233059/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r9_c1.gif",
   "job_id": "spn2-cefeaf3615265e45a5d41358420e279bf0fa127e",
   "last": "2026-12-16T23:49:17Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-16T23:49:17Z",
+   "at": "2026-12-26T13:41:32Z",
+   "bytes": 1777,
    "capture_id": "https://web.archive.org/web/20261216233059id_/http://forfeitzero.comicgenesis.com/images/spacers/fwcharacters_r9_c1.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261102140645 (no capture at 20261216233059)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "489b7e58abc67594d19c65ad7f8d7cfd3b50d192d0a582670174b85cf487cd52"
   }
  },
  "http://forfeitzero.comicgenesis.com/images/spacers/spacer.gif": {
@@ -76343,6 +76345,14 @@
   "status": "retry",
   "tries": 1
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/00535f2fd582b08ae384.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-245be817f40aab68bdc5952c9341f1c0b41e2022",
+  "last": "2026-12-26T13:40:26Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/018abd7dc7ff5400fa11.wiki": {
   "capture": "https://web.archive.org/web/20261202142355/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/018abd7dc7ff5400fa11.wiki",
   "job_id": "spn2-0fbf2e8db4ea4a0a0b3a9d27d358258ff85491a7",
@@ -82250,13 +82260,15 @@
   "capture": "https://web.archive.org/web/20261224122739/https://raw.githubusercontent.com/swccgpc/holotable/d5f24d6dd023e0aba39bc2f530e19465496ebf25/Images-HT/starwars/Virtual11-Light/large/maketenmenfeellikeahundred.gif",
   "job_id": "spn2-8c69ae465d49a9343eb6cabdedb8ce0a5f781700",
   "last": "2026-12-24T12:32:50Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T12:32:50Z",
+   "at": "2026-12-26T13:41:17Z",
+   "bytes": 112958,
    "capture_id": "https://web.archive.org/web/20261224122739id_/https://raw.githubusercontent.com/swccgpc/holotable/d5f24d6dd023e0aba39bc2f530e19465496ebf25/Images-HT/starwars/Virtual11-Light/large/maketenmenfeellikeahundred.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261114014804 (no capture at 20261224122739)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3fd6b40d65bb4d212a5d9d4fd52efdeac05cab75e4fb6d9a976e5b559e187bd4"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/dc382c854e17cf7cc3c15a9cbf70237855c820f0/Images-HT/starwars/Virtual4-Dark/large/firstorderstormtrooper.gif": {
@@ -128831,6 +128843,17 @@
    "sha256": "b5d004d88c562382ae15e4c3d19d22b8a366dff678be5956d9eb0ea3e506ef43"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-alderaan-regionals-conor-britain-ls-rescue-the-princess-v.html": {
+  "capture": "https://web.archive.org/web/20261226133620/https://swccg.com/snapshots/pc/2021-alderaan-regionals-conor-britain-ls-rescue-the-princess-v.html",
+  "job_id": "spn2-11cdeb183ca47da4a0ddeae9ef10f9fa5e76a8eb",
+  "last": "2026-12-26T13:40:15Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:40:15Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-aj-hatoum-ls-rtpv.html": {
   "capture": "https://web.archive.org/web/20261226120755/https://swccg.com/snapshots/pc/2021-bespin-regional-aj-hatoum-ls-rtpv.html",
   "job_id": "spn2-2c5f22d8e74591e1f7c634aa15e88b0d807dd6e9",
@@ -129021,6 +129044,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html": {
+  "capture": "https://web.archive.org/web/20261226133522/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html",
+  "job_id": "spn2-8dddd7312441364ecbebc73c733f9d840b2c2d64",
+  "last": "2026-12-26T13:40:11Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:40:11Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ds-bhbm.html": {
   "capture": "https://web.archive.org/web/20261226115455/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ds-bhbm.html",
   "job_id": "spn2-ca240621c5171e960e3a4daabfc3e29161ae59eb",
@@ -129040,6 +129074,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T13:02:38Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-paul-myers-ds-tdigwatt.html": {
+  "capture": "https://web.archive.org/web/20261226133842/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-paul-myers-ds-tdigwatt.html",
+  "job_id": "spn2-fb37012a991b6ec63d67e92038eb9d2425967fd2",
+  "last": "2026-12-26T13:40:22Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:40:22Z",
    "defer": "cdx-batch"
   }
  },
@@ -169311,6 +169356,17 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "fd8e4c51ffdcf9c001b15600f88e85578a0127658064489ed2ba3af328addf96"
+  }
+ },
+ "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html": {
+  "capture": "https://web.archive.org/web/20261226133718/https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html",
+  "job_id": "spn2-306962ded44a2538a9fc69a963ca80960d5d7a49",
+  "last": "2026-12-26T13:40:18Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:40:18Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/prices/star-wars-ccg-a-new-hope-limited-booster-box.html": {
@@ -306857,29 +306913,37 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-coruscant-civil-war-2d1422/": {
-  "capture": "https://web.archive.org/web/20261224162155/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-coruscant-civil-war-2d1422/",
+  "capture": "https://web.archive.org/web/20261127152739/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-coruscant-civil-war-2d1422/",
   "job_id": "spn2-44eb48968533f8ec06257975eb6143c8970b6cec",
   "last": "2026-12-24T16:26:49Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T16:26:49Z",
-   "capture_id": "https://web.archive.org/web/20261224162155id_/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-coruscant-civil-war-2d1422/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261127152739 (no capture at 20261224162155)"
+   "adopted_from": "https://web.archive.org/web/20261224162155/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-coruscant-civil-war-2d1422/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T13:41:05Z",
+   "bytes": 74433,
+   "capture_id": "https://web.archive.org/web/20261127152739id_/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-coruscant-civil-war-2d1422/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6559215d95a16b85efc1db396a520c8da0ce4b426f78902cf33fbc5b226e245f"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-syracuse-ny-11-4-00d1418/": {
-  "capture": "https://web.archive.org/web/20261224164743/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-syracuse-ny-11-4-00d1418/",
+  "capture": "https://web.archive.org/web/20261130205110/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-syracuse-ny-11-4-00d1418/",
   "job_id": "spn2-dd9f0a24cad7589bbad3b64faf55410895e631a9",
   "last": "2026-12-24T16:52:42Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T16:52:42Z",
-   "capture_id": "https://web.archive.org/web/20261224164743id_/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-syracuse-ny-11-4-00d1418/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261130205110 (no capture at 20261224164743)"
+   "adopted_from": "https://web.archive.org/web/20261224164743/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-syracuse-ny-11-4-00d1418/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T13:40:43Z",
+   "bytes": 32153,
+   "capture_id": "https://web.archive.org/web/20261130205110id_/https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-syracuse-ny-11-4-00d1418/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "32487a4c2299d2c4fda93b0fc285c177ae013c9ade8a67b721345acd3751ac29"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2000-11-05-twigg-takes-the-coruscant-civil-war-2d1417/": {
