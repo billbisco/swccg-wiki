@@ -246,6 +246,22 @@ bash /root/small_clone.sh delete-old
 
 `delete-old` first keeps the files that Git does not know in `/opt/swccg-ops/repos/swccg-wiki.untracked.tgz`. After it, `prepare` can still make a new small clone, for example when this one has grown. A full clone can be had from GitHub at any time.
 
+### Memory limits for the background jobs
+
+The server has 7.6 GB of memory, and on 26 December 2026 its 4 GB of swap were nearly always full. Install the limits **after** the switch to the small clone above: with the big one, Git alone takes more than the Wayback limit and every run would crawl.
+
+```
+cd /opt/swccg-ops/repos/swccg-wiki/ops/systemd
+for u in swccg-wayback swccg-backup swccg-ia-backup; do
+  install -D -m 644 $u-memory.conf /etc/systemd/system/$u.service.d/memory.conf
+done
+systemctl daemon-reload                # counts from the next start of each job
+systemctl show swccg-wayback swccg-backup swccg-ia-backup -p Id -p MemoryHigh -p OOMScoreAdjust
+# a day later: do the runs still end, and how much did they take?
+journalctl -u swccg-wayback -u swccg-backup -u swccg-ia-backup --since -1d | grep "memory peak" | tail -20
+# undo: rm /etc/systemd/system/swccg-{wayback,backup,ia-backup}.service.d/memory.conf && systemctl daemon-reload
+```
+
 ## Where the wiki's data lives on gemp (moved 2026-12-08, #1504)
 
 Everything the live and staging wiki keep on disk is on gemp's 200 GB Hetzner volume (`/mnt/HC_Volume_107153504`, `/dev/sdb`), bind-mounted back onto the old paths by `/etc/fstab` (`bind,nofail,x-systemd.requires-mounts-for=...`). Containers, compose files and nginx did not change; the paths are the same, only the disk under them moved ([swccg-guild/work#1504](https://github.com/swccg-guild/work/issues/1504)).

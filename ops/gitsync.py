@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import contextlib
 import errno
+import random
 import subprocess
 import sys
 import time
@@ -106,7 +107,7 @@ def reset_to_origin(repo: Path) -> None:
         _reset_to_origin_locked(repo)
 
 
-def commit_and_push(repo: Path, paths: list[str], message: str, redo: Callable[[], list[str]], tries: int = 4) -> bool:
+def commit_and_push(repo: Path, paths: list[str], message: str, redo: Callable[[], list[str]], tries: int = 10) -> bool:
     """Reset, write, commit and push within one shared-checkout transaction.
 
     ``paths`` remains for caller compatibility, but ``redo`` supplies the actual
@@ -126,4 +127,6 @@ def commit_and_push(repo: Path, paths: list[str], message: str, redo: Callable[[
                 "commit", "-q", "-m", message)
             if git(repo, "push", "-q", "origin", "HEAD:main", check=False).returncode == 0:
                 return True
+            # Somebody else was faster. On 26 Dec 2026 that happened four times in a row and ended a backup run.
+            time.sleep(random.uniform(0, min(attempt, 5)))
     raise RuntimeError(f"push to {repo} rejected {tries} times")
