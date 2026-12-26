@@ -10,9 +10,14 @@ mkdir -p "$R" /var/lib/swccg-ops
 
 ssh_for() { echo "ssh -i $K/$1 -o IdentitiesOnly=yes -o UserKnownHostsFile=$K/known_hosts -o StrictHostKeyChecking=yes"; }
 
-# swccg-wiki: full clone (~60 MB)
+# swccg-wiki: a small clone (~100 MB); a full one takes 13 GB. The folders are those of server/small_clone.sh.
 if [ ! -d "$R/swccg-wiki/.git" ]; then
-  git clone -q https://github.com/billbisco/swccg-wiki.git "$R/swccg-wiki"
+  git clone -q --depth 1 --filter=blob:none --no-checkout --branch main https://github.com/billbisco/swccg-wiki.git "$R/swccg-wiki"
+  git -C "$R/swccg-wiki" sparse-checkout set --cone --sparse-index \
+    $(sed -n 's/^FOLDERS="\(.*\)"$/\1/p' "$(dirname "$0")/server/small_clone.sh")
+  git -C "$R/swccg-wiki" checkout -q main
+  git -C "$R/swccg-wiki" config gc.auto 300
+  git -C "$R/swccg-wiki" config maintenance.strategy gc
 fi
 git -C "$R/swccg-wiki" remote set-url origin git@github.com:billbisco/swccg-wiki.git
 git -C "$R/swccg-wiki" config core.sshCommand "$(ssh_for swccg-wiki)"
