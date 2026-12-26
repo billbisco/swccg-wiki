@@ -74472,6 +74472,21 @@
    "sha256": "0a06fe673da0872ea439d18624f8e2cc20fc7f28d6d6cce22f2330a742cdb64f"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-cardmaker/ed271e5000117b80af36bd28e3987c5c34af3ec4/cards/vs1/09.json": {
+  "capture": "https://web.archive.org/web/20261226085151/https://raw.githubusercontent.com/billbisco/swccg-cardmaker/ed271e5000117b80af36bd28e3987c5c34af3ec4/cards/vs1/09.json",
+  "job_id": "spn2-1c8dc2710fa4baab97a51193983ddfecb566d82c",
+  "last": "2026-12-26T08:53:24Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:53:24Z",
+   "bytes": 1071,
+   "capture_id": "https://web.archive.org/web/20261226085151id_/https://raw.githubusercontent.com/billbisco/swccg-cardmaker/ed271e5000117b80af36bd28e3987c5c34af3ec4/cards/vs1/09.json",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "921290f9f11867ddef7f7f00111568d053616f59548ea0c7c31c70c686083a14"
+  }
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-cardmaker/ed271e5000117b80af36bd28e3987c5c34af3ec4/cards/vs1/12.json": {
   "capture": "https://web.archive.org/web/20261225205948/https://raw.githubusercontent.com/billbisco/swccg-cardmaker/ed271e5000117b80af36bd28e3987c5c34af3ec4/cards/vs1/12.json",
   "job_id": "spn2-e335d3924ca3888f5302f5bdd9fa4db58d317071",
@@ -76041,9 +76056,10 @@
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/043af26b9610369f39e1.wiki": {
   "capture": "",
+  "error": "error:not-found",
   "job_id": "spn2-657015bc7589fa844c006dd2c98c26c7fcfe1428",
-  "last": "2026-12-26T08:28:58Z",
-  "status": "pending",
+  "last": "2026-12-26T08:48:53Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/045910e7d35e52942ced.wiki": {
@@ -77093,6 +77109,14 @@
   "error": "error:not-found",
   "job_id": "spn2-6e49b3d2ad4c2985fe02f9f1436a1cd12f2a7ea9",
   "last": "2026-12-25T18:38:39Z",
+  "status": "retry",
+  "tries": 1
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/5e83cc825f57b3591376.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-e5e69af496875e22e05bb4956a440e7da44532f9",
+  "last": "2026-12-26T08:52:45Z",
   "status": "retry",
   "tries": 1
  },
@@ -266656,7 +266680,7 @@
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T08:21:07Z",
+   "at": "2026-12-26T08:53:36Z",
    "defer": "manpc",
    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   }
@@ -267074,11 +267098,19 @@
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326885&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261226082934/https://swccg.com/wiki/index.php?oldid=326885&action=raw",
   "job_id": "spn2-384c81957859bf429ed7ae4cee99e6ec3b906abe",
-  "last": "2026-12-26T08:29:34Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T08:48:52Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:48:52Z",
+   "bytes": 1118,
+   "capture_id": "https://web.archive.org/web/20261226082934id_/https://swccg.com/wiki/index.php?oldid=326885&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b99122f09243300afb7505fd42bf36cf9142a2202dcde00985b51bba353896ff"
+  }
  },
  "https://swccg.com/wiki/index.php?oldid=326886&action=raw": {
   "capture": "https://web.archive.org/web/20261127060547/https://swccg.com/wiki/index.php?oldid=326886&action=raw",
@@ -268489,6 +268521,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "b82e6f500c12cd987c4fc279431c78c5196af943e4776be6ea484da0285efb7a"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=327062&action=raw": {
+  "capture": "https://web.archive.org/web/20261226084956/https://swccg.com/wiki/index.php?oldid=327062&action=raw",
+  "job_id": "spn2-93baed87869baa92449aa9638abc46a6b35e97c2",
+  "last": "2026-12-26T08:53:01Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:53:01Z",
+   "bytes": 1534,
+   "capture_id": "https://web.archive.org/web/20261226084956id_/https://swccg.com/wiki/index.php?oldid=327062&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b99f2d4dd658fe329de29fd5ffc4bc83e7df2d432a5ebc543ee442ef84b3f980"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=327064&action=raw": {
@@ -276930,12 +276977,15 @@
   "capture": "https://web.archive.org/web/20261226082015/https://swccg.com/wiki/index.php?oldid=307332&action=raw",
   "job_id": "spn2-0794293ad1ccc97d94326b704412f2eb9174068d",
   "last": "2026-12-26T08:21:04Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T08:21:04Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T08:53:31Z",
+   "bytes": 3778,
+   "capture_id": "https://web.archive.org/web/20261226082015id_/https://swccg.com/wiki/index.php?oldid=307332&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c215da04a97e5b9fd0a5b79804dd5f3a594b0fd272631a8068954c72f7ec10f4"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307334&action=raw": {
@@ -278526,6 +278576,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "a665dc12a970859b8cb420536da7b50f229844ce712c462f4db09cc09af81d89"
+  }
+ },
+ "https://wiki.swccg.com/index.php?title=Darth_Vader%27s_Lightsaber&oldid=306919&action=raw": {
+  "capture": "https://web.archive.org/web/20261226085054/https://swccg.com/wiki/index.php?title=Darth_Vader%27s_Lightsaber&oldid=306919&action=raw",
+  "job_id": "spn2-670feef79e7cf5ce7c1e6d05b2682c9c84d1e8fc",
+  "last": "2026-12-26T08:53:16Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:53:16Z",
+   "bytes": 3324,
+   "capture_id": "https://web.archive.org/web/20261226085054id_/https://swccg.com/wiki/index.php?title=Darth_Vader%27s_Lightsaber&oldid=306919&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c89c00a88b85a581a8da1d590a20c98f0514d94ab144201f2529155e7db6bbfe"
   }
  },
  "https://wiki.swccg.com/index.php?title=Darth_Vader_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306871&action=raw": {
