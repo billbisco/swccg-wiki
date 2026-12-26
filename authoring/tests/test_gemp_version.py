@@ -225,3 +225,21 @@ def test_a_side_heading_on_the_line_of_its_text_takes_only_the_heading_away():
 
 def test_a_game_text_set_with_a_space_before_the_bracket_is_read():
     assert "download" in " ".join(gv.class_texts("209_43", False)[0]) and "use 1" in " ".join(gv.class_texts("209_43", False)[0])
+
+
+def test_other_sides_main_power_generators_stand_in_is_named():
+    """Imperial Occupation (V) deploys the Light Side's Main Power Generators (#1547); a GEMP deck can't hold it (#1863)."""
+    t = "Hoth: Main Power Generators (1st Marker)"
+    light = {"title": t, "side": "Light", "set": "Hoth", "gemp_id": "3_61"}
+    xml, omitted, err = regen.build(deck("Dark", [(1, t)]), {}, {t: (t, light)})
+    assert not err and not omitted
+    assert 'blueprintId="222_9"' in xml
+    assert f"{t} (Light Side) played: GEMP has no card with its text; 222_9 (" in xml and "stands in" in xml
+    xml, _, _ = regen.build(deck("Light", [(1, t)]), {}, {t: (t, light)})
+    assert 'blueprintId="3_61"' in xml and "played:" not in xml
+
+
+def test_a_wrong_link_to_the_other_side_gets_no_note():
+    t = "Sense (Dark) (Premiere)"
+    xml, _, _ = regen.build(deck("Light", [(1, t)]), {}, {t: (t, {"title": "Sense", "side": "Dark", "set": "Premiere", "gemp_id": "1_267"})})
+    assert "played:" not in (xml or "")
