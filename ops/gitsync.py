@@ -17,6 +17,9 @@ from pathlib import Path
 from typing import Callable
 
 
+BIG_PACK = "1g"
+
+
 def git(repo: Path, *args: str, check: bool = True, capture: bool = False) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["git", *args], cwd=str(repo), check=check, text=True,
@@ -69,7 +72,20 @@ def repository_write_lock(repo: Path, timeout: float = 120):
                 fcntl.flock(stream, fcntl.LOCK_UN)
 
 
+def keep_big_pack(repo: Path) -> None:
+    """Let Git's automatic clean-up leave the one large pack alone.
+
+    The server clone holds a pack of about 4 GB on the root disk. A clean-up that Git
+    starts by itself rewrites every pack into a new one and needs that space again until
+    it is done, more than the disk has free (swccg-guild/work#625). With this setting it
+    only joins the small packs. A value that somebody set on purpose is kept.
+    """
+    if git(repo, "config", "--get", "gc.bigPackThreshold", check=False, capture=True).returncode:
+        git(repo, "config", "gc.bigPackThreshold", BIG_PACK)
+
+
 def _reset_to_origin_locked(repo: Path) -> None:
+    keep_big_pack(repo)
     git(repo, "fetch", "-q", "origin", "main")
     # In a sparse clone Git leaves the files of the last commit on disk and says so
     # once per file. That is expected here, and it would bury a real message.

@@ -43,6 +43,10 @@ issues, a RecentChanges discovery cursor and an all-public-namespace inventory
 cursor. Tasks are fsynced before a discovery cursor advances. Discovery means
 the version is queued for backup; it never means that backup succeeded.
 
+Not queued: `Template:Card decks/data/0` to `/511`. A program writes them from the deck index once a week
+(`authoring/decks/CARD-DECKS.md`), so they can be made again at any time. `Template:Card decks` itself is saved.
+The rule is `MADE_AGAIN` in `backup_versions.py`.
+
 Exact edit revision IDs include Talk, File descriptions and other public
 namespaces. Upload events queue public image history. Reconciliation cycles
 all public page titles and drains their revision/image-history continuations,

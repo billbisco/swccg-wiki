@@ -209,6 +209,17 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(3, len(tasks))
         self.assertEqual({"page_history", "file_history"}, {task["kind"] for task in tasks})
 
+    def test_generated_deck_data_pages_are_not_queued_and_their_template_is(self):
+        titles = ["Template:Card decks/data/0", "Template:Card decks/data/511", "Template:Card decks", "Template:Card",
+                  "Template:Card decks/data", "Template:Card decks/data/5/x", "Card decks/data/7"]
+        rows = [{"title": title, "revid": 100 + number, "timestamp": "2026-12-26T00:00:00Z"} for number, title in enumerate(titles)]
+        state = discover_changes(lambda query: {"query": {"recentchanges": rows}}, self.inbox)
+        self.assertIsNone(state["scan"])
+        self.assertEqual({task["title"] for _, task in self.inbox.pending("revision")}, set(titles[2:]))
+        answers = iter([{"query": {"namespaces": {"10": {"id": 10}}}}, {"query": {"allpages": [{"title": title} for title in titles]}}])
+        reconcile_inventory(lambda query: next(answers), self.inbox, pages=1)
+        self.assertEqual({task["title"] for _, task in self.inbox.pending("page_history")}, set(titles[2:]))
+
     def test_single_owner_does_not_allow_a_second_producer(self):
         with backup_owner(self.root):
             with self.assertRaises(BackupDeferred):
