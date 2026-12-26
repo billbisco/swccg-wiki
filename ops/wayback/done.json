@@ -75944,6 +75944,14 @@
   "status": "retry",
   "tries": 1
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/eb5f2d45172ef6c89e98.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-ac5a394e65abd53ec25ff20520e117f1328a7e1b",
+  "last": "2026-12-26T15:11:36Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/edd10ca637b9063ea94c.wiki": {
   "capture": "https://web.archive.org/web/20261127144845/https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/edd10ca637b9063ea94c.wiki",
   "job_id": "spn2-ccdd985807229155342ced4c515f467277ad24a0",
@@ -78768,6 +78776,14 @@
   "error": "error:not-found",
   "job_id": "spn2-5d056217886a25a651fea49882741e6c0aefe899",
   "last": "2026-12-26T06:12:36Z",
+  "status": "retry",
+  "tries": 1
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/be5c972be89ad162b7d5.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-a15155e32a1ff1712ae779d0b419b9c17fb64a28",
+  "last": "2026-12-26T15:12:36Z",
   "status": "retry",
   "tries": 1
  },
@@ -82818,7 +82834,7 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T14:33:35Z",
+   "at": "2026-12-26T15:15:09Z",
    "defer": "manpc",
    "error": "no complete answer in 150 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
@@ -137630,6 +137646,17 @@
    "lane": "manpc",
    "method": "text",
    "text_match": 0.994
+  }
+ },
+ "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html": {
+  "capture": "https://web.archive.org/web/20261226150705/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
+  "job_id": "spn2-43ba71c63df6ec843516c20852eed4c06c2684fb",
+  "last": "2026-12-26T15:11:32Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T15:11:32Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-justin-miyashiro-ds-bhbm.html": {
@@ -266454,6 +266481,21 @@
    "sha256": "8373277827b4e3965c36ae2b41a6585fdc09bfafd82005bc87d269e7830c411b"
   }
  },
+ "https://swccg.com/wiki/index.php?oldid=326494&action=raw": {
+  "capture": "https://web.archive.org/web/20261226150854/https://swccg.com/wiki/index.php?oldid=326494&action=raw",
+  "job_id": "spn2-5623044633c9ed71c6ae0711c5f4273282655caf",
+  "last": "2026-12-26T15:12:10Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T15:12:10Z",
+   "bytes": 2604,
+   "capture_id": "https://web.archive.org/web/20261226150854id_/https://swccg.com/wiki/index.php?oldid=326494&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c8fdf029d2c4813f385f6e166ae12146811519b62c4fbfbf1a91701a1333ff57"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=326496&action=raw": {
   "capture": "https://web.archive.org/web/20261129231324/https://swccg.com/wiki/index.php?oldid=326496&action=raw",
   "job_id": "spn2-51e42321a30d3b0f2661b239e191a9f96d33adc9",
@@ -279444,6 +279486,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "39d832822f6d7baee7d5cd3fd597e29320d2236ac60a4973d21b2e71e61ee290"
+  }
+ },
+ "https://wiki.swccg.com/index.php?oldid=307371&action=raw": {
+  "capture": "https://web.archive.org/web/20261226150950/https://swccg.com/wiki/index.php?oldid=307371&action=raw",
+  "job_id": "spn2-bf1d00679448130406a711f2ffee354083ed1f7a",
+  "last": "2026-12-26T15:12:33Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T15:12:33Z",
+   "bytes": 4349,
+   "capture_id": "https://web.archive.org/web/20261226150950id_/https://swccg.com/wiki/index.php?oldid=307371&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "e68a9bd4fb6be6c5adbacdeea7fd9ba81853dd0e834f4ab1595959a583617ce4"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307372&action=raw": {
