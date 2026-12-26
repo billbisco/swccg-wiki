@@ -2,10 +2,10 @@
 import re,unicodedata,collections
 from pathlib import Path
 def norm(t):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',t.lower()).encode('ascii','ignore').decode().replace('&','and'))
-TWO_CARDS={'hansolo'}   # "Han Solo" and "Han... Solo" are two cards; other titles that differ only in signs or capitals are one
 def titles(src):
     """{(normalized title, side): GEMP's title} from the card classes; the constants of Title.java too. Of several spellings the one that most
-    classes have, then the oldest set. Also {("=" + title, side): title} for TWO_CARDS."""
+    classes have, then the oldest set. Also {("=" + title, side): title} for each spelling:
+    "Han Solo" and "Han... Solo" are two cards, and the finder keeps spellings apart."""
     root=Path(src)/'src';const={};seen=collections.defaultdict(collections.Counter)
     for f in root.glob('**/common/Title.java'):const.update(re.findall(r'String\s+(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"',f.read_text(encoding='utf-8')))
     F=root.glob('gemp-swccg-cards/src/main/java/com/gempukku/swccgo/cards/set*/*/Card*.java')
@@ -18,7 +18,7 @@ def titles(src):
         t=m[1].replace('\\"','"').replace("\\'","'") if m[1] is not None else const.get(m[2])
         if t:seen[norm(t),side][t]+=1
     out={k:max(c,key=c.get) for k,c in seen.items()}   # of equal numbers max takes the first
-    out.update({('='+t,side):t for (n,side),c in seen.items() if n in TWO_CARDS for t in c})
+    out.update({('='+t,side):t for (n,side),c in seen.items() for t in c})
     return out
 def forms(page):
     t=re.sub(r'\s*\(V\)','',page);yield t

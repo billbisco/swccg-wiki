@@ -119,7 +119,7 @@ def main():
     import card_decks as K, gtitle
     known = {json.loads(l)["page"] for l in gzip.open(index, "rt", encoding="utf-8")}
     titles, ids = gtitle.titles(a.gemp), card_ids()
-    if len(titles) < 3000 or len(ids) < 0.95 * state.get("cards", 14000):
+    if len(titles) < 6000 or len(ids) < 0.95 * state.get("cards", 14000):
         raise Stop("only %d GEMP titles, %d card pages" % (len(titles), len(ids)))
     want, lost = K.wanted(ids, titles)
     names = [K.TEMPLATE + str(k) for k in range(K.PAGES)]
