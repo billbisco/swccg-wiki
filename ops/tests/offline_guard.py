@@ -40,6 +40,9 @@ def install():
     os.environ["IA_S3_SECRET"] = FIXTURE_SECRET
     # The stall alarm (#1359 G) shells out to the phone notifier; never from tests.
     os.environ["WAYBACK_ALERT_NOTIFY"] = "/nonexistent/swccg-ntfy-send"
+    # A proxy on this machine has a local address, and requests would get out through it.
+    for name in [n for n in os.environ if n.lower() in ("http_proxy", "https_proxy", "all_proxy")]:
+        del os.environ[name]
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     create_connection, connect = socket.create_connection, socket.socket.connect
 

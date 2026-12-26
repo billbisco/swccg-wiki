@@ -237,7 +237,8 @@ class UploadBeforeDeleteTests(Fixture):
         self.assertEqual(1, len(self.log))
 
     def test_files_without_any_copy_go_first_and_earlier_versions_last(self):
-        self.ledger(changed__png=("a", "before"))
+        # every item has a file there already: the first one of an item is sent beside the queue, in no fixed order
+        self.ledger(changed__png=("a", "before"), other__png=("b", "b"), another__png=("archive", "c"))
         self.file("a", "changed.png", "after it", 50); self.file("archive", "20260101000000!x.png", "old", 10)
         self.file("b", "new2.png", "new two", 300); self.file("b", "new1.png", "new one", 200)
         with self.deletes():

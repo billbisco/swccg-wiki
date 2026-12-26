@@ -18,16 +18,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import wayback_worker as W  # noqa: E402
 
 REAL_STRICT, REAL_DELETE_CHECK = W.strict_check, W.delete_check
-W.strict_check = lambda capture: (True, "ok")  # network check; exercised in StrictCheck below
 
 
 def setUpModule():
-    global control_patch
+    global control_patch, strict_patch
+    strict_patch = patch.object(W, "strict_check", lambda capture: (True, "ok"))  # network check; exercised in StrictCheck below
+    strict_patch.start()
     control_patch = patch.object(W, "control_directory", lambda repo: repo / ".test-control")
     control_patch.start()
 
 
 def tearDownModule():
+    strict_patch.stop()
     control_patch.stop()
 
 CAP = "https://web.archive.org/web/20261020174512/https://res.starwarsccg.org/legacyblocks/VirtualBlock7_1.pdf"
