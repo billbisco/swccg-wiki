@@ -83041,9 +83041,9 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T21:41:57Z",
+   "at": "2026-12-26T22:15:08Z",
    "defer": "manpc",
-   "error": "no complete answer in 75 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
+   "error": "capture HTTP 504"
   }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
@@ -129917,6 +129917,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html": {
+  "capture": "https://web.archive.org/web/20261226221136/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
+  "job_id": "spn2-098005f24b7f6a5fc7f13ca2b368af87a62c70b4",
+  "last": "2026-12-26T22:14:05Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T22:14:05Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-mike-turner-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261226120534/https://swccg.com/snapshots/pc/2021-endor-regionals-mike-turner-ls-no-idea.html",
   "job_id": "spn2-372bda02711c750dfc1af5870883561016c31239",
@@ -130071,6 +130082,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T11:46:39Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-miguel-tarin-vegas-ds-map.html": {
+  "capture": "https://web.archive.org/web/20261226220902/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-miguel-tarin-vegas-ds-map.html",
+  "job_id": "spn2-b81dc92857f14f12141efb7592e3e2dad611ebaf",
+  "last": "2026-12-26T22:14:01Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T22:14:01Z",
    "defer": "cdx-batch"
   }
  },
@@ -133266,6 +133288,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T14:01:00Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-david-woods-ds-tdigwatt.html": {
+  "capture": "https://web.archive.org/web/20261226220634/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-david-woods-ds-tdigwatt.html",
+  "job_id": "spn2-dbb14b61f5b67c75e77260a2abc625ac156f6c7d",
+  "last": "2026-12-26T22:13:58Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T22:13:58Z",
    "defer": "cdx-batch"
   }
  },
