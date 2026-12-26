@@ -131,7 +131,7 @@ def main():
     a = ap.parse_args()
     ids = json.load(open(a.ids)); now = {int(k): t for k, t in json.load(open(a.now)).items()} if a.now else {}
     titles = gtitle.titles(a.gemp)
-    if len(titles) < 3000:
+    if len(titles) < 6000:
         sys.exit("only %d card titles in %s" % (len(titles), a.gemp))
     want, lost = wanted(ids, titles, a.others)
     todo = plan(want, now, "all" if a.all else "weekly")

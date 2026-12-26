@@ -15,5 +15,7 @@ g = gtitle.gemp_title
 assert g("Hidden Base / Systems Will Slip Through Your Fingers (PC 2024 D-E1 card)", "Light", T) == "Hidden Base"
 assert g("Padmé Naberrie (V)", "Light", T) == "Padme Naberrie" and g("R4-E1 (Arfour-Eeone) (Decipher Errata 1998)", "Light", T) == "R4-E1 (Arfour-Eeone)"
 assert g("Hoth: Ice Plains (5th Marker) (V) (Virtual Block 6)", "Dark", T) == "Hoth: Ice Plains (5th Marker)" and g("No Such Card", "Dark", T) is None
+T = {("hansolo", "Light"): "Han... Solo", ("=Han... Solo", "Light"): "Han... Solo", ("=Han Solo", "Light"): "Han Solo"}
+assert g("Han Solo (V)", "Light", T) == "Han Solo" and g("Han... Solo", "Light", T) == "Han... Solo"
 assert not re.search(r"\| *[^|{}]* \}\}", K.CARD_DECKS)                              # a parser function cuts a blank at the end of its text
 print("ok")

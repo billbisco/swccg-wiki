@@ -3,7 +3,7 @@ import re,unicodedata,collections
 from pathlib import Path
 def norm(t):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',t.lower()).encode('ascii','ignore').decode().replace('&','and'))
 def titles(src):
-    """{(normalized title, side): GEMP's title} from the card classes; the constants of Title.java too"""
+    """{(normalized title, side): GEMP's title} from the card classes; the constants of Title.java too. Also {("=" + title, side): title}: "Han... Solo" and "Han Solo" are two cards"""
     root=Path(src)/'src';const={}
     for f in root.glob('**/common/Title.java'):const.update(re.findall(r'String\s+(\w+)\s*=\s*"((?:[^"\\]|\\.)*)"',f.read_text(encoding='utf-8')))
     out={}
@@ -14,7 +14,7 @@ def titles(src):
         s=x[i:x.find(');',i)];m=re.search(r'"((?:[^"\\]|\\.)*)"|\bTitle\.(\w+)',s)
         if not m:continue
         t=m[1].replace('\\"','"').replace("\\'","'") if m[1] is not None else const.get(m[2])
-        if t:out.setdefault((norm(t),side),t)
+        if t:out.setdefault((norm(t),side),t);out['='+t,side]=t
     return out
 def forms(page):
     t=re.sub(r'\s*\(V\)','',page);yield t
@@ -25,4 +25,5 @@ def forms(page):
         f=g;yield f
 def gemp_title(page,side,T):
     for f in forms(page):
-        if (norm(f),side) in T:return T[norm(f),side]
+        for k in ('='+f,norm(f)):
+            if (k,side) in T:return T[k,side]
