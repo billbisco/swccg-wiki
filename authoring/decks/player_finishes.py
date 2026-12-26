@@ -54,7 +54,7 @@ def tables(text):
 
 
 def stated(events, where):
-    """{deck page: (event, place, all decks of that row)}. A deck that two rows give different places is left out."""
+    """{deck page: (event, place, all decks of that row)}. A deck in two rows of one table, or with two different places, is left out."""
     out, twice = {}, set()
     for event, text in events.items():
         for section, words, names, rows in tables(text):
@@ -63,8 +63,11 @@ def stated(events, where):
                 at = next((i for i, n in enumerate(names) if re.match(r"Day \d$", n)), None)
             if at is None:
                 continue
+            seen = set()
             for c in rows:
                 here = {t for cell in c for t in D.links(cell) if where.get(t, ("",))[0] == D.norm(event)}
+                twice |= here & seen      # one sheet for two players: it says nothing about who took the place
+                seen |= here
                 p = place(c[at]) if len(c) > at else None
                 if not p:
                     continue
