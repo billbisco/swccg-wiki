@@ -77638,6 +77638,14 @@
    "sha256": "1a0abd9d59ccbeb394bc4dc4389e343d89be2db8b574243d71d998fc689ea914"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/6ff0478128b37ec05adf.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-8bd67b6a98ba5556df3025b3ab427f9a2741101a",
+  "last": "2026-12-26T13:11:56Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/70d791b38619d55cc9bf.wiki": {
   "capture": "https://web.archive.org/web/20261130030141/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/70d791b38619d55cc9bf.wiki",
   "job_id": "spn2-f2e73258387507f621014ec886d0acd162c7fefb",
@@ -82633,9 +82641,9 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T12:33:47Z",
+   "at": "2026-12-26T13:12:59Z",
    "defer": "manpc",
-   "error": "no complete answer in 150 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
+   "error": "capture HTTP 504"
   }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
@@ -124049,6 +124057,17 @@
    "sha256": "7866c9f9fb109e7f25354757194539704fe416ccdebb7c5ab4e95b1227c49690"
   }
  },
+ "https://swccg.com/snapshots/pc/2019-nac-day-1-jan-westergard-ds-aobs.html": {
+  "capture": "https://web.archive.org/web/20261226130806/https://swccg.com/snapshots/pc/2019-nac-day-1-jan-westergard-ds-aobs.html",
+  "job_id": "spn2-628ceddab9b47a7e0bb4b631d1aedb318885744e",
+  "last": "2026-12-26T13:11:45Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:11:45Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html": {
   "capture": "https://web.archive.org/web/20261021044836/https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html",
   "last": "2026-11-04T23:00:17Z",
@@ -124247,6 +124266,17 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "6dc16db19546f6e3941f5141602f448e24032be079a4cec0f5b6f239ed35f6fc"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html": {
+  "capture": "https://web.archive.org/web/20261226130705/https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html",
+  "job_id": "spn2-e6f9d7657cdfeda313302d72ffa8869bc9f24b82",
+  "last": "2026-12-26T13:11:41Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:11:41Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-north-american-continentals.html": {
@@ -128757,6 +128787,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html": {
+  "capture": "https://web.archive.org/web/20261226130953/https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html",
+  "job_id": "spn2-0d7f58bf73c153d4565f3f851578445def3ddb33",
+  "last": "2026-12-26T13:11:52Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:11:52Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ds-invasion.html": {
   "capture": "https://web.archive.org/web/20261226113349/https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ds-invasion.html",
   "job_id": "spn2-999c032e7b60e4c9c66acbf29fb93427bd66991e",
@@ -128809,6 +128850,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T11:36:15Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ds-sycfa.html": {
+  "capture": "https://web.archive.org/web/20261226130857/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ds-sycfa.html",
+  "job_id": "spn2-d271f9ebc2ee8e6cafad360b615dd35032ec7708",
+  "last": "2026-12-26T13:11:48Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T13:11:48Z",
    "defer": "cdx-batch"
   }
  },
