@@ -17626,17 +17626,20 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/13040": {
-  "capture": "https://web.archive.org/web/20261224230956/https://www.decktech.net/starwarsccg/deck/13040/",
+  "capture": "https://web.archive.org/web/20261018071711/https://www.decktech.net/starwarsccg/deck/13040/",
   "job_id": "spn2-92f0c714f765dd8496043c90e075c89ae537c687",
   "last": "2026-12-24T23:17:40Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "adopt_wait": "2026-12-26T12:44:25Z",
-   "at": "2026-12-24T23:17:40Z",
-   "capture_id": "https://web.archive.org/web/20261224230956id_/https://www.decktech.net/starwarsccg/deck/13040/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018071711 (no capture at 20261224230956)"
+   "adopted_from": "https://web.archive.org/web/20261224230956/https://www.decktech.net/starwarsccg/deck/13040/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T18:50:32Z",
+   "bytes": 17350,
+   "capture_id": "https://web.archive.org/web/20261018071711id_/https://www.decktech.net/starwarsccg/deck/13040/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "421c5bfc68c71121212bddcb413f65833710f570b5013812d46a0c94ea9821d2"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/13041": {
@@ -124464,6 +124467,17 @@
    "sha256": "7866c9f9fb109e7f25354757194539704fe416ccdebb7c5ab4e95b1227c49690"
   }
  },
+ "https://swccg.com/snapshots/pc/2019-nac-day-1-greg-shaw-ls-no-idea.html": {
+  "capture": "https://web.archive.org/web/20261226184916/https://swccg.com/snapshots/pc/2019-nac-day-1-greg-shaw-ls-no-idea.html",
+  "job_id": "spn2-6e9e9eb257e09863d19b589de3da4555f4b7282f",
+  "last": "2026-12-26T18:50:15Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:50:15Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-jan-westergard-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261226130806/https://swccg.com/snapshots/pc/2019-nac-day-1-jan-westergard-ds-aobs.html",
   "job_id": "spn2-628ceddab9b47a7e0bb4b631d1aedb318885744e",
@@ -124727,6 +124741,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T14:10:16Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html": {
+  "capture": "https://web.archive.org/web/20261226184711/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
+  "job_id": "spn2-a4366f0b2953d5594c010f94413c91cdce06d53c",
+  "last": "2026-12-26T18:50:11Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:50:11Z",
    "defer": "cdx-batch"
   }
  },
@@ -130375,6 +130400,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T17:26:09Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-vikram-bali-ls-trm.html": {
+  "capture": "https://web.archive.org/web/20261226184544/https://swccg.com/snapshots/pc/2021-us-nationals-vikram-bali-ls-trm.html",
+  "job_id": "spn2-f891feb89c0b5753a1181ef534e85111c44c6695",
+  "last": "2026-12-26T18:50:07Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T18:50:07Z",
    "defer": "cdx-batch"
   }
  },
