@@ -177,6 +177,48 @@ On 6 Dec and 8 Dec 2026 a `docker logs` client that never finished (left behind 
 - **Guard already running:** `/usr/local/sbin/docker-logs-reaper` runs every 5 minutes from `docker-logs-reaper.timer` on gemp. It kills `docker logs` clients older than 10 minutes that are not following (`-f`/`--follow`), and never touches dockerd, containerd or containers. Kills are logged with pid, age and args: `journalctl -t docker-logs-reaper`. Check only: `docker-logs-reaper --dry-run`.
 - Docker log rotation (json-file max-size 10m) is prepared in `/etc/docker/daemon.json.proposed-rotation-10m` for the next planned restart (`/etc/docker/README-log-rotation-proposed.md`); not applied.
 
+## Keeping the server's main disk free (#1855)
+
+Three pieces, none installed by a merge. All steps run as root on gemp, after `/opt/swccg-ops/repos/swccg-wiki` has the merge.
+
+| Piece | When | What it does |
+|---|---|---|
+| `server/image_cleanup.py` | Sundays 10:20 UTC | Deletes Docker images that have no name and that no container uses, repeated until none is left. Never with force, never during a deploy or a build, nothing younger than two hours. It also removes containers of failed builds that never started. Limits the build cache to 3 GB once `docker-buildx` is there. Log: `/var/log/swccg-image-cleanup.log`. Named images stay the business of the monthly `swccg-docker-prune`. |
+| `server/compress_rotated.py` | daily 03:30 UTC | Compresses `access.log.1` and `error.log.1` of nginx. Do **not** remove `delaycompress` instead: `flood-alert`, `swccg-flooddrop-add` and the operations export read uncompressed `.1` files after the rotation. |
+| `systemd/logrotate-longban.conf` | with logrotate | Lets logrotate write in `/etc/swccg-longban`; without it `longban.log` is never rotated and `logrotate.service` fails every night. |
+
+Image clean-up: look at the list first. **The first `--apply` deletes everything that has piled up; run it only once that is approved.** The timer deletes too.
+
+```
+cd /opt/swccg-ops/repos/swccg-wiki/ops
+install -m 755 server/image_cleanup.py /usr/local/sbin/swccg-image-cleanup
+swccg-image-cleanup                    # shows, deletes nothing
+install -m 644 systemd/swccg-image-cleanup.{service,timer} /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now swccg-image-cleanup.timer
+# undo: systemctl disable --now swccg-image-cleanup.timer
+```
+
+Log compression:
+
+```
+cd /opt/swccg-ops/repos/swccg-wiki/ops
+install -m 755 server/compress_rotated.py /usr/local/sbin/swccg-compress-rotated
+swccg-compress-rotated                 # shows, changes nothing
+install -m 644 systemd/swccg-compress-rotated.{service,timer} /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now swccg-compress-rotated.timer
+# undo: systemctl disable --now swccg-compress-rotated.timer; nothing needs unpacking, logrotate handles both forms
+```
+
+longban.log (no log moves and the longban program stays as it is):
+
+```
+install -D -m 644 /opt/swccg-ops/repos/swccg-wiki/ops/systemd/logrotate-longban.conf \
+  /etc/systemd/system/logrotate.service.d/swccg-longban.conf
+systemctl daemon-reload && systemctl start logrotate.service   # rotates only what is due
+systemctl is-failed logrotate.service; ls -l /etc/swccg-longban/longban.log*
+# undo: rm /etc/systemd/system/logrotate.service.d/swccg-longban.conf && systemctl daemon-reload
+```
+
 ## Where the wiki's data lives on gemp (moved 2026-12-08, #1504)
 
 Everything the live and staging wiki keep on disk is on gemp's 200 GB Hetzner volume (`/mnt/HC_Volume_107153504`, `/dev/sdb`), bind-mounted back onto the old paths by `/etc/fstab` (`bind,nofail,x-systemd.requires-mounts-for=...`). Containers, compose files and nginx did not change; the paths are the same, only the disk under them moved ([swccg-guild/work#1504](https://github.com/swccg-guild/work/issues/1504)).

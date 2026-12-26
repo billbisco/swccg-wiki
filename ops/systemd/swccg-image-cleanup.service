@@ -1,0 +1,10 @@
+[Unit]
+Description=swccg weekly clean-up of unnamed Docker images, repeated until nothing is left (swccg-guild/work#1855)
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+ExecStart=/usr/bin/python3 /usr/local/sbin/swccg-image-cleanup --apply
