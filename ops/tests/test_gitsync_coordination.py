@@ -128,12 +128,14 @@ class SharedCheckoutTests(unittest.TestCase):
         self.run_git(self.repo, "push", "-q", "origin", "main")
         self.run_git(self.repo, "repack", "-qad")
         big = packs()
+        self.run_git(self.repo, "config", "maintenance.auto", "false")  # Git may join packs after each commit
         for number in range(3):
             (self.repo / f"small{number}").write_text(str(number))
             self.run_git(self.repo, "add", ".")
             self.run_git(self.repo, "commit", "-qm", "small")
             self.run_git(self.repo, "repack", "-qd")
         self.run_git(self.repo, "push", "-q", "origin", "main")
+        self.run_git(self.repo, "config", "--unset", "maintenance.auto")
         self.run_git(self.repo, "config", "gc.autoPackLimit", "2")
         self.run_git(self.repo, "config", "gc.autoDetach", "false")
         with patch.object(gitsync, "BIG_PACK", "200k"):
