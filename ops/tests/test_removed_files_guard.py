@@ -72,10 +72,14 @@ class RemovedFiles(unittest.TestCase):
         self.run_it()                                                               # old commits are not this check's work
         self.assertEqual([(3, 0)], self.sent); self.assertEqual([], self.found())
 
-    def test_both_repositories_every_day_until_it_is_gone(self):
-        self.listed((sha1(SECRET), "Someone.jpg")); self.publish("one", {"files/Someone.jpg": OTHER}); self.publish("two", {"files/Someone.jpg": OTHER})
+    def test_a_copy_is_reported_every_day_and_a_mere_name_when_there_are_more(self):
+        self.listed((sha1(SECRET), "Someone.jpg")); self.publish("one", {"pages/File_Someone.jpg.wiki": b"text"}); self.publish("two", {"files/Someone.jpg": b"later version"})
         self.run_it(); self.run_it()
+        self.assertEqual([(0, 2)], self.sent); self.assertEqual(2, len(self.found()))
+        self.publish("one", {}, remove=["pages/File_Someone.jpg.wiki"]); self.run_it(); self.publish("one", {"q/Someone.jpg": b"new"}); self.run_it()
         self.assertEqual([(0, 2)] * 2, self.sent)
+        self.image("d/dd/Someone.jpg", SECRET); self.publish("two", {"x/1": SECRET}); self.run_it(); self.run_it()
+        self.assertEqual([(1, 2)] * 2, self.sent[2:])
 
     def test_names_as_the_backup_writes_them(self):
         self.listed(("", "Tom_&_Ann:_a/b?.jpg"), (sha1(OTHER), "someone_Else.jpg"))

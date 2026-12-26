@@ -220,8 +220,9 @@ def removal_list(path: Path) -> tuple[set[str], set[str]]:
     return sha1s, names
 
 
-def check(options, table: Table) -> tuple[int, int]:
-    """How many public files are on the removal list: copies, and places that only name one. Every run compares all files with the whole list, so a new
+def check(options, table: Table) -> tuple[int, int, bool]:
+    """How many public files are on the removal list: copies, places that only name one, and
+    whether that is worth an alert. Every run compares all files with the whole list, so a new
     entry also finds a copy that was made long before it."""
     counts_file = options.state / "counts.json"
     last = json.loads(counts_file.read_text()) if counts_file.exists() else {}
@@ -250,14 +251,15 @@ def check(options, table: Table) -> tuple[int, int]:
             raise Trouble("a public repository lists far fewer files than before")
         counts[repository] = files
     write_private(options.state / "found.tsv", "".join("\t".join(row).replace("\n", " ") + "\n" for row in found))
-    write_private(counts_file, json.dumps({**counts, "images": there, "list": listed}))
     unknown = len(sha1s - set(known.values()))
     print(f"compared {sum(counts.values())} public files with {len(sha1s)} removed files and {len(names)} names; "
           f"{fresh} new files of the wiki learned; {unknown} removed files can be found by name only")
     copies = sum("content" in row[2] for row in found)
     print(f"STILL PUBLIC: {copies} copies of removed files, {len(found) - copies} places with only the name of one"
           if found else "none is public")
-    return copies, len(found) - copies
+    write_private(counts_file, json.dumps({**counts, "images": there, "list": listed, "named": len(found) - copies}))
+    # A copy is reported every day until it is gone; places that only name a file when there are more than before.
+    return copies, len(found) - copies, bool(copies or len(found) - copies > last.get("named", 0))
 
 
 def alert(copies: int, mentions: int) -> None:
@@ -290,8 +292,8 @@ def main(arguments=None) -> int:
             there, _ = learn(options.learn, sha1s)
             print(f"{there} files read; {len(set(table.of(sha1s).values()))} of {len(sha1s)} removed files are known now")
             return 0
-        count = check(options, table)
-        if any(count) and not options.no_alert:
+        *count, worth = check(options, table)
+        if worth and not options.no_alert:
             alert(*count)
         return 0
     except Trouble as trouble:

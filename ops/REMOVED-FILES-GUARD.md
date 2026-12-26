@@ -1,6 +1,6 @@
 # Daily check: is a removed file still public?
 
-`removed_files_guard.py`, started by `swccg-removed-files-guard.timer` at 11:40 UTC, after the nightly backup (swccg-guild/work).
+`removed_files_guard.py`, started by `swccg-removed-files-guard.timer` at 11:40 UTC, after the nightly backup.
 
 **Why:** the nightly backup never publishes a file that is on the removal list, but it never deletes either. A copy made *before* the
 file was listed stayed public until somebody looked. This check compares everything that is public now with the whole list, every
@@ -20,7 +20,8 @@ It changes nothing in the repositories, on the wiki or in the list.
 
 ## What it says
 
-- **Phone alert**, only when something is there, each day until it is gone: two counts, copies of removed files and places that only name one. No name, title or checksum.
+- **Phone alert**, two counts, copies of removed files and places that only name one. No name, title or checksum. It comes each day while there is a copy, and
+  for mere names when there are more than the day before.
 - **Journal** (`journalctl -u swccg-removed-files-guard`): the same counts.
 - **Details:** `/var/lib/swccg-ops/removed-files-guard/found.tsv`, for root only: repository, path, why (`content`, `name`, `record`, `row`), SHA-1.
 - **"NOT CHECKED"** and an alert when the check could not be made: the list is missing, empty or far shorter than before, a repository cannot be fetched, or there
