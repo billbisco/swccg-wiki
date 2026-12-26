@@ -338,7 +338,7 @@ $wgHooks['ApiCheckCanExecute'][] = static function ( $module, $user, &$message )
 # 3. $wgSwccgRequireEditBase: whole-page bot edits of an existing page that give no base at all.
 #    false = allowed; 'log' = allowed and noted in /var/www/cache/swccg-nobase.log (up to 5 MB); true = refused ("missingbase").
 # Rollback: remove this block (between the >>> and <<< markers); PHP picks it up within 60 s.
-$wgSwccgRequireEditBase = 'log';
+$wgSwccgRequireEditBase = true;
 $wgDebugLogGroups['swccg-nobase'] = '/var/www/cache/swccg-nobase.log';
 $wgHooks['EditFilterMergedContent'][] = static function ( $context, $content, $status, $summary, $user, $minoredit ) {
 	global $wgSwccgRequireEditBase;
