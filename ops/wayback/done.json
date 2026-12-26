@@ -75765,6 +75765,14 @@
    "sha256": "3fcc13d02ad6ff0f89e9a226e42bde2ac8d3facebc076d2024e07bfd10dadcbf"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/3bf59012d8d3d3032cc282b080e974dbaae327d8/authoring/pilots/611/review-records/drafts/d73383f9e4ccfe5a508a.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-850c76ba0d132b1e61309abbba9a9b32be3fce44",
+  "last": "2026-12-26T02:28:01Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/3bf59012d8d3d3032cc282b080e974dbaae327d8/authoring/pilots/611/review-records/drafts/e9a3f47ea39460889489.wiki": {
   "capture": "https://web.archive.org/web/20261130021843/https://raw.githubusercontent.com/billbisco/swccg-wiki/3bf59012d8d3d3032cc282b080e974dbaae327d8/authoring/pilots/611/review-records/drafts/e9a3f47ea39460889489.wiki",
   "job_id": "spn2-56d0edd8e129170807ffb30322d4ae4f9db586ba",
@@ -95583,7 +95591,14 @@
   "capture": "",
   "job_id": "spn2-45aebe943a6d1fb30416b8d428c9a3c187de4fbe",
   "last": "2026-10-26T01:40:13Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-26T02:23:06Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17472/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17475/": {
@@ -165343,6 +165358,17 @@
    "lane": "cdx-sha1",
    "method": "cdx-sha1",
    "sha1_b32": "7CIVAEPUR3HRGUSNPTPPX2LDDQFKGWHM"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2026-world-championship-richard-law-ds-shadow-collective.html": {
+  "capture": "https://web.archive.org/web/20261226022401/https://swccg.com/snapshots/pc/2026-world-championship-richard-law-ds-shadow-collective.html",
+  "job_id": "spn2-c42459be2ee2ca533f884bb7e8feffbe715793db",
+  "last": "2026-12-26T02:27:57Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T02:27:57Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-richard-law-ls-no-idea.html": {
@@ -264153,9 +264179,9 @@
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T22:11:08Z",
+   "at": "2026-12-26T02:28:38Z",
    "defer": "manpc",
-   "error": "capture HTTP 503"
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326510&action=raw": {
@@ -265141,6 +265167,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "9558231f2d10aac8ab494fc1ceaac20f962e2d799ed020e499b85708c914f8f0"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=326732&action=raw": {
+  "capture": "https://web.archive.org/web/20261226022629/https://swccg.com/wiki/index.php?oldid=326732&action=raw",
+  "job_id": "spn2-7e740328cc101a7003cc27b5a130f5d19e2e3035",
+  "last": "2026-12-26T02:28:10Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T02:28:10Z",
+   "bytes": 1565,
+   "capture_id": "https://web.archive.org/web/20261226022629id_/https://swccg.com/wiki/index.php?oldid=326732&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ad57ccfdbc02aa659d8338baf105838939ee993c0ad86f9c181e5296cb29e79a"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326736&action=raw": {
@@ -266215,12 +266256,15 @@
   "capture": "https://web.archive.org/web/20261225233920/https://swccg.com/wiki/index.php?oldid=326882&action=raw",
   "job_id": "spn2-95463ed16bca0ad95c1c3f5e32bb76a82d3915be",
   "last": "2026-12-25T23:43:18Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T23:43:18Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-26T02:28:29Z",
+   "bytes": 1453,
+   "capture_id": "https://web.archive.org/web/20261225233920id_/https://swccg.com/wiki/index.php?oldid=326882&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "acb919d5bd059891546a8549cedaa2f33b2e53e803c8c0b3058e2215a59c1d6c"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326883&action=raw": {
@@ -278225,12 +278269,15 @@
   "capture": "https://web.archive.org/web/20261225234215/https://swccg.com/wiki/index.php?title=Talk%3AAssault_Rifle_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306929&action=raw",
   "job_id": "spn2-656725f99be7e511aaa9a57e6f14e3d91ff2cac4",
   "last": "2026-12-25T23:43:45Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T23:43:45Z",
-   "defer": "manpc",
-   "error": "capture HTTP 503"
+   "at": "2026-12-26T02:28:22Z",
+   "bytes": 1500,
+   "capture_id": "https://web.archive.org/web/20261225234215id_/https://swccg.com/wiki/index.php?title=Talk%3AAssault_Rifle_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306929&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b7085e8ea7a9bdbcdf4db6124bffa878283c9986acf2804a3fc1ab92ee576169"
   }
  },
  "https://wiki.swccg.com/index.php?title=Talk%3ABlack_2_%28V%29_%28Virtual_Set_1%3A_Legacy%29_%28Premium_Edition%29&oldid=306928&action=raw": {
