@@ -57,6 +57,11 @@ def test_other_cards_under_the_old_starting_effects():
         "Crossfire", "Professor (V) (Set 9)"]
 
 
+def test_starting_effects_that_took_shields_only():
+    d = deck("2007-03-31", "Thrown Back (V) (Virtual Set 8: Jabba's Court) (Remastered 2006)", outside=["Crossfire"])
+    assert [f[:2] for f in tn.findings(VS, d, {})] == [("not-a-shield", "Crossfire")]
+
+
 def test_known_findings():
     rows = [line.split("\t") for line in tn.KNOWN.read_text("utf-8").splitlines() if line and not line.startswith("#")]
     assert rows and all(len(r) == 3 and all(r) for r in rows)
