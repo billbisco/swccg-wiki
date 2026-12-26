@@ -74728,6 +74728,14 @@
    "sha256": "360102c0948910b0f5dc93270f64f40852dbbfd6e5be5c5f86bf7aed3148b908"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/395eeb00b1759b8fe300.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-0f14760ce61c1c82c70890836b95bd8a01c4c552",
+  "last": "2026-12-26T08:20:31Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/396bac25c959296d9680.wiki": {
   "capture": "https://web.archive.org/web/20261130074220/https://raw.githubusercontent.com/billbisco/swccg-wiki/010124473d8434f3a745e6643c21b6782d44abcd/authoring/pilots/611/drafts/396bac25c959296d9680.wiki",
   "job_id": "spn2-50181343e04cfe3ca26a6baa078d0d57873dd29a",
@@ -77841,6 +77849,14 @@
    "method": "sha256",
    "sha256": "3aedc546949114c16e26c1ef6ddf218ce48b1261915f710ee6264d4d3a41d210"
   }
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/a38cf6e773e7f26a783a.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-14122fb01376cdac70ee42c7a5d55d01c12558df",
+  "last": "2026-12-26T08:20:50Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/a48457e74dc32a496ebc.wiki": {
   "capture": "https://web.archive.org/web/20261130222425/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/a48457e74dc32a496ebc.wiki",
@@ -95767,7 +95783,14 @@
   "capture": "",
   "job_id": "spn2-e0677320f963b3c9c7925a0ff0094a77b5ec0e6c",
   "last": "2026-10-26T01:26:40Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-26T08:16:14Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17444/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17452/": {
@@ -95873,7 +95896,14 @@
   "capture": "",
   "job_id": "spn2-af97c8e73d47d7bfc81e5a4de9060aa50b3f2fb1",
   "last": "2026-10-26T01:27:21Z",
-  "status": "pending",
+  "settled": {
+   "at": "2026-12-26T08:16:14Z",
+   "by": "https://www.stephenskilton.com/decktech_archives/17512/",
+   "reason": "forwarding alias; the target it forwards to is verified",
+   "ticket": 1515,
+   "was": "pending"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://stevetotheizz0.github.io/decktech_archives/17520/": {
@@ -263851,6 +263881,21 @@
   "status": "pending",
   "tries": 1
  },
+ "https://swccg.com/wiki/index.php?oldid=326385&action=raw": {
+  "capture": "https://web.archive.org/web/20261226081701/https://swccg.com/wiki/index.php?oldid=326385&action=raw",
+  "job_id": "spn2-0204acb2781ef90862b83a5df05c092f9de0a946",
+  "last": "2026-12-26T08:20:38Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:20:38Z",
+   "bytes": 2036,
+   "capture_id": "https://web.archive.org/web/20261226081701id_/https://swccg.com/wiki/index.php?oldid=326385&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b70daff3365183e7b9d9e4978abdf8b75b0945eacb9804b597722231d334e11d"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=326386&action=raw": {
   "capture": "https://web.archive.org/web/20261129195003/https://swccg.com/wiki/index.php?oldid=326386&action=raw",
   "job_id": "spn2-1cb5739a52ab2f738e0c72d22991f6ef380e779c",
@@ -266552,9 +266597,9 @@
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T07:46:51Z",
+   "at": "2026-12-26T08:21:07Z",
    "defer": "manpc",
-   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326843&action=raw": {
@@ -268363,6 +268408,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "2fcb2e953dde37a9c4dc30b534f58241dab85bcc2383aadfea032398ce0ce8c5"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=327060&action=raw": {
+  "capture": "https://web.archive.org/web/20261226081907/https://swccg.com/wiki/index.php?oldid=327060&action=raw",
+  "job_id": "spn2-6f12039eba60ea6429094ccf1ab7fa0d36e7d9cd",
+  "last": "2026-12-26T08:20:59Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:20:59Z",
+   "bytes": 2186,
+   "capture_id": "https://web.archive.org/web/20261226081907id_/https://swccg.com/wiki/index.php?oldid=327060&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b82e6f500c12cd987c4fc279431c78c5196af943e4776be6ea484da0285efb7a"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=327064&action=raw": {
@@ -276800,6 +276860,18 @@
    "sha256": "7e933e3439fef7bf78e90ef8598a0050d14a2cc52eb11e72bb8733dc5b2978d5"
   }
  },
+ "https://wiki.swccg.com/index.php?oldid=307332&action=raw": {
+  "capture": "https://web.archive.org/web/20261226082015/https://swccg.com/wiki/index.php?oldid=307332&action=raw",
+  "job_id": "spn2-0794293ad1ccc97d94326b704412f2eb9174068d",
+  "last": "2026-12-26T08:21:04Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:21:04Z",
+   "defer": "manpc",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  }
+ },
  "https://wiki.swccg.com/index.php?oldid=307334&action=raw": {
   "capture": "https://web.archive.org/web/20261207162416/https://swccg.com/wiki/index.php?oldid=307334&action=raw",
   "job_id": "spn2-1a174fac92bf2b46ca4a144ca459f45f908fe3f6",
@@ -276917,6 +276989,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "bddb71ff5298ef42681a57c74793588d5490a69cf42293ef5012ccd460747840"
+  }
+ },
+ "https://wiki.swccg.com/index.php?oldid=307345&action=raw": {
+  "capture": "https://web.archive.org/web/20261226081827/https://swccg.com/wiki/index.php?oldid=307345&action=raw",
+  "job_id": "spn2-521742ea7c92f263f0325a4923e91c6390c47524",
+  "last": "2026-12-26T08:20:46Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:20:46Z",
+   "bytes": 5315,
+   "capture_id": "https://web.archive.org/web/20261226081827id_/https://swccg.com/wiki/index.php?oldid=307345&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c11259f4a1bf1b037ee8c920e7a6fb436f46adceaab7be2d6edf8ae5ccca2c81"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307346&action=raw": {
