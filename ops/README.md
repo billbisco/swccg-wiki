@@ -219,6 +219,33 @@ systemctl is-failed logrotate.service; ls -l /etc/swccg-longban/longban.log*
 # undo: rm /etc/systemd/system/logrotate.service.d/swccg-longban.conf && systemctl daemon-reload
 ```
 
+### The working copy the jobs run from (#625)
+
+`/opt/swccg-ops/repos/swccg-wiki` was a full clone: 13 GB on the main disk. Every backup commit came into it too, although no job reads `pages/` or `preservation/` there. `server/small_clone.sh` puts a small clone at the same path: last commit only, file contents when they are needed, and only the folders the jobs use (`ops`, `tools`, `chrome`, `wiki`, `tests`, the files directly in `authoring/`, and five folders under it). About 100 MB to begin with; `done.json` lets it grow to about half a gigabyte before Git's own clean-up brings it back. **A new job that needs another folder: add it to `FOLDERS` in the script and run `git sparse-checkout add <folder>` in the clone.**
+
+Run it as root when `claude-625-chain` has ended and no backup is going. It checks both, holds the timers, waits for running jobs and never stops one. At the end the timers run again, also after a failure.
+
+```
+cp /opt/swccg-ops/repos/swccg-wiki/ops/server/small_clone.sh /root/    # a copy: the clone itself is moved
+systemctl is-active claude-625-chain swccg-backup                       # both must say inactive
+bash /root/small_clone.sh prepare      # clones beside the old one, about 100 MB; nothing else changes
+bash /root/small_clone.sh switch       # waits up to 70 minutes for the archive.org backup job
+
+# look at it
+du -sh /opt/swccg-ops/repos/*          # swccg-wiki about 100 MB, swccg-wiki.full 13 GB
+systemctl list-timers 'swccg-*' 'archive-droid-*'
+journalctl -u swccg-wayback -n 30      # after its next run: "pushed N updates"
+systemctl start swccg-settings-drift swccg-infobox-daily && systemctl is-failed swccg-settings-drift swccg-infobox-daily
+
+# way back, at any time before delete-old
+bash /root/small_clone.sh back
+
+# only after a Wayback run has pushed and a nightly backup has ended well (07:15 UTC): frees 13 GB
+bash /root/small_clone.sh delete-old
+```
+
+`delete-old` first keeps the files that Git does not know in `/opt/swccg-ops/repos/swccg-wiki.untracked.tgz`. After it, `prepare` can still make a new small clone, for example when this one has grown. A full clone can be had from GitHub at any time.
+
 ## Where the wiki's data lives on gemp (moved 2026-12-08, #1504)
 
 Everything the live and staging wiki keep on disk is on gemp's 200 GB Hetzner volume (`/mnt/HC_Volume_107153504`, `/dev/sdb`), bind-mounted back onto the old paths by `/etc/fstab` (`bind,nofail,x-systemd.requires-mounts-for=...`). Containers, compose files and nginx did not change; the paths are the same, only the disk under them moved ([swccg-guild/work#1504](https://github.com/swccg-guild/work/issues/1504)).
