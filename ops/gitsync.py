@@ -78,10 +78,13 @@ def keep_big_pack(repo: Path) -> None:
     The server clone holds a pack of about 4 GB on the root disk. A clean-up that Git
     starts by itself rewrites every pack into a new one and needs that space again until
     it is done, more than the disk has free (swccg-guild/work#625). With this setting it
-    only joins the small packs. A value that somebody set on purpose is kept.
+    only joins the small packs. From version 2.54 Git cleans up in another way by default,
+    which does not look at that setting, so the way is set too. A value that somebody set
+    on purpose is kept.
     """
-    if git(repo, "config", "--get", "gc.bigPackThreshold", check=False, capture=True).returncode:
-        git(repo, "config", "gc.bigPackThreshold", BIG_PACK)
+    for key, value in (("gc.bigPackThreshold", BIG_PACK), ("maintenance.strategy", "gc")):
+        if git(repo, "config", "--get", key, check=False, capture=True).returncode:
+            git(repo, "config", key, value)
 
 
 def _reset_to_origin_locked(repo: Path) -> None:
