@@ -102,7 +102,7 @@
 <h2>Combos</h2>
 {{{combos}}}}}{{#if:{{{rulings|}}}|<nowiki />
 <h2>Rulings</h2>
-{{{rulings}}}}}{{#if:{{{pulled_by|}}}|<nowiki />
+{{{rulings}}}}}{{#ifeq:{{{decks|}}}|none||{{Card decks/data/{{#expr:{{PAGEID}} mod 512}}}}}}{{#if:{{{pulled_by|}}}|<nowiki />
 <h2>Pulled by</h2>
 {{{pulled_by}}}}}{{#if:{{{pulls|}}}|<nowiki />
 <h2>Pulls</h2>
