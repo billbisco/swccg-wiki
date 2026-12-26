@@ -17,5 +17,11 @@ assert g("Padmé Naberrie (V)", "Light", T) == "Padme Naberrie" and g("R4-E1 (Ar
 assert g("Hoth: Ice Plains (5th Marker) (V) (Virtual Block 6)", "Dark", T) == "Hoth: Ice Plains (5th Marker)" and g("No Such Card", "Dark", T) is None
 T = {("hansolo", "Light"): "Han... Solo", ("=Han... Solo", "Light"): "Han... Solo", ("=Han Solo", "Light"): "Han Solo"}
 assert g("Han Solo (V)", "Light", T) == "Han Solo" and g("Han... Solo", "Light", T) == "Han... Solo"
+T = {("alter", "Dark"): "Alter", ("page", "Alter (Dark) (Coruscant)"): "Alter (Coruscant)"}                   # two cards with one title: the finder's name
+assert g("Alter (Dark) (Coruscant)", "Dark", T) == "Alter (Coruscant)" and g("Alter (V)", "Dark", T) == "Alter"
+import same_title as M
+assert [M.gemp_id(x) for x in ("1_71o", "1_71*", "213_49o1", "203_31^", None, "x")] == ["1_71", "1_71", "213_49", "203_31", None, None]
+c.CARD.update({"A": {"set": "Premiere Unlimited", "released": "1996"}, "B": {"set": "Premiere Limited", "released": "December 1995"}, "C": {"set": "First Anthology", "released": "May 1994"}, "D": {"set": "Virtual Set 16: Revenge Of The Sith", "released": "2007"}})
+assert M.label(["A", "B", "C"]) == "Premiere" and M.label(["D"]) == "Virtual Set 16"
 assert not re.search(r"\| *[^|{}]* \}\}", K.CARD_DECKS)                              # a parser function cuts a blank at the end of its text
 print("ok")
