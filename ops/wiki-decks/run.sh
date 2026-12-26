@@ -9,7 +9,10 @@ set -e
 BASE=/opt/swccg-ops/wiki-decks                         # repo/ = clone of billbisco/swccg-wiki (authoring and ops only)
 DATA=/mnt/HC_Volume_107153504/wiki-decks               # work/ = page copies and report.tsv, out/ = what nginx serves, index/
 exec 9>"$DATA/lock"; flock -n 9 || { echo "already running"; exit 0; }
+old=$(cksum < "$0")
 git -C "$BASE/repo" pull -q --ff-only || echo "no update of the program: going on with the one here"
+# The shell goes on with the file it has opened: after an update of this script it starts again, once.
+[ "$old" = "$(cksum < "$0")" ] || [ -n "$AGAIN" ] || { exec 9>&-; AGAIN=1 exec sh "$0"; }
 export GEMP_FORK=/opt/gemp-swccg GEMP_UPSTREAM=/nonexistent PYTHONDONTWRITEBYTECODE=1   # the cards that Play has
 rc=0; index=new
 python3 "$BASE/repo/authoring/decks/gemp_files.py" --work "$DATA/work" --out "$DATA/out" --hold-local "$DATA/hold-local.txt" \
