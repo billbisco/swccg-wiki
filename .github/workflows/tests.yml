@@ -1,0 +1,73 @@
+name: Tests
+
+# The converter, the deck tools, the page checks and the backup programs, on every pull request that touches them.
+# Reads no wiki: the tests work on fixtures. The repository is huge, so only the folders the tests need are fetched.
+on:
+  pull_request:
+    paths:
+      - "authoring/**"
+      - "ops/**"
+      - "tests/**"
+      - "tools/**"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Python tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.md
+            /authoring/*.*
+            /authoring/characteristics/
+            /authoring/decklist_v3/
+            /authoring/decks/
+            /authoring/encyclopedia/
+            /authoring/gemp-data/
+            /authoring/tests/
+            /ops/
+            /tests/
+            /tools/
+      # The converter compares the card texts with GEMP's own; swccg-gemp is public
+      - uses: actions/checkout@v4
+        with:
+          repository: billbisco/swccg-gemp
+          path: .gemp
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            src/gemp-swccg-cards
+            docs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pytest==9.1.1 Pillow requests
+      - name: Converter, deck tools and page checks
+        env:
+          GEMP_FORK: ${{ github.workspace }}/.gemp
+          GEMP_UPSTREAM: /nonexistent
+          PYTHONPATH: tools
+        shell: bash  # with pipefail
+        # A folder named here has to exist, and a test that finds no GEMP is skipped: neither may pass unnoticed
+        run: |
+          python -m pytest -q -rs authoring/tests authoring/decks tests/test_gemp_files.py tests/test_nightly_index.py | tee "$RUNNER_TEMP/out.txt"
+          ! grep -q "^SKIPPED.*GEMP_FORK" "$RUNNER_TEMP/out.txt"
+      - name: Backup and server programs
+        if: success() || failure()
+        run: python -m unittest discover -s ops/tests

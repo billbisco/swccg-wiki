@@ -36,15 +36,15 @@ class KeptAddresses(unittest.TestCase):
 
 class RemovedAddressesFail(unittest.TestCase):
     def test_personal_and_possibly_live_addresses_fail(self):
-        for a in ["", "", "",
-                  "", "", "someone123@aol.com"]:
+        for a in ["jane.doe@decipher.com", "jane.doe@example.com", "j_doe@example.org",
+                  "player42@example.net", "director@playerscommittee.example", "someone123@aol.com"]:
             with self.subTest(a=a):
                 self.assertTrue(E.email_flags(f"By [mailto:{a} Name]"), a)
                 self.assertTrue(L.email_flags(f"Contact {a}"), a)
                 self.assertTrue(W.lint(f"Contact {a}"), a)
 
     def test_case_insensitive(self):
-        self.assertTrue(E.email_flags(""))
+        self.assertTrue(E.email_flags("Jane.Doe@DECIPHER.COM"))
         self.assertEqual(E.email_flags("CEO@DECIPHER.COM"), [])
 
 
@@ -96,7 +96,7 @@ class FileScan(unittest.TestCase):
             root = Path(d)
             (root / "pages").mkdir()
             (root / "pages" / "good.wiki").write_text("Write to ceo@decipher.com.\n", encoding="utf-8")
-            (root / "pages" / "bad.wiki").write_text("Mail \n", encoding="utf-8")
+            (root / "pages" / "bad.wiki").write_text("Mail jane.doe@example.com\n", encoding="utf-8")
             bad = E.scan_tree(root)
             self.assertEqual([Path(p).name for p, _ in bad], ["bad.wiki"])
             self.assertFalse(E.report(bad, "test"))
