@@ -134,6 +134,12 @@ def _grab(src: str, fn: str) -> list[str]:
     return out
 
 
+def _until(src: str) -> str:
+    """"2023-02-20" of an older text: the day it was replaced (the second date of its TextState); else ""."""
+    m = re.search(r"LocalDate\.of\([\d, ]+\),\s*LocalDate\.of\((\d+), (\d+), (\d+)\)", src)
+    return "%04d-%02d-%02d" % tuple(map(int, m.groups())) if m else ""
+
+
 @lru_cache(maxsize=None)
 def classes() -> dict[str, dict]:
     """Every card class of swccg-gemp (GEMP_FORK): game texts, `extends`, title, side."""
@@ -153,6 +159,7 @@ def classes() -> dict[str, dict]:
                     "ds": " ".join(_grab(s, "setLocationDarkSideGameText")),
                     "extends": f"{ext.group(1)}_{ext.group(2)}{ext.group(3)}" if ext else "",
                     "title": t.group(1).strip() if t else tc.group(1).replace("_", " ") if tc else "",
+                    "until": _until(s),
                     "shield": bool(re.search(r"extends\s+AbstractDefensiveShield\b", s)),
                     "side": "Dark" if "/dark/" in p.replace(os.sep, "/") else "Light" if "/light/" in p.replace(os.sep, "/") else ""}
     return out

@@ -1,6 +1,7 @@
 """authoring/decks/gemp_files.py: the parts that need no wiki and no GEMP."""
-import sys, tempfile, unittest
+import re, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "authoring"), str(ROOT / "authoring" / "decks")]
@@ -55,6 +56,37 @@ class GempFiles(unittest.TestCase):
         self.assertTrue(F.more_cards(card % "1_1" + shield, card % "1_1"))
         self.assertTrue(F.more_cards(card % "1_1" * 2, card % "1_1"))
         self.assertFalse(F.more_cards(card % "1_1" + shield, card % "1_1o" + shield))
+
+    def test_an_original_gets_the_versions_of_its_page(self):
+        import gemp_version as gv
+        states = {"212_3": {"until": ""}, "212_3o": {"until": "2023-02-20"}}
+        with mock.patch.object(gv, "class_of", lambda c: {"601_9": "200_47"}.get(c, c)), mock.patch.object(gv, "classes", lambda: states), \
+                mock.patch.object(gv, "class_texts", lambda c, drop: words):
+            words = ""
+            self.assertEqual([F.printing(c) for c in ("200_47", "200_47o1", "200_47ai", "601_9", "2291_9", "12_BACK")],
+                             ["200_47", "200_47", "200_47ai", "200_47", "1291_9", "12_BACK"])
+            rows = [("Wokling (V)", "", "200_47o", "id", True), ("A", "", "1_1", "stand-in", False), ("Two texts", "", "3_7", "id", True), ("Two texts (old)", "", "3_7o", "id", True),
+                    ("Not in GEMP", "", None, "", False), ("Another card", "", "5_5", "id", True)]
+            v = F.page_versions(rows)
+            self.assertEqual(v, {"200_47": "200_47o", "5_5": "5_5"})
+            up = '<deck>\n<card blueprintId="200_47^" title="Wokling"/><card title="A" blueprintId="1_1o"/><card blueprintId="3_7"/><cardOutsideDeck blueprintId="200_47"/><cardOutsideDeck blueprintId="13_54"/></deck>'
+            new = F.with_versions(up, v, "A -- deck")
+            self.assertEqual(re.findall('blueprintId="(.*?)"', new), ["200_47o", "1_1o", "3_7", "200_47o", "13_54"])
+            self.assertEqual(re.sub("<!--.*?-->|\\s", "", new), re.sub("\\s", "", up.replace("200_47^", "200_47o").replace("200_47\"", "200_47o\"")))
+            self.assertIn("<!-- version: 200_47o for 200_47 -->", new)
+            self.assertNotIn("--", re.sub("<!--|-->", "", new))
+            self.assertIsNone(F.with_versions(new, v, "A -- deck"))   # nothing left to change
+            self.assertIsNone(F.with_versions(up, {}, "A deck"))
+            aurra = '<deck><card blueprintId="%s"/></deck>'
+            self.assertIsNone(F.with_versions(aurra % "212_3", {"212_3": "212_3o"}, "2026 European Championship A"))
+            self.assertIsNone(F.with_versions(aurra % "212_3", {"212_3": "212_3o"}, "2023 Worlds A"))
+            self.assertIn('"212_3o"', F.with_versions(aurra % "212_3", {"212_3": "212_3o"}, "2022 Worlds A"))
+            self.assertIn('"212_3"', F.with_versions(aurra % "212_3o", {"212_3": "212_3"}, "2026 European Championship A"))
+
+    def test_the_day_an_older_text_was_replaced(self):
+        import gemp_version as gv
+        self.assertEqual(gv._until('TextState("x", LocalDate.of(2020, 3, 22), LocalDate.of(2023, 2, 20)));'), "2023-02-20")
+        self.assertEqual(gv._until('TextState("x", LocalDate.of(2020, 3, 22), null));'), "")
 
     @staticmethod
     def noted(*uploads):
