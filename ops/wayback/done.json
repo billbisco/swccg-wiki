@@ -716,42 +716,50 @@
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030903.gif": {
-  "capture": "https://web.archive.org/web/20261208053901/http://forfeitzero.comicgenesis.com/comics/20030903.gif",
+  "capture": "https://web.archive.org/web/20261220054758/http://forfeitzero.comicgenesis.com/comics/20030903.gif",
   "job_id": "spn2-b93c5066c7cf705ce706fa491fd8f0c99ef2c8e1",
   "last": "2026-12-08T05:47:31Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:47:31Z",
-   "capture_id": "https://web.archive.org/web/20261208053901id_/http://forfeitzero.comicgenesis.com/comics/20030903.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101204921 (no capture at 20261208053901)"
+   "adopted_from": "https://web.archive.org/web/20261208053901/http://forfeitzero.comicgenesis.com/comics/20030903.gif",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T17:36:03Z",
+   "bytes": 37322,
+   "capture_id": "https://web.archive.org/web/20261220054758id_/http://forfeitzero.comicgenesis.com/comics/20030903.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "34f67faa7977e6ee54b7584faca55e87d8de16bbb2caf9a4d6c74232f3e18a08"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030905.gif": {
   "capture": "https://web.archive.org/web/20261208055115/http://forfeitzero.comicgenesis.com/comics/20030905.gif",
   "job_id": "spn2-6b6e0d42935b432a55a4aedab1f39e786da90380",
   "last": "2026-12-08T05:59:12Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:59:12Z",
+   "at": "2026-12-26T17:35:38Z",
+   "bytes": 30349,
    "capture_id": "https://web.archive.org/web/20261208055115id_/http://forfeitzero.comicgenesis.com/comics/20030905.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261102202900 (no capture at 20261208055115)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3eb51262e74f14704010b2b3c2c57e155c642025c708e6d9c9692ad6038e23b5"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030908.gif": {
   "capture": "https://web.archive.org/web/20261208060200/http://forfeitzero.comicgenesis.com/comics/20030908.gif",
   "job_id": "spn2-388b41b25c76a9234b699f6fc74eedfe51154f33",
   "last": "2026-12-08T06:10:58Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T06:10:58Z",
+   "at": "2026-12-26T17:35:28Z",
+   "bytes": 38425,
    "capture_id": "https://web.archive.org/web/20261208060200id_/http://forfeitzero.comicgenesis.com/comics/20030908.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101205513 (no capture at 20261208060200)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "56edd36033aa5b3410cff9f74d869d982df69e523ed41030524f1ed02703a338"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030910.gif": {
@@ -74411,7 +74419,12 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:36:41Z",
+   "adopt": {
+    "at": "2026-12-26T17:36:13Z",
+    "capture": "https://web.archive.org/web/20261208053215/https://memory-alpha.fandom.com/wiki/File:Decipher_logo.png",
+    "result": "redirects off the capture: https://web.archive.org/web/20261208053215id_/https://memory-alpha.fandom.com/wiki/Decipher?file=Dec"
+   },
+   "at": "2026-12-26T17:36:07Z",
    "capture_id": "https://web.archive.org/web/20261208053216id_/https://memory-alpha.fandom.com/wiki/File:Decipher_logo.png",
    "method": "strict",
    "reason": "redirects to another capture 20261208053215 (no capture at 20261208053216)"
@@ -87576,10 +87589,15 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:48:11Z",
+   "adopt": {
+    "at": "2026-12-26T17:35:48Z",
+    "capture": "https://web.archive.org/web/20261008212025/https://starwars.fandom.com/wiki/File:Decipher.jpg",
+    "result": "capture HTTP 403"
+   },
+   "at": "2026-12-26T17:35:43Z",
    "capture_id": "https://web.archive.org/web/20261208054517id_/https://starwars.fandom.com/wiki/File:Decipher.jpg",
    "method": "strict",
-   "reason": "redirects to another capture 20261208054516 (no capture at 20261208054517)"
+   "reason": "redirects to another capture 20261008212025 (no capture at 20261208054517)"
   }
  },
  "https://starwars.fandom.com/wiki/First_Anthology": {
@@ -124434,6 +124452,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html": {
+  "capture": "https://web.archive.org/web/20261226173109/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
+  "job_id": "spn2-a31ab447247fc79d3c84376a04a0e1f73a971f4a",
+  "last": "2026-12-26T17:35:02Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:35:02Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html": {
   "capture": "https://web.archive.org/web/20261021044836/https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html",
   "last": "2026-11-04T23:00:17Z",
@@ -129240,6 +129269,17 @@
    "sha256": "b5d004d88c562382ae15e4c3d19d22b8a366dff678be5956d9eb0ea3e506ef43"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-alderaan-regionals-brett-bailey-ls-old-allies.html": {
+  "capture": "https://web.archive.org/web/20261226173222/https://swccg.com/snapshots/pc/2021-alderaan-regionals-brett-bailey-ls-old-allies.html",
+  "job_id": "spn2-6b3a49349880ecc7ce603a8deead0600996cd76c",
+  "last": "2026-12-26T17:35:06Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:35:06Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-conor-britain-ls-rescue-the-princess-v.html": {
   "capture": "https://web.archive.org/web/20261226133620/https://swccg.com/snapshots/pc/2021-alderaan-regionals-conor-britain-ls-rescue-the-princess-v.html",
   "job_id": "spn2-11cdeb183ca47da4a0ddeae9ef10f9fa5e76a8eb",
@@ -129765,6 +129805,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-tatooine-regionals-eric-garchow-ls-diplo.html": {
+  "capture": "https://web.archive.org/web/20261226173442/https://swccg.com/snapshots/pc/2021-tatooine-regionals-eric-garchow-ls-diplo.html",
+  "job_id": "spn2-c358d01f86bf3c8adea904ad603c46a72ed5c139",
+  "last": "2026-12-26T17:35:13Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:35:13Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-tatooine-regionals-jerry-heine-ls-communing-obi-wan.html": {
   "capture": "https://web.archive.org/web/20261226144929/https://swccg.com/snapshots/pc/2021-tatooine-regionals-jerry-heine-ls-communing-obi-wan.html",
   "job_id": "spn2-623e4dd06be47cdcee8375bb0737ed84144f8408",
@@ -129828,6 +129879,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T11:56:43Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ls-ebo.html": {
+  "capture": "https://web.archive.org/web/20261226173253/https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ls-ebo.html",
+  "job_id": "spn2-24de463a95a4964f627e1cc5dba59bae71247c9f",
+  "last": "2026-12-26T17:35:09Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:35:09Z",
    "defer": "cdx-batch"
   }
  },
