@@ -51,13 +51,13 @@ class QueueOrderTests(unittest.TestCase):
 class IACopyDemotionTests(unittest.TestCase):  # #1375 D3
     OWN_IA = "https://swccg.com/wiki/images/0/00/Has_copy.png"
     OWN = "https://swccg.com/wiki/images/a/ab/No_copy.png"
-    SNAP_IA = "https://swccg.com/snapshots/forum/p1.html"
+    SNAP_IA = "https://swccg.com/snapshots/forum/scan1.pdf"  # an HTML snapshot is no longer held back (#1565)
     OUT = ["https://a.com/1", "https://b.com/1"]
 
     def test_outside_then_own_without_copy_then_anything_with_a_copy(self):
         q = [self.OWN_IA, self.SNAP_IA, self.OUT[0], self.OWN, self.OUT[1], "https://c.com/old"]
         done = {"https://c.com/old": {"status": "retry"}}
-        covered = {"swccg-wiki-images-0/00/Has_copy.png", "swccg-com-snapshots/forum/p1.html"}
+        covered = {"swccg-wiki-images-0/00/Has_copy.png", "swccg-com-snapshots/forum/scan1.pdf"}
         self.assertEqual([self.OUT[0], self.OUT[1], "https://c.com/old", self.OWN, self.OWN_IA, self.SNAP_IA],
                          W.order_queue(q, done, covered))
 
