@@ -1,8 +1,8 @@
-'''Anything Goes''' is a constructed [[GEMP]] environment on [https://play.swccg.com/ play.swccg.com]<ref name="play" />: every set and every older text GEMP has is legal, the collection is the player's constructed card pool, and the intended deck size is 40&ndash;60 cards. Its definition calls it the default format for casual and AI play.<ref name="gemp" /> Casual tables and AI tables on this instance are meant to default to this environment. [[Open]] stays in the format list for current-virtual constructed play.
+'''Anything Goes''' is a constructed [[GEMP]] environment on [https://play.swccg.com/ play.swccg.com]<ref name="play" />: every set and every older text GEMP has is legal, the collection is the player's constructed card pool, and a deck has 10&ndash;60 cards. Its definition calls it the default format for casual and AI play.<ref name="gemp" /> Casual tables and AI tables on this instance are meant to default to this environment. [[Open]] stays in the format list for current-virtual constructed play.
 
 * '''Type:''' casual
 * '''Defined by:''' play.swccg.com
-* '''Card pool:''' Decipher, Reflections Gold, and current, Legacy and original virtual sets, with their older texts; 40&ndash;60 cards
+* '''Card pool:''' Decipher, Reflections Gold, and current, Legacy and original virtual sets, with their older texts; 10&ndash;60 cards
 * '''GEMP:''' ''Anything Goes'' (<code>anything_goes</code>) on play.swccg.com; none on the Players Committee GEMP
 
 == Card pool ==
@@ -15,14 +15,16 @@ The format allows these GEMP set numbers:<ref name="gemp-dec2026" />
 * replaced and blanked current Virtual cards (701 and 702)
 * older texts of Legacy cards (2200&ndash;2292), and older texts of single cards, such as a card as first printed. No other format has these.
 
-A deck must have at least 40 and at most 60 cards.<ref name="gemp" /><ref name="lib" />
+A deck must have at least 10 and at most 60 cards. Whoever opens a table can also choose one exact deck size, from 10 to 1,000 cards. Until December 2026 the least was 40.<ref name="gemp-small" />
+
+With a small deck, the starting hand is 8 cards or as many as the deck has, but the last card always stays in the [[Life Force#Reserve Deck|Reserve Deck]]. A deck of 10 can start a game: an [[Objective]] with three cards it deploys, a Starting Interrupt with three Effects, a Starting Effect, and one card left as [[Life Force]].<ref name="gemp-small-tests" /> As in every format, a player loses when Reserve Deck, Force Pile and Used Pile are all empty; an empty Reserve Deck alone is not a loss.
 
 The definition sets <code>skipFormatPool</code>. A card must still come from a listed set, but GEMP then skips the format's checks for banned icons, banned rarities and banned cards.<ref name="gemp" /><ref name="dsf" />
 
 Structural checks still apply. A list with both Light and Dark cards, no side, more than one Starting Effect, uniqueness violations, or unrecognizable cards does not start a game. A deck may hold more than one [[Objective]], which no other format allows.<ref name="gemp-dec2026" />
 
 == History ==
-Anything Goes exists only on play.swccg.com; the Players Committee format list does not have it.<ref name="gemp" /><ref name="pc-gemp" /> Further work for this environment (same-side tables, true any-size lists, empty Reserve / short-hand autoloss, and account-stored settings) is listed on [[GEMP planned features]]. No tournament is known to have used it.
+Anything Goes exists only on play.swccg.com; the Players Committee format list does not have it.<ref name="gemp" /><ref name="pc-gemp" /> Small decks came in December 2026.<ref name="gemp-small" /> Further work for this environment is listed on [[GEMP planned features]]. No tournament is known to have used it.
 
 == Tournaments ==
 <!-- format-tournaments:start (generated from formats/registry.json; edit the event pages) -->
@@ -41,7 +43,8 @@ No tournament on [[List of SWCCG tournaments]] is recorded in this format.
 <ref name="play">[https://play.swccg.com/ play.swccg.com], GEMP. Preserved copy: [https://web.archive.org/web/20261009095947/https://play.swccg.com/ Internet Archive].</ref>
 <ref name="gemp">[https://github.com/billbisco/swccg-gemp/blob/16168b26aa0c245d4427f58bbb023338af3cbf6b/src/gemp-swccg-server/src/main/resources/swccgFormats.json swccgFormats.json], GEMP source code (billbisco/swccg-gemp, commit 16168b26), GitHub. Preserved copy: [https://web.archive.org/web/20261021114513/https://swccg.com/snapshots/github/billbisco/swccg-gemp/ec48dc19/swccgFormats.json.html Internet Archive]. Preserved copy: [https://web.archive.org/web/20261022040117/https://github.com/billbisco/swccg-gemp/blob/16168b26aa0c245d4427f58bbb023338af3cbf6b/src/gemp-swccg-server/src/main/resources/swccgFormats.json Internet Archive].</ref>
 <ref name="gemp-dec2026">[https://github.com/billbisco/swccg-gemp/blob/9d2d5dccefc2b0d7f6cb173f150b850e79401811/src/gemp-swccg-server/src/main/resources/swccgFormats.json swccgFormats.json], GEMP source code (billbisco/swccg-gemp, commit 9d2d5dcc, 24 December 2026), GitHub.</ref>
-<ref name="lib">[https://github.com/billbisco/swccg-gemp/blob/16168b26aa0c245d4427f58bbb023338af3cbf6b/src/gemp-swccg-server/src/main/java/com/gempukku/swccgo/game/formats/SwccgoFormatLibrary.java SwccgoFormatLibrary.java], GEMP source code (billbisco/swccg-gemp, commit 16168b26), GitHub. Preserved copy: [https://web.archive.org/web/20261021121011/https://swccg.com/snapshots/github/billbisco/swccg-gemp/ec48dc19/SwccgoFormatLibrary.java.html Internet Archive]. Preserved copy: [https://web.archive.org/web/20261022041206/https://github.com/billbisco/swccg-gemp/blob/16168b26aa0c245d4427f58bbb023338af3cbf6b/src/gemp-swccg-server/src/main/java/com/gempukku/swccgo/game/formats/SwccgoFormatLibrary.java Internet Archive].</ref>
+<ref name="gemp-small">[https://github.com/billbisco/swccg-gemp/blob/52113047fd474d09198b6ff82550bd2211df8475/src/gemp-swccg-server/src/main/resources/swccgFormats.json swccgFormats.json], GEMP source code (billbisco/swccg-gemp, commit 52113047, 26 December 2026), GitHub.</ref>
+<ref name="gemp-small-tests">[https://github.com/billbisco/swccg-gemp/blob/52113047fd474d09198b6ff82550bd2211df8475/src/gemp-swccg-server/src/test/java/com/gempukku/swccgo/ai/SmallDeckTests.java SmallDeckTests.java], GEMP source code (billbisco/swccg-gemp, commit 52113047, 26 December 2026), GitHub.</ref>
 <ref name="dsf">[https://github.com/billbisco/swccg-gemp/blob/c97690ec35ff140229551b0c64b42e6957577d3e/src/gemp-swccg-server/src/main/java/com/gempukku/swccgo/game/formats/DefaultSwccgFormat.java DefaultSwccgFormat.java], GEMP source code (billbisco/swccg-gemp, commit c97690ec), GitHub. Preserved copy: [https://web.archive.org/web/20261025011214/https://raw.githubusercontent.com/billbisco/swccg-gemp/c97690ec35ff140229551b0c64b42e6957577d3e/src/gemp-swccg-server/src/main/java/com/gempukku/swccgo/game/formats/DefaultSwccgFormat.java Internet Archive].</ref>
 <ref name="pc-gemp">[https://github.com/PlayersCommittee/gemp-swccg-public/blob/5e26dd19cc700adbf77de53e0d7b89720c94f03e/src/gemp-swccg-server/src/main/resources/swccgFormats.json swccgFormats.json], GEMP source code (PlayersCommittee/gemp-swccg-public, commit 5e26dd19), GitHub. Preserved copy: [https://web.archive.org/web/20261021130403/https://swccg.com/snapshots/github/PlayersCommittee/gemp-swccg-public/5e26dd19/swccgFormats.json.html Internet Archive].</ref>
 </references>

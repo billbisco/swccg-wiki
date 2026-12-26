@@ -54,6 +54,8 @@ Optional PC label fields — the small labels the Players Committee prints on a 
 
 Optional '''reviews''' — published reviews of this card (fan-site or magazine), one bullet each: reviewer, outlet, date when known, rating if given, a short summary and a brief quote, cited with a <code><nowiki><ref></nowiki></code> carrying the Preserved copy (set '''has_refs'''). Renders as '''Reviews''' after Strategy. Omit when none. Worked: [[Chasm]] (Jeff Hansen, Neglected Card Series).
 
+'''Decks''' — automatic section after Rulings: how many decklists on this wiki name this version of the card, from which years, up to five of those decks, and a link to all decks with any version of the card. It comes from [[Template:Card decks]] (by page number), generated from the deck pages, so changes by hand there are lost. <code>|decks=none</code> hides it.
+
 Optional '''anagram''' — one sentence that the printed title is an anagram of a named person. Renders as '''Anagram'''. Adds [[:Category:Anagrams]]. Omit when none. Link [[Anagrams]] from See also. Worked: [[Nabrun Leids]] → [[Tom Braunlich]].
 
 Optional '''joke''' — a joke in this printing's title, lore or game text, cited (or approved, with the approval on the card's Talk page). Renders as '''Joke''' directly after '''Anagram'''. Adds [[:Category:Jokes]]. Omit when none. Link [[Jokes]] from See also. Worked: [[Swing-And-A-Miss]].
@@ -256,6 +258,8 @@ Every parameter of this template, how many of the 14,788 card pages set it (24 D
 | <code>credits</code> || 208 || shown
 |-
 | <code>dark_icons</code> || 2,149 || shown
+|-
+| <code>decks</code> || 0 || hides an automatic part (<code>none</code>)
 |-
 | <code>dedication</code> || 16 || shown
 |-

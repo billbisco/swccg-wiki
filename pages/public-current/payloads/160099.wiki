@@ -1,0 +1,11 @@
+<includeonly><nowiki />
+<h2>Decks</h2>
+{{#ifeq:{{{n}}}|0|No decklist on this wiki names this version. Other versions of the card are in '''{{formatnum:{{{all}}}}}''' [[Decklists|{{#ifeq:{{{all}}}|1|decklist|decklists}}]].|This card is in '''{{formatnum:{{{n}}}}}''' [[Decklists|{{#ifeq:{{{n}}}|1|decklist|decklists}}]] on this wiki, {{#if:{{{to|}}}|from {{{from}}} to {{{to}}}|{{#ifeq:{{{n}}}|1|from|all from}} {{{from}}}}}{{#if:{{{all|}}}|&#32;({{formatnum:{{{all}}}}} counting its other versions)}}.{{#ifexpr:{{{n}}}>5|&#32;Among them:}}
+* {{{1}}}}}{{#if:{{{2|}}}|
+* {{{2}}}}}{{#if:{{{3|}}}|
+* {{{3}}}}}{{#if:{{{4|}}}|
+* {{{4}}}}}{{#if:{{{5|}}}|
+* {{{5}}}}}{{#if:{{{title|}}}|<nowiki />
+
+[https://swccg.com/play/decks.html?card={{urlencode:{{{title}}}}}&side={{{side}}}&kind=wiki All decks with any version of this card]}}
+</includeonly><noinclude>The Decks section of a card page. [[Template:Card]] shows it after Rulings, from the data pages <code>Template:Card decks/data/0</code> to <code>/511</code>.</noinclude>
