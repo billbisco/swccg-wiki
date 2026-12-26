@@ -195,3 +195,24 @@ def test_modern_virtual_set_0_page_is_not_an_original_slip():
          "set": "Virtual Set 0", "era": "[[Virtual Modern]]", "game_text": gv.classes()["601_249"]["gt"]}
     xml, omitted, err = regen.build(deck("Light", [(1, t)]), {}, {t: (t, f)}, [])
     assert not err and not omitted and 'title="Obi-Wan In Radiant VII"' in xml
+
+
+def test_a_version_that_was_read_and_judged_gets_its_card_without_a_note():
+    """gemp-data/version-verdicts.tsv: the errata slip of Blizzard 1 plays as the current card, not as the printed one (#1574)."""
+    page = "Blizzard 1 (PC Errata 2013 slip)"
+    fields = {"title": "Blizzard 1", "side": "Dark", "type": "Vehicle", "game_text": "May add 2 pilots and 8 passengers."}
+    p = gv.pick(page, fields, "Dark", "3_154o")
+    assert (p.card_id, p.own, p.how) == ("3_154", True, "verdict") and not p.note
+
+
+def test_every_judged_version_names_one_card_and_no_page_twice():
+    rows = [r.split("\t") for r in Path(gv.VERDICTS).read_text("utf-8").splitlines() if r and not r.startswith(("#", "page\t"))]
+    assert all(len(r) == 4 and r[1] in "LD" and re.fullmatch(r"\d+_\d+(ai)?(o\d?|d)?", r[2]) and r[3] for r in rows)
+    assert len({(r[0], r[1]) for r in rows}) == len(rows)
+    missing = {r[2] for r in rows if not gv.class_of(r[2])}
+    assert len(missing) < 12, missing  # cards whose pull request in swccg-gemp is still open
+
+
+def test_a_judged_card_that_swccg_gemp_lacks_is_ignored(monkeypatch):
+    monkeypatch.setattr(gv, "verdicts", lambda: {("Blizzard 1", "D"): "3_154o9"})
+    assert gv.pick("Blizzard 1", {"title": "Blizzard 1", "side": "Dark", "game_text": "x"}, "Dark", "3_154").how != "verdict"

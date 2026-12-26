@@ -4,6 +4,7 @@
 the project's principle: every card version played needs its own GEMP card with the text the players had. An importable
 therefore writes the blueprint of the version the deck page links, not the current card of the same title:
 
+  0. a version that was read and judged: the card in gemp-data/version-verdicts.tsv;
   1. the version page's ids: `|gemp_id=`, then `|card_uid=` (refs and "^" image marks dropped);
   2. an id counts when swccg-gemp has it: a card class, including the text-state classes (`Card1_019o` = 1_19o,
      `Card110_012o`, `Card2_045d`), or a `blueprintMapping.txt` alias line (gemp_map);
@@ -31,6 +32,7 @@ from functools import lru_cache
 import gemp_map
 
 MATCH = 0.95
+VERDICTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gemp-data", "version-verdicts.tsv")
 IDRE = re.compile(r"(?<![0-9A-Za-z_])(\d{1,4}_\d+(?:ai)?(?:o\d?|d)?)(?![0-9A-Za-z])")
 REF = re.compile(r"<ref[^>]*/>|<ref.*?</ref>", re.S)
 
@@ -313,8 +315,23 @@ def _in_target(cid: str | None) -> bool:
 _VERSION = re.compile(r"\s*\((?:Virtual (?:Set|Block)|PC|Decipher)\b[^()]*(?:\([^()]*\))?[^()]*\)")
 
 
+@lru_cache(maxsize=None)
+def verdicts() -> dict[tuple[str, str], str]:
+    """(version page, "L"/"D") -> the card that plays by its text, from gemp-data/version-verdicts.tsv (#1574)."""
+    out = {}
+    with open(VERDICTS, encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith(("#", "page\t")) and line.strip():
+                page, side, cid = line.rstrip("\n").split("\t")[:3]
+                out[(page, side)] = cid
+    return out
+
+
 def pick(page_title: str, fields: dict[str, str], side: str, current: str | None = None) -> Pick:
     """The blueprint for one version page. `current`: what the title resolver would write (the old behaviour)."""
+    read = verdicts().get((page_title, "D" if (side or "").upper().startswith("D") else "L"))
+    if read and _in_target(read) and class_of(read):  # a person compared the texts: before any ratio
+        return Pick(read, True, "verdict")
     ids = ids_of(fields)
     words = page_text(fields)
     line = page_line(page_title, fields, ids)
