@@ -110,7 +110,7 @@ class WorkerRun(unittest.TestCase):
             step("save", url)
             return {"job_id": "job"}
         def confirm(url, e):
-            step("confirm", url); e.update(status="ok", capture=wb + url)
+            step("confirm", url); e.update(status="verified", capture=wb + url)  # the real one checks it too
             return True
         def verify_entry(url, e, get=None):
             step("check", url); e.update(status="verified", verify={"method": "sha256"})
@@ -128,7 +128,7 @@ class WorkerRun(unittest.TestCase):
         log, new, _, _ = self.order_of_a_run(check=refused_verify_retry())
         self.assertEqual(["save", "confirm", "check"], [name for name, _ in log])
         done = json.loads((self.repo / W.DONE).read_text())
-        self.assertEqual("ok", done[new]["status"])
+        self.assertEqual("verified", done[new]["status"])
 
     def test_timeout_escaping_the_run_defers_without_cooldown(self):
         self.stack.enter_context(patch.object(W, "reconcile_recovery_probe",
