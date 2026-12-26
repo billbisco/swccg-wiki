@@ -73,3 +73,11 @@ def test_back_side_text_is_inherited():
     # Card204_032o1_BACK has no text of its own: it extends the back of the first printing
     front, both = sorted({len(t) for t in gv.class_texts("204_32o1")})
     assert both > front
+
+
+def test_a_space_before_the_bracket_is_still_a_text():
+    # Card209_043 writes setGameText ("..."): without it, the text of 2018 (2 Force) stood for the one of 2020 (1 Force)
+    text = ("If Agents Of Black Sun on table, deploy on table. May use 1 Force to ▼ Imperial Square. Once per turn, if Emperor on Coruscant, may draw top card "
+            "of [[Force Pile]] (if during your turn and you occupy three battlegrounds, opponent also loses 1 Force). [Immune to Alter]")
+    f = {"title": "Shadows Of The Empire", "card_uid": "209_43e2", "side": "Dark", "type": "Effect", "set": "Virtual Set 9", "game_text": text}
+    assert gv.pick("Shadows Of The Empire (PC Errata 2020 E card)", f, "Dark", None).card_id == "209_43"
