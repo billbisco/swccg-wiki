@@ -56134,16 +56134,20 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/7007": {
-  "capture": "https://web.archive.org/web/20261225022855/https://www.decktech.net/starwarsccg/deck/7007/",
+  "capture": "https://web.archive.org/web/20261018170213/https://www.decktech.net/starwarsccg/deck/7007/",
   "job_id": "spn2-2864248e98ffc24010ddeab2800874cabf1f5944",
   "last": "2026-12-25T02:35:17Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T02:35:17Z",
-   "capture_id": "https://web.archive.org/web/20261225022855id_/https://www.decktech.net/starwarsccg/deck/7007/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018170213 (no capture at 20261225022855)"
+   "adopted_from": "https://web.archive.org/web/20261225022855/https://www.decktech.net/starwarsccg/deck/7007/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T10:08:18Z",
+   "bytes": 14828,
+   "capture_id": "https://web.archive.org/web/20261018170213id_/https://www.decktech.net/starwarsccg/deck/7007/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8705d69ff8660d58de9844cc4bac75e0864cdaac8cc35520a76ed68a7d7aa8de"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/7018": {
@@ -56189,16 +56193,20 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/7053": {
-  "capture": "https://web.archive.org/web/20261225022956/https://www.decktech.net/starwarsccg/deck/7053/",
+  "capture": "https://web.archive.org/web/20261018171541/https://www.decktech.net/starwarsccg/deck/7053/",
   "job_id": "spn2-775e94f53d11fc46b55ac44bcdad0c4024c9e486",
   "last": "2026-12-25T02:35:40Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T02:35:40Z",
-   "capture_id": "https://web.archive.org/web/20261225022956id_/https://www.decktech.net/starwarsccg/deck/7053/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018171541 (no capture at 20261225022956)"
+   "adopted_from": "https://web.archive.org/web/20261225022956/https://www.decktech.net/starwarsccg/deck/7053/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T10:07:57Z",
+   "bytes": 14011,
+   "capture_id": "https://web.archive.org/web/20261018171541id_/https://www.decktech.net/starwarsccg/deck/7053/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "691bb8b4015a1d1b58951a5c0fbd4b52aac5e5280b1194cf63a4d7c327793928"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/7059": {
@@ -77921,6 +77929,14 @@
   "status": "retry",
   "tries": 1
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/a035489321b1438004cc.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-2d348492d0f29af4ba83b7268c0ec226344308ef",
+  "last": "2026-12-26T10:04:37Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/a17c345e37083352c3c3.wiki": {
   "capture": "https://web.archive.org/web/20261130043140/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/a17c345e37083352c3c3.wiki",
   "job_id": "spn2-10d638de558667a6f28a2a02a37228c9193bb1da",
@@ -78526,9 +78542,10 @@
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/d29aa970033c90525be0.wiki": {
   "capture": "",
+  "error": "error:not-found",
   "job_id": "spn2-a408f3260d243fc597703e9e0244e3fbf2718300",
-  "last": "2026-12-26T09:42:04Z",
-  "status": "pending",
+  "last": "2026-12-26T10:00:38Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/d4170ecad0894e733b75.wiki": {
@@ -82261,7 +82278,7 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T09:15:47Z",
+   "at": "2026-12-26T10:07:40Z",
    "defer": "manpc",
    "error": "no complete answer in 150 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
@@ -264448,6 +264465,21 @@
    "sha256": "74961598d8231e03ac8f6474b6a35049f82c0dcbac6164196e01d79e0b23359b"
   }
  },
+ "https://swccg.com/wiki/index.php?oldid=326434&action=raw": {
+  "capture": "https://web.archive.org/web/20261226100256/https://swccg.com/wiki/index.php?oldid=326434&action=raw",
+  "job_id": "spn2-d4322fbdb5dab55e7ec9bfcd6edab4bb2147d459",
+  "last": "2026-12-26T10:04:44Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T10:04:44Z",
+   "bytes": 2880,
+   "capture_id": "https://web.archive.org/web/20261226100256id_/https://swccg.com/wiki/index.php?oldid=326434&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c2e85cd07271aa3730b23a8735355e0472aae79943c053356109f5c3bc6bbdef"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=326437&action=raw": {
   "capture": "https://web.archive.org/web/20261129173546/https://swccg.com/wiki/index.php?oldid=326437&action=raw",
   "job_id": "spn2-3e3762b85bd03f625770e30b222ca3a8627fbca8",
@@ -277374,12 +277406,15 @@
   "capture": "https://web.archive.org/web/20261226090100/https://swccg.com/wiki/index.php?oldid=307343&action=raw",
   "job_id": "spn2-c3dedbda6a903ff613c2813957143ff07da4ad2a",
   "last": "2026-12-26T09:02:33Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T09:02:33Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T10:04:57Z",
+   "bytes": 5430,
+   "capture_id": "https://web.archive.org/web/20261226090100id_/https://swccg.com/wiki/index.php?oldid=307343&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ca72020602f0b1975d699374f7e9853ab49a26b1d03bc7277099bf4ca63b8be6"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307345&action=raw": {
@@ -277641,12 +277676,15 @@
   "capture": "https://web.archive.org/web/20261226082825/https://swccg.com/wiki/index.php?oldid=307366&action=raw",
   "job_id": "spn2-3a88b493e61ec04ba2734e293f5361a9877d12c9",
   "last": "2026-12-26T08:30:40Z",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T09:02:37Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T10:05:06Z",
+   "bytes": 3136,
+   "capture_id": "https://web.archive.org/web/20261226082825id_/https://swccg.com/wiki/index.php?oldid=307366&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c4a1364adb6b127bf4472cc974e80ec0f40b22f39edc322eb11f6a45587f0b31"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307367&action=raw": {
@@ -278780,9 +278818,17 @@
  },
  "https://wiki.swccg.com/index.php?title=Blaster_Rack_%28V%29_%28Virtual_Set_1%29_%28Errata%29&oldid=306903&action=raw": {
   "capture": "https://web.archive.org/web/20261226094126/https://swccg.com/wiki/index.php?title=Blaster_Rack_%28V%29_%28Virtual_Set_1%29_%28Errata%29&oldid=306903&action=raw",
-  "last": "2026-12-26T09:43:15Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T10:00:28Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T10:00:37Z",
+   "bytes": 4597,
+   "capture_id": "https://web.archive.org/web/20261226094126id_/https://swccg.com/wiki/index.php?title=Blaster_Rack_%28V%29_%28Virtual_Set_1%29_%28Errata%29&oldid=306903&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d8f6ab39c47501a0a602b10c3065629b31a40bd664129304e50a6e138231759c"
+  }
  },
  "https://wiki.swccg.com/index.php?title=Blaster_Rack_%28V%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306902&action=raw": {
   "capture": "https://web.archive.org/web/20261202025849/https://swccg.com/wiki/index.php?title=Blaster_Rack_%28V%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306902&action=raw",
@@ -279133,6 +279179,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "c0465940c6c83df26e77c89249c6fffc60c003387e800ee874f9bd3af1001a46"
+  }
+ },
+ "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306821&action=raw": {
+  "capture": "https://web.archive.org/web/20261226100328/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306821&action=raw",
+  "job_id": "spn2-f389be00cabfa8fc1a46c684a471c08fc7a5a32c",
+  "last": "2026-12-26T10:04:52Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T10:04:52Z",
+   "bytes": 6153,
+   "capture_id": "https://web.archive.org/web/20261226100328id_/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29_%28Errata_2%29&oldid=306821&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d9ec0a93e223f7ee38e126afb32591479af766e85530ee3e4c2523fec6ba2397"
   }
  },
  "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Light%29_%28Virtual_Set_1%29&oldid=306823&action=raw": {
