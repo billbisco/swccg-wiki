@@ -14297,6 +14297,7 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
+   "adopt_wait": "2026-12-26T12:54:05Z",
    "at": "2026-12-24T22:47:18Z",
    "capture_id": "https://web.archive.org/web/20261224222406id_/https://www.decktech.net/starwarsccg/deck/12263/",
    "method": "strict",
@@ -15719,29 +15720,37 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/12603": {
-  "capture": "https://web.archive.org/web/20261224224740/https://www.decktech.net/starwarsccg/deck/12603/",
+  "capture": "https://web.archive.org/web/20261018080539/https://www.decktech.net/starwarsccg/deck/12603/",
   "job_id": "spn2-d361c6156d00cb3f79834b999ee20e3031ceb289",
   "last": "2026-12-24T22:54:40Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T22:54:40Z",
-   "capture_id": "https://web.archive.org/web/20261224224740id_/https://www.decktech.net/starwarsccg/deck/12603/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018080539 (no capture at 20261224224740)"
+   "adopted_from": "https://web.archive.org/web/20261224224740/https://www.decktech.net/starwarsccg/deck/12603/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T12:53:52Z",
+   "bytes": 16366,
+   "capture_id": "https://web.archive.org/web/20261018080539id_/https://www.decktech.net/starwarsccg/deck/12603/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ba29e059bb6d0fa6548baa3c807fe9e65701fa907b84b4ee154e5a335738c0a0"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/12608": {
-  "capture": "https://web.archive.org/web/20261224224951/https://www.decktech.net/starwarsccg/deck/12608/",
+  "capture": "https://web.archive.org/web/20261018080509/https://www.decktech.net/starwarsccg/deck/12608/",
   "job_id": "spn2-c5394cc59a2ceabf853b3373fdb8ae100dd1445e",
   "last": "2026-12-24T22:55:08Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T22:55:08Z",
-   "capture_id": "https://web.archive.org/web/20261224224951id_/https://www.decktech.net/starwarsccg/deck/12608/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018080509 (no capture at 20261224224951)"
+   "adopted_from": "https://web.archive.org/web/20261224224951/https://www.decktech.net/starwarsccg/deck/12608/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T12:53:40Z",
+   "bytes": 15358,
+   "capture_id": "https://web.archive.org/web/20261018080509id_/https://www.decktech.net/starwarsccg/deck/12608/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "f0d36a860f67837d9800294c1d4fc1709eef78e6ee2fa09271ccc3a579d0080f"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/12609": {
@@ -15894,16 +15903,20 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/12663": {
-  "capture": "https://web.archive.org/web/20261224230043/https://www.decktech.net/starwarsccg/deck/12663/",
+  "capture": "https://web.archive.org/web/20261018080622/https://www.decktech.net/starwarsccg/deck/12663/",
   "job_id": "spn2-625172d5f38a634aa3809a9c341e2d02d85957ac",
   "last": "2026-12-24T23:06:37Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-24T23:06:37Z",
-   "capture_id": "https://web.archive.org/web/20261224230043id_/https://www.decktech.net/starwarsccg/deck/12663/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018080622 (no capture at 20261224230043)"
+   "adopted_from": "https://web.archive.org/web/20261224230043/https://www.decktech.net/starwarsccg/deck/12663/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T12:53:28Z",
+   "bytes": 15219,
+   "capture_id": "https://web.archive.org/web/20261018080622id_/https://www.decktech.net/starwarsccg/deck/12663/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8182b3884e4addb7c1ca2ef2e4376a7755e2210d1e8e7115c78d685eef3ff12e"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/12665": {
@@ -77305,6 +77318,14 @@
    "sha256": "7ac514ff77114e8b943b929490849209acc0544e46dafeae5636ba95871530c3"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/5706310124da654d609b.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-b3e322d4c6aed3b8adc764e3f58b4643fd1f5a49",
+  "last": "2026-12-26T12:53:15Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/5747b2d0711d8407b7e8.wiki": {
   "capture": "https://web.archive.org/web/20261130080300/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/5747b2d0711d8407b7e8.wiki",
   "job_id": "spn2-d92338503f05069ee342d6918938705e34ba2e2d",
@@ -124533,6 +124554,17 @@
    "sha256": "54d2c41e42ed88895b572507ee0a04d21922df7e7eda420c9d8b106ab377f792"
   }
  },
+ "https://swccg.com/snapshots/pc/2020-mpc-day-1-erich-hawbaker-ls-hidden-base-mains.html": {
+  "capture": "https://web.archive.org/web/20261226124826/https://swccg.com/snapshots/pc/2020-mpc-day-1-erich-hawbaker-ls-hidden-base-mains.html",
+  "job_id": "spn2-c3c92015a403302c16892cab54f1735731f7bc89",
+  "last": "2026-12-26T12:53:00Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T12:53:00Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-greg-shaw-ds-isb.html": {
   "capture": "https://web.archive.org/web/20261226113518/https://swccg.com/snapshots/pc/2020-mpc-day-1-greg-shaw-ds-isb.html",
   "job_id": "spn2-66df287923d3e54c06d10de853ac14d12bbcb2fc",
@@ -128689,6 +128721,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-coruscant-regionals-greg-shaw-ls-ltww-cch.html": {
+  "capture": "https://web.archive.org/web/20261226124923/https://swccg.com/snapshots/pc/2021-coruscant-regionals-greg-shaw-ls-ltww-cch.html",
+  "job_id": "spn2-dcf1b521fd38dd8d4d9a3e97c212b24b4c5a671d",
+  "last": "2026-12-26T12:53:04Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T12:53:04Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-jared-napolitano-ls-communing-qui-gon.html": {
   "capture": "https://web.archive.org/web/20261226122900/https://swccg.com/snapshots/pc/2021-coruscant-regionals-jared-napolitano-ls-communing-qui-gon.html",
   "job_id": "spn2-5ca1ade391e238642c6dc4d2e094e3d7e6244db7",
@@ -128917,6 +128960,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ls-old-allies.html": {
+  "capture": "https://web.archive.org/web/20261226125115/https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ls-old-allies.html",
+  "job_id": "spn2-c488ca9ccb6a2477f32a2630914e6fa3387844f8",
+  "last": "2026-12-26T12:53:11Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T12:53:11Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ds-eops.html": {
   "capture": "https://web.archive.org/web/20261226120621/https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ds-eops.html",
   "job_id": "spn2-d8719435382a32c48ac5a176819a1a753ddee52c",
@@ -128936,6 +128990,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T12:31:10Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-lenny-rubin-ls-diplo.html": {
+  "capture": "https://web.archive.org/web/20261226125111/https://swccg.com/snapshots/pc/2021-us-nationals-lenny-rubin-ls-diplo.html",
+  "job_id": "spn2-1c8e47b47f0ab06b6a9cea2a07108f6508130119",
+  "last": "2026-12-26T12:53:07Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T12:53:07Z",
    "defer": "cdx-batch"
   }
  },
