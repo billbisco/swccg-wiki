@@ -56,14 +56,18 @@ from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
+import functools
 import hashlib
 import html
 import http.client
 import json
 import math
 import re
+import signal
 import socket
 import subprocess
+import threading
 import zlib
 import os
 import sys
@@ -556,6 +560,73 @@ def submit_capture(url: str, entry: dict | None, session: dict) -> dict:
     return {"anonymous_capture": save_anon(url)}
 
 
+class VerifyRetry(Exception):
+    """Transient: try verifying again on a later run. side="capture" means archive.org itself failed
+    (connection refused, 429, 5xx); that does not count against the entry's VERIFY_TRIES and stops
+    the backlog pass for the run. Anything else (source unreachable, capture 403/404) counts."""
+
+    def __init__(self, msg: str, side: str = "source"):
+        super().__init__(msg)
+        self.side = side
+
+
+class CheckTimeout(VerifyRetry):
+    """One check used up its whole time. Says nothing about the capture, so it costs no try."""
+
+    def __init__(self, msg: str):
+        super().__init__(msg, side="capture")
+
+
+# A socket timeout limits one wait, not the check: an answer that trickles in can hold a check for
+# as long as it likes. On 25 Dec 2026 that kept 18 runs busy until systemd killed them, 12 of them on
+# the same page again and again (swccg-guild/work#1359).
+CHECK_SECONDS = float(os.environ.get("WAYBACK_CHECK_SECONDS") or 150)
+CHECK_MIN_SECONDS = 15.0
+CHECK_UNTIL: float | None = None  # monotonic; _run sets it shortly after its own deadline
+_CHECK_RUNNING = False
+
+
+@contextlib.contextmanager
+def check_limit(what: str):
+    """Stop the block after CHECK_SECONDS of wall time, or sooner near the end of the run.
+
+    A check inside a check shares the outer limit. Without SIGALRM (Windows) or outside the
+    main thread there is no limit, as before."""
+    global _CHECK_RUNNING
+    if (_CHECK_RUNNING or not hasattr(signal, "setitimer")
+            or threading.current_thread() is not threading.main_thread()):
+        yield
+        return
+    seconds = CHECK_SECONDS
+    if CHECK_UNTIL is not None:
+        seconds = min(seconds, max(CHECK_MIN_SECONDS, CHECK_UNTIL - time.monotonic()))
+
+    def ring(*_):
+        if _CHECK_RUNNING:
+            raise CheckTimeout(f"no complete answer in {seconds:.0f} s: {what[:80]}")
+
+    previous = signal.signal(signal.SIGALRM, ring)
+    _CHECK_RUNNING = True
+    # Rings again: a broad "except" on the way may swallow the first one.
+    signal.setitimer(signal.ITIMER_REAL, seconds, 5)
+    try:
+        yield
+    finally:
+        _CHECK_RUNNING = False
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def limited(check):
+    """The whole call, with all its requests and reads, counts as one check."""
+    @functools.wraps(check)
+    def run_check(what, *args, **kwargs):
+        with check_limit(str(what)):
+            return check(what, *args, **kwargs)
+    return run_check
+
+
+@limited
 def capture_ok(capture: str) -> bool:
     req = urllib.request.Request(wire_url(capture), headers={"User-Agent": UA})
     try:
@@ -565,7 +636,7 @@ def capture_ok(capture: str) -> bool:
     except urllib.error.HTTPError as error:
         archive_response(capture, error.code, error.headers)
         return False
-    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException, ValueError):
+    except (CheckTimeout, urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException, ValueError):
         archive_transport_failed(capture)
         return False
 
@@ -679,6 +750,7 @@ def cdx_rows(original: str, ts: str) -> list[list[str]]:
     return rows[1:] if rows and rows[0] and rows[0][0] == "timestamp" else rows
 
 
+@limited
 def strict_check(capture: str, get=None, cdx=None) -> tuple[bool, str]:
     """(True, "ok") only for a capture that really exists; else (False, reason).
     Raises VerifyRetry(side="capture") when archive.org throttles or is down (try later)."""
@@ -714,16 +786,6 @@ def strict_check(capture: str, get=None, cdx=None) -> tuple[bool, str]:
             return True, "ok"
     return False, f"CDX statuscode {rows[0][1] if len(rows[0]) > 1 else '?'} at {ts}"
 CLOUDFLARE_RX = re.compile(r"<title>\s*(?:Just a moment\.\.\.|Attention Required! \| Cloudflare)|cf-chl-|challenge-platform", re.I)
-
-
-class VerifyRetry(Exception):
-    """Transient: try verifying again on a later run. side="capture" means archive.org itself failed
-    (connection refused, 429, 5xx); that does not count against the entry's VERIFY_TRIES and stops
-    the backlog pass for the run. Anything else (source unreachable, capture 403/404) counts."""
-
-    def __init__(self, msg: str, side: str = "source"):
-        super().__init__(msg)
-        self.side = side
 
 
 class StatusRetry(Exception):
@@ -828,6 +890,7 @@ def _decoder(encoding: str):
     raise VerifyRetry(f"unsupported Content-Encoding {enc}")
 
 
+@limited
 def fetch(url: str) -> dict:
     """GET url; return status, content type, sha256 and size of the whole (decoded) body, and its
     first MAX_BODY bytes."""
@@ -888,6 +951,7 @@ def text_match(a: collections.Counter, b: collections.Counter) -> float:
     return sum((a & b).values()) / total if total else 1.0
 
 
+@limited
 def verify(url: str, capture: str, get=None) -> tuple[str, dict]:
     """Compare a capture with its live source. Returns ("verified" | "unverified", details).
     Raises VerifyRetry when either side could not be fetched (try again later)."""
@@ -898,6 +962,8 @@ def verify(url: str, capture: str, get=None) -> tuple[str, dict]:
                               "reason": why}
     try:
         cap = get(id_url(capture))
+    except CheckTimeout:
+        raise
     except VerifyRetry as ex:
         raise VerifyRetry(f"capture: {ex}", side="capture") from ex
     if cap["status"] != 200:  # 429/5xx = archive.org throttling or outage; 403/404 = this capture's problem
@@ -984,13 +1050,47 @@ def adopt_other_capture(url: str, e: dict, status: str, info: dict, get=None) ->
 ADOPT_SECONDS = 60           # per run: unverified rows that may adopt another capture (#1340)
 
 
+ADOPT_WAIT = timedelta(hours=6)  # a page that gave no answer lets the others go first
+
+
 def adoption_candidates(done: dict) -> list[str]:
     """Unverified rows whose capture only redirected to another capture and that were not tried yet."""
+    def waiting(e):
+        since = (e.get("verify") or {}).get("adopt_wait")
+        return bool(since) and now() - parse(since) < ADOPT_WAIT
     rows = [u for u, e in done.items() if isinstance(e, dict) and e.get("status") == "unverified"
             and e.get("capture") and not batch_checked(u)
-            and not (e.get("verify") or {}).get("adopt")
+            and not (e.get("verify") or {}).get("adopt") and not waiting(e)
             and other_capture(e, e.get("verify") or {})]
     return sorted(rows, key=lambda u: done[u].get("last", ""), reverse=True)
+
+
+def adopt_slot(control, done: dict, changed: dict, deadline: float) -> None:
+    """Step 1b: one adoption try per row, for ADOPT_SECONDS. Every row is saved before the next one,
+    and a row without an answer waits ADOPT_WAIT, so the same page can't take every run."""
+    stop = min(deadline - 120, time.monotonic() + ADOPT_SECONDS)
+    for url in adoption_candidates(done):
+        if time.monotonic() > stop:
+            break
+        go_on = True
+        try:
+            verify_entry(url, done[url])
+        except VerifyRetry as ex:
+            print("ADOPT-DEFER", url, str(ex)[:80], flush=True)
+            done[url]["verify"] = {**(done[url].get("verify") or {}), "adopt_wait": iso(now())}
+            go_on = isinstance(ex, CheckTimeout)  # a refusal is about archive.org, not this page
+        except Paused:
+            raise
+        except Exception as ex:  # noqa: BLE001 - one bad row never ends the run (#1375)
+            print("ADOPT-ERR", url, f"{type(ex).__name__}: {ex}"[:80], flush=True)
+            info = dict(done[url].get("verify") or {})
+            info["adopt"] = {"at": iso(now()), "result": f"{type(ex).__name__}"}
+            done[url]["verify"] = info
+        changed[url] = done[url]
+        control.checkpoint(done, control.initial_done)
+        if not go_on:
+            break
+        time.sleep(VERIFY_GAP_S)
 
 
 def verify_entry(url: str, e: dict, get=None) -> bool:
@@ -1639,6 +1739,11 @@ def recheck_replay_only(done: dict, changed: dict, deadline: float) -> None:
         e = done[url]
         try:
             ok, why = strict_check(e["capture"])
+        except CheckTimeout as ex:
+            print("RECHECK-DEFER", url, str(ex)[:80], flush=True)
+            e["verify"]["rechecked"] = iso(now())  # asked again after RECHECK_AFTER; the others go on
+            changed[url] = e
+            continue
         except VerifyRetry:
             print("archive.org not answering; replay-only recheck stops", flush=True)
             break
@@ -1878,6 +1983,8 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     control.initial_done = json.loads(json.dumps(done))
     restored = control.restore_updates(done)
     deadline = time.monotonic() + minutes * 60
+    global CHECK_UNTIL
+    CHECK_UNTIL = deadline + 30
     changed: dict[str, dict] = dict(restored)
     apply_verify_inbox(control, done, changed, allowed_urls=scope)
     errors_in_row = 0
@@ -1992,26 +2099,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
     # 1b. #1340: unverified rows whose capture only redirected to another capture of the URL get one
     #     adoption try, in a short slot of their own (the backlog in step 4 rarely gets time)
     if scope is None and getattr(control, "state", {}).get("mode", "healthy") == "healthy":
-        adopt_stop = min(deadline - 120, time.monotonic() + ADOPT_SECONDS)
-        for url in adoption_candidates(done):
-            if time.monotonic() > adopt_stop:
-                break
-            try:
-                if verify_entry(url, done[url]):
-                    changed[url] = done[url]
-            except VerifyRetry as ex:
-                print("ADOPT-DEFER", url, str(ex)[:80], flush=True)
-                break
-            except Paused:
-                raise
-            except Exception as ex:  # noqa: BLE001 - one bad row never ends the run (#1375)
-                print("ADOPT-ERR", url, f"{type(ex).__name__}: {ex}"[:80], flush=True)
-                info = dict(done[url].get("verify") or {})
-                info["adopt"] = {"at": iso(now()), "result": f"{type(ex).__name__}"}
-                done[url]["verify"] = info
-                changed[url] = done[url]
-            time.sleep(VERIFY_GAP_S)
-        control.checkpoint(done, control.initial_done)
+        adopt_slot(control, done, changed, deadline)
 
     # 2. save what is new or due a retry
     submitted: list[str] = []
@@ -2181,6 +2269,7 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             try:
                 if confirm(url, done[url]):
                     changed[url] = done[url]
+                    control.checkpoint(done, control.initial_done)
             except StatusRetry as ex:
                 print("CONFIRM-DEFER", url, str(ex)[:80], flush=True)
                 submitted.clear()
@@ -2221,13 +2310,17 @@ def _run(repo: Path, minutes: float, control: Control, *, native_object_ids=None
             if ex.side == "capture":
                 mark_verify_deferred(done[url], str(ex))
                 changed[url] = done[url]
+                control.checkpoint(done, control.initial_done)
             print("VERIFY-DEFER backlog", url, str(ex)[:80], flush=True)
+            if isinstance(ex, CheckTimeout):
+                continue  # only this page; it waits RETRY_AFTER
             break
         except Paused:
             raise
         except Exception as ex:  # noqa: BLE001 - one bad row never ends the run (#1375)
             item_error(url, done[url], ex, "VERIFY-ERR")
             changed[url] = done[url]
+        control.checkpoint(done, control.initial_done)
         time.sleep(VERIFY_GAP_S)
 
     # 4b. re-check verified captures that CDX did not list yet
@@ -2396,7 +2489,7 @@ def finish_pace(control, outcome: str) -> None:
 
 def run(repo: Path, minutes: float, *, native_object_ids=None) -> None:
     """One exclusive owner; provider/auth pauses survive Git resets and restarts."""
-    global ACTIVE_CONTROL
+    global ACTIVE_CONTROL, CHECK_UNTIL
     try:
         with Control(control_directory(repo), AUTH) as control:
             if native_object_ids is not None:
@@ -2476,6 +2569,7 @@ def run(repo: Path, minutes: float, *, native_object_ids=None) -> None:
                             # Keep the primary pause/failure even if storage is broken.
                             print("REGISTRY-REPAIR-ERR", type(repair_error).__name__, flush=True)
                 ACTIVE_CONTROL = None
+                CHECK_UNTIL = None
                 previously_verified = {u for u,e in control.initial_done.items()
                                        if e.get("status") == "verified"}
                 control.reconcile(control.done, previously_verified)
