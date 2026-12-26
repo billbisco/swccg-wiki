@@ -38,9 +38,9 @@ R += [
     F("Episode I Closed Environment", "closed", "decipher-special", "only cards with the Episode I icon", "2001 – 2002", decipher=True, pc=True, also=["Type II (players)", "Episode I Only Environment"]),
     F("First Anthology Sealed", "sealed", "decipher-special", "one First Anthology box per player", "1997", decipher=True),
 ]
-# --- Players Committee championship constructed
+# --- Players Committee championship constructed. Dates are the release days of the sets (4 December 2006 is only the date of the remastered sheets)
 for n, d in [(1, "9 March 2002"), (2, "1 June 2002"), (3, "20 September 2002"), (4, "5 February 2003"), (5, "June 2003"), (6, "12 January 2004"),
-             (7, "4 December 2006"), (8, "4 December 2006"), (13, "6 August 2007"), (16, "15 August 2008"), (17, "6 February 2009")]:
+             (7, "16 July 2004"), (8, "24 November 2004"), (9, "May 2005"), (10, "17 July 2005"), (11, "24 December 2005"), (12, "9 January 2007"), (13, "6 August 2007"), (16, "15 August 2008"), (17, "6 February 2009")]:
     R.append(F(f"Premiere - Original VS{n}", "constructed", "pc-championship", f"every Decipher card plus original Virtual Sets 1–{n}" if n > 1 else "every Decipher card plus original Virtual Set 1",
                f"from {d}", pc=True, also=[f"POVS{n}"] + (["Original Virtual Open"] if n == 17 else [])))
 R += [
