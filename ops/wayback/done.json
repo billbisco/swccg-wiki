@@ -57207,16 +57207,20 @@
   }
  },
  "http://www.decktech.net/starwarsccg/deck/7459": {
-  "capture": "https://web.archive.org/web/20261225024045/https://www.decktech.net/starwarsccg/deck/7459/",
+  "capture": "https://web.archive.org/web/20261018162544/https://www.decktech.net/starwarsccg/deck/7459/",
   "job_id": "spn2-8527cd6c2714cbb54ba6d5d4d5676516a325156a",
   "last": "2026-12-25T02:48:38Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T02:48:38Z",
-   "capture_id": "https://web.archive.org/web/20261225024045id_/https://www.decktech.net/starwarsccg/deck/7459/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261018162544 (no capture at 20261225024045)"
+   "adopted_from": "https://web.archive.org/web/20261225024045/https://www.decktech.net/starwarsccg/deck/7459/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T08:11:30Z",
+   "bytes": 16550,
+   "capture_id": "https://web.archive.org/web/20261018162544id_/https://www.decktech.net/starwarsccg/deck/7459/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3102f6caeb4ade0ff29c59f7a129e62764c8e90cf3926e5f3d789f985385a0c0"
   }
  },
  "http://www.decktech.net/starwarsccg/deck/7461": {
@@ -76068,9 +76072,10 @@
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/07df86593a63f4e09c73.wiki": {
   "capture": "",
+  "error": "error:not-found",
   "job_id": "spn2-bae321c080bab9afca427e77c3a6072df576dc2d",
-  "last": "2026-12-26T07:39:37Z",
-  "status": "pending",
+  "last": "2026-12-26T08:02:56Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/08306252f42ffeaa9795.wiki": {
@@ -76611,6 +76616,14 @@
    "method": "sha256",
    "sha256": "241bb8cdd369d2266429f4c65bda3a7d0774b672aa56965266ab39a6a139060f"
   }
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/3c731bdfa2f698cb55a8.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-259fe62c0dc137b2f604769352678b865fab41ee",
+  "last": "2026-12-26T08:07:55Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/3cd7d53429a5c9cb0f8c.wiki": {
   "capture": "https://web.archive.org/web/20261203124528/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/3cd7d53429a5c9cb0f8c.wiki",
@@ -77655,6 +77668,14 @@
    "method": "sha256",
    "sha256": "1ca2eb08e831468dc211ff9502e63cac6273b86b075c90c0bd76fe6e6789e677"
   }
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/94af557443dcac853411.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-920e6f97a5a070d0fa86de109da1db34bf260352",
+  "last": "2026-12-26T08:08:23Z",
+  "status": "retry",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/94b618a73fe4fbd5a60c.wiki": {
   "capture": "https://web.archive.org/web/20261127172600/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/94b618a73fe4fbd5a60c.wiki",
@@ -82061,7 +82082,7 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-26T07:18:21Z",
+   "at": "2026-12-26T08:10:56Z",
    "defer": "manpc",
    "error": "no complete answer in 150 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
@@ -264300,6 +264321,21 @@
    "sha256": "6ce1eab66213b4b7e0c2b7a65dd8b652fdb6ad0aa0d04a876745c0bcd78ef1dc"
   }
  },
+ "https://swccg.com/wiki/index.php?oldid=326449&action=raw": {
+  "capture": "https://web.archive.org/web/20261226080417/https://swccg.com/wiki/index.php?oldid=326449&action=raw",
+  "job_id": "spn2-7d8ae2d2377bb6e459cfb8af8d1978a842956fa9",
+  "last": "2026-12-26T08:08:04Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:08:04Z",
+   "bytes": 2628,
+   "capture_id": "https://web.archive.org/web/20261226080417id_/https://swccg.com/wiki/index.php?oldid=326449&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b70b32f4848594c7324c7abeab24310c2532fcf74223d847de7611176565faad"
+  }
+ },
  "https://swccg.com/wiki/index.php?oldid=326451&action=raw": {
   "capture": "",
   "job_id": "spn2-78dd569024e218446577ac226796f689aa12c69b",
@@ -278481,6 +278517,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "bf711671ab041d4f72efb23b7c4961ba4b05f4dcfe84782f872c400d981eb750"
+  }
+ },
+ "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29_%28Errata%29&oldid=306822&action=raw": {
+  "capture": "https://web.archive.org/web/20261226080622/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29_%28Errata%29&oldid=306822&action=raw",
+  "job_id": "spn2-69ee2240779f5063f2d49ceb47257b44b42cdf5f",
+  "last": "2026-12-26T08:08:19Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T08:08:19Z",
+   "bytes": 6176,
+   "capture_id": "https://web.archive.org/web/20261226080622id_/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29_%28Errata%29&oldid=306822&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c0465940c6c83df26e77c89249c6fffc60c003387e800ee874f9bd3af1001a46"
   }
  },
  "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Light%29_%28Virtual_Set_1%29&oldid=306823&action=raw": {
@@ -292812,17 +292863,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17444/": {
-  "capture": "https://web.archive.org/web/20261225090358/https://www.stephenskilton.com/decktech_archives/17444/",
+  "capture": "https://web.archive.org/web/20261027133353/https://www.stephenskilton.com/decktech_archives/17444/",
   "job_id": "spn2-32415f23d08a4de27bf98f4303bd8e5828cf81be",
   "last": "2026-12-25T09:07:42Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "adopt_wait": "2026-12-26T02:06:50Z",
-   "at": "2026-12-25T09:07:42Z",
-   "capture_id": "https://web.archive.org/web/20261225090358id_/https://www.stephenskilton.com/decktech_archives/17444/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261027133353 (no capture at 20261225090358)"
+   "adopted_from": "https://web.archive.org/web/20261225090358/https://www.stephenskilton.com/decktech_archives/17444/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T08:11:17Z",
+   "bytes": 9922,
+   "capture_id": "https://web.archive.org/web/20261027133353id_/https://www.stephenskilton.com/decktech_archives/17444/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "7ad3a8caebe09ddf091ea9721edb21052a4147a7fde9a8cfdc75c621748d153c"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17452/": {
@@ -292936,17 +292990,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17512/": {
-  "capture": "https://web.archive.org/web/20261225093725/https://www.stephenskilton.com/decktech_archives/17512/",
+  "capture": "https://web.archive.org/web/20261027133425/https://www.stephenskilton.com/decktech_archives/17512/",
   "job_id": "spn2-c69e732cb229e7bc9d372ea82999a140fd2def9c",
   "last": "2026-12-25T09:42:21Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "adopt_wait": "2026-12-26T01:49:06Z",
-   "at": "2026-12-25T13:10:24Z",
-   "capture_id": "https://web.archive.org/web/20261225093725id_/https://www.stephenskilton.com/decktech_archives/17512/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261027133425 (no capture at 20261225093725)"
+   "adopted_from": "https://web.archive.org/web/20261225093725/https://www.stephenskilton.com/decktech_archives/17512/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T08:11:04Z",
+   "bytes": 11830,
+   "capture_id": "https://web.archive.org/web/20261027133425id_/https://www.stephenskilton.com/decktech_archives/17512/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d02bdc233b7ded58519206950ef5464fa5e9e99fa9cc341bd0d37361005ac5f2"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17520/": {
