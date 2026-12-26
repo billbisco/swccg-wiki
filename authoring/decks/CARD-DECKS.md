@@ -15,6 +15,15 @@ and that link when another version of the card is played; a card that nobody pla
 
 Why 512 pages: a change of one data page makes the wiki rebuild the card pages that use it, about 29. One data page for all would rebuild all 14,800.
 
+## Two cards with one title
+
+28 titles belong to two different cards of one side (Alter of Premiere and of Coruscant). GEMP's "Find decks" calls them "Alter (Premiere)" and
+"Alter (Coruscant)", and the link of a card page names the one. The list is `same-title-cards.json` in swccg-gemp, written from the wiki's version table:
+
+    DECKS_DIR=index CH_DATA=index/cards python3 src/same_title.py --gemp /path/to/swccg-gemp
+
+Run it when `SameTitlesTests` of swccg-gemp names a card that is missing, and commit the file there. `gtitle.py` reads it from the GEMP folder that the job is given.
+
 ## When it writes
 
 - Every night: only the data pages that name a deck which was renamed, deleted or put on hold.
