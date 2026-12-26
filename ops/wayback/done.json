@@ -78649,6 +78649,14 @@
    "sha256": "801fb671854f2814cfb41b25dbfd941effb19a50c4b3e34a3493f5b64ebe5aef"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/f32a1474e8d015642cd0.wiki": {
+  "capture": "",
+  "error": "error:not-found",
+  "job_id": "spn2-1912d33682183bc166eb4cbe6bb76bfabeca5912",
+  "last": "2026-12-26T05:31:16Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/f3be7db9daf49015707e.wiki": {
   "capture": "https://web.archive.org/web/20261129113234/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/f3be7db9daf49015707e.wiki",
   "job_id": "spn2-5331a90d707fb2d2a58843c744f9d75a0e58e5c5",
@@ -210749,12 +210757,14 @@
   "capture": "https://web.archive.org/web/20261127093238/https://swccg.com/wiki/images/1/1e/Open_QMC_Norregaard_LS_2015_EC.txt",
   "last": "2026-12-03T23:59:41Z",
   "note": "already archived within 30d",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T03:59:18Z",
-   "defer": "manpc",
-   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T05:32:45Z",
+   "capture_id": "https://web.archive.org/web/20261127093238id_/https://swccg.com/wiki/images/1/1e/Open_QMC_Norregaard_LS_2015_EC.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/1/1e/Players_Committee_NextGen_deckboxes_4.jpg": {
@@ -211868,13 +211878,16 @@
  },
  "https://swccg.com/wiki/images/2/24/2017_Endor_Grand_Prix_Day_1_Matt_Sokol_LS.png": {
   "capture": "https://web.archive.org/web/20261126023304/https://swccg.com/wiki/images/2/24/2017_Endor_Grand_Prix_Day_1_Matt_Sokol_LS.png",
-  "last": "2026-12-03T14:14:09Z",
+  "dead_capture": "https://web.archive.org/web/20261126023304/https://swccg.com/wiki/images/2/24/2017_Endor_Grand_Prix_Day_1_Matt_Sokol_LS.png",
+  "last": "2026-12-26T05:04:22Z",
   "note": "already archived within 30d",
-  "status": "ok",
-  "tries": 1,
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-03T14:14:09Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T05:34:22Z",
+   "method": "strict",
+   "reason": "file differs from the source"
   }
  },
  "https://swccg.com/wiki/images/2/24/2018_Canto_Royale_tournament_poster.jpg": {
@@ -226174,11 +226187,14 @@
   "capture": "https://web.archive.org/web/20261125234243/https://swccg.com/wiki/images/5/5f/Open_Combat_Readiness_%28V%29_Wirfs_DS_2_4.txt",
   "last": "2026-12-03T21:41:09Z",
   "note": "already archived within 30d",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-03T21:41:09Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T05:33:01Z",
+   "capture_id": "https://web.archive.org/web/20261125234243id_/https://swccg.com/wiki/images/5/5f/Open_Combat_Readiness_%28V%29_Wirfs_DS_2_4.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/5/5f/Open_WYS_Zhang_LS_2015_Worlds.txt": {
@@ -238049,13 +238065,16 @@
  },
  "https://swccg.com/wiki/images/9/94/2017_Endor_Grand_Prix_Day_1_Matt_Sokol_DS.png": {
   "capture": "https://web.archive.org/web/20261125220256/https://swccg.com/wiki/images/9/94/2017_Endor_Grand_Prix_Day_1_Matt_Sokol_DS.png",
-  "last": "2026-12-03T14:25:52Z",
+  "dead_capture": "https://web.archive.org/web/20261125220256/https://swccg.com/wiki/images/9/94/2017_Endor_Grand_Prix_Day_1_Matt_Sokol_DS.png",
+  "last": "2026-12-26T05:03:45Z",
   "note": "already archived within 30d",
-  "status": "ok",
-  "tries": 1,
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-03T14:25:52Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T05:33:45Z",
+   "method": "strict",
+   "reason": "file differs from the source"
   }
  },
  "https://swccg.com/wiki/images/9/94/2018_European_Championship_Day_3_command_cards.pdf": {
@@ -250964,11 +250983,14 @@
   "capture": "https://web.archive.org/web/20261201011449/https://swccg.com/wiki/images/c/cd/Open_Senate_Anis_LS_2016_Worlds.txt",
   "last": "2026-12-03T21:31:04Z",
   "note": "already archived within 30d",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-03T21:31:04Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T05:33:16Z",
+   "capture_id": "https://web.archive.org/web/20261201011449id_/https://swccg.com/wiki/images/c/cd/Open_Senate_Anis_LS_2016_Worlds.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/c/cd/Scott_Lingrell_2025_World_Championship_4_October_1603.jpg": {
@@ -254962,13 +254984,16 @@
  },
  "https://swccg.com/wiki/images/d/dd/Open_EOps_Anderson_DS_2015_SDGP.txt": {
   "capture": "https://web.archive.org/web/20261203210507/https://swccg.com/wiki/images/d/dd/Open_EOps_Anderson_DS_2015_SDGP.txt",
+  "dead_capture": "https://web.archive.org/web/20261203210507/https://swccg.com/wiki/images/d/dd/Open_EOps_Anderson_DS_2015_SDGP.txt",
   "job_id": "spn2-2c09510162402cdc7f0d135cf48d197fcad97e80",
-  "last": "2026-12-03T21:13:36Z",
-  "status": "ok",
-  "tries": 1,
+  "last": "2026-12-26T05:03:26Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-03T21:13:36Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T05:33:26Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/wiki/images/d/dd/Open_Imperial_Entanglements_Harrison-Tra.txt": {
@@ -260034,12 +260059,14 @@
   "capture": "https://web.archive.org/web/20261126160336/https://swccg.com/wiki/images/f/f3/Open_EOps_Consoli_DS_2015_Worlds.txt",
   "last": "2026-12-04T01:24:25Z",
   "note": "already archived within 30d",
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T03:47:56Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2026-12-26T05:32:30Z",
+   "capture_id": "https://web.archive.org/web/20261126160336id_/https://swccg.com/wiki/images/f/f3/Open_EOps_Consoli_DS_2015_Worlds.txt",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
   }
  },
  "https://swccg.com/wiki/images/f/f3/Open_HD_Smolarek_DS_2016_EC.txt": {
@@ -262715,13 +262742,16 @@
  },
  "https://swccg.com/wiki/images/f/fe/2017_Endor_Grand_Prix_Day_1_Matt_Thornton_DS.png": {
   "capture": "https://web.archive.org/web/20261126151043/https://swccg.com/wiki/images/f/fe/2017_Endor_Grand_Prix_Day_1_Matt_Thornton_DS.png",
-  "last": "2026-12-03T14:22:12Z",
+  "dead_capture": "https://web.archive.org/web/20261126151043/https://swccg.com/wiki/images/f/fe/2017_Endor_Grand_Prix_Day_1_Matt_Thornton_DS.png",
+  "last": "2026-12-26T05:04:05Z",
   "note": "already archived within 30d",
-  "status": "ok",
-  "tries": 1,
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-03T14:22:12Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-26T05:34:05Z",
+   "method": "strict",
+   "reason": "file differs from the source"
   }
  },
  "https://swccg.com/wiki/images/f/fe/ANH-D-programtrap-hires.webp": {
@@ -267717,6 +267747,18 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "a19bdcee0ad7e7fda776f120dec5db08b2a3c62d0b18394b7f0db56e0025a8a6"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=327022&action=raw": {
+  "capture": "https://web.archive.org/web/20261226052801/https://swccg.com/wiki/index.php?oldid=327022&action=raw",
+  "job_id": "spn2-aa38a079dc12272daab94ef85e16d0bd2e45cad2",
+  "last": "2026-12-26T05:31:32Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T05:31:32Z",
+   "defer": "manpc",
+   "error": "capture HTTP 503"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=327024&action=raw": {
@@ -276382,6 +276424,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "2b07cc71e1acc6f855bd23f254c45ac154441fa107d304117a540cf39585e3e7"
+  }
+ },
+ "https://wiki.swccg.com/index.php?oldid=307340&action=raw": {
+  "capture": "https://web.archive.org/web/20261226053150/https://swccg.com/wiki/index.php?oldid=307340&action=raw",
+  "job_id": "spn2-9b859df1d1096c52b6028a4f510537a79ac39b18",
+  "last": "2026-12-26T05:32:15Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T05:32:15Z",
+   "bytes": 3357,
+   "capture_id": "https://web.archive.org/web/20261226053150id_/https://swccg.com/wiki/index.php?oldid=307340&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "bbc223e59c6143fb3b15c2aa1a709ef0b80a8016936ec9abccd1ba7638c4440c"
   }
  },
  "https://wiki.swccg.com/index.php?oldid=307341&action=raw": {
@@ -291847,16 +291904,20 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17291/": {
-  "capture": "https://web.archive.org/web/20261225084802/https://www.stephenskilton.com/decktech_archives/17291/",
+  "capture": "https://web.archive.org/web/20261026010658/https://www.stephenskilton.com/decktech_archives/17291/",
   "job_id": "spn2-a333f7c32c22f00f80ffecef8d7268b10156d558",
   "last": "2026-12-25T08:54:57Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-25T08:54:57Z",
-   "capture_id": "https://web.archive.org/web/20261225084802id_/https://www.stephenskilton.com/decktech_archives/17291/",
-   "method": "strict",
-   "reason": "redirects to another capture 20261026010658 (no capture at 20261225084802)"
+   "adopted_from": "https://web.archive.org/web/20261225084802/https://www.stephenskilton.com/decktech_archives/17291/",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T05:34:49Z",
+   "bytes": 9885,
+   "capture_id": "https://web.archive.org/web/20261026010658id_/https://www.stephenskilton.com/decktech_archives/17291/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4192d54b7954b32a0d7bbd933dfc37fe1cd4e7568c89482d3aa130029da32e47"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/17292/": {
