@@ -426,26 +426,30 @@
   "capture": "https://web.archive.org/web/20261208050614/http://forfeitzero.comicgenesis.com/comics/20030528.gif",
   "job_id": "spn2-fcb0b3f97570066cc44a0d2b2e4491cfa9e13b9e",
   "last": "2026-12-08T05:13:07Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:13:07Z",
+   "at": "2026-12-26T17:44:48Z",
+   "bytes": 35069,
    "capture_id": "https://web.archive.org/web/20261208050614id_/http://forfeitzero.comicgenesis.com/comics/20030528.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101204443 (no capture at 20261208050614)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6d47e14094f552cb40061222bf10055f4c4d47777089b4329f10b8e084645226"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030529.gif": {
   "capture": "https://web.archive.org/web/20261208051607/http://forfeitzero.comicgenesis.com/comics/20030529.gif",
   "job_id": "spn2-9b6faa9a26b003c993a336c0ded59622a60edca0",
   "last": "2026-12-08T05:24:19Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:24:19Z",
+   "at": "2026-12-26T17:44:40Z",
+   "bytes": 36626,
    "capture_id": "https://web.archive.org/web/20261208051607id_/http://forfeitzero.comicgenesis.com/comics/20030529.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101204430 (no capture at 20261208051607)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "7cd4b6cd5c4165f94cb2a975c4bda01bcf9c7d76474b3a74a42155a47e7fa1a2"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030530.gif": {
@@ -691,13 +695,15 @@
   "capture": "https://web.archive.org/web/20261208052820/http://forfeitzero.comicgenesis.com/comics/20030829.gif",
   "job_id": "spn2-0f0304c297a29d3d237637cab25d1bc0221d80dd",
   "last": "2026-12-08T05:36:20Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:36:20Z",
+   "at": "2026-12-26T17:44:16Z",
+   "bytes": 42806,
    "capture_id": "https://web.archive.org/web/20261208052820id_/http://forfeitzero.comicgenesis.com/comics/20030829.gif",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101205551 (no capture at 20261208052820)"
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d0b879aa0fcbb38c680a7ccb3343385964ee1d59eb70f14e6229cb6788b1fd0d"
   }
  },
  "http://forfeitzero.comicgenesis.com/comics/20030901.gif": {
@@ -67625,16 +67631,20 @@
   }
  },
  "https://comic.forfeitzero.com/text/20030915.txt": {
-  "capture": "https://web.archive.org/web/20261208051807/https://comic.forfeitzero.com/text/20030915.txt",
+  "capture": "https://web.archive.org/web/20261101232658/https://comic.forfeitzero.com/text/20030915.txt",
   "job_id": "spn2-2ab9d403c09cccb69496193c83b76faaef949199",
   "last": "2026-12-08T05:24:38Z",
-  "status": "unverified",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-08T05:24:38Z",
-   "capture_id": "https://web.archive.org/web/20261208051807id_/https://comic.forfeitzero.com/text/20030915.txt",
-   "method": "strict",
-   "reason": "redirects to another capture 20261101232658 (no capture at 20261208051807)"
+   "adopted_from": "https://web.archive.org/web/20261208051807/https://comic.forfeitzero.com/text/20030915.txt",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2026-12-26T17:44:30Z",
+   "bytes": 1840,
+   "capture_id": "https://web.archive.org/web/20261101232658id_/https://comic.forfeitzero.com/text/20030915.txt",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "e14f6e1037c30d7aa9fdb3b610231790db538966a8e9a527f959f560430a8e8d"
   }
  },
  "https://comic.forfeitzero.com/text/20030917.txt": {
@@ -106518,6 +106528,7 @@
   "status": "unverified",
   "tries": 1,
   "verify": {
+   "adopt_wait": "2026-12-26T17:45:00Z",
    "at": "2026-12-08T04:24:20Z",
    "capture_id": "https://web.archive.org/web/20261208041908id_/https://www.stephenskilton.com/decktech_archives/reports/2000-11-10-ccw2-syracuse-11-4-2000d1443/",
    "method": "strict",
@@ -129346,6 +129357,28 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ds-map.html": {
+  "capture": "https://web.archive.org/web/20261226174125/https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ds-map.html",
+  "job_id": "spn2-b419236a4e5e18106f376f2ae2c201bcc2f97cc3",
+  "last": "2026-12-26T17:44:04Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:44:04Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ls-communing-qui-gon.html": {
+  "capture": "https://web.archive.org/web/20261226174323/https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ls-communing-qui-gon.html",
+  "job_id": "spn2-b2a3380320ed3ae056283ec12744efadd9854865",
+  "last": "2026-12-26T17:44:07Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:44:07Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ds-invasion.html": {
   "capture": "https://web.archive.org/web/20261226113349/https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ds-invasion.html",
   "job_id": "spn2-999c032e7b60e4c9c66acbf29fb93427bd66991e",
@@ -129948,6 +129981,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html": {
+  "capture": "https://web.archive.org/web/20261226174040/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
+  "job_id": "spn2-c06fdc65c03b96e736ece42f306aaff1eb31ee62",
+  "last": "2026-12-26T17:44:00Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:44:00Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20261226142655/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ls-diplo.html",
   "job_id": "spn2-e964beff9b0c85c06722cd277aa69bd38f3ef9e9",
@@ -130011,6 +130055,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T14:20:16Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html": {
+  "capture": "https://web.archive.org/web/20261226173843/https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html",
+  "job_id": "spn2-9f8b3a0254bb9fbe28a31f56ae4383be7c582647",
+  "last": "2026-12-26T17:43:57Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T17:43:57Z",
    "defer": "cdx-batch"
   }
  },
