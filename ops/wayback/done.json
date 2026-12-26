@@ -75662,9 +75662,10 @@
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/3bf59012d8d3d3032cc282b080e974dbaae327d8/authoring/pilots/611/review-records/drafts/361e3d49e25e7f50e426.wiki": {
   "capture": "",
+  "error": "error:not-found",
   "job_id": "spn2-5e489bbae7c230ba5d47789264fe01e4070fbb80",
-  "last": "2026-12-26T07:36:11Z",
-  "status": "pending",
+  "last": "2026-12-26T07:39:20Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/3bf59012d8d3d3032cc282b080e974dbaae327d8/authoring/pilots/611/review-records/drafts/59a3fa6f24caef09a1d7.wiki": {
@@ -76064,6 +76065,13 @@
    "method": "sha256",
    "sha256": "350282997f473c9569d7e59bf13e35dee42a01960392189bf3d14b9105af8ca3"
   }
+ },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/07df86593a63f4e09c73.wiki": {
+  "capture": "",
+  "job_id": "spn2-bae321c080bab9afca427e77c3a6072df576dc2d",
+  "last": "2026-12-26T07:39:37Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/08306252f42ffeaa9795.wiki": {
   "capture": "https://web.archive.org/web/20261201142247/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/08306252f42ffeaa9795.wiki",
@@ -78527,6 +78535,13 @@
    "sha256": "3a78cac6c134a116cb7d3055e2f0eaef816d371c8b3a2892346d89d54240a2b2"
   }
  },
+ "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/e7a603a4c5f25d635223.wiki": {
+  "capture": "",
+  "job_id": "spn2-b7b6615e9f3c65f26ac6abd60facc2fb8daf97e8",
+  "last": "2026-12-26T07:41:04Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/e8b4fdd64aa33ad923f5.wiki": {
   "capture": "https://web.archive.org/web/20261129135734/https://raw.githubusercontent.com/billbisco/swccg-wiki/cfd5ae0666598422bdf5dcd381b75e8adf6eb795/authoring/pilots/615/prepublication/drafts/e8b4fdd64aa33ad923f5.wiki",
   "job_id": "spn2-85be64780bf05fa5d01795f7c1b47ed3735d6260",
@@ -78979,9 +78994,10 @@
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/eb7d96a599b1cd559d2ed99c3e4eadf992afbf73/authoring/pilots/384/set1-names/drafts/88839324d804.wiki": {
   "capture": "",
+  "error": "error:not-found",
   "job_id": "spn2-4478fc4cae589682bd6b736c7cf4a12f88f8564e",
-  "last": "2026-12-26T07:34:39Z",
-  "status": "pending",
+  "last": "2026-12-26T07:39:35Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/billbisco/swccg-wiki/eb7d96a599b1cd559d2ed99c3e4eadf992afbf73/authoring/pilots/384/set1-names/drafts/bbc3c941f811.wiki": {
@@ -265090,11 +265106,19 @@
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326645&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261226073643/https://swccg.com/wiki/index.php?oldid=326645&action=raw",
   "job_id": "spn2-8a54e2762d70400f9a7cce41c300d27fdc1bd519",
-  "last": "2026-12-26T07:36:42Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T07:39:18Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T07:39:18Z",
+   "bytes": 2517,
+   "capture_id": "https://web.archive.org/web/20261226073643id_/https://swccg.com/wiki/index.php?oldid=326645&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b6b8bafb5891851e1acfb38a5d5aaa84a4233e1b76dc11eea7378c2a436e7494"
+  }
  },
  "https://swccg.com/wiki/index.php?oldid=326647&action=raw": {
   "capture": "https://web.archive.org/web/20261226060928/https://swccg.com/wiki/index.php?oldid=326647&action=raw",
@@ -266483,6 +266507,13 @@
    "method": "sha256",
    "sha256": "60bf241837a462514fd5b6756c37b054de9804e494a16185d7310ee7fb65a704"
   }
+ },
+ "https://swccg.com/wiki/index.php?oldid=326839&action=raw": {
+  "capture": "",
+  "job_id": "spn2-8c775cabd4be739438dcdb3a3100cbf11de83ff8",
+  "last": "2026-12-26T07:40:06Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://swccg.com/wiki/index.php?oldid=326843&action=raw": {
   "capture": "https://web.archive.org/web/20261201095759/https://swccg.com/wiki/index.php?oldid=326843&action=raw",
@@ -268619,11 +268650,19 @@
   }
  },
  "https://swccg.com/wiki/index.php?oldid=331822&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261226073510/https://swccg.com/wiki/index.php?oldid=331822&action=raw",
   "job_id": "spn2-9446c77e1759e00e01cf62b554a87ca2a9fee919",
-  "last": "2026-12-26T07:35:09Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T07:39:33Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T07:39:33Z",
+   "bytes": 9376,
+   "capture_id": "https://web.archive.org/web/20261226073510id_/https://swccg.com/wiki/index.php?oldid=331822&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b6425bf4df9f7a20bce449fbf0006df97db29f32253245ef99838c08943bcc8c"
+  }
  },
  "https://swccg.com/wiki/index.php?oldid=331823&action=raw": {
   "capture": "",
@@ -277370,6 +277409,13 @@
    "sha256": "953bd095f88f726886ac0021893a7639245f4d7e9216da7e21d1cf33380435cb"
   }
  },
+ "https://wiki.swccg.com/index.php?oldid=307397&action=raw": {
+  "capture": "",
+  "job_id": "spn2-fe58024096f75a06ad552028a6e0f222669bedfd",
+  "last": "2026-12-26T07:40:36Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://wiki.swccg.com/index.php?oldid=307398&action=raw": {
   "capture": "https://web.archive.org/web/20261201214426/https://swccg.com/wiki/index.php?oldid=307398&action=raw",
   "job_id": "spn2-375b0780dcbbfcd3607dbedb80e6f1539cd4a089",
@@ -278409,11 +278455,19 @@
   "tries": 1
  },
  "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29&oldid=306820&action=raw": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261226073621/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29&oldid=306820&action=raw",
   "job_id": "spn2-119918f6037a83c186f544cabd727ff3f163eedd",
-  "last": "2026-12-26T07:35:40Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2026-12-26T07:39:25Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-26T07:39:25Z",
+   "bytes": 6264,
+   "capture_id": "https://web.archive.org/web/20261226073621id_/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Dark%29_%28Virtual_Set_1%29&oldid=306820&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "bf711671ab041d4f72efb23b7c4961ba4b05f4dcfe84782f872c400d981eb750"
+  }
  },
  "https://wiki.swccg.com/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Light%29_%28Virtual_Set_1%29&oldid=306823&action=raw": {
   "capture": "https://web.archive.org/web/20261127075458/https://swccg.com/wiki/index.php?title=Fusion_Generator_Supply_Tanks_%28V%29_%28Light%29_%28Virtual_Set_1%29&oldid=306823&action=raw",
