@@ -71517,6 +71517,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/commit/6f54fd7": {
+  "capture": "https://web.archive.org/web/20261227034816/https://github.com/swccgpc/holotable/commit/6f54fd7",
+  "job_id": "spn2-45c31e21d39f5b690430951ec72d07f33236309f",
+  "last": "2026-12-27T03:53:08Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T03:53:08Z",
+   "capture_id": "https://web.archive.org/web/20261227034816id_/https://github.com/swccgpc/holotable/commit/6f54fd7",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/commit/79618fb": {
   "capture": "https://web.archive.org/web/20261208003910/https://github.com/swccgpc/holotable/commit/79618fb",
   "job_id": "spn2-d38f807673be74eea949bdf14e9cfbd75983ba3a",
@@ -83467,9 +83481,9 @@
   "status": "ok",
   "tries": 2,
   "verify": {
-   "at": "2026-12-27T03:19:50Z",
+   "at": "2026-12-27T03:54:52Z",
    "defer": "manpc",
-   "error": "capture: URLError: <urlopen error [Errno 111] Connection refused>"
+   "error": "no complete answer in 97 s: https://res.starwarsccg.org/Resources/Star_Wars_CCG_Collecting_Encyclopedia_3.2."
   }
  },
  "https://res.starwarsccg.org/Resources/swccgcardlist4.0.pdf": {
@@ -107991,17 +108005,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/p1083744.html": {
-  "capture": "https://web.archive.org/web/20261226031649/https://swccg.com/snapshots/forum/p1083744.html",
-  "dead_capture": "https://web.archive.org/web/20261226031649/https://swccg.com/snapshots/forum/p1083744.html",
+  "capture": "https://web.archive.org/web/20261227034552/https://swccg.com/snapshots/forum/p1083744.html",
   "job_id": "spn2-d5018719eb4063221aea2b96c0fc4d012f1ceb1c",
-  "last": "2026-12-27T02:58:02Z",
+  "last": "2026-12-27T03:52:56Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2026-12-27T03:28:02Z",
-   "method": "strict",
-   "reason": "redirects to another capture 20261124040940 (no capture at 20261226031649)"
+   "at": "2026-12-27T03:52:56Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/p1084057.html": {
@@ -132088,6 +132100,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T11:46:46Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-michael-field-ls-no-idea.html": {
+  "capture": "https://web.archive.org/web/20261227035142/https://swccg.com/snapshots/pc/2021-us-nationals-michael-field-ls-no-idea.html",
+  "job_id": "spn2-2d400155e5fd736883a72b0a49588c1515d351b1",
+  "last": "2026-12-27T03:53:12Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T03:53:12Z",
    "defer": "cdx-batch"
   }
  },
