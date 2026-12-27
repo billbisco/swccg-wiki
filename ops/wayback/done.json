@@ -70069,7 +70069,14 @@
   "capture": "",
   "error": "HTTP Error 520: UNKNOWN",
   "last": "2026-10-12T15:09:55Z",
-  "status": "retry",
+  "settled": {
+   "at": "2026-12-27T08:38:54Z",
+   "by": "https://swccg.com/snapshots/forum/t83968.html",
+   "reason": "live Cloudflare-blocked URL; its route C swccg.com snapshot is verified",
+   "ticket": 1515,
+   "was": "retry"
+  },
+  "status": "settled",
   "tries": 2
  },
  "https://ga.de/news/wirtschaft/regional/troisdorfer-spieleverlag-ist-weltweit-erfolgreich_aid-40413839": {
@@ -71127,6 +71134,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/Virtual3-Light/large/planetarydefenses.gif": {
+  "capture": "https://web.archive.org/web/20261227084005/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/Virtual3-Light/large/planetarydefenses.gif",
+  "job_id": "spn2-3ecf6210281b98323fa77e505e5ebd67b7d3e6e5",
+  "last": "2026-12-27T08:43:40Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T08:43:40Z",
+   "capture_id": "https://web.archive.org/web/20261227084005id_/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/Virtual3-Light/large/planetarydefenses.gif",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/CloudCity-Light/large/haven.gif": {
   "capture": "https://web.archive.org/web/20261120015415/https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/CloudCity-Light/large/haven.gif",
   "job_id": "spn2-0d6155896882ceaf617a0cd78b5f35040b8402a4",
@@ -71723,6 +71744,20 @@
   "verify": {
    "at": "2026-11-14T00:19:40Z",
    "capture_id": "https://web.archive.org/web/20261113121305id_/https://github.com/swccgpc/holotable/commit/022435b7929e4de26dafbcb1de2ec1d6d04d2153",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
+ "https://github.com/swccgpc/holotable/commit/0c156d8": {
+  "capture": "https://web.archive.org/web/20261227084224/https://github.com/swccgpc/holotable/commit/0c156d8",
+  "job_id": "spn2-0385eef1523d4f196ccd973706052254773d7a81",
+  "last": "2026-12-27T08:43:57Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T08:43:57Z",
+   "capture_id": "https://web.archive.org/web/20261227084224id_/https://github.com/swccgpc/holotable/commit/0c156d8",
    "index": "cdx",
    "method": "text",
    "text_match": 1.0
@@ -120189,7 +120224,7 @@
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2026-12-27T08:02:35Z",
+   "at": "2026-12-27T08:46:30Z",
    "defer": "manpc",
    "error": "no complete answer in 150 s: https://swccg.com/snapshots/melee/Eweuge.html"
   }
@@ -131632,6 +131667,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-endor-regional-joe-phillips-ls-hidden-base.html": {
+  "capture": "https://web.archive.org/web/20261227083902/https://swccg.com/snapshots/pc/2021-endor-regional-joe-phillips-ls-hidden-base.html",
+  "job_id": "spn2-bb11de3936836c85d4ac0e4c6bdd1eff0b1415af",
+  "last": "2026-12-27T08:43:28Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T08:43:28Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-endor-regional-lee-edwards-ls-tigih.html": {
   "capture": "https://web.archive.org/web/20261227050535/https://swccg.com/snapshots/pc/2021-endor-regional-lee-edwards-ls-tigih.html",
   "job_id": "spn2-1ca8f4545e8649f02096aaea173a670bfcd0a6b6",
@@ -132646,6 +132692,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T12:43:26Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2021-us-nationals-clayton-atkin-ls-ltww-mains.html": {
+  "capture": "https://web.archive.org/web/20261227084116/https://swccg.com/snapshots/pc/2021-us-nationals-clayton-atkin-ls-ltww-mains.html",
+  "job_id": "spn2-5bf488ca184bff465d6d10f51e85dacd85407d0e",
+  "last": "2026-12-27T08:43:44Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T08:43:44Z",
    "defer": "cdx-batch"
   }
  },
