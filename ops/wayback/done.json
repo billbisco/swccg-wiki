@@ -72078,6 +72078,20 @@
   "status": "retry",
   "tries": 1
  },
+ "https://github.com/swccgpc/holotable/commit/335d47f6b929debedbac9376b863af4442469f36": {
+  "capture": "https://web.archive.org/web/20261227105739/https://github.com/swccgpc/holotable/commit/335d47f6b929debedbac9376b863af4442469f36",
+  "job_id": "spn2-8f96ea10acb206228e2f13ead731d34d15265525",
+  "last": "2026-12-27T10:59:51Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T10:59:51Z",
+   "capture_id": "https://web.archive.org/web/20261227105739id_/https://github.com/swccgpc/holotable/commit/335d47f6b929debedbac9376b863af4442469f36",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/commit/3737321adf694fac18bbd5a28a6b69f1b7619e27": {
   "capture": "https://web.archive.org/web/20261202030133/https://github.com/swccgpc/holotable/commit/3737321adf694fac18bbd5a28a6b69f1b7619e27",
   "job_id": "spn2-ba24fd183e36270af8a8f211ff690c854ab9db68",
@@ -72384,6 +72398,20 @@
    "index": "cdx",
    "method": "text",
    "text_match": 1.0
+  }
+ },
+ "https://github.com/swccgpc/holotable/commit/91ca80c51880e683322c125b7a0b6ec807df1ab8": {
+  "capture": "https://web.archive.org/web/20261204100540/https://github.com/swccgpc/holotable/commit/91ca80c51880e683322c125b7a0b6ec807df1ab8",
+  "last": "2026-12-27T10:53:21Z",
+  "note": "already archived within 30d",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T10:53:35Z",
+   "capture_id": "https://web.archive.org/web/20261204100540id_/https://github.com/swccgpc/holotable/commit/91ca80c51880e683322c125b7a0b6ec807df1ab8",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 0.997
   }
  },
  "https://github.com/swccgpc/holotable/commit/92ce15655962edd8d945d41e30409872f8279076": {
@@ -132154,6 +132182,17 @@
    "defer": "cdx-batch"
   }
  },
+ "https://swccg.com/snapshots/pc/2021-endor-regionals-jacy-smith-ds-cct-flip.html": {
+  "capture": "https://web.archive.org/web/20261227105538/https://swccg.com/snapshots/pc/2021-endor-regionals-jacy-smith-ds-cct-flip.html",
+  "job_id": "spn2-1f03f4c37d92a5d680d8e6b96387a06b8133a831",
+  "last": "2026-12-27T10:59:40Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T10:59:40Z",
+   "defer": "cdx-batch"
+  }
+ },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ds-cct-flip.html": {
   "capture": "https://web.archive.org/web/20261227041022/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ds-cct-flip.html",
   "job_id": "spn2-d3f957c79f4996d4450d41d5126889a5c5db3017",
@@ -133271,23 +133310,33 @@
  "https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ds-tdigwatt.html": {
   "capture": "https://web.archive.org/web/20261227001402/https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ds-tdigwatt.html",
   "job_id": "spn2-56db1231337f96f5794f5b167397f53c41dec1a7",
-  "last": "2026-12-27T00:20:38Z",
-  "status": "ok",
+  "last": "2026-12-27T10:50:39Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-27T00:20:38Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-27T10:47:42Z",
+   "bytes": 7121053,
+   "capture_id": "https://web.archive.org/web/20261227001402id_/https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ds-tdigwatt.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "a160ca20a681ebc2ab31ba8f7f2fa5ab09b7a93022ef09d2731eb93f883b8557"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261226171225/https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ls-no-idea.html",
   "job_id": "spn2-98c2da5a4b9afb59db1f7b57817b32fb524c8561",
-  "last": "2026-12-26T17:16:49Z",
-  "status": "ok",
+  "last": "2026-12-27T10:50:39Z",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-26T17:16:49Z",
-   "defer": "cdx-batch"
+   "at": "2026-12-27T10:49:15Z",
+   "bytes": 7121621,
+   "capture_id": "https://web.archive.org/web/20261226171225id_/https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ls-no-idea.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "4af4e3ac0068d1666c1bd9e559df1094961c7963c58527d8f866b3c88efaf01c"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-charlie-arlandson-ds-shadow-collective.html": {
@@ -160892,6 +160941,17 @@
   "tries": 1,
   "verify": {
    "at": "2026-12-26T23:08:42Z",
+   "defer": "cdx-batch"
+  }
+ },
+ "https://swccg.com/snapshots/pc/2024-north-american-continental-championship-jonny-chu-ds-watto.html": {
+  "capture": "https://web.archive.org/web/20261227105117/https://swccg.com/snapshots/pc/2024-north-american-continental-championship-jonny-chu-ds-watto.html",
+  "job_id": "spn2-ab0b65db107482b37e28b0551a309f7615572c6c",
+  "last": "2026-12-27T10:59:36Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2026-12-27T10:59:36Z",
    "defer": "cdx-batch"
   }
  },
