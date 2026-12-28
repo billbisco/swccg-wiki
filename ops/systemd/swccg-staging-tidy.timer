@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly: wake a sleeping staging briefly to blank old IP addresses
+[Timer]
+OnCalendar=Tue *-*-* 10:10:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

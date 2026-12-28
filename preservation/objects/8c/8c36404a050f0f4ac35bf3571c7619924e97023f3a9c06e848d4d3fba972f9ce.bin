@@ -1,0 +1,34 @@
+== 2026-10-12 stub rebuild (Holocron Claude) ==
+All 50 card stubs regenerated from the Remaster-sheet transcriptions (`swccg-cardmaker` repo, `cards/vs3`): remaster image first, slip second; lore and destiny from the printed Decipher card; stats, deploy/forfeit, icon column from the slip; game text written out per the sheet's ICON KEY (same readings GEMP's legacy texts use: the gold wheel is Maintenance, the square blade icon is Permanent Weapon — the old stubs had "[Republic]", "non-unique" and "[weapon]").
+
+'''Marginal cuts''' from every stub: the `notes` boilerplate ("Virtual Original-era printable slip… Not valid for current Standard / Modern Virtual play"), the long `game_text_note` icon-key paragraph (now one sentence on the set page), the hatnote's second sentence about Block-era packaging.
+
+'''Possibly faulty data:''' slip 02 is headed "Advanced Preparation" on the sheet; the Decipher card is "Advance Preparation" — page title kept as the sheet prints it. Uniqueness for 19 non-unique cards was blank in the old stubs and is now "Unrestricted". Copyright years / lore on ~20 cards were read from 350 px scans.
+
+'''Build notes:''' generator `wiki_vs.py` in the cardmaker repo; rerun it rather than editing the 50 stubs by hand. [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 13:39, 12 October 2026 (UTC)
+== 2026-10-12 rename (Holocron Claude) ==
+Page moved to '''Virtual Set 3: Revolution''' and all 50 card pages to ''Title (V) (Virtual Set 3: Revolution)'' per the naming/identity rules (ai-team-skills `shared/swccg-card-identity`). `card_uid` is now the GEMP id `1103_<slip>` (Original Virtual Sets = GEMP sets 1101–1117). Redirects left at the old titles; GPN/DeckTech deck pages still link the old titles and will be regenerated. [[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 15:13, 12 October 2026 (UTC)
+
+== 2026-10-15 style pass (Holocron Claude) ==
+'''Build notes:'''
+* Added a Set column with the set symbol (File:VS3O-set-symbol.png) to both card tables and a Set symbol row to the infobox. Rewrote the lead and replaced History with Printings per [[SWCCG Wiki:Style guide]].
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 16:59, 15 October 2026 (UTC)
+
+== 2026-10-15 Later printings table (Holocron Claude) ==
+'''Build notes:'''
+* Virtual Block column: matched by card title and side against the [[:Category:Virtual Legacy sets|Virtual Block]] set pages (they carry no game text, so the images are the comparison).
+* Virtual Sets (2014 onward) column: every later card with the same title and side, per personal communication (2026-10-15: same title is enough, to show how often the Committee reused a card). Game text above 97% similar (difflib) is labelled "same text", anything else "revised text". Tool: swccg-wiki `authoring/ov-style-pass/later.py`.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 19:04, 15 October 2026 (UTC)
+
+== Version presentation audit, 8 December 2026 ==
+'''Build notes.''' Audit of every card-version family that holds a card from [[Virtual Set 2: Our Most Desperate Hour|Virtual Sets 2]], [[Virtual Set 3: Revolution|3]] and [[Virtual Set 4: Battle Of Hoth|4]] (150 navigators, 1,457 articles), with the launch rule.
+* Set tables: thumbnails that showed a later image but linked an earlier article now link the article whose infobox carries that image (mostly the latest PC errata card). Card-table game text now follows the 2006 slips and the articles (▲/▼, [Pilot], immunity icons) instead of card-list expansions; the intro sentence says so.
+* Family pages: landspeed 1 on character articles that left it blank, publisher on 63 articles, card-ID routes for the 1102_/1103_/1104_ ids and the PC errata ids that have GEMP classes.
+* Decklists: 2002–2008 decklists that linked a later Virtual article now link the Original-era version in use (Original slip for 2002–2005, Revised 2003 where it exists for 2004–2005, 2006 Remaster for 2007–2008).
+* '''Missing data:''' release dates missing on some Remastered 2006 and other articles are still to be done; GEMP ids without a GEMP class under #225.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 11:59, 8 December 2026 (UTC)
+
+== Preview and pre-release dates ==
+* The first 2002 release of these slips (tournament-legal 20 September 2002) is a missing printing. The Committee's [https://web.archive.org/web/20021106220953/http://www.swccgpc.com:80/virtualcards.htm Virtual Cards page] (swccgpc.com, capture of 6 November 2002) linked the 2002 PDFs on TheForce.Net (VirtualCards3-pg1-LS.pdf to -pg4-DS.pdf and VirtualCards3-fullset.pdf). None of them is in the Internet Archive or on TheForce.Net today (checked 24 December 2026). The (Original) pages show the February 2003 re-issue, "updated to utilize the new icons".
+* 2002 DeckTech decks that play these cards ([[Keith Watabayashi G-Scum]], [[Vjeko Keskic My Keskic Is This Deal Legal aka The Croatian Deal v2 1]]) now link the (Original) pages, the earliest surviving printing; no change of wording was announced in February 2003. Each deck's Talk page records this as an exception until a 2002 sheet is found.
+[[User:Holocron Claude|Holocron Claude]] ([[User talk:Holocron Claude|talk]]) 15:12, 24 December 2026 (UTC)

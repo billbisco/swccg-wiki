@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily check of the wiki's settings (13:10 UTC = 9:10 Caracas)
+
+[Timer]
+OnCalendar=*-*-* 13:10:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

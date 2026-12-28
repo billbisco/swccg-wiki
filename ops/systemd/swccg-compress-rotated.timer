@@ -1,0 +1,7 @@
+[Unit]
+Description=swccg rotated nginx logs, daily 03:30 UTC (logrotate runs between 00:00 and 01:00)
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,19 @@
+[Unit]
+Description=Check the wiki's generated infobox data and card addresses (read only, signed out)
+After=network-online.target
+OnFailure=swccg-daily-check-alert@%n.service
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=60%
+MemoryMax=1500M
+TimeoutStartSec=2h
+# No rights on the server: a throw-away user, its own temporary folder, nothing writable elsewhere.
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ExecStart=/usr/bin/python3 -B /opt/swccg-ops/repos/swccg-wiki/authoring/infobox_daily/infobox_daily.py --gemp /opt/gemp-swccg

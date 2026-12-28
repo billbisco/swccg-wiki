@@ -1,0 +1,61 @@
+This is the documentation for [[Template:DeckTech original]].
+
+A plain, neutral one-line note for DeckTech deck pages and DeckTech tournament reports. It says where the full original post or report can be read: the archive.org (Wayback Machine) copy and/or Stephen Skilton's DeckTech archive. Every DeckTech deck page and report carries the same note, so it is an ordinary source pointer and says nothing about the individual page.
+
+== Usage ==
+Put the template on its own line directly above <code><nowiki>== Sources ==</nowiki></code>, on every DeckTech deck page and tournament report. Take the links from the page's own Sources section; do not invent a Wayback timestamp.
+
+<pre>
+{{DeckTech original
+|wayback=https://web.archive.org/web/20261018091506/https://www.decktech.net/starwarsccg/deck/11989/
+|skilton=https://www.stephenskilton.com/decktech_archives/11989/
+}}
+</pre>
+
+== Parameters ==
+{| class="wikitable"
+! Parameter !! Required !! Meaning
+|-
+| <code>wayback</code> || optional || Full URL of the Wayback Machine capture of the DeckTech post (<code>https://web.archive.org/web/&lt;14-digit timestamp&gt;/…</code>). Use only a capture that exists. Leave it out when the page has no Wayback link in Sources.
+|-
+| <code>skilton</code> || optional || Full URL of the post in Stephen Skilton's DeckTech archive (<code>https://www.stephenskilton.com/decktech_archives/&lt;id&gt;/</code>, or <code>…/decktech_archives/reports/&lt;slug&gt;/</code> for a report).
+|-
+| <code>id</code> || optional || DeckTech post id. Used to build the Skilton deck link when <code>skilton</code> is not given.
+|-
+| <code>report</code> || optional || DeckTech report slug (for example <code>2000-07-31-dagobah-regionals-july-29-2000d1071</code>). Used to build the Skilton report link when <code>skilton</code> is not given.
+|-
+| <code>kind</code> || optional || The word after "full original". Default <code>post</code>. Use <code>deck post</code> or <code>tournament report</code>.
+|}
+
+If neither <code>skilton</code>, <code>id</code>, <code>report</code> nor <code>wayback</code> is given, the note links the [https://www.stephenskilton.com/decktech_archives/ DeckTech archive] home page. The template adds no category and no marker, so it does not single out any page.
+
+== Examples ==
+Both links (the usual deck page):
+<pre>
+{{DeckTech original|wayback=https://web.archive.org/web/20261018091506/https://www.decktech.net/starwarsccg/deck/11989/|skilton=https://www.stephenskilton.com/decktech_archives/11989/|kind=deck post}}
+</pre>
+{{DeckTech original|wayback=https://web.archive.org/web/20261018091506/https://www.decktech.net/starwarsccg/deck/11989/|skilton=https://www.stephenskilton.com/decktech_archives/11989/|kind=deck post}}
+
+Skilton archive only (a tournament report, most of which have no Wayback copy):
+<pre>
+{{DeckTech original|skilton=https://www.stephenskilton.com/decktech_archives/reports/2000-07-31-dagobah-regionals-july-29-2000d1071/|kind=tournament report}}
+</pre>
+{{DeckTech original|skilton=https://www.stephenskilton.com/decktech_archives/reports/2000-07-31-dagobah-regionals-july-29-2000d1071/|kind=tournament report}}
+
+Wayback only:
+<pre>
+{{DeckTech original|wayback=https://web.archive.org/web/20261018091506/https://www.decktech.net/starwarsccg/deck/11989/|kind=deck post}}
+</pre>
+{{DeckTech original|wayback=https://web.archive.org/web/20261018091506/https://www.decktech.net/starwarsccg/deck/11989/|kind=deck post}}
+
+Skilton link built from the id:
+<pre>
+{{DeckTech original|id=11989|kind=deck post}}
+</pre>
+{{DeckTech original|id=11989|kind=deck post}}
+
+No parameters (home page fallback):
+<pre>
+{{DeckTech original}}
+</pre>
+{{DeckTech original}}

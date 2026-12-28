@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly GEMP deck files for the wiki's deck pages
+
+[Timer]
+OnCalendar=*-*-* 06:20:00 UTC
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

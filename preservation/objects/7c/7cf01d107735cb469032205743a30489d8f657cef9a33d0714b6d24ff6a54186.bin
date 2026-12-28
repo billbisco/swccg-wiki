@@ -1,0 +1,48 @@
+An '''action''' is one thing a player does in the game, such as deploying a card, playing an [[Interrupt]], starting a [[battle]] or drawing [[destiny]]. Nearly everything a player does is an action. Three things are not: applying an [[Automatic action#Automatic modifiers are not actions|automatic modifier]], checking a condition (such as who [[Control of a location|controls]] a site), and announcing that a phase or turn begins or ends.<ref name="gl20">[[Media:Decipher Glossary 1998.pdf|Star Wars Customizable Card Game Glossary, Version 2.0]], Decipher (November 1998), "actions", "actions — sequence of steps", "actions — stacking", "actions — taking turns" and "at any time". Preserved copy: [https://web.archive.org/web/20081221001241/http://www.decipher.com/starwars/rules/pdf/swccgglossary.pdf Internet Archive]. [[Decipher Glossary 2.0|Wiki transcription]].</ref>
+
+An action can contain other actions. A [[Force drain]] usually makes the opponent lose Force, which is a second action. A battle is one action made of many smaller ones.<ref name="gl20" />
+
+== The three steps ==
+Every action goes through three steps, in this order:<ref name="gl20" />
+# '''Initiation.''' The player meets the conditions, chooses the [[Targeting|targets]] and pays the [[Cost|costs]]. If any of these cannot be done, the action cannot start.<ref name="gs">[[Media:Decipher_Glossary_Supplement.pdf|Star Wars CCG Glossary Supplement]], Decipher (updated 29 January 2002), "actions — step 1: initiation" and "end of turn". Preserved copy: [https://web.archive.org/web/20081221001241/http://www.decipher.com/starwars/rules/pdf/swccgglossarysupplement.pdf Internet Archive]. [[Decipher Glossary Supplement|Wiki transcription]].</ref>
+# '''Responses.''' Either player may play a [[Response|response]], for example to [[Canceling|cancel]] the action.
+# '''Result.''' The action does what it says.
+
+== One action on top of another ==
+Think of the actions in progress as a stack of cards. When a response is played, it goes on top, and the action below it waits. Only the top action (the "topmost action") can be responded to. When it has finished, it leaves the stack and the action below it carries on.<ref name="gl20" />
+
+A new action that has nothing to do with the topmost one must wait until the stack is empty. The [[weapons segment]] of a battle is the exception: players may start other actions there.<ref name="gl20" />
+
+== Whose turn is it to act? ==
+* The player whose turn it is may take the first action of each [[phase]]. After that the players alternate.
+* When you start an action, your opponent has the first chance to respond, then you, and so on.
+* A player who does not want to act passes. When both players pass one after the other, the game moves on: the topmost action has its result, a battle goes to its next segment, or, if no action is in progress, the turn goes to its next phase.<ref name="gl20" />
+
+A card that may be used "at any time" can be used in any phase of either player's turn. It still cannot be used as a response to an unrelated action.<ref name="gl20" />
+
+== Example ==
+The Light Side deploys [[Crash Site Memorial]]. The Dark Side responds with [[Alter (Dark) (Premiere)|Alter]], which can cancel an Effect. The Light Side responds to Alter with [[Sense (Light) (Premiere)|Sense]], which can cancel an Alter that was just played. The stack, from the top, is now Sense, Alter, Crash Site Memorial.
+
+Both players pass, so Sense has its result: Alter is canceled and goes to the [[Lost Pile]], and Sense goes to the [[Used Pile]]. Crash Site Memorial is on top again. Both players pass, and it is placed on the table. The Dark Side may now start the next action.<ref name="gl20" />
+
+== Players Committee rules ==
+The steps and the stack work the same way, but the names differ. The topmost action is the "current action", and an action that starts something new, instead of answering something, is a "top-level action". There are four types:<ref name="ar2023">[[Media:SWCCG 2023 AdvancedRulebook.pdf|Star Wars CCG Advanced Rulebook]], Players Committee (2023), Chapter 1, Section C, "Types of Actions", "Mandatory Actions", "Actions - At Any Time" and "How The Stack Works". Preserved copy: [https://web.archive.org/web/20261008192915id_/https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Internet Archive]. [[Players Committee Advanced Rulebook|Wiki transcription]].</ref>
+{| class="wikitable"
+! !! You choose to do it !! It must happen
+|-
+! Top-level action
+| Optional action (start a battle, deploy a card) || Mandatory action (your creatures attack, you pay a maintenance cost)
+|-
+! Response
+| [[Just action]] (cancel Alter with Sense) || [[Automatic action]] (complete a Utinni Effect)
+|}
+A mandatory action that nobody has performed by the end of its phase or other time frame then happens automatically, before play continues.<ref name="ar2023" />
+
+== See also ==
+* [[Response]] · [[Just action]] · [[Automatic action]] · [[Targeting]] · [[Cost]] · [[Canceling]] · [[Phase]]
+
+== References ==
+<references />
+
+[[Category:Game concepts]]
+[[Category:Rules]]

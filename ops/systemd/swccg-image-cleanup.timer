@@ -1,0 +1,7 @@
+[Unit]
+Description=swccg unnamed Docker images, Sundays 10:20 UTC (06:20 Caracas), after the nightly jobs
+[Timer]
+OnCalendar=Sun *-*-* 10:20:00 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target

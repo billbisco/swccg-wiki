@@ -1,0 +1,152 @@
+The silver image is the master for an achievement icon. Black and gold are calculated from that silver image. Draw the silver image only.
+
+Black means the achievement has not been earned. Silver means it was earned in a casual game. Gold means it was earned in a tournament game.
+
+The calculation keeps each pixel's alpha channel. The black image and the gold image use the silver image's pixel size.
+
+== Calculation ==
+
+Luminance is <code>0.299 × red + 0.587 × green + 0.114 × blue</code>.
+
+For black, red, green, and blue each become <code>(luminance / 255) ^ 1.4 × 85</code>.
+
+For gold, take <code>(luminance / 255) ^ 0.6</code> and then cap each channel at 255:
+
+* red = luminance × 255 × 1.3
+* green = luminance × 255 × 1.15
+* blue = luminance × 255 × 0.6
+
+== Local tool ==
+
+Save the block below as an HTML file and open that file in a browser. Upload the silver image. Download the black image and the gold image. The block is the tool at <code>final_achievement_recolor_tool.html</code>, with the same pixel math.
+
+<nowiki>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Final Achievement Icon Tool – Silver → Black + Soft Gold</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #111; color: #eee; text-align: center; padding: 30px; }
+  .controls { margin: 20px 0; }
+  input[type="file"] { background: #333; color: white; padding: 10px; border-radius: 8px; }
+  .icons { display: flex; justify-content: center; gap: 30px; margin: 30px 0; flex-wrap: wrap; }
+  .card { background: #1a1a1a; padding: 16px; border-radius: 12px; min-width: 180px; }
+  .card h3 { margin: 0 0 12px; font-size: 18px; }
+  .preview { width: 160px; height: 160px; object-fit: contain; background: #000; border-radius: 8px; }
+  .instructions { max-width: 700px; margin: 0 auto 20px; text-align: left; background: #1a1a1a; padding: 16px; border-radius: 8px; font-size: 15px; }
+  button { background: #333; color: white; border: none; padding: 10px 16px; margin: 8px; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #555; }
+</style>
+</head>
+<body>
+  <h1>Achievement Icon Tool</h1>
+  <div class="instructions">
+    <p><strong>Final version:</strong> Upload a bright silver icon. The tool generates:</p>
+    <ul>
+      <li><strong>Black</strong> – muted charcoal for unachieved</li>
+      <li><strong>Soft Gold</strong> – the version you selected</li>
+    </ul>
+    <p>Right-click any result → Save image as… or use the download buttons.</p>
+  </div>
+
+  <div class="controls">
+    <input type="file" id="fileInput" accept="image/*">
+  </div>
+
+  <div class="icons">
+    <div class="card">
+      <h3>Silver (uploaded)</h3>
+      <img id="silverPreview" class="preview" alt="Upload silver icon">
+    </div>
+    <div class="card">
+      <h3>Black</h3>
+      <canvas id="blackCanvas" class="preview"></canvas>
+      <br><button onclick="download('black')">Download Black</button>
+    </div>
+    <div class="card">
+      <h3>Soft Gold</h3>
+      <canvas id="goldCanvas" class="preview"></canvas>
+      <br><button onclick="download('gold')">Download Soft Gold</button>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const silverPreview = document.getElementById('silverPreview');
+    const blackCanvas = document.getElementById('blackCanvas');
+    const goldCanvas = document.getElementById('goldCanvas');
+
+    function download(mode) {
+      const canvas = mode === 'black' ? blackCanvas : goldCanvas;
+      const link = document.createElement('a');
+      link.download = `achievement_${mode}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function process(img) {
+      silverPreview.src = img.src;
+
+      // Black – careful darkening from silver
+      blackCanvas.width = img.naturalWidth || img.width;
+      blackCanvas.height = img.naturalHeight || img.height;
+      let ctx = blackCanvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      let id = ctx.getImageData(0, 0, blackCanvas.width, blackCanvas.height);
+      let d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+        const dark = Math.pow(lum / 255, 1.4) * 85;
+        d[i] = d[i+1] = d[i+2] = dark;
+      }
+      ctx.putImageData(id, 0, 0);
+
+      // Soft Gold – locked parameters from the variation you chose
+      goldCanvas.width = img.naturalWidth || img.width;
+      goldCanvas.height = img.naturalHeight || img.height;
+      ctx = goldCanvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      id = ctx.getImageData(0, 0, goldCanvas.width, goldCanvas.height);
+      d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]) / 255;
+        const boosted = Math.pow(lum, 0.6);
+        d[i]   = Math.min(255, boosted * 255 * 1.3);   // R
+        d[i+1] = Math.min(255, boosted * 255 * 1.15);  // G
+        d[i+2] = Math.min(255, boosted * 255 * 0.6);   // B
+      }
+      ctx.putImageData(id, 0, 0);
+    }
+
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => process(img);
+      img.src = URL.createObjectURL(file);
+    });
+  </script>
+</body>
+</html>
+</nowiki>
+
+== Master file ==
+
+The first silver master is the plaque for Got Him! on [[Achievements]]. The file is 1024×1024 pixels, carried in an SVG whose width and height are 3.41333 inches. The plaque includes the mark 10+.
+
+[[Achievements]] is the list of the achievements. Its picture, when a picture is added, is the silver master. Black is the locked picture. Gold is the tournament picture. Both come from the calculation above.
+
+== One style ==
+
+The numeral is the Got Him! 10+, or an edit of that digit. A font or a new drawing of a digit is a different style.
+
+[[File:Achievement numeral 3.png|80px]] [[File:Achievement numeral 4.png|80px]] [[File:Achievement numeral 5.png|80px]] [[File:Achievement numeral 7.png|80px]]
+
+These four files are the masters for 3, 4, 5, and 7. The gray field is still in the file. A cut that eats the glyph is not used.
+
+A counted background sits behind the master. Don't Get Cocky is 3 copies of one plain rectangle. The Force Is Strong With This One is 4. Most Impressive is 5. Seven is one plain rectangle. Their Seven is that same rectangle, and the 7 is cracked.
+
+The shared frame is [[File:Achievement frame.png|80px]]. It is applied after the center. Corners outside the frame are transparent.
+
+Do not upload a batch until the numeral still matches the 10+ and the card count can be counted. Fix the failing layer only.

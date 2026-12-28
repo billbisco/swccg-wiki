@@ -1,0 +1,102 @@
+<includeonly>{{Related sites/{{{1}}}|heading={{{heading|}}}}}</includeonly><noinclude>
+'''Related sites''' table for a starship, vehicle or system card. <code><nowiki>{{Related sites|Executor}}</nowiki></code> shows [[Template:Related sites/Executor]]: a ''Related sites'' heading, one line, and a table '''Site · Side · Set(s)'''. ''Site'' links the site's first published version (its family head; reprints, foils and errata are in that page's Versions box). ''Set(s)'' links each set the site was printed in (its first printing and any Virtual remakes; reprint editions are left out). Rows are ordered by the release date of each site's first set, then alphabetically within a set. Add <code>|heading=no</code> on a page that writes its own heading (persona pages).
+
+The term is the rulebook's: [https://res.starwarsccg.org/rules/SWCCG_2023_AdvancedRulebook.pdf Advanced Rulebook] (2023), Chapter 9, Related Locations (sites deployed to the same system are "related to that system"), and Chapter 4, Prepositions (a card is aboard a starship or vehicle when it is "at any site related to that starship or vehicle"). Places inside a planet count for that planet: Cloud City sites are listed on Bespin, Jabba's Palace sites on Tatooine, Xizor's Palace sites on Coruscant and Maz's Castle sites on Takodana.
+
+[[Template:Card]] shows the table on every card page of the starship, vehicle or system family (all versions, and the other cards of a starship's persona, e.g. [[Flagship Executor]]) through [[Template:Related sites/data]], and shows the '''Related to''' infobox row ([[Template:Related to row]]) on every site page. <code>|related_sites=none</code> hides both on one page.
+
+'''New cards:''' add a new site's page title (and its version pages) to the ''Related to'' group of its letter bucket in [[Template:Related sites/data]] and a line to <code>Template:Related sites/X</code>; a new starship, vehicle or system page goes in the ''section'' group of its letter bucket. Or regenerate everything from card data with swccg-wiki <code>authoring/related_sites/</code> (<code>dump.py</code>, <code>fetch.py</code>, <code>gen.py</code>) and check with <code>lint.py</code>. See [[SWCCG Wiki:Style guide]] § Related sites.
+
+== Tables ==
+{| class="wikitable sortable"
+! Template !! Starship, vehicle or system !! Kind !! Sites !! Card pages using it
+|-
+| [[Template:Related sites/Ahch-To|Related sites/Ahch-To]] || Ahch-To || system || 5 || 3
+|-
+| [[Template:Related sites/Bespin|Related sites/Bespin]] || Bespin || system || 29 || 6
+|-
+| [[Template:Related sites/Big One|Related sites/Big One]] || Big One || sector || 2 || 4
+|-
+| [[Template:Related sites/Blockade Flagship|Related sites/Blockade Flagship]] || ''Blockade Flagship'' || starship || 5 || 2
+|-
+| [[Template:Related sites/Carida|Related sites/Carida]] || Carida || system || 1 || 1
+|-
+| [[Template:Related sites/Christophsis|Related sites/Christophsis]] || Christophsis || system || 1 || 1
+|-
+| [[Template:Related sites/Corulag|Related sites/Corulag]] || Corulag || system || 1 || 2
+|-
+| [[Template:Related sites/Coruscant|Related sites/Coruscant]] || Coruscant || system || 26 || 10
+|-
+| [[Template:Related sites/Crait|Related sites/Crait]] || Crait || system || 2 || 2
+|-
+| [[Template:Related sites/Dagobah|Related sites/Dagobah]] || Dagobah || system || 6 || 15
+|-
+| [[Template:Related sites/Dantooine|Related sites/Dantooine]] || Dantooine || system || 2 || 9
+|-
+| [[Template:Related sites/Death Star|Related sites/Death Star]] || Death Star || system || 17 || 9
+|-
+| [[Template:Related sites/Death Star II|Related sites/Death Star II]] || Death Star II || system || 7 || 2
+|-
+| [[Template:Related sites/Endor|Related sites/Endor]] || Endor || system || 19 || 6
+|-
+| [[Template:Related sites/Executor|Related sites/Executor]] || ''Executor'' || starship || 6 || 7
+|-
+| [[Template:Related sites/First Light|Related sites/First Light]] || ''First Light'' || starship || 3 || 1
+|-
+| [[Template:Related sites/Geonosis|Related sites/Geonosis]] || Geonosis || system || 9 || 3
+|-
+| [[Template:Related sites/Home One|Related sites/Home One]] || ''Home One'' || starship || 2 || 2
+|-
+| [[Template:Related sites/Hoth|Related sites/Hoth]] || Hoth || system || 18 || 5
+|-
+| [[Template:Related sites/Invisible Hand|Related sites/Invisible Hand]] || ''Invisible Hand'' || starship || 5 || 5
+|-
+| [[Template:Related sites/Jabba's Sail Barge|Related sites/Jabba's Sail Barge]] || ''Jabba's Sail Barge'' || vehicle || 1 || 14
+|-
+| [[Template:Related sites/Jakku|Related sites/Jakku]] || Jakku || system || 9 || 10
+|-
+| [[Template:Related sites/Jedha|Related sites/Jedha]] || Jedha || system || 1 || 2
+|-
+| [[Template:Related sites/Kamino|Related sites/Kamino]] || Kamino || system || 2 || 3
+|-
+| [[Template:Related sites/Kashyyyk|Related sites/Kashyyyk]] || Kashyyyk || system || 11 || 8
+|-
+| [[Template:Related sites/Kessel|Related sites/Kessel]] || Kessel || system || 4 || 13
+|-
+| [[Template:Related sites/Lothal|Related sites/Lothal]] || Lothal || system || 8 || 7
+|-
+| [[Template:Related sites/Malachor|Related sites/Malachor]] || Malachor || system || 3 || 1
+|-
+| [[Template:Related sites/Mustafar|Related sites/Mustafar]] || Mustafar || system || 2 || 3
+|-
+| [[Template:Related sites/Muunilinst|Related sites/Muunilinst]] || Muunilinst || system || 8 || 2
+|-
+| [[Template:Related sites/Naboo|Related sites/Naboo]] || Naboo || system || 19 || 4
+|-
+| [[Template:Related sites/Nar Shaddaa|Related sites/Nar Shaddaa]] || Nar Shaddaa || system || 3 || 6
+|-
+| [[Template:Related sites/Profundity|Related sites/Profundity]] || ''Profundity'' || starship || 1 || 5
+|-
+| [[Template:Related sites/Ralltiir|Related sites/Ralltiir]] || Ralltiir || system || 3 || 6
+|-
+| [[Template:Related sites/Redemption|Related sites/Redemption]] || ''Redemption'' || starship || 1 || 15
+|-
+| [[Template:Related sites/Sandcrawler|Related sites/Sandcrawler]] || ''Sandcrawler'' || vehicle || 2 || 19
+|-
+| [[Template:Related sites/Scarif|Related sites/Scarif]] || Scarif || system || 8 || 4
+|-
+| [[Template:Related sites/Starkiller Base|Related sites/Starkiller Base]] || Starkiller Base || system || 4 || 5
+|-
+| [[Template:Related sites/Supremacy|Related sites/Supremacy]] || ''Supremacy'' || starship || 2 || 1
+|-
+| [[Template:Related sites/Takodana|Related sites/Takodana]] || Takodana || system || 3 || 3
+|-
+| [[Template:Related sites/Tatooine|Related sites/Tatooine]] || Tatooine || system || 58 || 10
+|-
+| [[Template:Related sites/Utapau|Related sites/Utapau]] || Utapau || system || 1 || 1
+|-
+| [[Template:Related sites/Yavin 4|Related sites/Yavin 4]] || Yavin 4 || system || 11 || 9
+|}
+
+[[Category:Templates]]
+</noinclude>

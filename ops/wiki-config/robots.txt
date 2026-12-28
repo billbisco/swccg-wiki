@@ -1,0 +1,146 @@
+# swccg.com crawl rules. Wiki rules moved here from wiki.swccg.com (2026-11-15):
+# articles at /wiki/Title; special pages, diffs and index.php query views are editor machinery.
+
+User-agent: ia_archiver
+Allow: /
+# 2026-11-17: crawlers read articles, not edit/login/history/old-version/Special/action= views.
+Allow: /wiki/*?action=raw
+Allow: /wiki/*&action=raw
+Disallow: /wiki/index.php?
+Disallow: /wiki/Special:
+Disallow: /wiki/Special%3A
+Disallow: /index.php?
+Disallow: /wiki/*?action=
+Disallow: /wiki/*&action=
+Disallow: /wiki/*?oldid=
+Disallow: /wiki/*&oldid=
+Disallow: /wiki/*?diff=
+Disallow: /wiki/*&diff=
+Disallow: /wiki/*?returnto=
+Disallow: /wiki/*&returnto=
+Allow: /*&action=raw
+
+User-agent: archive.org_bot
+Allow: /
+# 2026-11-17: crawlers read articles, not edit/login/history/old-version/Special/action= views.
+Allow: /wiki/*?action=raw
+Allow: /wiki/*&action=raw
+Disallow: /wiki/index.php?
+Disallow: /wiki/Special:
+Disallow: /wiki/Special%3A
+Disallow: /index.php?
+Disallow: /wiki/*?action=
+Disallow: /wiki/*&action=
+Disallow: /wiki/*?oldid=
+Disallow: /wiki/*&oldid=
+Disallow: /wiki/*?diff=
+Disallow: /wiki/*&diff=
+Disallow: /wiki/*?returnto=
+Disallow: /wiki/*&returnto=
+
+User-agent: wikiteam3
+Allow: /
+# 2026-11-17: crawlers read articles, not edit/login/history/old-version/Special/action= views.
+Disallow: /wiki/index.php?
+Disallow: /wiki/Special:
+Disallow: /wiki/Special%3A
+Disallow: /index.php?
+Disallow: /wiki/*?action=
+Disallow: /wiki/*&action=
+Disallow: /wiki/*?oldid=
+Disallow: /wiki/*&oldid=
+Disallow: /wiki/*?diff=
+Disallow: /wiki/*&diff=
+Disallow: /wiki/*?returnto=
+Disallow: /wiki/*&returnto=
+
+User-agent: *
+Allow: /
+Disallow: /wiki/index.php?
+Disallow: /wiki/Special:
+Disallow: /wiki/Special%3A
+# 2026-11-17: crawlers read articles, not edit/login/history/old-version/Special/action= views.
+Disallow: /index.php?
+Disallow: /wiki/*?action=
+Disallow: /wiki/*&action=
+Disallow: /wiki/*?oldid=
+Disallow: /wiki/*&oldid=
+Disallow: /wiki/*?diff=
+Disallow: /wiki/*&diff=
+Disallow: /wiki/*?returnto=
+Disallow: /wiki/*&returnto=
+Disallow: /wiki/Special:RecentChangesLinked
+Disallow: /wiki/index.php?title=Special:RecentChangesLinked
+Disallow: /wiki/Special:RelatedChanges
+Disallow: /wiki/index.php?title=Special:RelatedChanges
+# Play: live game protocol, admin consoles and table session URLs stay off crawls.
+Disallow: /gemp-swccg-server
+Disallow: /play/gemp-swccg-server
+Disallow: /play/admin.html
+Disallow: /play/ban.html
+Disallow: /play/commentatorAdmin.html
+Disallow: /play/generalAdmin.html
+Disallow: /play/leagueAdmin.html
+Disallow: /play/playtestingAdmin.html
+Disallow: /*participantId
+# Forum: account, posting, search, member and sign-in machinery stay off crawls.
+Disallow: /forum/ucp.php
+Disallow: /forum/posting.php
+Disallow: /forum/search.php
+Disallow: /forum/memberlist.php
+Disallow: /forum/mcp.php
+Disallow: /forum/adm/
+Disallow: /forum/user/oauth/
+Disallow: /forum/app.php/user/oauth/
+Disallow: /forum/swccg/
+Disallow: /login/
+
+# Meta's AI crawler is not welcome on the wiki (2026-10-21).
+User-agent: meta-externalagent
+Disallow: /wiki/
+
+# Heavy SEO crawlers: slow down. A bot that matches its own group ignores the * group,
+# so the * rules are repeated here.
+User-agent: SemrushBot
+User-agent: DotBot
+User-agent: MJ12bot
+User-agent: KeenableBot
+Crawl-delay: 10
+Allow: /
+Disallow: /wiki/index.php?
+Disallow: /wiki/Special:
+Disallow: /wiki/Special%3A
+# 2026-11-17: crawlers read articles, not edit/login/history/old-version/Special/action= views.
+Disallow: /index.php?
+Disallow: /wiki/*?action=
+Disallow: /wiki/*&action=
+Disallow: /wiki/*?oldid=
+Disallow: /wiki/*&oldid=
+Disallow: /wiki/*?diff=
+Disallow: /wiki/*&diff=
+Disallow: /wiki/*?returnto=
+Disallow: /wiki/*&returnto=
+Disallow: /gemp-swccg-server
+Disallow: /play/gemp-swccg-server
+Disallow: /play/admin.html
+Disallow: /play/ban.html
+Disallow: /play/commentatorAdmin.html
+Disallow: /play/generalAdmin.html
+Disallow: /play/leagueAdmin.html
+Disallow: /play/playtestingAdmin.html
+Disallow: /*participantId
+# Forum: account, posting, search, member and sign-in machinery stay off crawls.
+Disallow: /forum/ucp.php
+Disallow: /forum/posting.php
+Disallow: /forum/search.php
+Disallow: /forum/memberlist.php
+Disallow: /forum/mcp.php
+Disallow: /forum/adm/
+Disallow: /forum/user/oauth/
+Disallow: /forum/app.php/user/oauth/
+Disallow: /forum/swccg/
+Disallow: /login/
+
+Sitemap: https://swccg.com/sitemap.xml
+Sitemap: https://swccg.com/wiki/sitemap.xml
+Sitemap: https://swccg.com/play/sitemap.xml

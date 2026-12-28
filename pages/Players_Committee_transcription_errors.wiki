@@ -1,0 +1,2264 @@
+[[File:VB1-L-precisehit-pre.gif|thumb|right|250px|[[Precise Hit (V)]]: the PC card image prints the 2009 text.]]
+'''Players Committee transcription errors''' are mistakes in the card text that the [[Players Committee]] (PC) published or kept for its [[Virtual Legacy]] cards (2009&ndash;2014): a document that printed an older text after a newer one had been published, card data that gave a card the text of a different card, release sheets re-made with later errata but still carrying their first date, and smaller slips and typos. Because of these errors, the card in [[GEMP]] and different PC documents sometimes show different text for the same card. [[PC Legacy Virtual Transcription Error History]] tells how Legacy text was copied from one document to the next.
+
+== The documents involved ==
+The PC put Legacy card text in five kinds of document: the release sheets of each [[Virtual Block 1|Virtual Block]] (PDFs marked "Official text as of" a date), errata posts, the card list on the PC website (with game text from 2012 to early 2013), the Virtual Cards Master List ("official text as of April 27, 2013") and the PC card images. Behind them sat card data that the PC did not call official: the [[Holotable]] data files and, later, the PC's JSON card data, from which GEMP and other tools take their text. The documents are listed with their dates in [[PC Legacy Virtual Transcription Error History#The documents|the history article]].
+
+== The Master List prints older text ==
+The Players Committee’s Virtual Cards Master List is labelled “official text as of April 27, 2013”.<ref name="ml">Players Committee Virtual Cards Master List, [[Media:Virtual_Legacy_Final_Master_LS.pdf|Light Side]] and [[Media:Virtual_Legacy_Final_Master_DS.pdf|Dark Side]], cover "official text as of April 27, 2013" (PDF built February 2014). Current official files: [https://res.starwarsccg.org/Resources/MasterLS.pdf Light Side] and [https://res.starwarsccg.org/Resources/MasterDS.pdf Dark Side]. Preserved copies: [https://web.archive.org/web/20170705013057/http://www.starwarsccg.org/Resources/MasterLS.pdf Internet Archive (Light Side)], [https://web.archive.org/web/20170704232650/http://www.starwarsccg.org/Resources/MasterDS.pdf Internet Archive (Dark Side)]</ref> The Master List and the archived website card lists preserve different wording for cards such as [[Precise Hit (V)]].<ref name="cl">Players Committee website card lists, for example [https://web.archive.org/web/20120721064706/http://www.starwarsccg.org:80/cardlists/VBlock1Type.html VBlock1Type] (Internet Archive, 21 July 2012) and [https://web.archive.org/web/20121213050628/http://www.starwarsccg.org:80/cardlists/VBlock1Name.html VBlock1Name] (Internet Archive, 13 December 2012). From [https://web.archive.org/web/20130313220753/http://www.starwarsccg.org/cardlists/VBlock6Type.html 13 March 2013] the lists give only names and image links.</ref>
+
+[[Precise Hit (V)]] is an example. The [[Virtual Block 1]] sheet (official text as of 7 December 2009) reads "LOST: Cancel Heroic (and any immunity to attrition) on a character or starship this turn."<ref name="vb1">[https://res.starwarsccg.org/legacyblocks/VirtualBlock1.pdf#page=11 Virtual Block 1 release sheet] ("Official text as of 7 December 2009"), page 11, slip 160. Preserved copy: [https://web.archive.org/web/20261020181626/https://res.starwarsccg.org/legacyblocks/VirtualBlock1.pdf#page=11 Internet Archive]</ref> By 21 July 2012 the card list had "may place target" in the USED half and "LOST: Target a Heroic character or starship. It loses Heroic and/or immunity to attrition, if any, this turn."<ref name="cl" /> The PC card image and the Master List print the 2009 words again.<ref name="ml" />
+
+The versions of Precise Hit (V) are [[Precise Hit (V)]] (sheet), [[Precise Hit (V) (PC Errata 2012 card list)]] (card list), [[Precise Hit (V) (PC Errata 2013 card)]] (PC card image) and [[Precise Hit (V) (PC Errata 2013 Master List slip)]] (Master List, current).<ref name="vb1" /><ref name="cl" /><ref name="ml" />
+
+== Card data with another card's text ==
+The PC's JSON card data for Legacy cards gives several cards the text of a different card. The 2012 card list, the release sheets, the Master List and the card images all have the real text. The 2010 Holotable data has the right text for all of these cards,<ref name="cdf">Holotable card data, version 20100529: [https://github.com/ledwards/swccgvkit/blob/5047de0/db/darkside.cdf darkside.cdf] and [https://github.com/ledwards/swccgvkit/blob/5047de0/db/lightside.cdf lightside.cdf] (committed 13 July 2010)</ref> so the wrong texts entered the data later. They were already there when the PC moved its Legacy cards into their own files on 11 March 2021.<ref name="json2021">Players Committee card data, [https://github.com/swccgpc/swccg-card-json/blob/f42eed0ffa9722adfbb469d7707d31947c9cfd54/DarkLegacy.json DarkLegacy.json] and [https://github.com/swccgpc/swccg-card-json/blob/f42eed0ffa9722adfbb469d7707d31947c9cfd54/LightLegacy.json LightLegacy.json] at commit f42eed0 ("Pulled legacy cards out into their own Light/Dark-legacy.json files", 11 March 2021)</ref> They were still there in November 2026.<ref name="json2026">Players Committee card data, [https://github.com/swccgpc/swccg-card-json/blob/65cd150d20634447a5499d763ac324436158c7a8/DarkLegacy.json DarkLegacy.json] and [https://github.com/swccgpc/swccg-card-json/blob/65cd150d20634447a5499d763ac324436158c7a8/LightLegacy.json LightLegacy.json] at commit 65cd150 (21 October 2026)</ref>
+
+{| class="wikitable"
+! Card !! Text in the PC card data !! Where that text comes from !! Text on the release sheet
+|-
+| [[Veers (V) (Virtual Block 2)]]
+| "Leader. Once per turn, may reveal from hand to / 6th marker or Blizzard 1 to Hoth. Deploys free aboard Blizzard 1..."
+| [[Veers (V)]] of [[Virtual Set 6]]
+| "Deploys -2 to Hoth. Your combat vehicles are defense value +1 at same and related locations..."<ref name="vb2">[https://res.starwarsccg.org/legacyblocks/VirtualBlock2.pdf Virtual Block 2 release sheet] ("Official text as of 7 December 2009"). Preserved copy: [https://web.archive.org/web/20261020174312/https://res.starwarsccg.org/legacyblocks/VirtualBlock2.pdf Internet Archive]</ref>
+|-
+| [[R2-D2 (Artoo-Detoo) (V) (Virtual Block 1)]]
+| "While present with a Scomp Link, adds one [Light Side] icon here... Immune to Fire Extinguisher."
+| [[R2-D2 (Artoo-Detoo) (V)]] of [[Virtual Set 1]]
+| "During battle with C-3PO, may not be targeted by weapons..."<ref name="vb1" />
+|-
+| [[Leia Of Alderaan (V) (Virtual Block 2)]]
+| "Deploy on Leia (or your female of ability < 4). Opponent may not cancel or reduce Force drains at same battleground..."
+| [[Leia Of Alderaan (V)]] of [[Virtual Set 5]]
+| "Deploy on Leia. At same location, your unique (•) Rebels are deploy -1 and their immunity to attrition is +1..."<ref name="vb2" />
+|-
+| [[Luke Skywalker, Rebel Scout (V) (Virtual Block 3)]]
+| "If drawn for destiny, may take into hand to cancel and redraw that destiny. Power +1 for each Dark Jedi here... Immune to attrition < 6."
+| [[Luke Skywalker, Rebel Scout (V)]] of [[Virtual Set 0]]
+| "Deploys -2 to a forest... During opponent's draw phase, if alone on Endor, may retrieve 1 Force. Immune to attrition < 5."<ref name="vb3">[https://res.starwarsccg.org/legacyblocks/VirtualBlock3.pdf Virtual Block 3 release sheet] ("Official text as of 7 December 2009"). Preserved copy: [https://web.archive.org/web/20261020174313/https://res.starwarsccg.org/legacyblocks/VirtualBlock3.pdf Internet Archive]</ref>
+|-
+| [[Han's Heavy Blaster Pistol (V) (Virtual Block 1)]]
+| "Deploy on Beckett or non-spy Han... if destiny +2 > defense value..."
+| a text in no Legacy document
+| "Deploy on Han (except TK-422), even as a 'react.' May target a character or creature for free..."<ref name="vb1" />
+|-
+| [[Quietly Observing (V) (Virtual Block 4)]]
+| "Aurra, Bossk, and Cad are destiny +2. Once per game, may reveal up to two unique (•) aliens..."
+| a text in no Legacy document
+| "Once per game, may ▼ Bluffs. Bluffs gains one [Light Side Force] and one [Dark Side Force]..."<ref name="vb4">[https://res.starwarsccg.org/legacyblocks/VirtualBlock4.pdf Virtual Block 4 release sheet] ("Official text as of 7 December 2009"). Preserved copy: [https://web.archive.org/web/20261027095223/https://res.starwarsccg.org/legacyblocks/VirtualBlock4.pdf Internet Archive]</ref>
+|}
+
+== Other texts in the card data ==
+Two texts in the PC data differ from the release sheets:
+* '''The "swing" clause.''' On [[He's No Jedi]] and [[Jabba, This Is Your Last Chance!]] the data has lightsabers that "may not add to Force drains or 'swing' more than once per battle"; the 2009 sheet, the Master List and the card images say only that they "may not add to Force drains". The clause was later found in the Holotable data of 29 May 2010<ref name="cdf" /> and on the PC website card list of 21 July 2012, so it is a text the PC published, not a later copying error.<ref name="cl" /> It is the version [[He's No Jedi (PC Errata 2012 card list)]] and [[Jabba, This Is Your Last Chance! (PC Errata 2012 card list)]].
+* '''The Fleet Security Protocols rewrite.''' The data gives [[Fleet Security Protocols]] a different text ("characters at related starship (or vehicle) sites cumulatively add 2 to your total power..."), where the sheet makes the starship itself "power +2 for each of your characters at its related sites". This text too was in the 2010 Holotable data and on the 2012 card list,<ref name="cdf" /><ref name="cl" /> and is the version [[Fleet Security Protocols (PC Errata 2012 card list)]].
+The history article traces both texts to temporary Holotable files built from the PC's text spoilers in August 2009, before the release sheet came out (see [[PC Legacy Virtual Transcription Error History#Fleet Security Protocols and He's No Jedi|Fleet Security Protocols and He's No Jedi]]).
+
+== Re-made sheets that keep their first date ==
+Three release sheets on the PC's file server are later copies, re-made after errata, although their header still gives the date of the first printing. The dates of the re-makes come from the PDF files' own creation dates.
+{| class="wikitable"
+! Sheet !! Header !! Copy made !! Later errata already in it
+|-
+| Virtual Block 7.1
+| "Official text as of June 18, 2010"
+| 28 July 2010
+| [[Massassi Base Sentry]] "Deploy on Yavin 4" (was "Yavin 4 system", changed 28 June 2010);<ref name="news0628">[https://web.archive.org/web/20100714025225/http://www.starwarsccg.org/index.php?option=com_content&view=article&id=244:some-minor-errors-and-clarifications&catid=1:latest-news&Itemid=50 Some minor errors and clarifications], starwarsccg.org (28 June 2010; Internet Archive, 14 July 2010)</ref> [[Field Dressing]] "who remains at same site and, if 'hit,' is restored to normal" and [[Death Star: Central Core (V) (PC Errata 2010 errata post)|Death Star: Central Core (V)]] "Immune to Expand The Empire" (errata announced 23 July 2010, effective 26 July 2010)<ref name="news0723">[https://web.archive.org/web/20100820023348/http://www.starwarsccg.org/index.php?option=com_content&view=article&id=255:pre-worlds-2010-errata-changes&catid=1:latest-news&Itemid=50 Pre-Worlds 2010 errata changes], starwarsccg.org (23 July 2010; Internet Archive, 20 August 2010)</ref><ref name="vb71">[https://res.starwarsccg.org/legacyblocks/VirtualBlock7_1.pdf Virtual Block 7.1 release sheet] ("Official text as of 18 June 2010"; PDF created 28 July 2010). Preserved copy: [https://web.archive.org/web/20261020174512/https://res.starwarsccg.org/legacyblocks/VirtualBlock7_1.pdf Internet Archive]</ref>
+|-
+| Virtual Block 7.3
+| "Official text as of June 3, 2011"
+| 25 July 2011
+| [[Communing (Virtual Block 7)|Communing]] "I Can't Believe He's Gone is canceled.", [[Master Kenobi (Virtual Block 7)|Master Kenobi]] with [M] cards added to its restriction, and the new Light Side text of [[Coruscant: Main Power Plant (PC Errata 2011 errata post)|Coruscant: Main Power Plant]] (errata of 23 June 2011)<ref name="news0623">[https://web.archive.org/web/20110824051300/http://www.starwarsccg.org/index.php?option=com_content&view=article&id=323:5-immediate-changes-from-the-cbt&catid=1:latest-news&Itemid=117 5 immediate changes from the CBT], starwarsccg.org (23 June 2011; Internet Archive, 24 August 2011)</ref><ref name="vb73">[https://res.starwarsccg.org/legacyblocks/VirtualBlock7_3.pdf Virtual Block 7.3 release sheet] ("Official text as of 3 June 2011"; PDF created 25 July 2011). Preserved copy: [https://web.archive.org/web/20261020174522/https://res.starwarsccg.org/legacyblocks/VirtualBlock7_3.pdf Internet Archive]</ref>
+|-
+| Virtual Block 8.1
+| "Official text as of May 11, 2012"
+| 18 July 2012
+| [[Scoundrel's Luck (PC Errata 2012 errata post)|Scoundrel's Luck]] "stack all [Scoundrel] Effects under here (even if inactive)"<ref name="vb81">[https://res.starwarsccg.org/legacyblocks/VirtualBlock8_1.pdf#page=7 Virtual Block 8.1 release sheet] ("Official text as of 11 May 2012"; PDF created 18 July 2012), page 7. Preserved copy: [https://web.archive.org/web/20261027095418/https://res.starwarsccg.org/legacyblocks/VirtualBlock8_1.pdf#page=7 Internet Archive]</ref>
+|}
+A sheet of this kind is therefore not a copy of the first printing. For the cards above, the text the sheet shows is an errata version, and the first printing has to be found elsewhere: in a PC news post that quotes the change, in the card list, in a card image, or not at all. No copy of the first Virtual Block 7.3 printing has been found, so the first text of Master Kenobi is reconstructed from the errata post, and the first Virtual Block 8.1 printing of Scoundrel's Luck is lost. By contrast the Virtual Block 7.4 sheet on the server is byte for byte the copy the PC offered for download in February 2012, so it is the first printing.
+
+== Card images and the Master List ==
+For some cards the PC card image prints the release-sheet text while the Master List prints a different, later text.
+{| class="wikitable"
+! Card !! Sheet and card image !! Master List
+|-
+| [[Lord Vader (V)]] ([[:File:VB3-D-lordvader-pre.gif|image]])
+| "May deploy an opponent's lightsaber just lost from same site on him (for free)"<ref name="vb3" />
+| "May steal (and then use) an opponent's lightsaber just lost from same site"<ref name="ml" />
+|-
+| [[Insidious Prisoner (Virtual Block 7)|Insidious Prisoner]] ([[:File:VB7-D-insidiousprisoner-pre.gif|image]])
+| "opponent may ▼ a Jedi and/or a lightsaber here"<ref name="vb73" />
+| adds "before drawing a starting hand"<ref name="ml" />
+|-
+| [[Lady Valarian]] ([[:File:VB8-D-ladyvalarian-pre.gif|image]])
+| "(except Hutt Bounty)"; "target gains Heroic"<ref name="vb83">[https://res.starwarsccg.org/legacyblocks/VirtualBlock8_3.pdf#page=2 Virtual Block 8.3 release sheet] ("Official text as of 28 March 2013"), page 2. Preserved copy: [https://web.archive.org/web/20261027095533/https://res.starwarsccg.org/legacyblocks/VirtualBlock8_3.pdf#page=2 Internet Archive]</ref>
+| "(except Hutt Bounty and Jabba's Prize)"; "target is Heroic"<ref name="ml" />
+|-
+| [[Orrimaarko (V) (Virtual Block 3)|Orrimaarko (V)]] ([[:File:VB3-L-orrimaarko-pre.gif|image]])
+| "Unless Undercover, while alone at an exterior site..."<ref name="vb3" />
+| drops "Unless Undercover"<ref name="ml" />
+|-
+| [[Scoundrel's Luck (PC Errata 2012 errata post)|Scoundrel's Luck]] ([[:File:VB8-L-scoundrelsluck-pre.gif|image]])
+| "stack all [Scoundrel] Effects under here" (card image and 2012 card list)<ref name="cl" />
+| adds "(even if inactive)", as the re-made Virtual Block 8.1 sheet does<ref name="vb81" /><ref name="ml" />
+|}
+On these cards the sheet and the image have the original text, and the Master List has the later, current text. Neither an image nor a Master List entry is proof of a card's current text on its own (see [[#The Master List prints older text|above]]). The shields [[Anger, Fear, Aggression (V) (Virtual Block 4)|Anger, Fear, Aggression (V)]] and [[Knowledge And Defense (V) (Virtual Block 4)|Knowledge And Defense (V)]] are a similar case: the sheet and the images allow up to 12 cards under the shield, the Master List 15.
+
+<span id="Errata_marks_that_do_not_match_the_version_(Virtual_Modern)"></span>
+== Printed marks and publication images (Virtual Modern) ==
+Some [[Virtual Modern]] card images print an errata mark such as E or E1.<ref name="ht-sla">Players Committee card images in the PC's Holotable image repository: [https://github.com/swccgpc/holotable/blob/a324c4e1f244362a7211644a9d5ec6f816d78ccb/Images-HT/starwars/Virtual23-Light/large/scomplinkaccess.gif Scomp Link Access (V), July 2024] and [https://github.com/swccgpc/holotable/blob/b3853e63328481978b065262318c0dc4e88b44b6/Images-HT/starwars/Virtual23-Light/large/scomplinkaccess.gif March 2026]; [https://github.com/swccgpc/holotable/blob/937f50b401597ac4bd6031307ab412324907e814/Images-HT/starwars/Virtual23-Light/large/passagetothealderaansystem.gif Passage To The Alderaan System, 25 July 2024] and [https://github.com/swccgpc/holotable/blob/9d2c01ed1603f793dc8a0569c99d4b544378da9b/Images-HT/starwars/Virtual23-Light/large/passagetothealderaansystem.gif 30 December 2024].</ref><ref name="vmmarks">Players Committee card images in the PC's Holotable image set ([https://github.com/swccgpc/holotable swccgpc/holotable], <code>Images-HT/starwars/Virtual1x-*</code>), each version dated by the commit that published it; see the source links on each card article.</ref> The mark does not always match the number of times the card has changed: many changed cards print no mark, and other marks lag behind. The table lists cards of this kind. "PC-E1" is the first changed version of a card, "PC-E2" the second, and so on. Alternate-image cards may carry the mark of the regular card.
+
+{| class="wikitable sortable"
+! Card !! Version !! Printed mark !! Changes
+|-
+| [[Jakku: Docking Bay (PC Errata 2023 slip)]]
+| Errata 2 (third image, September 2023 edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set 7 sheet, September 2023 edition]], page 4.</ref>
+| 
+|-
+| [[They're Tracking Us (V) (PC Errata 2023 slip)]]
+| Errata 5 (image 6; September 2023 edition)
+| E1<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set 7 sheet, September 2023 edition]], page 3.</ref>
+| 
+|-
+| [[Luke's Hunting Rifle (V) (PC Errata 2023 slip)]]
+| Errata 2 (image 3; September 2023 edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set 7 sheet, September 2023 edition]], page 4.</ref>
+| 
+|-
+| [[Let The Wookiee Win (PC 2007 gallery card)|Let The Wookiee Win (PC Errata)]]<br />[[Let The Wookiee Win (PC 2024 D-E1 card)|Let The Wookiee Win (PC Errata 2)]]<br />[[Let The Wookiee Win (PC 2024 D-E1 card)|Let The Wookiee Win (PC Errata 3)]]<br />[[Let The Wookiee Win (PC 2024 D-E1 card)|Let The Wookiee Win (PC Errata 4)]]
+| PC image 1 (verified archived gallery); image 2 (2017 partial); image 3 (initial full); image 4 (later full)
+| Bronze disc; E; E; D-E1<ref>[https://web.archive.org/web/20071218114834id_/http://www.swccgpc.com/cards/anewhope/ls/letthewookieewin.gif Verified archived PC gallery GIF]; [[:File:PC-Decipher-Errata-June-2017.pdf|2017 sheet]], page 25.</ref>
+| 
+|-
+| [[Houjix (PC 2024 D-E1 card)|Houjix (PC Errata)]]<br />[[Houjix (PC 2024 D-E1 card)|Houjix (PC Errata 2)]]<br />[[Houjix (PC 2024 D-E1 card)|Houjix (PC Errata 3)]]
+| PC image 1 (2017 partial); PC image 2 (initial preserved full); PC image 3 (later full)
+| E; E; D-E1<ref>[[:File:PC-Decipher-Errata-June-2017.pdf|Official PC Decipher Errata sheet]], official text as of 1 June 2017, page 24. [[:File:ANH-L-houjix-holotable-2024-01-27.png|Later full source]].</ref>
+| 
+|-
+| [[Het Nkik (PC 2024 D-E1 card)|Het Nkik (PC Errata)]]<br />[[Het Nkik (PC 2024 D-E1 card)|Het Nkik (PC Errata 2)]]<br />[[Het Nkik (PC 2024 D-E1 card)|Het Nkik (PC Errata 3)]]
+| PC image 1 (2017 partial); PC image 2 (initial preserved full); PC image 3 (later full)
+| E; E; D-E1<ref>[[:File:PC-Decipher-Errata-June-2017.pdf|Official PC Decipher Errata sheet]], official text as of 1 June 2017, page 18. [[:File:ANH-L-hetnkik-holotable-2024-01-27.png|Later full source]].</ref>
+| 
+|-
+| [[Lieutenant Telsij (PC 2022 D-E1 card)]]
+| PC Errata 2 (second PC image)
+| D-E1<ref>[[:File:DS2-L-lieutenanttelsij.gif|Published source image]].</ref>
+| 
+|-
+| [[Attack Run (PC 2022 D-E1 card)|Attack Run (PC Errata 2)]]
+| PC Errata 2 (second PC image)
+| D-E1<ref>[[:File:ANH-L-attackrun-holotable-2022-11-12.png|Published source image]].</ref>
+| 
+|-
+| [[Fire Extinguisher (PC 2023 D-E1 card)|Fire Extinguisher (PC Errata 2)]]
+| PC Errata 2 (second PC image)
+| D-E1<ref>[[:File:ANH-L-fireextinguisher-holotable-2023-03-31.png|Published source image]].</ref>
+| 
+|-
+| [[Eject! Eject! (PC 2023 D-E1 card)|Eject! Eject! (PC Errata 2)]]
+| PC Errata 2 (second PC image)
+| D-E1<ref>[[:File:ANH-L-ejecteject-holotable-2023-03-02.png|Published source image]].</ref>
+| 
+|-
+| [[Motti Seeker (PC 2024 D-E1 card)|Motti Seeker (PC Errata 2)]]
+| PC Errata 2 (second PC image)
+| D-E1<ref>[[:File:ANH-L-mottiseeker-holotable-2024-10-15.png|Published source image]].</ref>
+| 
+|-
+| [[Luke's Cape (PC 2024 D-E1 card)|Luke's Cape (PC Errata 2)]]
+| PC Errata 2 (second PC image)
+| D-E1<ref>[[:File:ANH-L-lukescape-holotable-2024-04-04.png|Published source image]].</ref>
+| 
+|-
+| [[5D6-RA-7 (Fivedesix) (V) (PC Errata 2022 card)|5D6-RA-7 (Fivedesix) (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “card of your Reserve Deck” → “card of Reserve Deck”.
+|-
+| [[A Dark Time For The Rebellion (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Always Two There Are (PC Errata 2023 card)|Always Two There Are]]
+| PC-E1 (29 March 2023)
+| (none)
+| The words changed.
+|-
+| [[Anger, Fear, Aggression (V)]]
+| original (8 July 2018)
+| E
+| 
+|-
+| [[Arica (V) (PC Errata 2021 card)|Arica (V)]]
+| PC-E1 (11 January 2021)
+| (none)
+| “Immue” → “Immune”.
+|-
+| [[Azure Angel (PC Errata 2022 card)|Azure Angel]]
+| PC-E1 (26 October 2022)
+| (none)
+| “one pilot and one astromech” → “1 pilot and 1 astromech”; “interrupt” → “Interrupt”.
+|-
+| [[Black 2 (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Blaster Rifle (V) (Dark) (PC Errata 2022 card)|Blaster Rifle (V) (Dark)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “Draw destiny; add 1” → “Draw destiny. Add 1”.
+|-
+| [[Blaster Rifle (V) (PC Errata 2022 card)|Blaster Rifle (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “Draw destiny; add 1” → “Draw destiny. Add 1”.
+|-
+| [[Captain Raymus Antilles (PC Errata 2016 errata post)|Captain Raymus Antilles]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Captain Yutani With Blaster Cannon (PC Errata 2022 card)|Captain Yutani With Blaster Cannon]]
+| PC-E1 (31 July 2022)
+| (none)
+| “'powered.'” → “powered.”; “'hit,'” → “hit,”.
+|-
+| [[Careful Planning (V) (PC Errata 2022 card)|Careful Planning (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| The Immune to Alter icon is written out as “immune to Alter”.
+|-
+| [[Coarse And Rough And Irritating]]
+| original (18 March 2021)
+| E
+| The card replaced the retired [[Imperial Justice (V) (Virtual Set 0)]] in GEMP slot <code>200_109</code>, and its first image (18 March 2021, [[Virtual Set 14]]) already carries the mark of that slot.
+|-
+| [[Colonel Jendon In Onyx 1 (PC Errata 2022 card)|Colonel Jendon In Onyx 1]]
+| PC-E1 (31 July 2022)
+| (none)
+| “When deployed, may” → “When deployed may”.
+|-
+| [[Combat Readiness (V) (PC Errata 2022 card)|Combat Readiness (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| The Immune to Alter icon is written out as “immune to Alter”.
+|-
+| [[Coruscant: 500 Republica (PC Errata 2023 card)|Coruscant: 500 Republica]]
+| PC-E1 (29 March 2023)
+| (none)
+| The words changed.
+|-
+| [[Daroe (V) (PC Errata 2022 card)|Daroe (V)]]
+| PC-E1 (26 October 2022)
+| (none)
+| “Information Broker” → “Information broker”.
+|-
+| [[Darth Vader (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Dash In Rogue 12 (PC Errata 2019 E card)|Dash In Rogue 12]]
+| PC-E2 (12 May 2019)
+| E
+| Some earlier versions changed only the mark, the resolution or a typo.
+|-
+| [[Dash In Rogue 12 (PC Errata 2022-10-03 E1 card)|Dash In Rogue 12]]
+| PC-E3 (3 October 2022)
+| E1
+| Some earlier versions changed only the mark, the resolution or a typo.
+|-
+| [[Dash In Rogue 12 (PC Errata 2022-10-04 E1 card)|Dash In Rogue 12]]
+| PC-E4 (4 October 2022)
+| E1
+| Some earlier versions changed only the mark, the resolution or a typo.
+|-
+| [[Dash In Rogue 12 (PC Errata 2024 slip)|Dash In Rogue 12]]
+| PC-E5 (30 December 2024)
+| E2
+| Some earlier versions changed only the mark, the resolution or a typo.
+|-
+| [[Dengar With Blaster Carbine (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Diplomatic Mission To Alderaan / A Weakness Can Be Found]]
+| original (8 July 2018)
+| E
+| Already changed, or its GEMP slot re-used, before the PC's image repository began.
+|-
+| [[Don't Tread On Me (V) (PC Errata 2022 card)|Don't Tread On Me (V)]]
+| PC-E2 (31 July 2022)
+| (none)
+| The Immune to Alter icon is written out as “immune to Alter”.
+|-
+| [[Force Push (V) (PC Errata 2022 card)|Force Push (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “choose: during” → “choose: During”.
+|-
+| [[I Don't Like Sand]]
+| original (18 March 2021)
+| E
+| The card replaced the retired [[Evacuation Control (V) (Virtual Set 0)]] in GEMP slot <code>200_39</code>, and its first image (18 March 2021, [[Virtual Set 14]]) already carries the mark of that slot.
+|-
+| [[Imperial Decree (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Imperial Enforcement]]
+| original (12 July 2020)
+| E
+| Already changed, or its GEMP slot re-used, before the PC's image repository began.
+|-
+| [[Jabba's Prize (V)]]
+| original (8 July 2018)
+| E
+| Retired on 20 April 2022. Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[K'lor'slug (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Maarek Stele, The Emperor's Reach (PC Errata 2022 card)|Maarek Stele, The Emperor's Reach]]
+| PC-E1 (31 July 2022)
+| (none)
+| “Once per game may” → “Once per game, may”.
+|-
+| [[Master Qui-Gon (V) (ALT) (Virtual Set 0)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Mitth'raw'nuruodo (PC Errata 2023 card)|Mitth'raw'nuruodo]]
+| PC-E1 (29 March 2023)
+| (none)
+| The words changed.
+|-
+| [[Mon Calamari Dockyards (PC Errata 2022 E1 card)|Mon Calamari Dockyards]]
+| PC-E2 (31 July 2022)
+| E1
+| The words changed, but the mark only went from “E” to “E1”.
+|-
+| [[Ng'ok War Beast]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Passage To The Alderaan System (PC Errata 2024 E1 card)|Passage To The Alderaan System]]
+| PC-E2 (30 December 2024)
+| E1
+| The third image of the card (Set 24 errata). The second image (25 July 2024, "Falcon" in italics) printed no mark.
+|-
+| [[Probot (PC Errata 2022 card)|Probot]]
+| PC-E1 (31 July 2022)
+| (none)
+| “'break cover'” → “"break cover"”.
+|-
+| [[R-3PO (Ar-Threepio) (V) (PC Errata 2022 card)|R-3PO (Ar-Threepio) (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “'breaks cover'” → “"breaks cover"”.
+|-
+| [[R2-D2 & •C-3PO (PC Errata 2016 errata post)|R2-D2 & •C-3PO]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[R2-D2 (Artoo-Detoo) (V) (ALT)]]
+| original (30 August 2022)
+| E2
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[R2-D2 (Artoo-Detoo) (V) (PC Errata 2020-10-14 E card)|R2-D2 (Artoo-Detoo) (V)]]
+| PC-E2 (14 October 2020)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[Rebel Trooper Reinforcements (PC Errata 2023 card)|Rebel Trooper Reinforcements]]
+| PC-E1 (29 March 2023)
+| (none)
+| The words changed.
+|-
+| [[Scomp Link Access (V) (PC Errata 2026 E1 card)|Scomp Link Access (V)]]
+| PC-E4 (7 March 2026)
+| E1
+| The 2026 image changed "towards" to "toward" (the card's second errata) but kept the "E1" of the July 2024 errata.
+|-
+| [[Something Special Planned For Them (V) (PC Errata 2022 card)|Something Special Planned For Them (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “owners' Used Pile” → “owner's Used Pile”.
+|-
+| [[Surface Defense (V) (PC Errata 2022 card)|Surface Defense (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| The Immune to Alter icon is written out as “immune to Alter”.
+|-
+| [[Tarkin Doctrine]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[The Falcon, Junkyard Garbage (ALT)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage (ALT)]]
+| PC-E2 (19 February 2023)
+| (none) on the starship side
+| 
+|-
+| [[The Falcon, Junkyard Garbage (ALT)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage (ALT)]]
+| PC-E1 (12 December 2022)
+| (none) on the starship side
+| 
+|-
+| [[The Mythrol / •The Mythrol]]
+| original (21 April 2022)
+| E1
+| Already changed, or its GEMP slot re-used, before the PC's image repository began.
+|-
+| [[There Is Another (PC Errata 2021 slip)]]<br />[[There Is Another (PC Errata 2022 card)]]<br />[[There Is Another (PC Errata 2022 E1 card)]]<br />[[There Is Another (PC Errata 2022 slip)]]
+| Errata (image 2); Errata 2 (image 3); Errata 3 (image 4); Errata 4 (image 5)
+| (none); (none); E1; E1<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-3-5-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 5 (extract page 3). [[:File:PC-Errata-December-2022.pdf|Official December 2022 errata sheet]], page 3. [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 5.</ref>
+| The slip and card of December 2022 print E1. The slip was reprinted unchanged in October 2023.
+|-
+| [[Twi'lek Advisor (V) (PC Errata 2023 card)|Twi'lek Advisor (V)]]
+| PC-E1 (29 March 2023)
+| (none)
+| The words changed.
+|-
+| [[Vice Admiral Holdo (PC Errata 2023 card)|Vice Admiral Holdo]]
+| PC-E1 (29 March 2023)
+| (none)
+| The words changed.
+|-
+| [[Vigo (V) (PC Errata 2022 card)|Vigo (V)]]
+| PC-E1 (31 July 2022)
+| (none)
+| “opponents spies” → “opponent's spies”.
+|-
+| [[Yané (V) (PC Errata 2022 card)|Yané (V)]]
+| PC-E1 (3 October 2022)
+| (none)
+| “forfeit +1, and once per turn may” → “forfeit +1 and; once per turn, may”.
+|-
+| [[Yoda, Keeper Of The Peace (PC Errata 2022 E1 card)|Yoda, Keeper Of The Peace]]
+| PC-E2 (26 October 2022)
+| E1
+| The mark “E1” first prints on this image (the previous version printed none), although the game text did not change; only the lore (“Member” → “member”) and the margin changed.
+|-
+| [[Yoda, Keeper Of The Peace (PC Errata 2019 card)|Yoda, Keeper Of The Peace]]
+| PC-E1 (14 October 2019)
+| (none)
+| The lore changed ("Jedi Council Member.") on a re-made image without an errata mark.
+|-
+| [[Ysanne Isard (PC Errata 2022 card)|Ysanne Isard]]
+| PC-E1 (31 July 2022)
+| (none)
+| “'break cover'” → “"break cover"”.
+|-
+| [[Slip Sliding Away (V) (PC Errata 2022 E1 card)|Slip Sliding Away (V)]]
+| PC-E2 (20 April 2022)
+| E1
+| The words changed, but the mark only went from “E” to “E1”.
+|-
+| [[Make Ten Men Feel Like A Hundred (PC Errata 2020-10 E card)|Make Ten Men Feel Like A Hundred]]
+| PC-E2 (14 October 2020)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[Luke Skywalker, The Last Jedi (PC Errata 2024 card)|Luke Skywalker, The Last Jedi]]
+| PC-E3 (19 August 2024)
+| (none)
+| The words changed.
+|-
+| [[Grogu (PC Errata 2024 E1 card)|Grogu]]
+| PC-E2 (30 December 2024)
+| E1
+| Second errata, 30 December 2024, which replaced the whole game text; it keeps the mark of the first.
+|-
+| [[Wookiee Warrior (PC Errata 2024 E1 card)|Wookiee Warrior]]
+| PC-E2 (30 December 2024)
+| E1
+| Second errata, 30 December 2024, which replaced the game text and raised power from 2 to 4; it keeps the mark of the first.
+|-
+| [[Master Qui-Gon Jinn, An Old Friend (PC Errata 2022 E1 card)|Master Qui-Gon Jinn, An Old Friend]]
+| PC-E2 (12 December 2022)
+| E1
+| Second errata, 12 December 2022; it keeps the mark of the first.
+|-
+| [[Master Yoda (PC Errata 2022 E1 card)|Master Yoda]]
+| PC-E2 (12 December 2022)
+| E1
+| Second errata, 12 December 2022; it keeps the mark of the first.
+|-
+| [[I Am Part Of The Living Force (PC Errata 2022 E1 card)|I Am Part Of The Living Force]]
+| PC-E2 (12 December 2022)
+| E1
+| Second errata, 12 December 2022; it keeps the mark of the first.
+|-
+| [[Communing (PC Errata 2023 E1 card)|Communing]]
+| PC-E2 (22 December 2023)
+| E1
+| Second errata, 22 December 2023; it keeps the mark of the first.
+|-
+| [[Zero Hour / Liberation Of Lothal (PC Errata 2024 E1 card)|Zero Hour / Liberation Of Lothal]]
+| PC-E2 (30 December 2024)
+| E1
+| Second errata, 30 December 2024; both sides keep the mark of the first.
+|-
+| [[On The Verge Of Greatness / Taking Control Of The Weapon (PC Errata 2026 E1 card)|On The Verge Of Greatness / Taking Control Of The Weapon]]
+| PC-E2 (9 March 2026)
+| E1
+| Second errata, 9 March 2026; both sides keep the mark of the first.
+|-
+| [[Your Thoughts Dwell On Your Mother (ALT) (PC Errata 2026 card)|Your Thoughts Dwell On Your Mother (ALT)]]
+| PC-E1 (20 January 2026)
+| (none)
+| “redraw” → “re-draw”.
+|-
+| [[Black 3 (V) (PC Errata 2024 card)|Black 3 (V)]]
+| PC-E1 (19 August 2024)
+| (none)
+| The words changed.
+|-
+| [[Marquand In Blizzard 6 (PC Errata 2024 card)|Marquand In Blizzard 6]]
+| PC-E1 (19 August 2024)
+| (none)
+| The words changed.
+|-
+| [[Death Star Sentry (V) (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Death Star Sentry (V) (Virtual Set D) (PC Errata 2022 card)|Death Star Sentry (V) (Virtual Set D)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[A Useless Gesture (V) (Virtual Set D) (PC Errata 2017 slip)|A Useless Gesture (V) (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[A Useless Gesture (V) (Virtual Set D)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[A Useless Gesture (V) (Virtual Set D) (PC Errata 2022 card)|A Useless Gesture (V) (Virtual Set D)]]
+| PC-E3
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Fanfare (Reflections III) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Fanfare (Tatooine) (V) (PC Errata 2018 card)|Fanfare (Tatooine) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[You Cannot Hide Forever (Reflections III) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[You Cannot Hide Forever (Reflections III) (V) (PC Errata 2022 card)|You Cannot Hide Forever (Reflections III) (V)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[You Cannot Hide Forever (Death Star II) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[You Cannot Hide Forever (Death Star II) (V) (PC Errata 2022 card)|You Cannot Hide Forever (Death Star II) (V)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[I Find Your Lack Of Faith Disturbing (V) (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[I Find Your Lack Of Faith Disturbing (V) (Virtual Set D) (PC Errata 2022 card)|I Find Your Lack Of Faith Disturbing (V) (Virtual Set D)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Imperial Detention (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Imperial Detention (Virtual Set D) (PC Errata 2022 card)|Imperial Detention (Virtual Set D)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Vote Of No Confidence]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Affect Mind (V) (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Affect Mind (V) (Virtual Set D) (PC Errata 2022 card)|Affect Mind (V) (Virtual Set D)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Don't Do That Again (Tatooine) (V) (PC Errata 2018 card)|Don't Do That Again (Tatooine) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Don't Do That Again (Reflections III) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Goldenrod (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Simple Tricks And Nonsense]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Simple Tricks And Nonsense (PC Errata 2022 card)|Simple Tricks And Nonsense]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[The Republic No Longer Functions]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Yavin Sentry (V) (Virtual Set D)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Yavin Sentry (V) (Virtual Set D) (PC Errata 2022 card)|Yavin Sentry (V) (Virtual Set D)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Your Insight Serves You Well (Death Star II) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Your Insight Serves You Well (Death Star II) (V) (PC Errata 2022 card)|Your Insight Serves You Well (Death Star II) (V)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Your Insight Serves You Well (Reflections III) (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Your Insight Serves You Well (Reflections III) (V) (PC Errata 2022 card)|Your Insight Serves You Well (Reflections III) (V)]]
+| PC-E2
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Planetary Defenses (V)]]
+| PC-E1
+| (none)
+| The first version is the PC slip of August 2016.
+|-
+| [[Chirrut Îmwe (PC Errata 2022 card)|Chirrut Îmwe]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Dice Ibegon (V) (PC Errata 2021 slip)|Dice Ibegon (V)]]
+| PC-E1 (partial; known by 5 October 2021)
+| (none)<ref>[[:File:Virtual-Set-7-October-2021-capture.pdf]], page 2.</ref>
+| Only the lower part of the card was published, with a dotted label.
+|-
+| [[Dice Ibegon (V) (PC Errata 2022 card)|Dice Ibegon (V)]]
+| PC-E2 (4 November 2022)
+| (none)<ref>[[:File:V7-L-diceibegon.gif|Published source face]].</ref>
+| 
+|-
+| [[Depa Billaba (V) (PC Errata 2021 slip)|Depa Billaba (V)]]
+| PC-E1 (partial; known by 5 October 2021)
+| (none)<ref>[[:File:Virtual-Set-7-October-2021-capture.pdf]], page 2.</ref>
+| Only the lower part of the card was published, with a dotted label.
+|-
+| [[Depa Billaba (V) (PC Errata 2022 E1 card)|Depa Billaba (V)]]
+| PC-E2 (4 November 2022)
+| E1<ref>[[:File:V7-L-depabillaba.gif|Published source face]].</ref>
+| 
+|-
+| [[Depa Billaba (V) (PC Errata 2023 slip)|Depa Billaba (V)]]
+| PC-E3 (September 2023 sheet edition)
+| E1<ref>[[:File:Virtual-Set-7-September-2023.pdf|Published source face]], page 2.</ref>
+| 
+|-
+| [[Dice Ibegon (V) (PC Errata 2023 slip)|Dice Ibegon (V)]]
+| PC-E3 (September 2023 sheet edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Published source face]], page 2.</ref>
+| 
+|-
+| [[Major Caluan Ematt (PC Errata 2021 slip)|Major Caluan Ematt]]
+| PC-E1 (art-cutout face known by October 2021)
+| (none)
+| [[:File:V7-L-majorcaluanematt-Set7-known-by-2021-10-05-art-cutout.png|Image]].
+|-
+| [[Major Caluan Ematt (PC Errata 2022 card)|Major Caluan Ematt]]
+| PC-E2 (November 2022 repository copy)
+| (none)
+| 
+|-
+| [[Major Caluan Ematt (PC Errata 2023 slip)]]
+| PC-E3 (fourth image, September 2023 edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set 7 sheet, September 2023 edition]], page 3.</ref>
+| 
+|-
+| [[Major Taslin Brance (PC Errata 2021 slip)|Major Taslin Brance]]
+| PC-E1 (art-cutout face known by October 2021)
+| (none)
+| [[:File:V7-L-majortaslinbrance-Set7-known-by-2021-10-05-art-cutout.png|Image]].
+|-
+| [[Major Taslin Brance (PC Errata 2022 card)|Major Taslin Brance]]
+| PC-E2 (November 2022 repository copy)
+| (none)
+| 
+|-
+| [[Major Taslin Brance (PC Errata 2023 slip)]]
+| PC-E3 (fourth image, September 2023 edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set 7 sheet, September 2023 edition]], page 3.</ref>
+| 
+|-
+| [[Sabine Wren (PC Errata 2022 card)|Sabine Wren]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Sabine Wren (PC Errata 2023 card)|Sabine Wren]]
+| PC-E2 (11 September 2023)
+| (none)
+| 
+|-
+| [[Rebellions Are Built On Hope (PC Errata 2022 card)|Rebellions Are Built On Hope]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Rebellions Are Built On Hope (PC Errata 2023 slip)]]
+| Errata 2 (third image, September 2023 edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set7 sheet, September 2023 edition]], page 3.</ref>
+| 
+|-
+| [[Help Me Obi-Wan Kenobi (V) (PC Errata 2022 card)|Help Me Obi-Wan Kenobi (V)]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Help Me Obi-Wan Kenobi (V) (PC Errata 2023 slip)]]
+| Errata 2 (third image, September 2023 edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Official Set7 sheet, September 2023 edition]], page 3.</ref>
+| 
+|-
+| [[Jakku: Docking Bay (PC Errata 2022 card)|Jakku: Docking Bay]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Profundity (PC Errata 2022 card)|Profundity]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Luke's Hunting Rifle (V) (PC Errata 2022 card)|Luke's Hunting Rifle (V)]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Director Orson Krennic (PC Errata 2022 card)|Director Orson Krennic]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Grand Admiral Thrawn (V) (PC Errata 2021 slip)|Grand Admiral Thrawn (V)]]
+| PC-E1 (bottom-only face in the complete PDF captured 5 October 2021)
+| (none)
+| [[:File:V7-D-grandadmiralthrawn-Set7-known-by-2021-10-05-partial.png|Image]].
+|-
+| [[Grand Admiral Thrawn (V) (PC Errata 2022 slip)|Grand Admiral Thrawn (V)]]
+| PC-E2 (bottom-only face in the printed August 2022 errata edition)
+| E1
+| [[:File:V7-D-grandadmiralthrawn-errata-sheet-2022-08-06.png|Image]].
+|-
+| [[Grand Admiral Thrawn (V) (PC Errata 2022 E1 card)|Grand Admiral Thrawn (V)]]
+| PC-E3 (full face in repository commit 25528d7, timestamped 11 August 2022 at 01:40:28 UTC)
+| E1
+| [[:File:V7-D-grandadmiralthrawn.gif|Image]].
+|-
+| [[Quiggold (PC Errata 2022 card)|Quiggold]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Sidon Ithano (PC Errata 2022 card)|Sidon Ithano]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Security Precautions (V) (PC Errata 2021 slip)|Security Precautions (V)]]
+| PC-E1 (known by 5 October 2021)
+| (none)<ref>[[:File:Virtual-Set-7-October-2021-capture.pdf|Published source]], page 1.</ref>
+| 
+|-
+| [[Security Precautions (V) (PC Errata 2022 card)|Security Precautions (V)]]
+| PC-E2 (4 November 2022 repository state)
+| (none)<ref>[[:File:V7-D-securityprecautions.gif|Published source]].</ref>
+| 
+|-
+| [[Security Precautions (V) (PC Errata 2023 slip)|Security Precautions (V)]]
+| PC-E3 (September 2023 printed sheet edition)
+| (none)<ref>[[:File:Virtual-Set-7-September-2023.pdf|Published source]], page 1.</ref>
+| 
+|-
+| [[Meson Martinet (PC Errata 2022 card)|Meson Martinet]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Admiral U.O. Statura (PC Errata 2021 slip)]]<br />[[Admiral U.O. Statura (PC Errata 2022 card)]]<br />[[Admiral U.O. Statura (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-4-5-6-extract.pdf|Official Set 8 PDF archived 5 October 2021, lossless page extract]], original page 4 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 4.</ref>
+| 
+|-
+| [[C1-10P (Chopper) (PC Errata 2022 card)|C1-10P (Chopper)]]
+| PC-E1 (11 July 2022)
+| (none)
+| 
+|-
+| [[CC-2237 (Odd Ball) (PC Errata 2022 card)|CC-2237 (Odd Ball)]]
+| PC-E1 (11 July 2022)
+| (none)
+| 
+|-
+| [[Corporal Delevar (V) (PC Errata 2021 slip)]]<br />[[Corporal Delevar (V) (PC Errata 2022 card)]]<br />[[Corporal Delevar (V) (PC Errata 2023 slip)]]
+| Errata 1(image 2); Errata 2(image 3); Errata 3(image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-5-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 5 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 4.</ref>
+| 
+|-
+| [[Ello Asty (PC Errata 2022 card)|Ello Asty]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[General Carlist Rieekan (V) (PC Errata 2021 slip)]]<br />[[General Carlist Rieekan (V) (PC Errata 2022 card)]]<br />[[General Carlist Rieekan (V) (PC Errata 2023 slip)]]
+| Errata 1(image 2); Errata 2(image 3); Errata 3(image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-5-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 5 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 4.</ref>
+| 
+|-
+| [[Ilco Munica (PC Errata 2021 slip)]]<br />[[Ilco Munica (PC Errata 2022 card)]]<br />[[Ilco Munica (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-4-5-6-extract.pdf|Official Set 8 PDF archived 5 October 2021, lossless page extract]], original page 5 (extract page3). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Luke Skywalker, The Rebellion's Hope (PC Errata 2021 slip)]]<br />[[Luke Skywalker, The Rebellion's Hope (PC Errata 2022 card)]]<br />[[Luke Skywalker, The Rebellion's Hope (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-4-5-6-extract.pdf|Official Set 8 PDF archived 5 October 2021, lossless page extract]], original page 5 (extract page3). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Major Harter Kalonia (PC Errata 2022 card)|Major Harter Kalonia]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[R'kik D'nec, Hero Of The Dune Sea (V) (PC Errata 2021 slip)]]<br />[[R'kik D'nec, Hero Of The Dune Sea (V) (PC Errata 2022 card)]]<br />[[R'kik D'nec, Hero Of The Dune Sea (V) (PC Errata 2023 slip)]]
+| Errata 1(image 2); Errata 2(image 3); Errata 3(image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-5-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 5 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Temmin 'Snap' Wexley (PC Errata 2021 slip)]]<br />[[Temmin 'Snap' Wexley (PC Errata 2022 card)]]<br />[[Temmin 'Snap' Wexley (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-4-5-6-extract.pdf|Official Set 8 PDF archived 5 October 2021, lossless page extract]], original page 6 (extract page4). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Zeb Orrelios (PC Errata 2022 card)|Zeb Orrelios]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Prophecy Of The Force (PC Errata 2022 card)|Prophecy Of The Force]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Why Does Everyone Want To Go Back To Jakku?! (PC Errata 2022 card)|Why Does Everyone Want To Go Back To Jakku?!]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Yarna d'al' Gargan (V) (PC Errata 2021 slip)]]<br />[[Yarna d'al' Gargan (V) (PC Errata 2022 card)]]<br />[[Yarna d'al' Gargan (V) (PC Errata 2023 slip)]]
+| Errata 1(image 2); Errata 2(image 3); Errata 3(image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-6-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 6 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Restore Freedom To The Galaxy (PC Errata 2022 card)|Restore Freedom To The Galaxy]]
+| PC-E1 (23 March 2022)
+| (none)
+| 
+|-
+| [[Corellian Slip (V) (PC Errata 2021 slip)]]<br />[[Corellian Slip (V) (PC Errata 2022 card)]]<br />[[Corellian Slip (V) (PC Errata 2023 slip)]]
+| Errata 1(image 2); Errata 2(image 3); Errata 3(image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-6-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 6 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 6.</ref>
+| 
+|-
+| [[I've Got A Bad Feeling About... (PC Errata 2022 card)|I've Got A Bad Feeling About...]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Mandalorian Mishap (V) (PC Errata 2021 slip)]]<br />[[Mandalorian Mishap (V) (PC Errata 2022 card)]]<br />[[Mandalorian Mishap (V) (PC Errata 2023 slip)]]
+| Errata 1(image 2); Errata 2(image 3); Errata 3(image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-6-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 6 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 6.</ref>
+| 
+|-
+| [[Suppressive Fire (V) (PC Errata 2021 slip)]]<br />[[Suppressive Fire (V) (PC Errata 2022 card)]]<br />[[Suppressive Fire (V) (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-6-8-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 6 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 6.</ref>
+| 
+|-
+| [[Walker Sighting (V) (PC Errata 2021 slip)]]<br />[[Walker Sighting (V) (PC Errata 2022 card)]]<br />[[Walker Sighting (V) (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-6-8-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 6 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 6.</ref>
+| 
+|-
+| [[Endor: Ewok Village (V) (PC Errata 2021 slip)]]
+| Errata 1 (image 2; earlier partial known by 5 October 2021)
+| (none)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-7-extract.pdf|Official Set 8 source archived 5 October 2021]], original page 7 (lossless extract page 2). The capture dates the preserved copy; the partial’s first publication day is unknown.</ref>
+| 
+|-
+| [[Endor: Ewok Village (V) (PC Errata 2022 card)]]
+| Errata 2 (image 3; July 2022 full face)
+| (none)
+| 
+|-
+| [[Endor: Ewok Village (V) (PC Errata 2022 E1 card)]]
+| Errata 3 (image 4; December 2022 full face)
+| E1
+| 
+|-
+| [[Endor: Ewok Village (V) (PC Errata 2022 slip)]]
+| Errata 4 (image 5; December 2022 partial)
+| E1
+| 
+|-
+| [[Yavin 4: Massassi War Room (V) (PC Errata 2021 slip)]]<br />[[Yavin 4: Massassi War Room (V) (PC Errata 2022 card)]]<br />[[Yavin 4: Massassi War Room (V) (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-7-extract.pdf|Official Set 8 PDF archived 5 October 2021, lossless page extract]], original page 7 (extract page2). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 7.</ref>
+| 
+|-
+| [[Phantom (PC Errata 2022 card)|Phantom]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Red Squadron 6 (PC Errata 2022 card)|Red Squadron 6]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Luke's Blaster Pistol (V) (PC Errata 2021 slip)]]<br />[[Luke's Blaster Pistol (V) (PC Errata 2022 card)]]<br />[[Luke's Blaster Pistol (V) (PC Errata 2023 slip)]]
+| Errata 1(image2); Errata 2(image3); Errata 3(image4)
+| (none on all three)<ref>[[:File:Virtual-Set-8-archive-2021-10-05-pages-1-6-8-extract.pdf|Official Set 8 PDF archived5October 2021, lossless page extract]], original page 8 (extract page3). [[:File:Virtual-Set-8-June-2023.pdf|Official Set 8 PDF, June 2023 edition]], page 7.</ref>
+| 
+|-
+| [[Darth Vader, Emperor's Enforcer (PC Errata 2022 card)|Darth Vader, Emperor's Enforcer]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[FN-2199 (Nines) (PC Errata 2022 card)|FN-2199 (Nines)]]
+| PC-E1 (11 July 2022)
+| (none)
+| 
+|-
+| [[FN-2199 (Nines) (PC Errata 2025 card)|FN-2199 (Nines)]]
+| PC-E2 (12 December 2025)
+| (none)
+| 
+|-
+| [[Lord Sidious (PC Errata 2022 card)|Lord Sidious]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Alert My Star Destroyer! (V) (PC Errata 2022 card)|Alert My Star Destroyer! (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Droid Racks (V) (PC Errata 2022 card)|Droid Racks (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[I Will Finish What You Started (PC Errata 2022 card)|I Will Finish What You Started]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Tarkin's Bounty (V) (PC Errata 2022 card)|Tarkin's Bounty (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Where Are Those Droidekas?! (V) (PC Errata 2022 card)|Where Are Those Droidekas?! (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Double Back (V) (PC Errata 2022 card)|Double Back (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Sonic Bombardment (V) (PC Errata 2022 card)|Sonic Bombardment (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[You Swindled Me! (V) (PC Errata 2022 card)|You Swindled Me! (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Death Star: War Room (V) (PC Errata 2022 card)|Death Star: War Room (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Hoth: Ice Plains (5th Marker) (V) (PC Errata 2022 card)|Hoth: Ice Plains (5th Marker) (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Jedha (PC Errata 2022 card)|Jedha]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Starkiller Base (PC Errata 2022 card)|Starkiller Base]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Starkiller Base: Docking Bay (PC Errata 2022 card)|Starkiller Base: Docking Bay]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Starkiller Base: Forest (PC Errata 2022 card)|Starkiller Base: Forest]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Starkiller Base: Interrogation Room (Prison) (PC Errata 2022 card)|Starkiller Base: Interrogation Room (Prison)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Starkiller Base: Shield Control (PC Errata 2022 card)|Starkiller Base: Shield Control]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Mara Jade In VT-49 Decimator (PC Errata 2022 card)|Mara Jade In VT-49 Decimator]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Admiral Raddus (PC Errata 2022 card)|Admiral Raddus]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Commander Ruescott Melshi (PC Errata 2021 slip)]]<br />[[Commander Ruescott Melshi (PC Errata 2022 card)]]<br />[[Commander Ruescott Melshi (PC Errata 2023 slip)]]
+| Errata 1 (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-3-4-5-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 3 (lossless extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 3.</ref>
+| 
+|-
+| [[CT-5385 (Tup) (PC Errata 2018 card)|CT-5385 (Tup)]]
+| PC-E1 (26 July 2018)
+| (none)
+| 
+|-
+| [[CT-5385 (Tup) (PC Errata 2022 card)|CT-5385 (Tup)]]
+| PC-E2 (11 July 2022)
+| (none)
+| 
+|-
+| [[Galen Erso (PC Errata 2021 slip)]]<br />[[Galen Erso (PC Errata 2022 card)]]<br />[[Galen Erso (PC Errata 2023 slip)]]
+| Errata 1 (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-3-4-5-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 4 (lossless extract page 3). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 4.</ref>
+| 
+|-
+| [[General Dodonna (V) (PC Errata 2021 slip)]]<br />[[General Dodonna (V) (PC Errata 2022 card)]]<br />[[General Dodonna (V) (PC Errata 2023 slip)]]
+| Errata 1 (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-3-5-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 3 (lossless extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 3.</ref>
+| 
+|-
+| [[General Kenobi (PC Errata 2022 card)|General Kenobi]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Lak Sivrak (PC Errata 2021 slip)]]<br />[[Lak Sivrak (PC Errata 2022 card)]]<br />[[Lak Sivrak (PC Errata 2023 slip)]]
+| Errata 1 (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-4-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 4 (lossless extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 4.</ref>
+| 
+|-
+| [[Lieutenant Kaydel Connix (PC Errata 2022 card)|Lieutenant Kaydel Connix]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Rey With Lightsaber (PC Errata 2022 card)|Rey With Lightsaber]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Taidu Sefla (PC Errata 2022 card)|Taidu Sefla]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Yoxgit (V) (PC Errata 2021 slip)]]<br />[[Yoxgit (V) (PC Errata 2022 E1 card)]]<br />[[Yoxgit (V) (PC Errata 2023 slip)]]
+| Errata 2 (image 3); Errata 3 (image 4); Errata 4 (image 5)
+| E; E1; E1<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-3-5-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 5 (lossless extract page 3). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Relatively Unprotected (PC Errata 2021 slip)]]<br />[[Relatively Unprotected (PC Errata 2022 card)]]<br />[[Relatively Unprotected (PC Errata 2023 slip)]]
+| Errata 1 (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-3-4-5-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 5 (lossless extract page 4). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 5.</ref>
+| 
+|-
+| [[Knights Of The Old Republic (PC Errata 2022 card)|Knights Of The Old Republic]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Scarif (PC Errata 2022 card)|Scarif]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Scarif: Beach (PC Errata 2022 card)|Scarif: Beach]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Scarif: Data Vault (PC Errata 2021 slip)]]<br />[[Scarif: Data Vault (PC Errata 2022 card)]]<br />[[Scarif: Data Vault (PC Errata 2023 slip)]]
+| Errata (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-6-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 6 (extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 6.</ref>
+| 
+|-
+| [[Scarif: Landing Pad Nine (Docking Bay) (PC Errata 2021 slip)]]<br />[[Scarif: Landing Pad Nine (Docking Bay) (PC Errata 2022 card)]]<br />[[Scarif: Landing Pad Nine (Docking Bay) (PC Errata 2023 slip)]]
+| Errata (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-6-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 6 (extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 6.</ref>
+| 
+|-
+| [[Scarif: Turbolift Complex (PC Errata 2021 slip)]]<br />[[Scarif: Turbolift Complex (PC Errata 2022 card)]]<br />[[Scarif: Turbolift Complex (PC Errata 2023 slip)]]
+| Errata (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-7-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 7 (extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 7.</ref>
+| 
+|-
+| [[Yavin 4: Massassi Ruins (V) (PC Errata 2021 slip)]]<br />[[Yavin 4: Massassi Ruins (V) (PC Errata 2022 card)]]<br />[[Yavin 4: Massassi Ruins (V) (PC Errata 2023 slip)]]
+| Errata (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-7-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 7 (extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 7.</ref>
+| 
+|-
+| [[Lightmaker (PC Errata 2022 card)|Lightmaker]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Red 5 (V) (PC Errata 2021 slip)]]<br />[[Red 5 (V) (PC Errata 2022 card)]]<br />[[Red 5 (V) (PC Errata 2023 slip)]]
+| Errata 1 (image 2); Errata 2 (image 3); Errata 3 (image 4)
+| (none on all three)<ref>[[:File:Virtual-Set-9-archive-2021-10-05-pages-1-7-extract.pdf|Official Set 9 PDF archived 5 October 2021]], original page 7 (lossless extract page 2). [[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 7.</ref>
+| 
+|-
+| [[Blue 11 (PC Errata 2022 card)|Blue 11]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Bala-Tik (PC Errata 2022 card)|Bala-Tik]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Chief Bast (V) (PC Errata 2022 card)|Chief Bast (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Dr. Chelli Lona Aphra (PC Errata 2022 card)|Dr. Chelli Lona Aphra]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Krennic, Death Star Commandant (PC Errata 2022 card)|Krennic, Death Star Commandant]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren With Lightsaber (PC Errata 2018 card)|Kylo Ren With Lightsaber]]
+| PC-E1 (8 July 2018)
+| (none)
+| 
+|-
+| [[Kylo Ren With Lightsaber (PC Errata 2022 card)|Kylo Ren With Lightsaber]]
+| PC-E2 (10 July 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren With Lightsaber (PC Errata 2025 card)|Kylo Ren With Lightsaber]]
+| PC-E3 (12 December 2025)
+| (none)
+| 
+|-
+| [[Supreme Leader Snoke (PC Errata 2022 card)|Supreme Leader Snoke]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Supreme Leader Snoke (PC Errata 2025 card)|Supreme Leader Snoke]]
+| PC-E2 (12 December 2025)
+| (none)
+| 
+|-
+| [[Vaneé (PC Errata 2022 card)|Vaneé]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[An Inkling Of Its Destructive Potential (PC Errata 2018 card)|An Inkling Of Its Destructive Potential]]
+| PC-E1 (26 July 2018)
+| (none)
+| 
+|-
+| [[An Inkling Of Its Destructive Potential (PC Errata 2022 card)|An Inkling Of Its Destructive Potential]]
+| PC-E2 (10 July 2022)
+| (none)
+| 
+|-
+| [[Prepare For A Surface Attack (V) (PC Errata 2022 card)|Prepare For A Surface Attack (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[They Will Be No Match For You (V) (PC Errata 2022 card)|They Will Be No Match For You (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Commence Primary Ignition (V) (PC Errata 2022 card)|Commence Primary Ignition (V)]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Death Squadron Assignment (PC Errata 2022-07 card)|Death Squadron Assignment]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Death Squadron Assignment (PC Errata 2022-12 card)|Death Squadron Assignment]]
+| PC-E2 (23 December 2022)
+| (none)
+| 
+|-
+| [[Jedha: Jedha City (PC Errata 2022 card)|Jedha: Jedha City]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Mustafar: Vader's Castle (PC Errata 2022 card)|Mustafar: Vader's Castle]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[First Order Special Forces TIE (PC Errata 2022 card)|First Order Special Forces TIE]]
+| PC-E1 (10 July 2022)
+| (none)
+| 
+|-
+| [[Kir Kanos (V) (PC Errata 2020-10-14 E card 2)|Kir Kanos (V)]]
+| PC-E3 (14 October 2020)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[A Brave Resistance (PC Errata 2021 slip)|A Brave Resistance]]
+| PC-E2 (14 March 2021)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[Rescue In The Clouds (V) (PC Errata 2023 slip)]]
+| Errata 4 (image 5; October 2023 edition)
+| E1<ref>[[:File:Virtual-Set-9-October-2023.pdf|Official Set 9 sheet, October 2023 edition]], page 6.</ref>
+| 
+|-
+| [[Lana Dobreed & •Sacrifice (PC Errata 2018 card)|Lana Dobreed & •Sacrifice]]
+| PC-E1 (8 July 2018)
+| (none)
+| 
+|-
+| [[They Have No Idea We're Coming / Until We Win, Or The Chances Are Spent (PC Errata 2019 card)|They Have No Idea We're Coming / Until We Win, Or The Chances Are Spent]]
+| PC-E1 (26 September 2019)
+| (none)
+| 
+|-
+| [[This Is MY Ship! (PC Errata 2022 card)|This Is MY Ship!]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Ghost (PC Errata 2022 card)|Ghost]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Baze Malbus With Cannon (PC Errata 2022 card)|Baze Malbus With Cannon]]
+| PC-E1 (4 November 2022)
+| (none)
+| 
+|-
+| [[Establish Secret Base (V) (PC Errata 2021 slip)|Establish Secret Base (V)]]
+| PC-E3 (known by 5 October 2021)
+| E<ref>[[:File:Virtual-Set-7-October-2021-capture.pdf|Published source]], page 1.</ref>
+| 
+|-
+| [[Establish Secret Base (V) (PC Errata 2022 E1 card)|Establish Secret Base (V)]]
+| PC-E4 (4 November 2022 repository state)
+| E1<ref>[[:File:V7-D-Establish_Secret_Base_(V)-2022-11-04-a57375e.png|Published source]].</ref>
+| 
+|-
+| [[Establish Secret Base (V) (PC Errata 2023 slip)|Establish Secret Base (V)]]
+| PC-E5 (September 2023 printed sheet edition)
+| E1<ref>[[:File:Virtual-Set-7-September-2023.pdf|Published source]], page 1.</ref>
+| 
+|-
+| [[Shadows Of The Empire (PC Errata 2020 E card)|Shadows Of The Empire]]
+| PC-E2 (12 May 2020)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[A Trophy Sacrificed (PC Errata 2023 card)|A Trophy Sacrificed]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Any Methods Necessary (V) (PC Errata 2024 card)|Any Methods Necessary (V)]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Are You Okay? (PC Errata 2022 card)|Are You Okay?]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[B2 Battle Droid (PC Errata 2022 card)|B2 Battle Droid]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[B2 Battle Droid (ALT) (PC Errata 2022 card)|B2 Battle Droid (ALT)]]
+| PC-E1 (12 December 2022)
+| (none)
+| 
+|-
+| [[BB-8 (Beebee-Ate) (PC Errata 2022 card)|BB-8 (Beebee-Ate)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Bail Organa (PC Errata 2022-12 card)|Bail Organa]]
+| PC-E2 (12 December 2022)
+| (none)
+| 
+|-
+| [[Bail Organa (PC Errata 2022-06 card)|Bail Organa]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Boba Fett (V) (PC Errata 2024 card)|Boba Fett (V)]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Boba Fett's Blaster Rifle (V) (PC Errata 2023 card)|Boba Fett's Blaster Rifle (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Bodhi Rook (PC Errata 2024 card)|Bodhi Rook]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Cal Alder (V) (PC Errata 2024 card)|Cal Alder (V)]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Captain Bewil (V) (PC Errata 2022 card)|Captain Bewil (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Captain Cassian Andor (PC Errata 2024 card)|Captain Cassian Andor]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Captain Hera Syndulla (PC Errata 2022 card)|Captain Hera Syndulla]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Captain Hera Syndulla (ALT) (PC Errata 2022-01 card)|Captain Hera Syndulla (ALT)]]
+| PC-E2 (23 June 2021)
+| (none)
+| 
+|-
+| [[Captain Hera Syndulla (ALT) (PC Errata 2022-01 card)|Captain Hera Syndulla (ALT)]]
+| PC-E2 (15 January 2022)
+| (none)
+| 
+|-
+| [[Captain Hera Syndulla (ALT)]]
+| PC-E1 (19 February 2021)
+| (none)
+| 
+|-
+| [[Captain Jonus In Scimitar 2 (PC Errata 2023 card)|Captain Jonus In Scimitar 2]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Captain Phasma (Remastered 2025)|Captain Phasma]]
+| PC-E2 (12 December 2025)
+| (none)
+| 
+|-
+| [[Captain Phasma (Remastered 2022)|Captain Phasma]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Captain Phasma (ALT) (Remastered 2025)|Captain Phasma (ALT)]]
+| PC-E3 (12 December 2025)
+| (none)
+| 
+|-
+| [[Captain Phasma (ALT) (Remastered December 2022)|Captain Phasma (ALT)]]
+| PC-E2 (12 December 2022)
+| (none)
+| 
+|-
+| [[Chewie With Bowcaster (PC Errata 2022-07 card)|Chewie With Bowcaster]]
+| PC-E2 (3 July 2022)
+| (none)
+| 
+|-
+| [[Chewie With Bowcaster (PC Errata 2022-06 card)|Chewie With Bowcaster]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Chewie With Bowcaster (ALT) (PC Errata 2022 card)|Chewie With Bowcaster (ALT)]]
+| PC-E1 (12 December 2022)
+| (none)
+| 
+|-
+| [[Commander Wedge Antilles (V) (PC Errata 2023 card)|Commander Wedge Antilles (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Crusher Roodown (PC Errata 2022 card)|Crusher Roodown]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Dathcha (V) (PC Errata 2023 card)|Dathcha (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Death Trooper (PC Errata 2024 card)|Death Trooper]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Emperor Palpatine, Foreseer (PC Errata 2023 card)|Emperor Palpatine, Foreseer]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Endor (V) (PC Errata 2022 card)|Endor (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Endor: Bunker (V) (PC Errata 2022 card)|Endor: Bunker (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Ensign Chad Hilse (PC Errata 2023 card)|Ensign Chad Hilse]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[F-11D Blaster Rifle]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[F-11D Blaster Rifle (PC Errata 2019 errata post)|F-11D Blaster Rifle]]
+| PC-E2 (12 July 2020)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[FN-2003 (PC Errata 2025 card)|FN-2003]]
+| PC-E2 (12 December 2025)
+| (none)
+| 
+|-
+| [[FN-2003 (PC Errata 2022 card)|FN-2003]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Finalizer (PC Errata 2022 card)|Finalizer]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Finalizer (ALT) (PC Errata 2022-05 card)|Finalizer (ALT)]]
+| PC-E2 (11 June 2022)
+| (none)
+| 
+|-
+| [[Finalizer (ALT) (PC Errata 2022-12 card)|Finalizer (ALT)]]
+| PC-E3 (12 December 2022)
+| (none)
+| 
+|-
+| [[Finalizer (ALT) (PC Errata 2022-05 card)|Finalizer (ALT)]]
+| PC-E2 (1 June 2022)
+| (none)
+| 
+|-
+| [[Finn (PC Errata 2022 card)|Finn]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Finn (ALT) (PC Errata 2023 card)|Finn (ALT)]]
+| PC-E1 (2 December 2023)
+| (none)
+| 
+|-
+| [[First Order Stormtrooper]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[First Order Stormtrooper (PC Errata 2019 errata post)|First Order Stormtrooper]]
+| PC-E2 (11 January 2021)
+| E
+| The words changed, but the mark stayed “E”.
+|-
+| [[Force Freeze (PC Errata 2022 card)|Force Freeze]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Graveyard Of Giants (PC Errata 2022 card)|Graveyard Of Giants]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Greedo (V) (PC Errata 2022 card)|Greedo (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Hunting Party (V) (PC Errata 2022 card)|Hunting Party (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[I Am Your Father (V) (PC Errata 2023 card)|I Am Your Father (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[I Am Your Father (V) (ALT) (PC Errata 2025 card)|I Am Your Father (V) (ALT)]]
+| PC-E1 (24 January 2025)
+| (none)
+| 
+|-
+| [[I'm Getting Pretty Good At This (PC Errata 2019 card)|I'm Getting Pretty Good At This]]
+| PC-E2 (12 May 2019)
+| (none)
+| 
+|-
+| [[Jabba's Sail Barge (V) (PC Errata 2022 card)|Jabba's Sail Barge (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku (PC Errata 2022 card)|Jakku]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku (ALT) (PC Errata 2022-12 card)|Jakku (ALT)]]
+| PC-E2 (12 December 2022)
+| (none)
+| 
+|-
+| [[Jakku (ALT) (PC Errata 2022-01 card)|Jakku (ALT)]]
+| PC-E1 (15 January 2022)
+| (none)
+| 
+|-
+| [[Jakku (Dark) (PC Errata 2022 card)|Jakku (Dark)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku (Dark) (ALT)]]
+| PC-E1 (19 February 2021)
+| (none)
+| 
+|-
+| [[Jakku (Dark) (ALT) (PC Errata 2022-01 card)|Jakku (Dark) (ALT)]]
+| PC-E2 (15 January 2022)
+| (none)
+| 
+|-
+| [[Jakku (Dark) (ALT) (PC Errata 2022-12 card)|Jakku (Dark) (ALT)]]
+| PC-E3 (12 December 2022)
+| (none)
+| 
+|-
+| [[Jakku: Landing Site (PC Errata 2022 card)|Jakku: Landing Site]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Niima Outpost Shipyard (PC Errata 2022 card)|Jakku: Niima Outpost Shipyard]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Niima Outpost Shipyard (ALT) (PC Errata 2022 card)|Jakku: Niima Outpost Shipyard (ALT)]]
+| PC-E1 (11 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Ravager Crash Site (PC Errata 2022 card)|Jakku: Ravager Crash Site]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Rey's Encampment (PC Errata 2022-06 card)|Jakku: Rey's Encampment]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Rey's Encampment (PC Errata 2022-08 card)|Jakku: Rey's Encampment]]
+| PC-E2 (15 August 2022)
+| (none)
+| The words changed (Dark Side: "If Rey present, she may not be targeted by weapons.").
+|-
+| [[Jakku: Starship Graveyard (PC Errata 2022 card)|Jakku: Starship Graveyard]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Tuanul Village (PC Errata 2022 card)|Jakku: Tuanul Village]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jakku: Tuanul Village (ALT) (PC Errata 2023 card)|Jakku: Tuanul Village (ALT)]]
+| PC-E1 (2 December 2023)
+| (none)
+| 
+|-
+| [[Jakku: Tuanul Village (Dark) (PC Errata 2022 card)|Jakku: Tuanul Village (Dark)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Jyn Erso (PC Errata 2024 card)|Jyn Erso]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Jyn Erso (ALT) (PC Errata 2023 card)|Jyn Erso (ALT)]]
+| PC-E1 (2 December 2023)
+| (none)
+| 
+|-
+| [[K-2SO (Kay-Tuesso) (PC Errata 2024 card)|K-2SO (Kay-Tuesso)]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Keep Your Eyes Open (V) (PC Errata 2022 card)|Keep Your Eyes Open (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren (PC Errata 2022-06 card)|Kylo Ren]]
+| PC-E2 (1 June 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren (PC Errata 2022-07-05 card)|Kylo Ren]]
+| PC-E3 (5 July 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren (PC Errata 2022-07-05 card 2)|Kylo Ren]]
+| PC-E4 (5 July 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren (PC Errata 2025-12-12 card)|Kylo Ren]]
+| PC-E5 (12 December 2025)
+| (none)
+| 
+|-
+| [[Kylo Ren (PC Errata 2025-12-12 card 2)|Kylo Ren]]
+| PC-E6 (12 December 2025)
+| (none)
+| 
+|-
+| [[Kylo Ren (PC Errata 2021 card)|Kylo Ren]]
+| PC-E1 (11 January 2021)
+| (none)
+| 
+|-
+| [[Kylo Ren's Command Shuttle (PC Errata 2022 card)|Kylo Ren's Command Shuttle]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Kylo Ren's Lightsaber (PC Errata 2022 card)|Kylo Ren's Lightsaber]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Lor San Tekka (PC Errata 2022 card)|Lor San Tekka]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Lor San Tekka (ALT) (PC Errata 2025 card)|Lor San Tekka (ALT)]]
+| PC-E1 (24 January 2025)
+| (none)
+| 
+|-
+| [[Mindful Of The Future (V) (PC Errata 2022 card)|Mindful Of The Future (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Poe Dameron (Remastered)|Poe Dameron]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Poe Dameron (ALT) (Remastered)|Poe Dameron (ALT)]]
+| PC-E1 (12 December 2022)
+| (none)
+| 
+|-
+| [[Point Man (V) (PC Errata 2023 card)|Point Man (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Redemption (V) (PC Errata 2023 card)|Redemption (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Rey (PC Errata 2022 card)|Rey]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Rey (ALT) (PC Errata 2021 card)|Rey (ALT)]]
+| PC-E2 (19 February 2021)
+| (none)
+| 
+|-
+| [[Rey (ALT) (PC Errata 2022-01 card)|Rey (ALT)]]
+| PC-E3 (15 January 2022)
+| (none)
+| 
+|-
+| [[Rey (ALT) (PC Errata 2022-07 card)|Rey (ALT)]]
+| PC-E4 (3 July 2022)
+| (none)
+| 
+|-
+| [[Rey (ALT) (PC Errata 2022-12 card)|Rey (ALT)]]
+| PC-E5 (12 December 2022)
+| (none)
+| 
+|-
+| [[Rey (ALT) (PC Errata 2021 card)|Rey (ALT)]]
+| PC-E1 (18 February 2021)
+| (none)
+| 
+|-
+| [[Ric In Queen's Royal Starship (PC Errata 2023 card)|Ric In Queen's Royal Starship]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Rogue One (PC Errata 2024 card)|Rogue One]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Rogue One (ALT) (PC Errata 2022-12 card)|Rogue One (ALT)]]
+| PC-E2 (12 December 2022)
+| (none)
+| 
+|-
+| [[Sim Aloo (V) (PC Errata 2023 card)|Sim Aloo (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Solo (PC Errata 2022 card)|Solo]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Solo (ALT) (PC Errata 2022 card)|Solo (ALT)]]
+| PC-E1 (12 December 2022)
+| (none)
+| 
+|-
+| [[Stolen First Order TIE Fighter (PC Errata 2022 card)|Stolen First Order TIE Fighter]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Stormtrooper Patrol (PC Errata 2022 card)|Stormtrooper Patrol]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Tatooine: Lars' Moisture Farm (V) (PC Errata 2023 card)|Tatooine: Lars' Moisture Farm (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Tatooine: Lars' Moisture Farm (V) (ALT) (PC Errata 2026 card)|Tatooine: Lars' Moisture Farm (V) (ALT)]]
+| PC-E1 (20 January 2026)
+| (none)
+| 
+|-
+| [[The Falcon (PC Errata 2024 card)|The Falcon]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered, E1)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — starship (front) side side
+| PC-E2 (21 December 2021)
+| (none)
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — combat vehicle (back) side side
+| PC-E3 (21 March 2022)
+| E2
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — starship (front) side side
+| PC-E3 (21 March 2022)
+| E2
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — combat vehicle (back) side side
+| PC-E4 (23 March 2022)
+| E2
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — starship (front) side side
+| PC-E4 (23 March 2022)
+| (none)
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — combat vehicle (back) side side
+| PC-E5 (12 December 2022)
+| E2
+| 
+|-
+| [[The Falcon, Junkyard Garbage (Remastered)|The Falcon, Junkyard Garbage / •The Falcon, Junkyard Garbage]] — starship (front) side side
+| PC-E5 (12 December 2022)
+| (none)
+| 
+|-
+| [[The Garbage Will Do (PC Errata 2022 card)|The Garbage Will Do]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Theron Nett (V)]]
+| original (8 July 2018)
+| E
+| Already changed before the PC's image repository began on 8 July 2018.
+|-
+| [[Tuanul Villager (PC Errata 2022 card)|Tuanul Villager]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Tycho In Green Squadron 3 (PC Errata 2023 card)|Tycho In Green Squadron 3]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[Vader's Custom TIE (V) (PC Errata 2024 E1 card)|Vader's Custom TIE (V)]]
+| PC-E2 (22 April 2024)
+| E1
+| The words changed, but the mark only went from “E” to “E1”.
+|-
+| [[Velken Tezeri (V) (PC Errata 2023 card)|Velken Tezeri (V)]]
+| PC-E1 (16 August 2023)
+| (none)
+| 
+|-
+| [[We're Leaving (V) (PC Errata 2022 card)|We're Leaving (V)]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[What Chance Do We Have? (PC Errata 2024 card)|What Chance Do We Have?]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[Xizor's Bounty (PC Errata 2024 card)|Xizor's Bounty]]
+| PC-E1 (22 April 2024)
+| (none)
+| 
+|-
+| [[You Assume Too Much (PC Errata 2022 card)|You Assume Too Much]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Zam Wesell (PC Errata 2022 card)|Zam Wesell]]
+| PC-E1 (1 June 2022)
+| (none)
+| 
+|-
+| [[Zam Wesell (ALT) (PC Errata 2026 card)|Zam Wesell (ALT)]]
+| PC-E1 (25 February 2024)
+| (none)
+| 
+|-
+| [[Margo (PC Errata 2023 card)|Margo]]
+| PC-E2 (2 January 2023)
+| (none)
+| The words changed.
+|-
+| [[Ahch-To: Saddle (ALT) (PC Errata 2022-01 card)|Ahch-To: Saddle (ALT)]]
+| PC-E1 (15 January 2022)
+| (none)
+| The [Episode VII] icon was added on both halves.
+|-
+| [[Din Djarin (PC Errata 2022-12 card)|Din Djarin]]
+| PC-E2 (11 December 2022)
+| (none)
+| The words changed.
+|-
+| [[Cal Kestis (PC Errata 2022 card)|Cal Kestis]]
+| PC-E1 (20 April 2022)
+| (none)
+| The words changed.
+|-
+| [[Harc Seff (V) (PC Errata 2022 E1 card)|Harc Seff (V)]]
+| PC-E2 (31 July 2022)
+| E1
+| The earlier versions are the official 2016 slip and the 2018 PC image.
+|}
+
+== Errata marks on Decipher cards ==
+The PC's slips and card images for Decipher cards print <code>E</code>, <code>D-E1</code> or <code>D-E2</code>, and those of 2007 a bronze disc. The PC often kept the same mark on several images of a card. The table gives the mark on each image, oldest first. The dates are those of the earliest known copy.
+
+{| class="wikitable"
+! Card !! Printed marks !! Pictures !! Changes
+|-
+| [[Captain Needa (Decipher Errata 1998)]]<br />[[Captain Needa (PC 2023 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (23 December 2022); D-E1 (19 February 2023)
+| [[File:Dagobah-D-Captain-Needa-June-2017-partial.png|120px]] [[File:Captain-Needa-PC-E1-2018-game-text.png|120px]] [[File:Captain-Needa-PC-E2-2022-game-text.png|120px]] [[File:Captain-Needa-PC-E3-2023-game-text.png|120px]]
+| 
+|-
+| [[Flagship (PC Errata 2018 E card)]]<br />[[Flagship (PC 2023-04 D-E1 card)]]<br />[[Flagship (PC 2023-06 D-E1 card)]]<br />[[Flagship (PC 2026 D-E2 card)]]
+| E (June 2017); E (2018); D-E1 (March 2023); D-E1 (June 2023); D-E2 (July 2026)
+| [[File:Dagobah-D-Flagship-June-2017-partial.png|120px]]
+| The March 2023 image omits “your” from the Alter-immunity sentence and June 2023 restores it. July 2026 changes “If starship lost” to “If starship about to be lost.”
+|-
+| [[E-web Blaster (PC Errata 2018 E card)]]<br />[[E-web Blaster (PC Errata 2021 E card)]]<br />[[E-web Blaster (PC 2023 D-E1 card)]]
+| E (June 2017); E (2018); E (2021); D-E1 (2023)
+| [[File:Hoth-D-E-web-Blaster-June-2017-partial.png|120px]] [[File:E-web-Blaster-2018-07-08-sidebar-detail.png|120px]] [[File:E-web-Blaster-2021-03-05-sidebar-detail.png|120px]] [[File:E-web-Blaster-2023-03-02-sidebar-detail.png|120px]]
+| The 2021 image prints “Your warriors present”; the others say “warrior”. The 2021 and 2023 images show deploy 3 and forfeit 1, as the Decipher card does. The 2017 slip and the 2018 image leave them out.
+|-
+| [[Kessel (Dark) (PC Errata 2017 slip)]]<br />[[Kessel (Dark) (PC Errata 2018 E card)]]<br />[[Kessel (Dark) (PC 2024 D-E1 card)]]
+| E (June 2017); E (2018); E (2020); D-E1 (March 2024, two images)
+| [[File:Premiere-D-Kessel-June-2017-partial.png|120px]]
+| The two 2024 images are the same picture, one turned by 180 degrees.
+|-
+| [[Death Star II: Capacitors (PC Errata 2017 slip)]]<br />[[Death Star II: Capacitors (PC Errata 2018 E card)]]<br />[[Death Star II: Capacitors (PC 2023 D-E1 card)]]
+| E (2017, Light Side text only); E (2018); E (2020); D-E1 (2023)
+| [[File:DS2-D-deathstariicapacitors-June-2017-Light-text-partial.png|120px]] [[:File:DS2-D-deathstariicapacitors-PC-E2-2020-12-25.gif|image 1]], [[:File:DS2-D-deathstariicapacitors.gif|image 2]]
+| 
+|-
+| [[Death Star II: Coolant Shaft (PC Errata 2017 slip)]]<br />[[Death Star II: Coolant Shaft (PC Errata 2018 E card)]]<br />[[Death Star II: Coolant Shaft (PC 2023 D-E1 card)]]
+| E (2017, Light Side text only); E (2018); E (2020); D-E1 (2023)
+| [[File:DS2-D-deathstariicoolantshaft-June-2017-Light-text-partial.png|120px]] [[:File:DS2-D-deathstariicoolantshaft-PC-E2-2020-12-25.gif|image 1]], [[:File:DS2-D-deathstariicoolantshaft.gif|image 2]]
+| 
+|-
+| [[Dantooine (Dark) (PC Errata 2017 slip)]]<br />[[Dantooine (Dark) (PC Errata 2018 E card)]]<br />[[Dantooine (Dark) (PC Errata 2023 E card)]]
+| E (2017); E; E; D-E1
+| [[File:Premiere-D-dantooinedark-June-2017-partial.png|120px]] [[:File:Premiere-D-Dantooine-PC-E2-2019-01-25.gif|image 1]], [[:File:Premiere-D-dantooine.gif|image 2]]
+| 
+|-
+| [[Dark Hours (PC 2023 D-E1 card)]]
+| D-E1 (22 January 2023, second image)
+| [[:File:Premiere-D-darkhours.gif|image]]
+| 
+|-
+| [[Dagobah (Dark) (PC Errata 2017 slip)]]<br />[[Dagobah (Dark) (PC Errata 2018 E card)]]<br />[[Dagobah (Dark) (PC 2023 D-E1 card)]]
+| E (2017); E; E; D-E1
+| [[File:SE-D-dagobah-June-2017-partial.png|120px]] [[:File:SE-D-dagobah-PC-E2-2019-01-25.gif|image 1]], [[:File:SE-D-dagobah.gif|image 2]]
+| 
+|-
+| [[Coruscant: Imperial Square (PC Errata 2017 slip)]]<br />[[Coruscant: Imperial Square (PC Errata 2018 E card)]]<br />[[Coruscant: Imperial Square (PC 2022 D-E1 card)]]
+| E (2017); E; D-E1
+| [[File:SE-D-coruscantimperialsquare-June-2017-partial.png|120px]] [[:File:SE-D-coruscantimperialsquare.gif|image]]
+| 
+|-
+| [[Astromech Shortage (PC Errata 2018 E card)]]<br />[[Astromech Shortage (PC 2022 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (12 November 2022)
+| [[File:ANH-D-Astromech-Shortage-June-2017-partial.png|120px]]
+| 
+|-
+| [[Besieged (PC Errata 2018 E card)]]<br />[[Besieged (PC 2022 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (12 November 2022)
+| [[File:ANH-D-Besieged-June-2017-partial.png|120px]]
+| 
+|-
+| [[Advosze (PC Errata 2018 E card)]]<br />[[Advosze (PC 2022 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (12 November 2022)
+| [[File:ANH-D-Advosze-June-2017-partial.png|120px]]
+| 
+|-
+| [[Leia Seeker (PC 2024 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (4 April 2024)
+| [[File:ANH-D-Leia-Seeker-June-2017-partial.png|120px]]
+| 
+|-
+| [[Black 4 (PC 2022 D-E1 card)]]
+| E (June 2017); E (2018); D-E1
+| [[File:ANH-D-Black-4-June-2017-partial.png|120px]]
+| 
+|-
+| [[Bespin Motors Void Spider THX 1138 (PC 2022 D-E1 card)]]
+| E (2017); E (2018); D-E1
+| [[File:ANH-D-bespinmotorsvoidspiderthx1138-June-2017-partial.png|120px]] [[:File:ANH-D-bespinmotorsvoidspiderthx1138.gif|image]]
+| 
+|-
+| [[Captain Khurgee (PC Errata 2018 E card)]]<br />[[Captain Khurgee (PC 2022 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (2022)
+| [[File:ANH-D-Captain-Khurgee-June-2017-partial.png|120px]]
+| 
+|-
+| [[Come With Me (PC 2022 D-E1 card)]]
+| E (June 2017); E (2018); D-E1
+| [[File:ANH-D-Come-With-Me-June-2017-partial.png|120px]]
+| 
+|-
+| [[Conquest (Decipher Errata 1998)]]
+| E (June 2017); E (2018); D-E1
+| [[File:ANH-D-Conquest-June-2017-partial.png|120px]]
+| 
+|-
+| [[Danz Borin (PC Errata 2018 E card)]]<br />[[Danz Borin (PC 2023 D-E1 card)]]
+| E (2017); E (2018); D-E1
+| [[File:ANH-D-Danz-Borin-June-2017-partial.png|120px]] [[:File:ANH-D-danzborin.gif|image]]
+| 
+|-
+| [[Death Star Tractor Beam (PC Errata 2018 E card)]]<br />[[Death Star Tractor Beam (PC 2023 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (22 January 2023)
+| [[File:ANH-D-Death-Star-Tractor-Beam-June-2017-partial.png|120px]]
+| 
+|-
+| [[DS-61-4 (PC Errata 2018 E card)]]<br />[[DS-61-4 (PC 2023 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (22 January 2023)
+| [[File:ANH-D-DS-61-4-June-2017-partial.png|120px]]
+| 
+|-
+| [[Enhanced TIE Laser Cannon (PC 2023 D-E1 card)]]<br />[[Enhanced TIE Laser Cannon (Decipher Errata 1998)]]
+| E (June 2017); E (2018); D-E1 (2 March 2023)
+| [[File:ANH-D-Enhanced-TIE-Laser-Cannon-June-2017-partial.png|120px]]
+| 
+|-
+| [[Dannik Jerriko (Decipher Errata 1998)]]
+| E (June 2017); E (2018); D-E1 (22 January 2023)
+| [[File:ANH-D-Dannik-Jerriko-June-2017-partial.png|120px]]
+| 
+|-
+| [[Hypo (PC 2024 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (2024)
+| [[File:ANH-D-Hypo-PC-E1-June-2017-partial.png|120px]] [[File:ANH-D-hypo-PC-E1-printed-mark.png|120px]] [[File:ANH-D-hypo-PC-E2-printed-mark.png|120px]]
+| 
+|-
+| [[Evader (PC Errata 2018 E card)]]<br />[[Evader (PC 2023 D-E1 card)]]
+| E (2017); E (2018); D-E1
+| [[File:ANH-D-Evader-June-2017-partial.png|120px]] [[File:ANH-D-evader-PC-E1-printed-mark.png|120px]] [[File:ANH-D-evader-PC-E2-printed-mark.png|120px]]
+| 
+|-
+| [[Ghhhk (PC 2023 D-E1 card)]]
+| E (June 2017); E (2018); D-E1 (16 August 2023)
+| [[File:ANH-D-Ghhhk-June-2017-partial.png|120px]] [[File:ANH-D-ghhhk-Decipher-original-lore-detail.png|120px]] [[File:ANH-D-ghhhk-PC-E1-lore-detail.png|120px]] [[File:ANH-D-ghhhk-PC-E2-lore-detail.png|120px]]
+| The Decipher lore reads “Dejarik hologram of creature”; all the PC images read “Dejarik of creature.”
+|-
+| [[I'm On The Leader (PC Errata 2018 E card)]]<br />[[I'm On The Leader (PC 2024 D-E1 card)]]
+| E (2017); E (2018); D-E1
+| [[File:ANH-D-Im-On-The-Leader-June-2017-partial.png|120px]] [[File:ANH-D-imontheleader-PC-E1-printed-mark.png|120px]] [[File:ANH-D-imontheleader-PC-E2-printed-mark.png|120px]]
+| 
+|-
+| [[Commence Recharging (Decipher Errata 1998)]]<br />[[Commence Recharging (PC 2023-02 D-E2 card)]]<br />[[Commence Recharging (PC 2023-07 D-E2 card)]]
+| E (2017); E; D-E1; D-E2 (19 February 2023); D-E2 (3 July 2023)<ref>[[:File:ANH-L-commencerecharging-holotable-2022-12-23.png|Third PC image]]; [[:File:ANH-L-commencerecharging-holotable-2023-02-19.png|Fourth PC image]]; [[:File:ANH-L-commencerecharging-holotable-2023-07-03.png|Fifth PC image]].</ref><ref>[[:File:ANH-L-commencerecharging-holotable-2023-02-19.png|19 February 2023 image]]; [[:File:ANH-L-commencerecharging-holotable-2023-07-03.png|3 July 2023 image]].</ref><ref>[[:File:PC-Decipher-Errata-June-2017.pdf|Official PC Decipher Errata sheet]], official text as of 1 June 2017, page 21.</ref>
+| 
+| The February 2023 image says “If just fired at a planet, Effect is canceled.” The July 2023 image changes “planet” to “system”.
+|-
+| [[Admiral Motti (PC Errata 2018 E card)]]<br />[[Admiral Motti (Decipher Errata 1998)]]
+| E (June 2017); E; D-E1
+| [[File:Premiere-D-Admiral-Motti-June-2017-partial.png|120px]] [[File:Premiere-D-admiralmotti.gif|120px]]
+| 
+|-
+| [[Admiral Ozzel (PC Errata 2018 E card)]]
+| E (June 2017); E; D-E1
+| [[File:Hoth-D-Admiral-Ozzel-June-2017-partial.png|120px]] [[File:Hoth-D-admiralozzel.gif|120px]]
+| 
+|-
+| [[Arica (PC 2022 D-E1 card)]]
+| E (June 2017); E; D-E1
+| [[File:Ref2-D-Arica-June-2017-partial.png|120px]] [[File:Ref2-D-arica.gif|120px]]
+| 
+|-
+| [[Beedo (PC 2022 D-E1 card)]]
+| bronze disc (2007); E; E; D-E1
+| [[File:JP-D-Beedo-PC-Gallery-2007-lower-native.png|120px]] [[File:JP-D-Beedo-full-D-E1-later-lower-native.png|120px]]
+| 
+|-
+| [[Bossk (Remastered)]]<br />[[Bossk (PC 2022 D-E1 card)]]
+| bronze disc (2007); E; E; D-E1
+| [[File:Dagobah-D-Bossk-PC-Gallery-2007-lower-native.png|120px]] [[File:Dagobah-D-Bossk-full-D-E1-later-lower-native.png|120px]]
+| 
+|-
+| [[Commander Desanne (PC 2007 gallery card)]]<br />[[Commander Desanne (Decipher Errata 1998)]]
+| bronze disc (2007); E; E; D-E1
+| [[File:CC-D-Commander-Desanne-PC-Gallery-2007-lower-native.png|120px]] [[File:CC-D-Commander-Desanne-full-D-E1-later-lower-native.png|120px]]
+| 
+|-
+| [[Haven (PC 2024 D-E1 card)]]
+| E (2017); E; D-E1<ref>[[:File:PC-Decipher-Errata-June-2017.pdf|Official PC sheet]], official text as of 1 June 2017, page 22.</ref>
+| 
+| 
+|}
+
+== Palace Raider Modern image marks ==
+Only the fourth image of [[Palace Raider (Virtual Set 2)|Palace Raider]] prints an errata mark. The dates are those of the earliest known copy.
+
+{| class="wikitable"
+! Version !! Date !! Printed mark
+|-
+| [[Palace Raider (Virtual Set 2)]]
+| 10 October 2015
+| (none)
+|-
+| [[Palace Raider (Virtual Set 2) (PC Errata 2016 slip)]]
+| 6 August 2016; unchanged on 5 July 2017
+| (none)
+|-
+| [[Palace Raider (Virtual Set 2) (PC Errata 2018 card)]]
+| 8 July 2018
+| (none)
+|-
+| [[Palace Raider (Virtual Set 2) (PC Errata 2022 E1 card)]]
+| 26 October 2022
+| E1
+|}
+
+[[File:PC-Set2-PalaceRaider-2015-10-10-slip.png|frameless|300px]] → [[File:PC-Set2-PalaceRaider-2016-08-06-slip.png|frameless|300px]] → [[File:V2-L-palaceraider-2022-10-26-change-before.png|frameless|300px]] → [[File:V2-L-palaceraider-2022-10-26-change-after.png|frameless|300px]]
+
+== Set Your Course For Alderaan digital image ==
+On the printed [[Set Your Course For Alderaan / The Ultimate Power In The Universe]], Force drains at battleground systems with your Star Destroyer are each +1, or +2 if it is Imperial-class or Super-class. The [[Set Your Course For Alderaan / The Ultimate Power In The Universe (Digital Image)|digital image on Decipher's website]] wrongly prints +2, or +1 if it is Victory-class. The [[Set Your Course For Alderaan / The Ultimate Power In The Universe (Digital Image 2)|later digital image]] has the correct text. Every printed copy is correct.<ref>[[:File:SWCCG_2023_AdvancedRulebook.pdf|Advanced Rulebook (2023)]], page 152.</ref>
+
+[[File:TA-D-Ultimate-Power-digital-error-lower-native.png|frameless|300px]] [[File:TA-D-Ultimate-Power-digital-corrected-lower-native.png|frameless|300px]]
+
+== Smaller slips ==
+* '''Typos printed on Alternate Image cards (Virtual Modern, Sets 0–3).''' The PC printed these on its ALT card images and fixed them on a later image: [[Conquest (V) (ALT)]] lore “Millemium Falcon” (fixed to “Millennium” on [[Conquest (V) (ALT) (PC Errata 2023 card)]], 19 February 2023); [[Count Dooku (ALT)]] lore “Serennoian leader” (fixed to “Serennian” on [[Count Dooku (ALT) (PC Errata 2022-08 card)]], 10 August 2022); [[Azure Angel (ALT)]] and [[Azure Angel (ALT)]] concept credit “Original concept by Keivn Shannon” (fixed to “Kevin” on [[Azure Angel (ALT) (PC Errata 2022-01 card)]], 15 January 2022).
+* '''A lost clause.''' The front of [[Infiltration / Unlikely Allies]] reads, on the Virtual Block 8.1 sheet and in the Master List, "While this side up, your Force drains at systems are -1. May use 1 Force to ▲ Imperial Navigation Charts. Flip this card if Imperial Navigation Charts is 'stolen.'"<ref name="vb81" /><ref name="ml" /> The PC card data leaves out the middle sentence and doubles a word: "Flip this card if If Imperial Navigation Charts is 'stolen'".<ref name="json2026" />
+* '''One side copied onto the other.''' [[Rebel Cell - Situation Room]] gives both sides the power bonus on the sheet ("For each of your characters here, your power is +1 at related system").<ref name="vb4" /> In the PC card data the Dark Side text is instead a copy of the Light Side's first sentence, "Deploys only to same planet system as Rebel Cell - Hidden Landing Site."<ref name="json2026" />
+* '''Typos.''' The 2012&ndash;2013 card list has typos found in no other PC document, among them "whever" ([[A Disturbance In The Force (V)]]), "damagethis" ([[Collateral Damage (V)]]), "retireved" ([[Away Put Your Weapon (V) (Virtual Block 2) (PC Errata 2012 card list)|Away Put Your Weapon (V)]]), "dpeloys" ([[So Be It, Jedi]]), "traget" ([[Evacuate? (V)]]) and "Epic Even" ([[Luke, Trust Me (PC Errata 2012 card list)|Luke, Trust Me]]).<ref name="cl" /> The sheets have their own: the Virtual Block 8.1 sheet's Infiltration says "For reminder of game".<ref name="vb81" /> 
+
+== See also ==
+* [[PC Legacy Virtual Transcription Error History]]
+* [[Holotable]]
+* [[Virtual cards]]
+* [[Virtual Legacy]]
+* [[Errata]]
+* [[GEMP]]
+
+== References ==
+<references />
+
+[[Category:Players Committee]]
+[[Category:History]]

@@ -1,0 +1,8 @@
+import re,sys
+a=open('Players Committee Advanced Rulebook.wiki').read(); g=open('Decipher Glossary 2.0.wiki').read()
+def show(t,names,n=1600):
+    for s in re.split(r'\n(?==+ )',t):
+        h=s.split('\n')[0].strip('= ').lower()
+        if any(h==x.lower() for x in names): print('##',s[:n].strip(),'\n')
+if __name__=='__main__':
+    show(a,['Creatures','Creatures - Parasites','Creatures - Selective','Characteristics','Starships','Starships - capital','Starships - squadron','Starships - squadron - replacement','Starships - cargo hold','Starships - Clone Army','Starships - Enclosed','Starships - First Order','Starships - Imperial','Starships - Independent','Starships - Rebel','Starships - Republic','Starships - Resistance','Starships - Separatist','Starships - ship-docking capability','Starships - squadron designations','Starships - Trade Federation','Starships - Icons','Vehicles - Creature Vehicles','Vehicles - AT-ATs','Vehicles - Enclosed','Vehicles - open vehicles','Vehicles - squadron designations','Vehicles - Icons','No Ability, No Hyperdrive, Etc.','Black Squadron TIE','Blue Squadron 1','Death Squadron','DFS Squadron Starfighter','Obsidian Squadron TIE','Red Squadron X-wing','Sandcrawler','Snowspeeder','Skiff','Death Star Assault Squadron','Bomber','Starships:','Vehicles:','Identifying Characteristics - Examples','Characteristics - Trade Federation','Appendix D - Identifying Cards','referred to by name, subtype, or icon.','there is a list of characteristics - characteristics','never refer to a card that is not a character.','is normally not used to identify a card.','Starship Persona Examples','V-4X-D Ski Speeder','Sandspeeder','Lore Use Per Card Type'])

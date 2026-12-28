@@ -1,0 +1,7 @@
+[Unit]
+Description=swccg compress yesterday's large nginx logs once their readers are done (swccg-guild/work#1855)
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=/usr/bin/python3 /usr/local/sbin/swccg-compress-rotated --apply
