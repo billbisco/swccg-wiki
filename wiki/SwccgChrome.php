@@ -24,6 +24,10 @@ class SwccgChrome {
 			}
 			$out->addHtmlClasses( 'skin-theme-clientpref-' . $theme );
 		}
+		$out->addInlineStyle(
+			'#footer-places-fan-disclaimer{max-width:100%;box-sizing:border-box;white-space:normal;}'
+			. '@media (max-width:720px){#footer-places-fan-disclaimer{clear:both;display:block;width:100%;padding-top:0;}}'
+		);
 		# ResourceLoader site.styles can lag behind MediaWiki:Common.css.
 		# Inline so portrait+Info stay left even when load.php is stale.
 		$out->addInlineStyle(
@@ -63,6 +67,12 @@ class SwccgChrome {
 	}
 
 	public static function onSkinAfterContent( &$data, $skin ): void {
+	}
+
+	public static function onSkinAddFooterLinks( $skin, $key, array &$footerItems ): void {
+		if ( $key === 'places' ) {
+			$footerItems['fan-disclaimer'] = htmlspecialchars( 'An independent fan project, not affiliated with Lucasfilm, Disney or Decipher.' );
+		}
 	}
 
 	private static function addOpenGraph( $out ): void {
@@ -175,3 +185,6 @@ require_once "/swccg-chrome/image-file-description.php";
 $wgHooks['ContentGetParserOutput'][] = [ SwccgImageFileDescription::class, 'render' ];
 $wgHooks['RejectParserCacheValue'][] = [ SwccgImageFileDescription::class, 'acceptCached' ];
 $wgHooks['SkinEditSectionLinks'][] = [ SwccgImageFileDescription::class, 'editLinks' ];
+
+# swccg-guild/work#1949: fan-project line in the wiki footer.
+$wgHooks['SkinAddFooterLinks'][] = 'SwccgChrome::onSkinAddFooterLinks';
