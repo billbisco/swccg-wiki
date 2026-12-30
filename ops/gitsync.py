@@ -91,6 +91,17 @@ def keep_big_pack(repo: Path) -> None:
 def _reset_to_origin_locked(repo: Path) -> None:
     keep_big_pack(repo)
     git(repo, "fetch", "-q", "origin", "main")
+    # On 28 Dec 2026 an empty commit reached main; resetting to it removed every
+    # script used by the VPS jobs. Refuse before changing the working tree.
+    target = git(repo, "ls-tree", "--name-only", "origin/main", capture=True).stdout
+    if not target.strip():
+        raise RuntimeError(f"refusing to reset {repo}: origin/main is empty; keeping the current checkout")
+    if Path(repo).resolve() == Path("/opt/swccg-ops/repos/swccg-wiki"):
+        required = ("ops/gitsync.py", "ops/nightly_backup.py", "ops/ia_item_backup.py", "ops/wayback_worker.py")
+        present = set(git(repo, "ls-tree", "--name-only", "origin/main", "--", *required, capture=True).stdout.splitlines())
+        missing = [name for name in required if name not in present]
+        if missing:
+            raise RuntimeError(f"refusing to reset {repo}: origin/main lacks {', '.join(missing)}; keeping the current checkout")
     # In a sparse clone Git leaves the files of the last commit on disk and says so
     # once per file. That is expected here, and it would bury a real message.
     result = git(repo, "reset", "-q", "--hard", "origin/main", check=False, capture=True)
