@@ -127341,14 +127341,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-aj-hatoum-ds-map.html": {
   "capture": "https://web.archive.org/web/20261231174446/https://swccg.com/snapshots/pc/2019-nac-day-1-aj-hatoum-ds-map.html",
+  "dead_capture": "https://web.archive.org/web/20261231174446/https://swccg.com/snapshots/pc/2019-nac-day-1-aj-hatoum-ds-map.html",
   "job_id": "spn2-9efac5bb7727ec63e42df2d05d4470b77d4e778d",
-  "last": "2026-12-31T17:46:48Z",
+  "last": "2027-01-01T17:23:54Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T17:46:48Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T17:53:54Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-aj-hatoum-ls-qmc.html": {
@@ -127430,11 +127432,15 @@
   "job_id": "spn2-b61d69d877aa30c30780c02dc8275c3848ba6008",
   "last": "2026-12-31T17:46:44Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T17:46:44Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T17:54:24Z",
+   "bytes": 7120839,
+   "capture_id": "https://web.archive.org/web/20261231174246id_/https://swccg.com/snapshots/pc/2019-nac-day-1-brian-herold-ls-hoth-cpv.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b83afb22dff0ad8c5e80a0f9532388bc696480efd9bfbbcb4a2f48b51929d6cd"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-bryan-mischke-ds-map.html": {
@@ -129063,17 +129069,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-matt-scott-ds-aobs.html": {
-  "capture": "https://web.archive.org/web/20261231155053/https://swccg.com/snapshots/pc/2020-mpc-day-1-matt-scott-ds-aobs.html",
-  "dead_capture": "https://web.archive.org/web/20261231155053/https://swccg.com/snapshots/pc/2020-mpc-day-1-matt-scott-ds-aobs.html",
+  "capture": "https://web.archive.org/web/20270101175210/https://swccg.com/snapshots/pc/2020-mpc-day-1-matt-scott-ds-aobs.html",
   "job_id": "spn2-ed9eff41a54d86119918548e959fe539499e5a28",
-  "last": "2027-01-01T15:35:53Z",
+  "last": "2027-01-01T17:53:50Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:05:53Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T17:53:50Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-matthew-harrison-trainor-ds-hunt-down.html": {
@@ -133603,11 +133607,15 @@
   "job_id": "spn2-bf4f1f6abc18d969a1e402f0218d4e7ceacbdcfc",
   "last": "2026-12-31T17:46:36Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T17:46:36Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T17:56:07Z",
+   "bytes": 7121055,
+   "capture_id": "https://web.archive.org/web/20261231173939id_/https://swccg.com/snapshots/pc/2021-coruscant-regionals-chris-gogolen-ls-wys.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b73450574d68c4ad3e0619c98198202a26bdb72f8b33329d19e21a88aecd96af"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-greg-shaw-ls-ltww-cch.html": {
@@ -134331,13 +134339,18 @@
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-stephen-squirlock-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20270101042234/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-stephen-squirlock-ls-no-idea.html",
   "job_id": "spn2-0a6750db8f70c9eead24bdb4fc18cdfea6b8d1cd",
-  "last": "2027-01-01T04:25:33Z",
+  "last": "2027-01-01T17:48:08Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T04:25:32Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T17:46:53Z",
+   "bytes": 7121081,
+   "capture_id": "https://web.archive.org/web/20270101042234id_/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-stephen-squirlock-ls-no-idea.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "e13389b72427f9eb24082730c9ff763442216e4c2d2999ba2737a7b6b3d0a11e"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html": {
@@ -134852,11 +134865,15 @@
   "job_id": "spn2-aaf1d34b2d57d5bb8ec821fdfc5a8e2b6eaa23b9",
   "last": "2026-12-31T17:46:40Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T17:46:40Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T17:55:21Z",
+   "bytes": 7121088,
+   "capture_id": "https://web.archive.org/web/20261231174033id_/https://swccg.com/snapshots/pc/2021-tatooine-regionals-jerry-heine-ds-bhbm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b8200ce205e074890f81abdfc38082ef388e9ea551d7be6117552f20948e1a9d"
   }
  },
  "https://swccg.com/snapshots/pc/2021-tatooine-regionals-jerry-heine-ls-communing-obi-wan.html": {
@@ -135551,17 +135568,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-matt-luts-ls-profit.html": {
-  "capture": "https://web.archive.org/web/20261231154951/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-matt-luts-ls-profit.html",
-  "dead_capture": "https://web.archive.org/web/20261231154951/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-matt-luts-ls-profit.html",
+  "capture": "https://web.archive.org/web/20270101175033/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-matt-luts-ls-profit.html",
   "job_id": "spn2-24eea7a7e07cd3a9a08fbf6a7514d3468054300a",
-  "last": "2027-01-01T15:35:58Z",
+  "last": "2027-01-01T17:53:47Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:05:58Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T17:53:47Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-matt-lutz-ds-shadow-collective.html": {
@@ -177037,17 +177052,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-dsii-throne-room-ssav.html": {
-  "capture": "https://web.archive.org/web/20261231153322/https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-dsii-throne-room-ssav.html",
-  "dead_capture": "https://web.archive.org/web/20261231153322/https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-dsii-throne-room-ssav.html",
+  "capture": "https://web.archive.org/web/20270101174858/https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-dsii-throne-room-ssav.html",
   "job_id": "spn2-1d3565925519e451f9ba857d3f6bfb04a4ce9682",
-  "last": "2027-01-01T15:06:53Z",
+  "last": "2027-01-01T17:53:43Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T15:36:53Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T17:53:43Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-ls-ltww-mains.html": {
