@@ -127722,13 +127722,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html": {
-  "capture": "https://web.archive.org/web/20261230225225/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270101165042/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html",
   "job_id": "spn2-3739a2cdf8311e5ec4207793f465f0b89aaa77f4",
-  "last": "2027-01-01T16:14:20Z",
+  "last": "2027-01-01T16:55:07Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-01T16:55:07Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20270101063034/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ls-qmc.html",
@@ -134677,17 +134680,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html": {
-  "capture": "https://web.archive.org/web/20261231132520/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html",
-  "dead_capture": "https://web.archive.org/web/20261231132520/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html",
+  "capture": "https://web.archive.org/web/20270101165327/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html",
   "job_id": "spn2-ecd2531eafb6ed085afd2d73706177745430dd98",
-  "last": "2027-01-01T13:19:52Z",
+  "last": "2027-01-01T16:55:15Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:49:52Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T16:55:15Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-matthew-harrison-trainor-ds-cct.html": {
@@ -134990,11 +134991,15 @@
   "job_id": "spn2-b9cfb20710a1d0ce22b8911defdee4a9e6180659",
   "last": "2026-12-31T16:41:50Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T16:41:50Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T16:55:33Z",
+   "bytes": 7120875,
+   "capture_id": "https://web.archive.org/web/20261231163526id_/https://swccg.com/snapshots/pc/2021-us-nationals-aaron-bott-ls-mwyhl.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "af8842125e8b1ceede2504d5e53466da8d720ed3d65199a2dd8b346772771cd9"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-adam-bott-ds-bhbm.html": {
@@ -136160,17 +136165,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html": {
-  "capture": "https://web.archive.org/web/20261231131107/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html",
-  "dead_capture": "https://web.archive.org/web/20261231131107/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html",
+  "capture": "https://web.archive.org/web/20270101165142/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html",
   "job_id": "spn2-b45c462474c102dce0154d13836aec541d5b463d",
-  "last": "2027-01-01T12:57:25Z",
+  "last": "2027-01-01T16:55:11Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:27:25Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T16:55:11Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-turner-ds-hunt-down.html": {
@@ -138865,14 +138868,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-tom-haid-ds-cct-flip.html": {
   "capture": "https://web.archive.org/web/20261231163729/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-tom-haid-ds-cct-flip.html",
+  "dead_capture": "https://web.archive.org/web/20261231163729/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-tom-haid-ds-cct-flip.html",
   "job_id": "spn2-26a6309ddf9a8a82cc8d471ee760b9faa80f8384",
-  "last": "2026-12-31T16:41:54Z",
+  "last": "2027-01-01T16:25:18Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T16:41:54Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T16:55:18Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-tom-haid-ls-y4ops.html": {
