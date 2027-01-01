@@ -72605,6 +72605,13 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Dark/large/ralltiiroperations.gif": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T22:10:23Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Light/large/ambush.gif": {
   "capture": "https://web.archive.org/web/20261227011946/https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Light/large/ambush.gif",
   "job_id": "spn2-247f66374eac2a3e50967332d08a8e99e89dc169",
@@ -73520,6 +73527,12 @@
    "method": "text",
    "text_match": 1.0
   }
+ },
+ "https://github.com/swccgpc/holotable/commit/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
+  "capture": "https://web.archive.org/web/20270101220749/https://github.com/swccgpc/holotable/commit/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
+  "last": "2027-01-01T22:11:44Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://github.com/swccgpc/holotable/commit/793bf6567aab6b7f98de47650aedffa0d0097f93": {
   "capture": "https://web.archive.org/web/20261214202130/https://github.com/swccgpc/holotable/commit/793bf6567aab6b7f98de47650aedffa0d0097f93",
@@ -85751,6 +85764,23 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "d30aab4c9850f2773170bbd35936e9bd2878f8e4b29dbd18b8f04477155c5f7d"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/crossfire.gif": {
+  "capture": "https://web.archive.org/web/20261114015743/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/crossfire.gif",
+  "job_id": "spn2-167cac0f93aa1205a6c74f17a21a3b22d6157a77",
+  "last": "2027-01-01T22:12:04Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "adopted_from": "https://web.archive.org/web/20270101220905/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/crossfire.gif",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2027-01-01T22:12:04Z",
+   "bytes": 455996,
+   "capture_id": "https://web.archive.org/web/20261114015743id_/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/crossfire.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "02342cc85859c792ac52d4319e2153576e332f8a2a4d8f70fbaca4503d36ee80"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual4-Dark/large/f11dblasterrifle.gif": {
@@ -129378,11 +129408,15 @@
   "job_id": "spn2-9be7e5a8fc112e13faea72fe38d1d3155f56a565",
   "last": "2026-12-31T22:02:48Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T22:02:47Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:13:16Z",
+   "bytes": 7120867,
+   "capture_id": "https://web.archive.org/web/20261231220049id_/https://swccg.com/snapshots/pc/2020-mpc-day-1-matt-lutz-ds-hunt-down.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c9abba76ca999b2900b9a953f6b3fbded344a82e38a21a2382edc4cb78808209"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-matt-scott-ds-aobs.html": {
@@ -134311,14 +134345,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-endor-regional-lee-edwards-ls-tigih.html": {
   "capture": "https://web.archive.org/web/20261231215819/https://swccg.com/snapshots/pc/2021-endor-regional-lee-edwards-ls-tigih.html",
+  "dead_capture": "https://web.archive.org/web/20261231215819/https://swccg.com/snapshots/pc/2021-endor-regional-lee-edwards-ls-tigih.html",
   "job_id": "spn2-1ca8f4545e8649f02096aaea173a670bfcd0a6b6",
-  "last": "2026-12-31T22:02:35Z",
+  "last": "2027-01-01T21:43:27Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T22:02:35Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:13:27Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-brandon-baity-ds-a-stunning-move.html": {
@@ -135366,14 +135402,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-adam-bott-ls-rst.html": {
   "capture": "https://web.archive.org/web/20261231220020/https://swccg.com/snapshots/pc/2021-us-nationals-adam-bott-ls-rst.html",
+  "dead_capture": "https://web.archive.org/web/20261231220020/https://swccg.com/snapshots/pc/2021-us-nationals-adam-bott-ls-rst.html",
   "job_id": "spn2-89dca95898a2de6bc51f765ca9d298f48022839e",
-  "last": "2026-12-31T22:02:41Z",
+  "last": "2027-01-01T21:43:22Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T22:02:41Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:13:22Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-anthony-howard-ds-mauls-chambers-ssav.html": {
@@ -177398,14 +177436,16 @@
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20261231220146/https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-ls-ltww-mains.html",
+  "dead_capture": "https://web.archive.org/web/20261231220146/https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-ls-ltww-mains.html",
   "job_id": "spn2-ae0c97c9cffdef89f459180f49066ce11e135a4a",
-  "last": "2026-12-31T22:02:53Z",
+  "last": "2027-01-01T21:42:08Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T22:02:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:12:08Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261227051643 (no capture at 20261231220146)"
   }
  },
  "https://swccg.com/snapshots/prices/star-wars-ccg-a-new-hope-limited-booster-box.html": {
