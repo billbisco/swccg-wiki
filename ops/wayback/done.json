@@ -71246,6 +71246,13 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/fanfaretatooine.gif": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T23:53:15Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/ifindyourlackoffaithdisturbing.gif": {
   "capture": "https://web.archive.org/web/20261227174930/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/ifindyourlackoffaithdisturbing.gif",
   "job_id": "spn2-0b2966966be9538b5611678d156eac2a80224f59",
@@ -85703,8 +85710,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/c50a10bd8ab021c415be20d693881d9b2f485423/Images-HT/starwars/VirtualAlternateImage-Light/hires/dagobahyodashut_ai.png": {
   "capture": "https://web.archive.org/web/20270101233258/https://raw.githubusercontent.com/swccgpc/holotable/c50a10bd8ab021c415be20d693881d9b2f485423/Images-HT/starwars/VirtualAlternateImage-Light/hires/dagobahyodashut_ai.png",
-  "last": "2027-01-01T23:35:43Z",
-  "status": "pending",
+  "last": "2027-01-01T23:48:27Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/ca1ccff62ff30b7e29da803f91a6d09ab542d803/Images-HT/starwars/Virtual1-Dark/large/adarktimefortherebellion.gif": {
@@ -124271,17 +124278,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2017-us-nationals-justin-carulli-day-1-ds.html": {
-  "capture": "https://web.archive.org/web/20261231233406/https://swccg.com/snapshots/pc/2017-us-nationals-justin-carulli-day-1-ds.html",
-  "dead_capture": "https://web.archive.org/web/20261231233406/https://swccg.com/snapshots/pc/2017-us-nationals-justin-carulli-day-1-ds.html",
+  "capture": "https://web.archive.org/web/20270101234833/https://swccg.com/snapshots/pc/2017-us-nationals-justin-carulli-day-1-ds.html",
   "job_id": "spn2-f6787ba49bdf04e780a10a5a293b5c2f9c8c20a3",
-  "last": "2027-01-01T23:14:16Z",
+  "last": "2027-01-01T23:55:37Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T23:44:16Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T23:55:37Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2017-us-nationals-matthew-carulli-day-1-ds.html": {
@@ -128641,17 +128646,12 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html": {
   "capture": "https://web.archive.org/web/20261231233607/https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html",
-  "dead_capture": "https://web.archive.org/web/20261231233607/https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html",
+  "error": "error:job-failed",
   "job_id": "spn2-955ee439b46862993dcc2de83032fd5f2b722cbb",
-  "last": "2027-01-01T23:14:11Z",
+  "last": "2027-01-01T23:55:41Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T23:44:11Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20270101140859/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
