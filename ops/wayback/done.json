@@ -64613,11 +64613,20 @@
   }
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/22b59ba74818e5ab47e9b65b0877fd1acbf78a1b": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20270101190118/https://api.github.com/repos/swccgpc/holotable/git/commits/22b59ba74818e5ab47e9b65b0877fd1acbf78a1b",
   "job_id": "spn2-a745928ac9a7ecc0c07e92e87aaa7136d0de7d6a",
-  "last": "2027-01-01T18:59:37Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2027-01-01T19:38:56Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T19:38:56Z",
+   "capture_id": "https://web.archive.org/web/20270101190118id_/https://api.github.com/repos/swccgpc/holotable/git/commits/22b59ba74818e5ab47e9b65b0877fd1acbf78a1b",
+   "capture_sha256": "3926ebf13dccd53f76c39df833cbc2f97c9f236a33359dfdc23b44d081121ee1",
+   "index": "cdx",
+   "method": "sha256",
+   "reason": "file differs from the source",
+   "sha256": "02986153258ecce5aaa1f8651563f26faaac12879aaa69be50b926a635759de2"
+  }
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/422d2ae00c7d5e8b247435ea650a8685714bc358": {
   "capture": "https://web.archive.org/web/20261127153701/https://api.github.com/repos/swccgpc/holotable/git/commits/422d2ae00c7d5e8b247435ea650a8685714bc358",
@@ -71592,8 +71601,8 @@
  },
  "https://github.com/swccgpc/holotable/blob/168657a/Images-HT/starwars/Virtual11-Dark/hires/vengeance.png": {
   "capture": "https://web.archive.org/web/20270101190029/https://github.com/swccgpc/holotable/blob/168657a/Images-HT/starwars/Virtual11-Dark/hires/vengeance.png",
-  "last": "2027-01-01T19:21:59Z",
-  "status": "pending",
+  "last": "2027-01-01T19:38:49Z",
+  "status": "retry",
   "tries": 1
  },
  "https://github.com/swccgpc/holotable/blob/168657a/Images-HT/starwars/Virtual11-Light/hires/rendezvouspointontatooine.png": {
@@ -72534,6 +72543,20 @@
   "verify": {
    "at": "2026-12-28T05:51:48Z",
    "capture_id": "https://web.archive.org/web/20261228053529id_/https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Dark/large/inthehandsoftheempire.gif",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
+ "https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Dark/large/jabbasspacecruiser.gif": {
+  "capture": "https://web.archive.org/web/20270101194339/https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Dark/large/jabbasspacecruiser.gif",
+  "job_id": "spn2-c2e83c385f84286bf33bae0c54ba521e379c5feb",
+  "last": "2027-01-01T19:46:12Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T19:46:12Z",
+   "capture_id": "https://web.archive.org/web/20270101194339id_/https://github.com/swccgpc/holotable/blob/e0ebcbc/Images-HT/starwars/Virtual10-Dark/large/jabbasspacecruiser.gif",
    "index": "cdx",
    "method": "text",
    "text_match": 1.0
@@ -135273,13 +135296,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html": {
-  "capture": "https://web.archive.org/web/20261231182714/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270101194121/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html",
   "job_id": "spn2-9c0b3414b9e4858c4979a95dee4b2536976cff84",
-  "last": "2027-01-01T18:52:46Z",
+  "last": "2027-01-01T19:46:01Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-01T19:46:01Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brian-fred-ds-sycfa.html": {
   "capture": "https://web.archive.org/web/20261226210210/https://swccg.com/snapshots/pc/2021-us-nationals-brian-fred-ds-sycfa.html",
@@ -146849,13 +146875,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2022-toola-regionals-quirin-furgut-ds-aobs.html": {
-  "capture": "https://web.archive.org/web/20261231163808/https://swccg.com/snapshots/pc/2022-toola-regionals-quirin-furgut-ds-aobs.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270101193902/https://swccg.com/snapshots/pc/2022-toola-regionals-quirin-furgut-ds-aobs.html",
   "job_id": "spn2-21233d53bc46fe06255031efd771499d979d5a39",
-  "last": "2027-01-01T18:32:46Z",
+  "last": "2027-01-01T19:45:57Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-01T19:45:57Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2022-toola-regionals-quirin-furgut-ls-qui-gon-communing.html": {
   "capture": "https://web.archive.org/web/20261021064237/https://swccg.com/snapshots/pc/2022-toola-regionals-quirin-furgut-ls-qui-gon-communing.html",
