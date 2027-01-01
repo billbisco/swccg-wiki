@@ -100,6 +100,7 @@ FORMAT_ABBR = {
     "Legacy Open": "Legacy",
     "Anything Goes": "AG",
 }
+FORMAT_ABBR.update({f"Premiere - Virtual Set {n}": f"PVS{n}" for n in range(100)})  # the dated pools since 2014
 
 ARCHETYPE_ABBR = {
     "Throne Room Mains": "TRM",

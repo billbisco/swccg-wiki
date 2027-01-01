@@ -380,7 +380,8 @@ def pick(page_title: str, fields: dict[str, str], side: str, current: str | None
     good = [(r, c) for r, c in scored + [(text_ratio(words, c), c) for c in states] if r is not None and r >= MATCH]
     same = [(r, c) for r, c in good if on_line(c, line)]
     if same:  # the closest text first, then the version's own line and printing family
-        r, c = max(same, key=lambda x: (round(x[0], 3), line_of(x[1]) == line, x[1] in fam,
+        # not for a Modern page: 601 has a withdrawn copy of some of its cards (Dengar With Blaster Carbine (V), 601_6), legal nowhere
+        r, c = max(same, key=lambda x: (line == "M" and line_of(x[1]) == "M", round(x[0], 3), line_of(x[1]) == line, x[1] in fam,
                                         not gemp_map.is_text_state(x[1]), x[1] == current, x[1]))
         better = exact_state(fields, c)
         if better:
