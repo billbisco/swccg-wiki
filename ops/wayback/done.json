@@ -127354,12 +127354,15 @@
   "job_id": "spn2-dde9ed635f793f166d3e2933e6f8be44196f8adc",
   "last": "2026-12-30T21:55:54Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T22:07:44Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2019-nac-day-1-aj-hatoum-ls-qmc.html"
+   "at": "2027-01-01T15:16:52Z",
+   "bytes": 7120753,
+   "capture_id": "https://web.archive.org/web/20261230215439id_/https://swccg.com/snapshots/pc/2019-nac-day-1-aj-hatoum-ls-qmc.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "14d07e2e84b5d03b91bc243965c373f0e887de634391681a5c87af7ae7678ff3"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-andrew-moss-ds-ie.html": {
@@ -127718,14 +127721,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html": {
   "capture": "https://web.archive.org/web/20261230225225/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html",
+  "dead_capture": "https://web.archive.org/web/20261230225225/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html",
   "job_id": "spn2-3739a2cdf8311e5ec4207793f465f0b89aaa77f4",
-  "last": "2026-12-30T22:59:28Z",
+  "last": "2027-01-01T14:45:51Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T22:59:28Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:15:51Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ls-qmc.html": {
@@ -128053,14 +128058,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261230223623/https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ds-aobs.html",
+  "dead_capture": "https://web.archive.org/web/20261230223623/https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ds-aobs.html",
   "job_id": "spn2-fd90fea172fdbd1e186797e73229b829e68f4d58",
-  "last": "2026-12-30T22:43:37Z",
+  "last": "2027-01-01T14:46:08Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T22:43:37Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:16:08Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ls-trm.html": {
@@ -128926,11 +128933,15 @@
   "job_id": "spn2-c3c92015a403302c16892cab54f1735731f7bc89",
   "last": "2026-12-30T21:39:33Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-30T21:39:33Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:17:37Z",
+   "bytes": 7121025,
+   "capture_id": "https://web.archive.org/web/20261230213638id_/https://swccg.com/snapshots/pc/2020-mpc-day-1-erich-hawbaker-ls-hidden-base-mains.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "12ce1eb7b8960832c4f2b7706f0148885192a51dff5d6191b1e61647312e24c1"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-greg-shaw-ds-isb.html": {
@@ -128958,17 +128969,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html": {
-  "capture": "https://web.archive.org/web/20261231015414/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
-  "dead_capture": "https://web.archive.org/web/20261231015414/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
+  "capture": "https://web.archive.org/web/20270101151422/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
   "job_id": "spn2-e2d4658c264aec6386b6f95e3ebafb78f02c5d46",
-  "last": "2027-01-01T14:14:31Z",
+  "last": "2027-01-01T15:15:47Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:44:31Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T15:15:47Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-joe-olson-ls-profit.html": {
@@ -133590,14 +133599,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-greg-shaw-ls-ltww-cch.html": {
   "capture": "https://web.archive.org/web/20261230213743/https://swccg.com/snapshots/pc/2021-coruscant-regionals-greg-shaw-ls-ltww-cch.html",
+  "dead_capture": "https://web.archive.org/web/20261230213743/https://swccg.com/snapshots/pc/2021-coruscant-regionals-greg-shaw-ls-ltww-cch.html",
   "job_id": "spn2-dcf1b521fd38dd8d4d9a3e97c212b24b4c5a671d",
-  "last": "2026-12-30T21:39:37Z",
+  "last": "2027-01-01T14:46:57Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T21:39:37Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:16:57Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-jared-napolitano-ds-a-stunning-move.html": {
@@ -134586,17 +134597,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html": {
-  "capture": "https://web.archive.org/web/20261230234053/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html",
-  "dead_capture": "https://web.archive.org/web/20261230234053/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html",
+  "capture": "https://web.archive.org/web/20270101151155/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html",
   "job_id": "spn2-8dddd7312441364ecbebc73c733f9d840b2c2d64",
-  "last": "2027-01-01T14:36:46Z",
+  "last": "2027-01-01T15:15:40Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T15:06:46Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T15:15:40Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ds-aobs.html": {
@@ -134946,12 +134955,15 @@
   "job_id": "spn2-050d96c21972033a549cac5603bee633bf9bf66c",
   "last": "2026-12-30T21:08:15Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T21:17:25Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-us-nationals-aaron-bott-ds-invasion.html"
+   "at": "2027-01-01T15:18:39Z",
+   "bytes": 7120624,
+   "capture_id": "https://web.archive.org/web/20261230210240id_/https://swccg.com/snapshots/pc/2021-us-nationals-aaron-bott-ds-invasion.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "0fb9afb3eadeba4fc752d84e9b05d9a97350dffaabfeff2d3229d38151cd83ed"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-aaron-bott-ls-mwyhl.html": {
@@ -134996,14 +135008,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-anthony-howard-ds-mauls-chambers-ssav.html": {
   "capture": "https://web.archive.org/web/20261230224015/https://swccg.com/snapshots/pc/2021-us-nationals-anthony-howard-ds-mauls-chambers-ssav.html",
+  "dead_capture": "https://web.archive.org/web/20261230224015/https://swccg.com/snapshots/pc/2021-us-nationals-anthony-howard-ds-mauls-chambers-ssav.html",
   "job_id": "spn2-a9df5dba420ce700a8c421257b992e1cc2b4f5f7",
-  "last": "2026-12-30T22:43:47Z",
+  "last": "2027-01-01T14:45:56Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T22:43:47Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:15:56Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-anthony-howard-ls-old-allies.html": {
@@ -135942,14 +135956,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ds-sycfa.html": {
   "capture": "https://web.archive.org/web/20261230223812/https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ds-sycfa.html",
+  "dead_capture": "https://web.archive.org/web/20261230223812/https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ds-sycfa.html",
   "job_id": "spn2-ee2c25298144e7755a9921e8a0a67a517782adf1",
-  "last": "2026-12-30T22:43:42Z",
+  "last": "2027-01-01T14:46:01Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T22:43:42Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:16:01Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ls-old-allies.html": {
@@ -144431,17 +144447,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html": {
-  "capture": "https://web.archive.org/web/20261231013525/https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html",
-  "dead_capture": "https://web.archive.org/web/20261231013525/https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html",
+  "capture": "https://web.archive.org/web/20270101151301/https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html",
   "job_id": "spn2-a161e54d6faaaebea56da5ea415ed852c46bdee6",
-  "last": "2027-01-01T14:15:31Z",
+  "last": "2027-01-01T15:15:43Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:45:31Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T15:15:43Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ds-rops.html": {
@@ -147129,14 +147143,16 @@
  },
  "https://swccg.com/snapshots/pc/2022-us-nationals-day-1-greg-shaw-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261230213454/https://swccg.com/snapshots/pc/2022-us-nationals-day-1-greg-shaw-ls-no-idea.html",
+  "dead_capture": "https://web.archive.org/web/20261230213454/https://swccg.com/snapshots/pc/2022-us-nationals-day-1-greg-shaw-ls-no-idea.html",
   "job_id": "spn2-6d5a5ac9eebd8d0e7a584827ee45df15aa02626f",
-  "last": "2026-12-30T21:39:27Z",
+  "last": "2027-01-01T14:47:42Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T21:39:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:17:42Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261226124122 (no capture at 20261230213454)"
   }
  },
  "https://swccg.com/snapshots/pc/2022-us-nationals-day-1-jack-eriksen-schultz-ds-rops-v.html": {
