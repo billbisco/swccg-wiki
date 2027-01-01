@@ -74,6 +74,11 @@ def test_the_image_is_the_slip_is_said_of_the_published_image():
     t = R.apply(page, E); h = R.params(t)['errata_history']
     assert h == 'Version 1. The published image is the release-sheet slip ([[:File:a.png]]). The image may be older. The image is a CardMaker recreation.' and R.apply(t, E) == t
 
+def test_a_gallery_or_a_reference_inside_a_parameter_stays_whole():
+    g = '|errata_history=Text.<ref>a | b</ref><ref name="x" />\n<gallery>\nFile:a.png|Retained\nFile:b.png\nFile:c.png|image=x\n</gallery>\n'
+    t = R.apply(PAGE.replace('|power=\n', g), E); assert g in t and R.apply(t, E) == t
+    assert t.index('|extra_sections=') > t.index('</gallery>') and [k for k, a, b in R.card_call(t)[2]].count(None) == 0
+
 def test_state():
     f = {R.name(E['remaster'][0])}
     assert R.state(E) == 'ready' and R.state(dict(E, paint=None)) == 'paint' and R.state(dict(E, hand='x')) == 'hand'

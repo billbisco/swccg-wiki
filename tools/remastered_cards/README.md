@@ -9,8 +9,8 @@ where the words come from and what we added. Layout: `SWCCG Wiki:Samples/Remaste
   mistake, with its `<ref>`), `note` (line under the published picture), `add` (published pictures that the page lacks).
 - `paint`: `ok` when the remaster was compared with its slip and has the same paint, `wrong` when it has not. Without `ok`
   the page waits. `--done FILE` names corrected pictures that are live: their pages become ready.
-- `buttons`: the page has the Original / Remastered buttons. It waits until the new `chrome/card-image-viewer.js` is live;
-  then add `--buttons`.
+- `buttons`: the page has the Original / Remastered buttons. Add `--buttons` to save these too: the
+  `chrome/card-image-viewer.js` that opens on the remastered card is live since 1 January 2027.
 - `hand`: why a page needs a person first. The tool leaves it alone.
 - `templates/`: the repeated words. Change them there, run `remastered_cards.py templates`, and every page follows.
 
