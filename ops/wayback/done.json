@@ -127646,17 +127646,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html": {
-  "capture": "https://web.archive.org/web/20261231025441/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
-  "dead_capture": "https://web.archive.org/web/20261231025441/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
+  "capture": "https://web.archive.org/web/20270101144157/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
   "job_id": "spn2-a31ab447247fc79d3c84376a04a0e1f73a971f4a",
-  "last": "2027-01-01T14:03:31Z",
+  "last": "2027-01-01T14:43:36Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:33:31Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:43:36Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html": {
@@ -128950,14 +128948,16 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20261231015414/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
+  "dead_capture": "https://web.archive.org/web/20261231015414/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
   "job_id": "spn2-e2d4658c264aec6386b6f95e3ebafb78f02c5d46",
-  "last": "2026-12-31T01:56:14Z",
+  "last": "2027-01-01T14:14:31Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T01:56:14Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:44:31Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-joe-olson-ls-profit.html": {
@@ -133780,11 +133780,15 @@
   "job_id": "spn2-e0dde0e990141ec878e7293401b689e8c8190bf2",
   "last": "2026-12-31T01:39:41Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T01:39:41Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:45:54Z",
+   "bytes": 7121209,
+   "capture_id": "https://web.archive.org/web/20261231013400id_/https://swccg.com/snapshots/pc/2021-dagobah-regionals-jeremy-dipaolo-ls-communing-obi-wan.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3bfefa373a35e9d1aa1ee81fff075de20f2ddeed576c301ff0a9430a0b6757a3"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-jonathon-murray-ds-bhbm.html": {
@@ -134014,12 +134018,15 @@
   "job_id": "spn2-b7595201762ef720139ac7c1f7e0460a9f2782bd",
   "last": "2026-12-31T01:39:54Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T01:49:02Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ls-jakku-cpv.htm"
+   "at": "2027-01-01T14:45:20Z",
+   "bytes": 7121059,
+   "capture_id": "https://web.archive.org/web/20261231013724id_/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ls-jakku-cpv.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3d90962aceaa1af354a1e08b18da3b99cccf92d3c8bf3195a974ae6d50a48bb6"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ds-sycfa.html": {
@@ -134080,26 +134087,30 @@
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html": {
   "capture": "https://web.archive.org/web/20261231015127/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
+  "dead_capture": "https://web.archive.org/web/20261231015127/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
   "job_id": "spn2-624556c682c96b37ccec9f998534af625e977fc7",
-  "last": "2026-12-31T01:56:03Z",
+  "last": "2027-01-01T14:14:54Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T01:56:03Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:44:54Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html": {
   "capture": "https://web.archive.org/web/20261231014953/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
+  "dead_capture": "https://web.archive.org/web/20261231014953/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
   "job_id": "spn2-44d776052b6491925a973a392fcb2daea348173e",
-  "last": "2026-12-31T01:55:59Z",
+  "last": "2027-01-01T14:14:59Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T01:55:59Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:44:59Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-steve-harpster-ls-ltww-mains.html": {
@@ -134402,11 +134413,15 @@
   "job_id": "spn2-fb79ac45b3fd2867db8ad61697ba6da9c5f660ed",
   "last": "2026-12-31T01:23:58Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T01:23:58Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:46:38Z",
+   "bytes": 7121101,
+   "capture_id": "https://web.archive.org/web/20261231012112id_/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-miguel-tarin-vegas-ls-ltwwv-mains.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "39a193010f7b89ae8b2c5985d1b6615ba2590fb327b9fac83f644a798a747669"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-quirin-furgut-ds-aobs.html": {
@@ -134535,11 +134550,15 @@
   "job_id": "spn2-33ce60a0a24cdc10cc1461b5ceaca556d0fc5bbd",
   "last": "2026-12-31T01:56:08Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T01:56:08Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:44:49Z",
+   "bytes": 7120746,
+   "capture_id": "https://web.archive.org/web/20261231015350id_/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-ds-hd.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "3f54d291e0acf3d0041a56ac7707359115974ae11694d29f08c23308d0dd229d"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html": {
@@ -135337,11 +135356,15 @@
   "job_id": "spn2-5d085281e517401064ea8b5d5b4c548b4a306c76",
   "last": "2026-12-31T02:11:42Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T02:11:42Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:44:26Z",
+   "bytes": 7120915,
+   "capture_id": "https://web.archive.org/web/20261231020555id_/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-dennis-reinhardt-ds-map.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "40b41d88bca4cb7d438c527cf7c4f8b19254dbb45d68cab9aedbd73c2d152a89"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-dennis-reinhardt-ls-ltww-mains.html": {
@@ -135689,17 +135712,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html": {
-  "capture": "https://web.archive.org/web/20261231025246/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
-  "dead_capture": "https://web.archive.org/web/20261231025246/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
+  "capture": "https://web.archive.org/web/20270101144012/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
   "job_id": "spn2-d31e464000b1610e0afdea8490bea5091b329e71",
-  "last": "2027-01-01T14:03:35Z",
+  "last": "2027-01-01T14:43:32Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:33:35Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:43:32Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ls-ebo.html": {
@@ -136242,15 +136263,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html": {
   "capture": "https://web.archive.org/web/20261231012232/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html",
+  "dead_capture": "https://web.archive.org/web/20261231012232/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html",
   "job_id": "spn2-cfd094d5147bb31248b7475952cf04ee3f88cd03",
-  "last": "2026-12-31T01:24:04Z",
+  "last": "2027-01-01T14:15:59Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T01:33:11Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html"
+   "at": "2027-01-01T14:45:59Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals.html": {
@@ -144376,14 +144398,16 @@
  },
  "https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html": {
   "capture": "https://web.archive.org/web/20261231013525/https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html",
+  "dead_capture": "https://web.archive.org/web/20261231013525/https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html",
   "job_id": "spn2-a161e54d6faaaebea56da5ea415ed852c46bdee6",
-  "last": "2026-12-31T01:39:48Z",
+  "last": "2027-01-01T14:15:31Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T01:39:48Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:45:31Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ds-rops.html": {
@@ -167560,17 +167584,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html": {
-  "capture": "https://web.archive.org/web/20261231022216/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
-  "dead_capture": "https://web.archive.org/web/20261231022216/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
+  "capture": "https://web.archive.org/web/20270101143933/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
   "job_id": "spn2-8a33e5e542d4b6f51de6353c77980b7733210173",
-  "last": "2027-01-01T14:04:57Z",
+  "last": "2027-01-01T14:43:29Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:34:57Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:43:29Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ls-skywalker-saga-luke.html": {
