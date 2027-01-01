@@ -121904,17 +121904,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/t87042.html": {
-  "capture": "https://web.archive.org/web/20261224161232/https://swccg.com/snapshots/forum/t87042.html",
-  "dead_capture": "https://web.archive.org/web/20261224161232/https://swccg.com/snapshots/forum/t87042.html",
+  "capture": "https://web.archive.org/web/20270101132435/https://swccg.com/snapshots/forum/t87042.html",
   "job_id": "spn2-c1943230362e5a9249fdcc122127a9a121a3ca74",
-  "last": "2027-01-01T12:17:50Z",
+  "last": "2027-01-01T13:27:17Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T12:47:50Z",
-   "method": "strict",
-   "reason": "redirects to another capture 20261105015210 (no capture at 20261224161232)"
+   "at": "2027-01-01T13:27:17Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/t87076.html": {
@@ -127764,11 +127762,15 @@
   "job_id": "spn2-e5a88b6a87a9977695f6f47f3b0bbafdbeb6d461",
   "last": "2026-12-31T10:48:21Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T10:48:21Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:30:29Z",
+   "bytes": 7120669,
+   "capture_id": "https://web.archive.org/web/20261231104227id_/https://swccg.com/snapshots/pc/2019-nac-day-1-lenny-rubin-ls-oa.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "801ea60a636ee7a6a614f90b3a74424a8eebf836cc50427393989c1a9a3161c4"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-mark-walseth-ds-isb.html": {
@@ -127868,14 +127870,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261231105854/https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html",
+  "dead_capture": "https://web.archive.org/web/20261231105854/https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html",
   "job_id": "spn2-fb2078c6814f0b353ebaf22794010dc90cdf7942",
-  "last": "2026-12-31T11:04:22Z",
+  "last": "2027-01-01T12:58:30Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T11:04:22Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:28:30Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-mitch-nieland-ds-hunt-down-racing.html": {
@@ -128216,14 +128220,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-outrider-cup-round-2-chris-kelly-ls-whap.html": {
   "capture": "https://web.archive.org/web/20261231130924/https://swccg.com/snapshots/pc/2019-outrider-cup-round-2-chris-kelly-ls-whap.html",
+  "dead_capture": "https://web.archive.org/web/20261231130924/https://swccg.com/snapshots/pc/2019-outrider-cup-round-2-chris-kelly-ls-whap.html",
   "job_id": "spn2-dbeab4752556e90ae1fb91c7c73bbacb340fde22",
-  "last": "2026-12-31T13:09:55Z",
+  "last": "2027-01-01T12:57:30Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T13:09:55Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:27:30Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261226232819 (no capture at 20261231130924)"
   }
  },
  "https://swccg.com/snapshots/pc/2019-outrider-cup.html": {
@@ -128369,11 +128375,15 @@
   "job_id": "spn2-f5edacfaf3f02db9691a911a10584e7254bf937f",
   "last": "2026-12-31T10:48:41Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T10:48:41Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:29:15Z",
+   "bytes": 7120657,
+   "capture_id": "https://web.archive.org/web/20261231104655id_/https://swccg.com/snapshots/pc/2019-worlds-day-2-floris-de-vries-ls-hoth-clones.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "868ea63bed9006226b706b4fa052b49e3a97c858643a1addf68ba45136798023"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-greg-shaw-ls-diplo.html": {
@@ -133289,11 +133299,15 @@
   "job_id": "spn2-dc738bbca1ad8248296815358cceeed18de2736b",
   "last": "2026-12-31T10:48:27Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T10:48:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:29:50Z",
+   "bytes": 7121036,
+   "capture_id": "https://web.archive.org/web/20261231104355id_/https://swccg.com/snapshots/pc/2021-bespin-regional-charlie-arlandson-ls-old-allies.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "8117bc370f47b8bdc0c1195dc7828d4a837fb3fed80ea469c6e8004b7d5f3f83"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-eric-garchow-ds-bhbm.html": {
@@ -133325,14 +133339,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261231104523/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
+  "dead_capture": "https://web.archive.org/web/20261231104523/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
   "job_id": "spn2-f5678cac3d985b49061c5bda917cd1984f1d4764",
-  "last": "2026-12-31T10:48:36Z",
+  "last": "2027-01-01T12:59:20Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T10:48:36Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:29:20Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html": {
@@ -133948,17 +133964,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html": {
-  "capture": "https://web.archive.org/web/20261231113318/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
-  "dead_capture": "https://web.archive.org/web/20261231113318/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
+  "capture": "https://web.archive.org/web/20270101132605/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
   "job_id": "spn2-098005f24b7f6a5fc7f13ca2b368af87a62c70b4",
-  "last": "2027-01-01T12:29:34Z",
+  "last": "2027-01-01T13:27:21Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T12:59:34Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:27:21Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-mike-turner-ds-map.html": {
@@ -134153,14 +134167,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ls-endor-chief-chirpas-hut-ltww.html": {
   "capture": "https://web.archive.org/web/20261231125702/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ls-endor-chief-chirpas-hut-ltww.html",
+  "dead_capture": "https://web.archive.org/web/20261231125702/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ls-endor-chief-chirpas-hut-ltww.html",
   "job_id": "spn2-5bf495cb96bb5eea953ab61d380edd1abc964be8",
-  "last": "2026-12-31T12:57:23Z",
+  "last": "2027-01-01T12:57:39Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T12:57:23Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:27:39Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-stephen-squirlock-ds-isb.html": {
@@ -134471,14 +134487,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ls-profit.html": {
   "capture": "https://web.archive.org/web/20261231130907/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ls-profit.html",
+  "dead_capture": "https://web.archive.org/web/20261231130907/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ls-profit.html",
   "job_id": "spn2-6cad356a61dc0cbcf8ba590e3f834a6a48ff6648",
-  "last": "2026-12-31T13:09:52Z",
+  "last": "2027-01-01T12:57:34Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T13:09:52Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:27:34Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-joe-olson-ls-qui-communing.html": {
@@ -134883,14 +134901,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20261231110235/https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html",
+  "dead_capture": "https://web.archive.org/web/20261231110235/https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html",
   "job_id": "spn2-8c38b445da01c96aee21652bf2256c6fa9c79262",
-  "last": "2026-12-31T11:04:31Z",
+  "last": "2027-01-01T12:57:50Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T11:04:31Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:27:50Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ds-hunt-down.html": {
@@ -135215,14 +135235,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-charlie-arlandson-ls-old-allies.html": {
   "capture": "https://web.archive.org/web/20261231110256/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-charlie-arlandson-ls-old-allies.html",
+  "dead_capture": "https://web.archive.org/web/20261231110256/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-charlie-arlandson-ls-old-allies.html",
   "job_id": "spn2-9777dbe57c3f9ffe714602dc84b51e4689f4441b",
-  "last": "2026-12-31T11:04:37Z",
+  "last": "2027-01-01T12:57:45Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T11:04:37Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:27:45Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-dennis-reinhardt-ds-map.html": {
@@ -135413,11 +135435,15 @@
   "job_id": "spn2-86b85270ff9b48dbbbff972ded15f00b265d1f0e",
   "last": "2026-12-31T11:04:25Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T11:04:25Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:28:25Z",
+   "bytes": 7120999,
+   "capture_id": "https://web.archive.org/web/20261231105956id_/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ls-ltww-mains.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "88cef77bf6aac96d559f53c09ef50ee3543bd00759dcbc5725e6eedd0dca4828"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-drew-lichtenstein-ds-sc.html": {
@@ -135940,14 +135966,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html": {
   "capture": "https://web.archive.org/web/20261231131107/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html",
+  "dead_capture": "https://web.archive.org/web/20261231131107/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html",
   "job_id": "spn2-b45c462474c102dce0154d13836aec541d5b463d",
-  "last": "2026-12-31T13:23:50Z",
+  "last": "2027-01-01T12:57:25Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T13:23:50Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:27:25Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-turner-ds-hunt-down.html": {
@@ -176325,17 +176353,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/world-championship-2026-wrap-up-brian-fred-takes-the-trophy.html": {
-  "capture": "https://web.archive.org/web/20261224160814/https://swccg.com/snapshots/pc/world-championship-2026-wrap-up-brian-fred-takes-the-trophy.html",
-  "dead_capture": "https://web.archive.org/web/20261224160814/https://swccg.com/snapshots/pc/world-championship-2026-wrap-up-brian-fred-takes-the-trophy.html",
+  "capture": "https://web.archive.org/web/20270101132315/https://swccg.com/snapshots/pc/world-championship-2026-wrap-up-brian-fred-takes-the-trophy.html",
   "job_id": "spn2-f5015ca182de86927ab860a8a201cc32a3807ea0",
-  "last": "2027-01-01T12:19:51Z",
+  "last": "2027-01-01T13:27:14Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T12:49:51Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:27:14Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/worlds-2014-reset-beta-event-1st-place-ls-keith-brown-trm.html": {
