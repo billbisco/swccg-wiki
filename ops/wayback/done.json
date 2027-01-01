@@ -73276,6 +73276,13 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/commit/3f7288d580f892a638c6e3b78ca43474ade7756a": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T21:34:43Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/commit/422d2ae00c7d5e8b247435ea650a8685714bc358": {
   "capture": "https://web.archive.org/web/20261202051635/https://github.com/swccgpc/holotable/commit/422d2ae00c7d5e8b247435ea650a8685714bc358",
   "last": "2026-12-03T12:19:10Z",
@@ -84820,6 +84827,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "b19406fc06873eba1d20d596017d52bb4a85b8dd77b2cdeb79b1d88695cc670b"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/1f401ba5a2c0ecb415b43001cefdb9a2f226553b/Images-HT/starwars/Virtual27-Dark/large/darklightning.gif": {
+  "capture": "https://web.archive.org/web/20270101213627/https://raw.githubusercontent.com/swccgpc/holotable/1f401ba5a2c0ecb415b43001cefdb9a2f226553b/Images-HT/starwars/Virtual27-Dark/large/darklightning.gif",
+  "job_id": "spn2-9fc335673e5e33ad7f0c7a62e44647d8cfbb1871",
+  "last": "2027-01-01T21:40:01Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T21:40:01Z",
+   "bytes": 277766,
+   "capture_id": "https://web.archive.org/web/20270101213627id_/https://raw.githubusercontent.com/swccgpc/holotable/1f401ba5a2c0ecb415b43001cefdb9a2f226553b/Images-HT/starwars/Virtual27-Dark/large/darklightning.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "01a5cd96a01cf1415f0b19cba00270d013b7242c7b8f18b53313a1a1b1daf083"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Failure%20At%20The%20Cave.gif": {
@@ -124038,14 +124060,16 @@
  },
  "https://swccg.com/snapshots/pc/2017-us-nationals-chris-kelly-day-1-ds.html": {
   "capture": "https://web.archive.org/web/20261231212607/https://swccg.com/snapshots/pc/2017-us-nationals-chris-kelly-day-1-ds.html",
+  "dead_capture": "https://web.archive.org/web/20261231212607/https://swccg.com/snapshots/pc/2017-us-nationals-chris-kelly-day-1-ds.html",
   "job_id": "spn2-aa617182565db3f7ab572ea7f81af9a9da724538",
-  "last": "2026-12-31T21:30:30Z",
+  "last": "2027-01-01T21:10:26Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T21:30:30Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T21:40:26Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2017-us-nationals-greg-shaw-day-2-ls.html": {
@@ -128879,14 +128903,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html": {
   "capture": "https://web.archive.org/web/20261231212819/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html",
+  "dead_capture": "https://web.archive.org/web/20261231212819/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html",
   "job_id": "spn2-edf32de03d3640a8b26cb1740d23db3dc366b52b",
-  "last": "2026-12-31T21:30:38Z",
+  "last": "2027-01-01T21:10:17Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T21:30:38Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T21:40:17Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-stefan-boersma-ls-qmc.html": {
@@ -133917,14 +133943,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-jared-napolitano-ls-communing-qui-gon.html": {
   "capture": "https://web.archive.org/web/20261231212724/https://swccg.com/snapshots/pc/2021-coruscant-regionals-jared-napolitano-ls-communing-qui-gon.html",
+  "dead_capture": "https://web.archive.org/web/20261231212724/https://swccg.com/snapshots/pc/2021-coruscant-regionals-jared-napolitano-ls-communing-qui-gon.html",
   "job_id": "spn2-5ca1ade391e238642c6dc4d2e094e3d7e6244db7",
-  "last": "2026-12-31T21:30:34Z",
+  "last": "2027-01-01T21:10:21Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T21:30:34Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T21:40:21Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-matt-wadden-ds-map.html": {
@@ -313310,6 +313338,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "fe77c42457131db5ef4698def6961c5a31822c7475bb42347ac7553ba37a372a"
+  }
+ },
+ "https://www.stephenskilton.com/decktech_archives/6696/": {
+  "capture": "https://web.archive.org/web/20270101213820/https://www.stephenskilton.com/decktech_archives/6696/",
+  "job_id": "spn2-eb50e6a45394126b0d81dc8988825f3f62e4b71e",
+  "last": "2027-01-01T21:40:13Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T21:40:13Z",
+   "bytes": 10945,
+   "capture_id": "https://web.archive.org/web/20270101213820id_/https://www.stephenskilton.com/decktech_archives/6696/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "03f59b6d3faba1c7041760d442990e95ce4a83095fd59f648d015b494fd43422"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/6795/": {
