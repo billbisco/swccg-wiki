@@ -73904,6 +73904,13 @@
    "text_match": 0.998
   }
  },
+ "https://github.com/swccgpc/holotable/commit/ab7deddc7ba5815bab0aff7ba0699002f6647d34": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T23:23:20Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/commit/b2a62c9ca04b235618df45b993031e45e3741177": {
   "capture": "https://web.archive.org/web/20261227142429/https://github.com/swccgpc/holotable/commit/b2a62c9ca04b235618df45b993031e45e3741177",
   "job_id": "spn2-e3eb0ac8341363fa8dedcf0b162df2f3abde3f9e",
@@ -128488,11 +128495,15 @@
   "job_id": "spn2-a9e4f47a8680d534c9243086b613442cbfa99928",
   "last": "2026-12-31T23:20:12Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T23:20:12Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T23:27:40Z",
+   "bytes": 7120755,
+   "capture_id": "https://web.archive.org/web/20261231231645id_/https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-jellison-ds-coruscant-crv-tanks.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cbe58a9c71e23840a2c08ea9021ec02bea99a0308e497fcd03c8211ac5ff9969"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ds-aobs.html": {
@@ -133879,17 +133890,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html": {
-  "capture": "https://web.archive.org/web/20261231230328/https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html",
-  "dead_capture": "https://web.archive.org/web/20261231230328/https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html",
+  "capture": "https://web.archive.org/web/20270101232011/https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html",
   "job_id": "spn2-0d7f58bf73c153d4565f3f851578445def3ddb33",
-  "last": "2027-01-01T22:46:59Z",
+  "last": "2027-01-01T23:24:56Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T23:16:59Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T23:24:56Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ls-ltww-mains.html": {
@@ -134321,11 +134330,15 @@
   "job_id": "spn2-795c28bda4eeccc5fb9ba8595d91a190dc9a4465",
   "last": "2026-12-31T23:20:27Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T23:20:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T23:26:36Z",
+   "bytes": 7121108,
+   "capture_id": "https://web.archive.org/web/20261231231829id_/https://swccg.com/snapshots/pc/2021-dagobah-regionals-jonathon-murray-ls-qmc.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cc7aea7ea00ecb9a32e744b12fb12be1a48c3c042990b561ee92aab9a0cdc226"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-phillip-gladney-ds-mkos.html": {
@@ -136579,17 +136592,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-wadden-ds-map.html": {
-  "capture": "https://web.archive.org/web/20261231230514/https://swccg.com/snapshots/pc/2021-us-nationals-matt-wadden-ds-map.html",
-  "dead_capture": "https://web.archive.org/web/20261231230514/https://swccg.com/snapshots/pc/2021-us-nationals-matt-wadden-ds-map.html",
+  "capture": "https://web.archive.org/web/20270101232147/https://swccg.com/snapshots/pc/2021-us-nationals-matt-wadden-ds-map.html",
   "job_id": "spn2-d6ecad95f54d3d59d0105f6b24bb977ef561932c",
-  "last": "2027-01-01T22:46:54Z",
+  "last": "2027-01-01T23:24:59Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T23:16:54Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T23:24:59Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-wadden-ls-wys.html": {
@@ -145096,11 +145107,15 @@
   "job_id": "spn2-701f9baa8ebf059706c09f81ec5daae7daa06b4c",
   "last": "2026-12-31T23:20:35Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T23:20:35Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T23:26:08Z",
+   "bytes": 7120757,
+   "capture_id": "https://web.archive.org/web/20261231231859id_/https://swccg.com/snapshots/pc/2022-mpc-top-8-mike-damboise-ds-rops.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cd10f4e3af0d892d866c87c206ac53e7332b89f2f7fb2bb56c7cc31e7974d442"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-mike-damboise-ls-ebo.html": {
