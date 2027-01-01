@@ -127721,17 +127721,12 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html": {
   "capture": "https://web.archive.org/web/20261230225225/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html",
-  "dead_capture": "https://web.archive.org/web/20261230225225/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ds-court.html",
+  "error": "error:job-failed",
   "job_id": "spn2-3739a2cdf8311e5ec4207793f465f0b89aaa77f4",
-  "last": "2027-01-01T14:45:51Z",
+  "last": "2027-01-01T16:14:20Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T15:15:51Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20270101063034/https://swccg.com/snapshots/pc/2019-nac-day-1-justin-carulli-ls-qmc.html",
@@ -133987,11 +133982,15 @@
   "job_id": "spn2-f1c77a63953c58a431eb73faa7847efe8021a721",
   "last": "2026-12-31T16:09:49Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T16:09:49Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T16:15:35Z",
+   "bytes": 7120907,
+   "capture_id": "https://web.archive.org/web/20261231160317id_/https://swccg.com/snapshots/pc/2021-endor-regionals-brandon-baity-ds-a-stunning-move.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "a9fb79eff650a5f4fc7ebf61e3c2c6ef4bdbadef4cb5f4d6b0dcb95759505a3d"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-brandon-baity-ls-ltww-mains.html": {
@@ -134294,14 +134293,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html": {
   "capture": "https://web.archive.org/web/20261231160833/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html",
+  "dead_capture": "https://web.archive.org/web/20261231160833/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html",
   "job_id": "spn2-823e25c0e1f3f7f348b1e7ddecba6ee52b07b691",
-  "last": "2026-12-31T16:10:01Z",
+  "last": "2027-01-01T15:44:28Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T16:10:01Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T16:14:28Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ls-endor-chief-chirpas-hut-ltww.html": {
@@ -135922,14 +135923,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261231160704/https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ls-qmc.html",
+  "dead_capture": "https://web.archive.org/web/20261231160704/https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ls-qmc.html",
   "job_id": "spn2-e14488c57a65c66622f274eca3945e9dddab85f1",
-  "last": "2026-12-31T16:09:57Z",
+  "last": "2027-01-01T15:44:33Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T16:09:57Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T16:14:33Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-kevin-shannon-ds-isb.html": {
@@ -136275,14 +136278,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20261231160526/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
+  "dead_capture": "https://web.archive.org/web/20261231160526/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
   "job_id": "spn2-2242244f60298372e6bc29faa90742cca14ce999",
-  "last": "2026-12-31T16:09:53Z",
+  "last": "2027-01-01T15:44:38Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T16:09:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T16:14:38Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-steve-harpster-ls-ltww-mains.html": {
@@ -144509,13 +144514,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html": {
-  "capture": "https://web.archive.org/web/20261231012103/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270101161243/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
   "job_id": "spn2-43ba71c63df6ec843516c20852eed4c06c2684fb",
-  "last": "2027-01-01T15:05:04Z",
+  "last": "2027-01-01T16:14:24Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-01T16:14:24Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-charlie-arlandson-ds-shadow-collective.html": {
   "capture": "https://web.archive.org/web/20261227090242/https://swccg.com/snapshots/pc/2022-mpc-top-8-charlie-arlandson-ds-shadow-collective.html",
@@ -174092,17 +174100,16 @@
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-andrew-moss-ds-imperial-entanglements.html": {
   "capture": "https://web.archive.org/web/20261225161048/https://swccg.com/snapshots/pc/2026-world-championship-andrew-moss-ds-imperial-entanglements.html",
+  "dead_capture": "https://web.archive.org/web/20261225161048/https://swccg.com/snapshots/pc/2026-world-championship-andrew-moss-ds-imperial-entanglements.html",
   "job_id": "spn2-e56de1a1fdd8200891a5c9614fdba2a8d0f72e26",
-  "last": "2026-12-25T16:36:07Z",
-  "status": "verified",
-  "tries": 1,
+  "last": "2027-01-01T15:46:04Z",
+  "recapture": true,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-25T16:26:10Z",
-   "capture_id": "https://web.archive.org/web/20261225161048id_/https://swccg.com/snapshots/pc/2026-world-championship-andrew-moss-ds-imperial-entanglements.html",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "ISWRQC26GHL4PGEDNCRECQ6CKNZTTI6D"
+   "at": "2027-01-01T16:16:04Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-andrew-moss-ls-the-empire-knows-were-here.html": {
@@ -174743,17 +174750,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-zach-behm-ls-qmc.html": {
-  "capture": "https://web.archive.org/web/20261225155840/https://swccg.com/snapshots/pc/2026-world-championship-zach-behm-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20261225155840/https://swccg.com/snapshots/pc/2026-world-championship-zach-behm-ls-qmc.html",
+  "capture": "https://web.archive.org/web/20270101161009/https://swccg.com/snapshots/pc/2026-world-championship-zach-behm-ls-qmc.html",
   "job_id": "spn2-d87dd66adb20999fcfd4bf87fb766a5f3d9b0835",
-  "last": "2027-01-01T15:36:40Z",
+  "last": "2027-01-01T16:14:16Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:06:40Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T16:14:16Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2026-yavin-4-regionals-andrew-moss-ds-walkers.html": {
@@ -259402,18 +259407,19 @@
  },
  "https://swccg.com/wiki/images/c/c9/Open_Combat_Preparedness_Consoli_LS_2015.txt": {
   "capture": "https://web.archive.org/web/20261230194233/https://swccg.com/wiki/images/c/c9/Open_Combat_Preparedness_Consoli_LS_2015.txt",
+  "dead_capture": "https://web.archive.org/web/20261230194233/https://swccg.com/wiki/images/c/c9/Open_Combat_Preparedness_Consoli_LS_2015.txt",
   "job_id": "spn2-9c09c0ec4ed493b861f95a4652fb51059d755f4c",
-  "last": "2026-12-30T19:45:16Z",
+  "last": "2027-01-01T15:45:40Z",
   "previous_capture": "https://web.archive.org/web/20261204062425/https://swccg.com/wiki/images/c/c9/Open_Combat_Preparedness_Consoli_LS_2015.txt",
   "recapture": true,
   "registered_payload_sha256": "959a7a287a5697bb5be417ad4d2caa0f26692c2888c27bc83540df2aad233d17",
   "registry_job_id": "payload:959a7a287a5697bb5be417ad4d2caa0f26692c2888c27bc83540df2aad233d17",
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T15:37:54Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2027-01-01T16:15:40Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261204062425 (no capture at 20261230194233)"
   }
  },
  "https://swccg.com/wiki/images/c/c9/Open_QMC_Bauer_LS_2016_TMW.txt": {
