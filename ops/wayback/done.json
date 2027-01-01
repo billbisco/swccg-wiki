@@ -73530,8 +73530,8 @@
  },
  "https://github.com/swccgpc/holotable/commit/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
   "capture": "https://web.archive.org/web/20270101220749/https://github.com/swccgpc/holotable/commit/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
-  "last": "2027-01-01T22:11:44Z",
-  "status": "pending",
+  "last": "2027-01-01T22:29:06Z",
+  "status": "retry",
   "tries": 1
  },
  "https://github.com/swccgpc/holotable/commit/793bf6567aab6b7f98de47650aedffa0d0097f93": {
@@ -128205,11 +128205,15 @@
   "job_id": "spn2-e87130e6eefb282dc53fa50d1925e0b02ccb8baa",
   "last": "2026-12-31T22:34:12Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T22:34:12Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:37:16Z",
+   "bytes": 7120739,
+   "capture_id": "https://web.archive.org/web/20261231223310id_/https://swccg.com/snapshots/pc/2019-nac-day-1-matt-scott-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cb9298a7c7d4cc9fd7b13f22b61a9a390c6047c77ae55105af708d1556c5972b"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-matt-thornton-ls-trm.html": {
@@ -128535,17 +128539,12 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-joe-olson-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261231221514/https://swccg.com/snapshots/pc/2019-nac-day-2-joe-olson-ds-aobs.html",
-  "dead_capture": "https://web.archive.org/web/20261231221514/https://swccg.com/snapshots/pc/2019-nac-day-2-joe-olson-ds-aobs.html",
+  "error": "error:job-failed",
   "job_id": "spn2-fa979d7c3d5c7f04fd83f5858fd617f4ed73cb49",
-  "last": "2027-01-01T21:54:43Z",
+  "last": "2027-01-01T22:36:08Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T22:24:43Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-matt-scott-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261226221722/https://swccg.com/snapshots/pc/2019-nac-day-2-matt-scott-ls-no-idea.html",
@@ -134098,13 +134097,18 @@
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ls-communing-yoda.html": {
   "capture": "https://web.archive.org/web/20270101014113/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ls-communing-yoda.html",
   "job_id": "spn2-6adca99cc86776aa076b7475482eab970a933cc8",
-  "last": "2027-01-01T01:45:24Z",
+  "last": "2027-01-01T22:27:28Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T01:45:24Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:17:23Z",
+   "bytes": 7121122,
+   "capture_id": "https://web.archive.org/web/20270101014113id_/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ls-communing-yoda.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "ceae4449025e2f6b0ed06acf4f154da4454f796d56dea1a595068b641e78ae6e"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ds-map.html": {
@@ -134133,17 +134137,12 @@
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ds-hunt-down.html": {
   "capture": "https://web.archive.org/web/20261231221606/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ds-hunt-down.html",
-  "dead_capture": "https://web.archive.org/web/20261231221606/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ds-hunt-down.html",
+  "error": "error:job-failed",
   "job_id": "spn2-f4f17b34321d7c656b5d75ffc4bf847919e413c4",
-  "last": "2027-01-01T21:54:39Z",
+  "last": "2027-01-01T22:36:12Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T22:24:39Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ls-communing-qui-gon.html": {
   "capture": "https://web.archive.org/web/20270101172626/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ls-communing-qui-gon.html",
@@ -134894,17 +134893,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-timo-dusel-ls-oa.html": {
-  "capture": "https://web.archive.org/web/20261231221550/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-timo-dusel-ls-oa.html",
-  "dead_capture": "https://web.archive.org/web/20261231221550/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-timo-dusel-ls-oa.html",
+  "capture": "https://web.archive.org/web/20270101222913/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-timo-dusel-ls-oa.html",
   "job_id": "spn2-e66a9d3ceec0f862910e70d3361d5b6b66988fcc",
-  "last": "2027-01-01T21:54:48Z",
+  "last": "2027-01-01T22:36:05Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T22:24:48Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T22:36:05Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-ziemowit-skwara-ls-qmc.html": {
