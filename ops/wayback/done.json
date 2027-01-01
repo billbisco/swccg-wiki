@@ -123812,12 +123812,15 @@
   "job_id": "spn2-177c2304fa2e4d84d6cd73618b57394f22909863",
   "last": "2026-12-31T02:11:46Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T02:21:23Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2017-us-nationals-matthew-carulli-day-1-ds.html"
+   "at": "2027-01-01T14:35:52Z",
+   "bytes": 7120651,
+   "capture_id": "https://web.archive.org/web/20261231020630id_/https://swccg.com/snapshots/pc/2017-us-nationals-matthew-carulli-day-1-ds.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "42a829bb4cf18bf2da265e622803a93bc55dea1c0f5c88fe51f8310d59bd5808"
   }
  },
  "https://swccg.com/snapshots/pc/2017-world-championships.html": {
@@ -127644,14 +127647,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html": {
   "capture": "https://web.archive.org/web/20261231025441/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
+  "dead_capture": "https://web.archive.org/web/20261231025441/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
   "job_id": "spn2-a31ab447247fc79d3c84376a04a0e1f73a971f4a",
-  "last": "2026-12-31T03:00:15Z",
+  "last": "2027-01-01T14:03:31Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T03:00:15Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:33:31Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html": {
@@ -128068,13 +128073,18 @@
  "https://swccg.com/snapshots/pc/2019-nac-day-1-sam-olson-ls-trm.html": {
   "capture": "https://web.archive.org/web/20261231181106/https://swccg.com/snapshots/pc/2019-nac-day-1-sam-olson-ls-trm.html",
   "job_id": "spn2-988b377bb5f62b482dfc9453f79a631323a40a0b",
-  "last": "2026-12-31T18:19:07Z",
+  "last": "2027-01-01T14:27:17Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2026-12-31T18:19:07Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:16:47Z",
+   "bytes": 7120855,
+   "capture_id": "https://web.archive.org/web/20261231181106id_/https://swccg.com/snapshots/pc/2019-nac-day-1-sam-olson-ls-trm.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "b551dbadd80c1a9aa58532f3c8796f86995ad1f269959230aa5ddd7358391fe4"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-sean-miller-ds-hunt-down.html": {
@@ -128096,13 +128106,18 @@
  "https://swccg.com/snapshots/pc/2019-nac-day-1-tom-haid-ds-court.html": {
   "capture": "https://web.archive.org/web/20261231172644/https://swccg.com/snapshots/pc/2019-nac-day-1-tom-haid-ds-court.html",
   "job_id": "spn2-3188499a96fdda2db65e9e5e8f7f3898458bdfbf",
-  "last": "2026-12-31T17:30:33Z",
+  "last": "2027-01-01T14:27:17Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T17:30:33Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:17:10Z",
+   "bytes": 7120640,
+   "capture_id": "https://web.archive.org/web/20261231172644id_/https://swccg.com/snapshots/pc/2019-nac-day-1-tom-haid-ds-court.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "b5e1160e54995d2e5ac7e8dbeed32eb714c4dd35509f927412b6f7a54e3b1c4d"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-tom-marlin-ds-map.html": {
@@ -128531,11 +128546,15 @@
   "job_id": "spn2-61f0c1b16b09cd149d676eb1fdcb5d9fac3a2d51",
   "last": "2026-12-31T14:30:27Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T14:30:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:33:07Z",
+   "bytes": 7120942,
+   "capture_id": "https://web.archive.org/web/20261231142924id_/https://swccg.com/snapshots/pc/2019-worlds-day-2-marc-nickels-ds-hunt-down.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "9de896a0bf20f14b86d49dd8b589e7f1c2c2092ee7f0a8bb2b09c3d4e6dd87f3"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-matt-carulli-ls-legend.html": {
@@ -133409,12 +133428,15 @@
   "job_id": "spn2-3dd02ea1dbc14d61819abb2dc21781f9c8bdb6d0",
   "last": "2026-12-31T02:43:50Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T02:54:24Z",
-   "defer": "manpc",
-   "error": "no complete answer in 145 s: https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ds-shadow-collec"
+   "at": "2027-01-01T14:33:47Z",
+   "bytes": 7121005,
+   "capture_id": "https://web.archive.org/web/20261231023717id_/https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ds-shadow-collective.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4d52faa051dab39eb4259a122235392e6ac2d66c228df882d469353fbf5f8669"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ls-no-idea.html": {
@@ -133617,11 +133639,15 @@
   "job_id": "spn2-211b7830ce113f5ddc69e74dcc87024ade1fc59b",
   "last": "2026-12-31T02:27:50Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T02:27:50Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:34:42Z",
+   "bytes": 7121003,
+   "capture_id": "https://web.archive.org/web/20261231022602id_/https://swccg.com/snapshots/pc/2021-coruscant-regionals-ryan-sersen-ds-a-stunning-move.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "49f572e2637427cf5ab958b4bd5b4385e348ca12097b95b06b07c90d9f0c3125"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-ryan-sersen-ls-communing-qui-gon.html": {
@@ -134259,17 +134285,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html": {
-  "capture": "https://web.archive.org/web/20261231032924/https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html",
-  "dead_capture": "https://web.archive.org/web/20261231032924/https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html",
+  "capture": "https://web.archive.org/web/20270101143010/https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html",
   "job_id": "spn2-637fc06b661b322348131cc1a23f98de3d3d3125",
-  "last": "2027-01-01T13:53:49Z",
+  "last": "2027-01-01T14:32:54Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:23:49Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:32:54Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-online-championship-series-wrap-mht-victorious-bf.html": {
@@ -134643,12 +134667,15 @@
   "job_id": "spn2-83fabf54d7f7a8bb87e58a12bece75ae46dfca65",
   "last": "2026-12-31T02:28:12Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T02:36:35Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-outrider-cup-usa-paul-myers-ls-diplo.html"
+   "at": "2027-01-01T14:34:18Z",
+   "bytes": 7120728,
+   "capture_id": "https://web.archive.org/web/20261231022738id_/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-paul-myers-ls-diplo.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4a9b31398787ff62aec4476a86b11a31712e2d1564c7bf6f7a4d21114a7dbf6f"
   }
  },
  "https://swccg.com/snapshots/pc/2021-regional-championships.html": {
@@ -135186,26 +135213,27 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html": {
-  "capture": "https://web.archive.org/web/20261231102752/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270101143132/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
   "job_id": "spn2-d68f15a16997bcfe539c9777aedd71c0074780bb",
-  "last": "2027-01-01T13:49:48Z",
+  "last": "2027-01-01T14:32:58Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-01T14:32:58Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html": {
-  "capture": "https://web.archive.org/web/20261231030924/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
-  "dead_capture": "https://web.archive.org/web/20261231030924/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
+  "capture": "https://web.archive.org/web/20270101142920/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
   "job_id": "spn2-c06fdc65c03b96e736ece42f306aaff1eb31ee62",
-  "last": "2027-01-01T13:54:31Z",
+  "last": "2027-01-01T14:32:50Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:24:31Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:32:50Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ls-diplo.html": {
@@ -135456,11 +135484,15 @@
   "job_id": "spn2-9d889e24896e8f867f189109901878744f5d6e54",
   "last": "2026-12-31T02:27:46Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T02:27:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:34:53Z",
+   "bytes": 7120781,
+   "capture_id": "https://web.archive.org/web/20261231022341id_/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-mike-kessling-ds-isb.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "4868ac46cfda4555b47d249a5f6f6df437642049637d440238f3e294578d572c"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-mike-kessling-ls-old-allies.html": {
@@ -135658,14 +135690,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html": {
   "capture": "https://web.archive.org/web/20261231025246/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
+  "dead_capture": "https://web.archive.org/web/20261231025246/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
   "job_id": "spn2-d31e464000b1610e0afdea8490bea5091b329e71",
-  "last": "2026-12-31T03:00:08Z",
+  "last": "2027-01-01T14:03:35Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T03:00:08Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:33:35Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ls-ebo.html": {
@@ -135945,14 +135979,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-lutz-ls-profit.html": {
   "capture": "https://web.archive.org/web/20261231142638/https://swccg.com/snapshots/pc/2021-us-nationals-matt-lutz-ls-profit.html",
+  "dead_capture": "https://web.archive.org/web/20261231142638/https://swccg.com/snapshots/pc/2021-us-nationals-matt-lutz-ls-profit.html",
   "job_id": "spn2-85c5abe047f0127aea2f9e2e5deca426e32c2808",
-  "last": "2026-12-31T14:30:14Z",
+  "last": "2027-01-01T14:03:26Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T14:30:14Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:33:26Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261227000355 (no capture at 20261231142638)"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-sperling-ls-old-allies.html": {
@@ -147573,11 +147609,15 @@
   "job_id": "spn2-7640a7e29c71539bb75f074ded38216fea0f122e",
   "last": "2026-12-31T14:30:23Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T14:30:23Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:33:21Z",
+   "bytes": 7120949,
+   "capture_id": "https://web.archive.org/web/20261231142946id_/https://swccg.com/snapshots/pc/2022-us-nationals-day-2-greg-shaw-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "9dadf52fed6a9c8bcff6199efb26532fac3613a02e4926031130eda7e466c075"
   }
  },
  "https://swccg.com/snapshots/pc/2022-us-nationals-wrap-olson-repeats-bf.html": {
@@ -167521,14 +167561,16 @@
  },
  "https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html": {
   "capture": "https://web.archive.org/web/20261231022216/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
+  "dead_capture": "https://web.archive.org/web/20261231022216/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
   "job_id": "spn2-8a33e5e542d4b6f51de6353c77980b7733210173",
-  "last": "2026-12-31T02:27:42Z",
+  "last": "2027-01-01T14:04:57Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T02:27:42Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:34:57Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ls-skywalker-saga-luke.html": {
