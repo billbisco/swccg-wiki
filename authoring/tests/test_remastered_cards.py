@@ -87,7 +87,7 @@ def test_two_faces_side_by_side_are_named_below_the_pictures():
 
 def test_state():
     f = {R.name(E['remaster'][0])}
-    assert R.state(E) == 'ready' and R.state(dict(E, paint=None)) == 'paint' and R.state(dict(E, hand='x')) == 'hand'
+    assert R.state(E) == 'ready' and R.state(dict(E, paint=None)) == 'paint' and R.state(dict(E, paint=None), (), f) == 'ready' and R.state(dict(E, hand='x')) == 'hand'
     assert R.state(E, f) == 'paint' and R.state(E, f, f) == 'ready'
     w = dict(E, paint='wrong'); assert R.state(w) == 'paint' and R.state(w, (), f) == 'ready' and R.state(w, f, f) == 'ready'
     two = dict(w, remaster=E['remaster'] + ['Back.webp']); assert R.state(two, {'Back.webp'}, f) == 'paint' and R.state(two, {'Back.webp'}, {'Back.webp'}) == 'ready'

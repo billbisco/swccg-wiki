@@ -10,7 +10,7 @@ and the page gets the section "Remastered card" ({{Remastered card}}). All repea
   python3 remastered_cards.py templates                    put templates/ on the wiki
 
 Filters: --page TITLE (repeatable) --set NAME --limit N --state ready|paint|buttons|hand (default: ready) --seconds N (stop in time)
-         --wrong FILE --done FILE   lists of picture names (one per line) with wrong paint, and already corrected
+         --wrong FILE --done FILE   lists of picture names (one per line) with wrong paint, and compared and right (corrected ones too)
 Saving needs wk.py and safe_save.py of the wiki core rules in PYTHONPATH.
 """
 import argparse, collections, json, os, re, sys, time
@@ -157,7 +157,7 @@ def state(e, wrong=(), done=(), buttons=False):
     if e.get('hand'): return 'hand'
     f = {name(x) for x in e['remaster']}; bad = f & set(wrong)
     if e.get('paint') == 'wrong': bad = bad or f
-    if not bad <= set(done) or not bad and e.get('paint') != 'ok': return 'paint'
+    if not bad <= set(done) or not bad and e.get('paint') != 'ok' and not f <= set(done): return 'paint'
     return 'buttons' if e.get('buttons') and not buttons else 'ready'
 
 def main(argv=None):

@@ -8,7 +8,8 @@ where the words come from and what we added. Layout: `SWCCG Wiki:Samples/Remaste
   first), `words`, `card` (the Decipher card under it), and only where needed `added`, `differs` (a corrected printing
   mistake, with its `<ref>`), `note` (line under the published picture), `add` (published pictures that the page lacks).
 - `paint`: `ok` when the remaster was compared with its slip and has the same paint, `wrong` when it has not. Without `ok`
-  the page waits. `--done FILE` names corrected pictures that are live: their pages become ready.
+  the page waits. `--done FILE` names live pictures that were compared and are right, one
+  per line, corrected ones too: their pages become ready.
 - `buttons`: the page has the Original / Remastered buttons. Add `--buttons` to save these too: the
   `chrome/card-image-viewer.js` that opens on the remastered card is live since 1 January 2027.
 - `hand`: why a page needs a person first. The tool leaves it alone.
@@ -19,6 +20,8 @@ export PYTHONPATH=<ai-team-skills>/shared/swccg-wiki-core-rules/scripts:<ai-team
 python3 remastered_cards.py list  --wrong wrong-paint.txt --done wrong-paint-done.txt
 python3 remastered_cards.py check --limit 20
 python3 remastered_cards.py save  --limit 20
+# the pages that waited for their picture
+python3 remastered_cards.py save --buttons --wrong wrong-paint.txt --done wrong-paint-done.txt
 ```
 
 `save` reads each page right before it saves it, changes only the pictures, the caption, the Remastered line and the
