@@ -72284,6 +72284,13 @@
   "status": "retry",
   "tries": 1
  },
+ "https://github.com/swccgpc/holotable/blob/ab74419/Images-HT/starwars/ResetDS-Dark/large/youcannothideforever.gif": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T23:31:35Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/ab74419/Images-HT/starwars/ResetDS-Dark/large/youcannothideforeverv.gif": {
   "capture": "https://web.archive.org/web/20261227114402/https://github.com/swccgpc/holotable/blob/ab74419/Images-HT/starwars/ResetDS-Dark/large/youcannothideforeverv.gif",
   "job_id": "spn2-057b456a11ad9e28c9eaf6e8c0ea2e43faf17786",
@@ -74046,6 +74053,20 @@
   "verify": {
    "at": "2027-01-01T07:07:16Z",
    "capture_id": "https://web.archive.org/web/20270101070340id_/https://github.com/swccgpc/holotable/commit/ce6ad9a405e9eeeaa25024dab926021f7f999889",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
+ "https://github.com/swccgpc/holotable/commit/d39d0186ad9c5da90517d9ab1ff20574610a98ba": {
+  "capture": "https://web.archive.org/web/20270101233512/https://github.com/swccgpc/holotable/commit/d39d0186ad9c5da90517d9ab1ff20574610a98ba",
+  "job_id": "spn2-a7ab70265539112848499a40ce9d1c4d8c83c1e7",
+  "last": "2027-01-01T23:35:51Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T23:35:51Z",
+   "capture_id": "https://web.archive.org/web/20270101233512id_/https://github.com/swccgpc/holotable/commit/d39d0186ad9c5da90517d9ab1ff20574610a98ba",
    "index": "cdx",
    "method": "text",
    "text_match": 1.0
@@ -85673,6 +85694,12 @@
    "method": "sha256",
    "sha256": "9ae94421e8e8e3afc13c656ec91b686012e2779fdfe6bbc848353eb7afcc6e5a"
   }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/c50a10bd8ab021c415be20d693881d9b2f485423/Images-HT/starwars/VirtualAlternateImage-Light/hires/dagobahyodashut_ai.png": {
+  "capture": "https://web.archive.org/web/20270101233258/https://raw.githubusercontent.com/swccgpc/holotable/c50a10bd8ab021c415be20d693881d9b2f485423/Images-HT/starwars/VirtualAlternateImage-Light/hires/dagobahyodashut_ai.png",
+  "last": "2027-01-01T23:35:43Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/ca1ccff62ff30b7e29da803f91a6d09ab542d803/Images-HT/starwars/Virtual1-Dark/large/adarktimefortherebellion.gif": {
   "capture": "https://web.archive.org/web/20261208030505/https://raw.githubusercontent.com/swccgpc/holotable/ca1ccff62ff30b7e29da803f91a6d09ab542d803/Images-HT/starwars/Virtual1-Dark/large/adarktimefortherebellion.gif",
@@ -133736,14 +133763,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-gibson-yim-ls-qui-communing.html": {
   "capture": "https://web.archive.org/web/20261231233217/https://swccg.com/snapshots/pc/2021-alderaan-regionals-gibson-yim-ls-qui-communing.html",
+  "dead_capture": "https://web.archive.org/web/20261231233217/https://swccg.com/snapshots/pc/2021-alderaan-regionals-gibson-yim-ls-qui-communing.html",
   "job_id": "spn2-bd7ec322268e8abfa8d96d9b23c5cf8944a7bc91",
-  "last": "2026-12-31T23:35:51Z",
+  "last": "2027-01-01T23:05:55Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T23:35:51Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T23:35:55Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html": {
@@ -136318,14 +136347,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ls-old-allies.html": {
   "capture": "https://web.archive.org/web/20261231231537/https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ls-old-allies.html",
+  "dead_capture": "https://web.archive.org/web/20261231231537/https://swccg.com/snapshots/pc/2021-us-nationals-jon-mcfarland-ls-old-allies.html",
   "job_id": "spn2-c488ca9ccb6a2477f32a2630914e6fa3387844f8",
-  "last": "2026-12-31T23:20:05Z",
+  "last": "2027-01-01T23:06:00Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T23:20:04Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T23:36:00Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-justin-desai-ds-bhbm.html": {
