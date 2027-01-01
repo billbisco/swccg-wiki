@@ -64644,6 +64644,22 @@
    "sha256": "6bebeb6e305cd7d9983ba6a1543b3d6ddbfd95c3a1017de98d3230869a0c52ab"
   }
  },
+ "https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9": {
+  "capture": "https://web.archive.org/web/20270101202427/https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9",
+  "job_id": "spn2-a5f9e0c54933a61cafab9f48b7e8e143def47ab2",
+  "last": "2027-01-01T20:26:12Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T20:26:12Z",
+   "capture_id": "https://web.archive.org/web/20270101202427id_/https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9",
+   "capture_sha256": "2767100a868cb1abe7f3a7d72b5d7b0e86103228ffa9e0f18b5c48bbeb2f3eb5",
+   "index": "cdx",
+   "method": "sha256",
+   "reason": "file differs from the source",
+   "sha256": "02d6fd8962a159e79fa3c117d19ddbb113270f5ea3c5b2ae176230b7b8498d30"
+  }
+ },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/793bf6567aab6b7f98de47650aedffa0d0097f93": {
   "capture": "https://web.archive.org/web/20261214192041/https://api.github.com/repos/swccgpc/holotable/git/commits/793bf6567aab6b7f98de47650aedffa0d0097f93",
   "job_id": "spn2-72d2805b0be7dc7f6057b304ee87429f998cbec3",
@@ -74029,6 +74045,12 @@
    "method": "text",
    "text_match": 1.0
   }
+ },
+ "https://github.com/swccgpc/holotable/commit/e6e58df2da8bc676256fd425703a4c22d9dff6e8": {
+  "capture": "https://web.archive.org/web/20270101202252/https://github.com/swccgpc/holotable/commit/e6e58df2da8bc676256fd425703a4c22d9dff6e8",
+  "last": "2027-01-01T20:25:54Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://github.com/swccgpc/holotable/commit/e8445f08fa931119eec2c3f95d5cea095145da26": {
   "capture": "https://web.archive.org/web/20261202153306/https://github.com/swccgpc/holotable/commit/e8445f08fa931119eec2c3f95d5cea095145da26",
@@ -84731,8 +84753,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/whereshan.png": {
   "capture": "https://web.archive.org/web/20270101200220/https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/whereshan.png",
-  "last": "2027-01-01T20:05:13Z",
-  "status": "pending",
+  "last": "2027-01-01T20:21:32Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/18da9058492b74388cd006f73993e32a5dbdeea7/Images-HT/starwars/Virtual1-Light/large/dashinrogue12.gif": {
@@ -84956,6 +84978,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "e7cd27d3c20f0490b495e2768fbfae4ae2807d84d89c288582472d028bccecc5"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/3f7288d580f892a638c6e3b78ca43474ade7756a/Images-HT/starwars/Virtual15-Light/large/kashyyykforestdepths.gif": {
+  "capture": "https://web.archive.org/web/20270101202408/https://raw.githubusercontent.com/swccgpc/holotable/3f7288d580f892a638c6e3b78ca43474ade7756a/Images-HT/starwars/Virtual15-Light/large/kashyyykforestdepths.gif",
+  "job_id": "spn2-4510c40bea8c18e31090c300ceb6ca53dcb0c37c",
+  "last": "2027-01-01T20:26:03Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T20:26:03Z",
+   "bytes": 266634,
+   "capture_id": "https://web.archive.org/web/20270101202408id_/https://raw.githubusercontent.com/swccgpc/holotable/3f7288d580f892a638c6e3b78ca43474ade7756a/Images-HT/starwars/Virtual15-Light/large/kashyyykforestdepths.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "017171642a911e5a2e32d3ebeb30e70ea2fdbc89aa08a06105443749dbac1e74"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/422d2ae00c7d5e8b247435ea650a8685714bc358/Images-HT/starwars/Virtual1-Dark/large/imperialentanglements.gif": {
@@ -129342,11 +129379,15 @@
   "job_id": "spn2-ccfeed2c104c74d6eaa62b02a7926e3e61248691",
   "last": "2026-12-31T20:21:22Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T20:21:22Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:28:34Z",
+   "bytes": 7120688,
+   "capture_id": "https://web.archive.org/web/20261231195018id_/https://swccg.com/snapshots/pc/2020-tmw-daniel-amor-ls-legend-1.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "beb38e5103dc61ec0e9b736c911c2954e5dcca478b217f95903a3a23e5c4c91f"
   }
  },
  "https://swccg.com/snapshots/pc/2020-worlds-day-1-aaron-kingery-ds-shadow-collective.html": {
@@ -133982,14 +134023,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-jeremy-dipaolo-ds-verge-of-greatness.html": {
   "capture": "https://web.archive.org/web/20261231202220/https://swccg.com/snapshots/pc/2021-dagobah-regionals-jeremy-dipaolo-ds-verge-of-greatness.html",
+  "dead_capture": "https://web.archive.org/web/20261231202220/https://swccg.com/snapshots/pc/2021-dagobah-regionals-jeremy-dipaolo-ds-verge-of-greatness.html",
   "job_id": "spn2-55ccf68995bd682c96567d86ab54b9de9e236003",
-  "last": "2026-12-31T20:25:23Z",
+  "last": "2027-01-01T19:57:27Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T20:25:23Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:27:27Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261227042033 (no capture at 20261231202220)"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-jeremy-dipaolo-ls-communing-obi-wan.html": {
@@ -134228,14 +134271,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ds-cct-flip.html": {
   "capture": "https://web.archive.org/web/20261231200604/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ds-cct-flip.html",
+  "dead_capture": "https://web.archive.org/web/20261231200604/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ds-cct-flip.html",
   "job_id": "spn2-d3f957c79f4996d4450d41d5126889a5c5db3017",
-  "last": "2026-12-31T20:21:20Z",
+  "last": "2027-01-01T19:58:39Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T20:21:20Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:28:39Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-kallin-ls-jakku-cpv.html": {
@@ -136231,14 +136276,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ls-y4o.html": {
   "capture": "https://web.archive.org/web/20261231202338/https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ls-y4o.html",
+  "dead_capture": "https://web.archive.org/web/20261231202338/https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ls-y4o.html",
   "job_id": "spn2-56f6ef62c1723fb462a7e668c4d6d82ad85803cf",
-  "last": "2026-12-31T20:25:27Z",
+  "last": "2027-01-01T19:57:23Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T20:25:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:27:23Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-lutz-ds-shadow-collective.html": {
@@ -177185,14 +177232,16 @@
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ls-old-allies.html": {
   "capture": "https://web.archive.org/web/20261231202128/https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ls-old-allies.html",
+  "dead_capture": "https://web.archive.org/web/20261231202128/https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ls-old-allies.html",
   "job_id": "spn2-545f1a60bbe091698913d31618b895866db58eca",
-  "last": "2026-12-31T20:25:19Z",
+  "last": "2027-01-01T19:57:32Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T20:25:19Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:27:32Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261227041339 (no capture at 20261231202128)"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ls-rescue-the-princess-v.html": {
@@ -177200,11 +177249,15 @@
   "job_id": "spn2-85cf4d88b59077a7a2546ffa02752a1bddf69637",
   "last": "2026-12-31T20:25:32Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T20:25:32Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:27:17Z",
+   "bytes": 7121293,
+   "capture_id": "https://web.archive.org/web/20261231202431id_/https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ls-rescue-the-princess-v.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c257fd5b389028cefe13bec51343f46790564e57339b8033e1dc188fc88de96d"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-vinny-rossi-dsii-throne-room-ssav.html": {
