@@ -82,6 +82,8 @@ class SwccgChrome {
 		}
 		$pageTitle = $title->getPrefixedText() . ' - SWCCG Wiki';
 		$canonical = $title->getFullURL();
+		// The revision on the screen: a visitor sees the reviewed one, and its text may not come from a pending edit.
+		$rev = (int)$out->getRevisionId();
 		self::prop( $out, 'og:type', 'website' );
 		self::prop( $out, 'og:site_name', 'SWCCG Wiki' );
 		self::prop( $out, 'og:title', $pageTitle );
@@ -91,7 +93,7 @@ class SwccgChrome {
 			'<meta name="twitter:card" content="summary_large_image" />'
 		);
 
-		$desc = self::pageDescription( $title );
+		$desc = self::pageDescription( $title, $rev );
 		if ( $desc !== '' ) {
 			self::prop( $out, 'og:description', $desc );
 			$out->addMeta( 'description', $desc );
@@ -101,7 +103,7 @@ class SwccgChrome {
 			);
 		}
 
-		$img = self::cardImage( $title );
+		$img = self::cardImage( $title, $rev );
 		if ( $img ) {
 			self::prop( $out, 'og:image', $img['url'] );
 			if ( !empty( $img['width'] ) ) {
@@ -124,8 +126,8 @@ class SwccgChrome {
 		);
 	}
 
-	private static function pageDescription( $title ): string {
-		return self::describe( self::wikitext( $title ), $title->getText() );
+	private static function pageDescription( $title, int $rev ): string {
+		return self::describe( self::wikitext( $title, $rev ), $title->inNamespace( NS_MAIN ) ? $title->getText() : $title->getPrefixedText() );
 	}
 
 	/**
@@ -188,7 +190,7 @@ class SwccgChrome {
 
 	/** Wikitext without comments, references, files, templates and tables (nested ones too). */
 	private static function unbox( string $t ): string {
-		$t = preg_replace( [ '/<!--.*?-->/s', '/<ref[^>\/]*\/>/', '/<ref[^>]*>.*?<\/ref>/s', '/<gallery.*?<\/gallery>/s' ], '', $t ) ?? '';
+		$t = preg_replace( [ '/<!--.*?-->/s', '/<ref[^>]*\/>/', '/<ref[^>]*>.*?<\/ref>/s', '/<gallery.*?<\/gallery>/s' ], '', $t ) ?? '';
 		$t = str_replace( '{{!}}', '|', $t );
 		$t = preg_replace( '/\{\{CardLink\|[^{}]*\|label=([^{}|]*)\}\}/', '$1', $t ) ?? $t;
 		$t = preg_replace( '/\{\{CardLink\|([^{}|]*)[^{}]*\}\}/', '$1', $t ) ?? $t;
@@ -214,8 +216,8 @@ class SwccgChrome {
 		return trim( preg_replace( [ '/\s+/u', '/\(\s+/u', '/\s+([.,;:)])/u' ], [ ' ', '(', '$1' ], $t ) ?? '' );
 	}
 
-	private static function cardImage( $title ): ?array {
-		$text = self::wikitext( $title );
+	private static function cardImage( $title, int $rev ): ?array {
+		$text = self::wikitext( $title, $rev );
 		if ( $text === '' || !preg_match( '/\|image=([^\n|]+)/', $text, $m ) ) {
 			return null;
 		}
@@ -239,11 +241,15 @@ class SwccgChrome {
 		];
 	}
 
-	private static function wikitext( $title ): string {
+	private static function wikitext( $title, int $rev ): string {
 		try {
 			$services = MediaWiki\MediaWikiServices::getInstance();
-			$page = $services->getWikiPageFactory()->newFromTitle( $title );
-			$content = $page->getContent();
+			$shown = $rev ? $services->getRevisionLookup()->getRevisionById( $rev ) : null;
+			if ( $shown && $shown->getPageId() === $title->getArticleID() ) {
+				$content = $shown->getContent( MediaWiki\Revision\SlotRecord::MAIN );
+			} else {
+				$content = $services->getWikiPageFactory()->newFromTitle( $title )->getContent();
+			}
 			if ( !$content || !method_exists( $content, 'getText' ) ) {
 				return '';
 			}

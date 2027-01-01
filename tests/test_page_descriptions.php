@@ -11,6 +11,8 @@ $cases = [
 		'Z won the 2009 championship. It rained.' ],
 	[ "== Deck info ==\n* '''Player:''' [[Karl Koenig]]\n* '''Event:''' [[2026 World Championship]]\n* '''Stage:''' Day 1\n* '''Side:''' [[Dark Side|Dark]]\n* '''Starting Card:''' {{CardLink|My Kind Of Scum / Fearless And Inventive|a.png|label=My Kind Of Scum}}\n", 'x',
 		'Dark Side deck played by Karl Koenig at the 2026 World Championship (Day 1), starting with My Kind Of Scum. Full decklist.' ],
+	[ "The first event<ref name=\"a/b\" /> was held in Ohio in 1996.<ref>Source.</ref> Many came.\n", 'R',
+		'The first event was held in Ohio in 1996. Many came.' ],
 	[ '', 'Phase 9', 'Phase 9 on the SWCCG Wiki, the encyclopedia of the Star Wars Customizable Card Game.' ],
 ];
 $bad = 0;
