@@ -127773,11 +127773,15 @@
   "job_id": "spn2-3835ce2bbf779dc61df2fcf3a053183356b4013e",
   "last": "2026-12-31T15:02:56Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T15:02:56Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:05:12Z",
+   "bytes": 7120732,
+   "capture_id": "https://web.archive.org/web/20261231150235id_/https://swccg.com/snapshots/pc/2019-nac-day-1-kyle-kallin-ls-wys.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "a3916717b291892373d76e83096acce03975ac3dddb2a57811e8fe563191d476"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-lenny-rubin-ls-oa.html": {
@@ -128064,12 +128068,15 @@
   "job_id": "spn2-2bda5a10b17864e1c387df9918447e45df165ae3",
   "last": "2026-12-30T23:16:09Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T23:25:46Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ls-trm.html"
+   "at": "2027-01-01T15:07:07Z",
+   "bytes": 7120765,
+   "capture_id": "https://web.archive.org/web/20261230231529id_/https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-sersen-ls-trm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "235360817ca9848d78127be9907af1906fdbb80ff36923d208d0a9dfafe4615a"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-sam-olson-ls-trm.html": {
@@ -133223,12 +133230,15 @@
   "job_id": "spn2-11cdeb183ca47da4a0ddeae9ef10f9fa5e76a8eb",
   "last": "2026-12-30T23:47:45Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2027-01-01T00:12:59Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-alderaan-regionals-conor-britain-ls-rescue-t"
+   "at": "2027-01-01T15:06:41Z",
+   "bytes": 7121222,
+   "capture_id": "https://web.archive.org/web/20261230234231id_/https://swccg.com/snapshots/pc/2021-alderaan-regionals-conor-britain-ls-rescue-the-princess-v.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2000727c54d83ab777d84724153de414113a07f14511aae53557df08fe48579e"
   }
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-gibson-yim-ds-hunt-down.html": {
@@ -133707,17 +133717,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html": {
-  "capture": "https://web.archive.org/web/20261231004443/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
-  "dead_capture": "https://web.archive.org/web/20261231004443/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
+  "capture": "https://web.archive.org/web/20270101150007/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
   "job_id": "spn2-2995e636b9fae408674659b86c8b94473646d101",
-  "last": "2027-01-01T14:27:11Z",
+  "last": "2027-01-01T15:04:57Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:57:11Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T15:04:57Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ds-hunt-down.html": {
@@ -133734,14 +133742,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ls-communing-qui-gon.html": {
   "capture": "https://web.archive.org/web/20261231145833/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ls-communing-qui-gon.html",
+  "dead_capture": "https://web.archive.org/web/20261231145833/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ls-communing-qui-gon.html",
   "job_id": "spn2-b466a0f60c18a13afdc4a95cad183e09e886efad",
-  "last": "2026-12-31T15:02:24Z",
+  "last": "2027-01-01T14:35:22Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T15:02:24Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:05:22Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html": {
@@ -133761,12 +133771,15 @@
   "job_id": "spn2-9336a1f782ddaebd6c196faecc189ffbdcf74d65",
   "last": "2026-12-31T00:19:35Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T00:29:52Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ls-rescu"
+   "at": "2027-01-01T15:05:52Z",
+   "bytes": 7121027,
+   "capture_id": "https://web.archive.org/web/20261231001624id_/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ls-rescue-the-princess-v.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2b8f77397a6ef36da717ca7ce0a170b77ad99f1430a803e0a14b50752d570745"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-jeremy-dipaolo-ds-verge-of-greatness.html": {
@@ -134501,12 +134514,15 @@
   "job_id": "spn2-db1139f78c9a1d16178eb81151e6fe9744c81ec9",
   "last": "2026-12-31T00:19:26Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2027-01-01T00:44:26Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-bastian-winkelhaus-d"
+   "at": "2027-01-01T15:06:29Z",
+   "bytes": 7120927,
+   "capture_id": "https://web.archive.org/web/20261231001326id_/https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-bastian-winkelhaus-ds-isb.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2389e4ca90491f74270199fc10d8a4ce2fdf4eec96d8507fa54c935fe1781e15"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-bastian-winkelhaus-ls-qmc.html": {
@@ -134571,14 +134587,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html": {
   "capture": "https://web.archive.org/web/20261230234053/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html",
+  "dead_capture": "https://web.archive.org/web/20261230234053/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-hayes-hunter-vegas-ls-ltwwv-mains.html",
   "job_id": "spn2-8dddd7312441364ecbebc73c733f9d840b2c2d64",
-  "last": "2026-12-30T23:47:40Z",
+  "last": "2027-01-01T14:36:46Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-30T23:47:40Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:06:46Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ds-aobs.html": {
@@ -135296,17 +135314,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html": {
-  "capture": "https://web.archive.org/web/20261231004827/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
-  "dead_capture": "https://web.archive.org/web/20261231004827/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
+  "capture": "https://web.archive.org/web/20270101150258/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
   "job_id": "spn2-b7a2ca1e00f999b6731adaef517f1af0c5c50204",
-  "last": "2027-01-01T14:26:33Z",
+  "last": "2027-01-01T15:05:01Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:56:33Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T15:05:01Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ds-tdigwatt.html": {
@@ -144402,14 +144418,16 @@
  },
  "https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ls-legend.html": {
   "capture": "https://web.archive.org/web/20261231145932/https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ls-legend.html",
+  "dead_capture": "https://web.archive.org/web/20261231145932/https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ls-legend.html",
   "job_id": "spn2-96d8614d5884fbb8eb6baa2d6dda703ca3f55435",
-  "last": "2026-12-31T15:02:28Z",
+  "last": "2027-01-01T14:35:17Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T15:02:28Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T15:05:17Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-matt-sokol-ds-tto.html": {
@@ -144444,17 +144462,12 @@
  },
  "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html": {
   "capture": "https://web.archive.org/web/20261231012103/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
-  "dead_capture": "https://web.archive.org/web/20261231012103/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
+  "error": "error:job-failed",
   "job_id": "spn2-43ba71c63df6ec843516c20852eed4c06c2684fb",
-  "last": "2027-01-01T14:25:36Z",
+  "last": "2027-01-01T15:05:04Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T14:55:36Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-charlie-arlandson-ds-shadow-collective.html": {
   "capture": "https://web.archive.org/web/20261227090242/https://swccg.com/snapshots/pc/2022-mpc-top-8-charlie-arlandson-ds-shadow-collective.html",
@@ -144502,12 +144515,15 @@
   "job_id": "spn2-e2a02c4c5c6c021423061023ca4ee8bd508cb75a",
   "last": "2026-12-30T22:59:37Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T23:39:37Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2022-mpc-top-8-justin-miyashiro-ds-bhbm.html"
+   "at": "2027-01-01T15:07:52Z",
+   "bytes": 7120822,
+   "capture_id": "https://web.archive.org/web/20261230225508id_/https://swccg.com/snapshots/pc/2022-mpc-top-8-justin-miyashiro-ds-bhbm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "1eb7391dcca4c476a05301916485ecb2c6f0b837e78a381c2c4dce631a9aa1fc"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-justin-miyashiro-ls-legend.html": {
