@@ -6,6 +6,9 @@
 
 require_once '/swccg-chrome/card-image-preferences.php';
 require_once '/swccg-chrome/photograph-presentation.php';
+if ( is_readable( '/swccg-chrome/phone.php' ) ) {
+	require_once '/swccg-chrome/phone.php'; // the page as wide as the phone
+}
 
 class SwccgChrome {
 
