@@ -124,8 +124,12 @@ def apply(text, e):
     if cap != CAPTION:
         if cap and cap not in (e.get('caption_was'), e.get('note')): raise Refuse('the first picture has another caption: ' + cap[:80])
         text = put(text, 'image_caption', CAPTION, after='image')
-    if e.get('note') and e['note'] not in p.get('image_note', ''):
-        text = put(text, 'image_note', (p.get('image_note', '') + ' ' + e['note']).strip(), after='image_caption')
+    # with two pictures side by side {{Card}} shows no caption, but the note below them
+    first = ('First two pictures: ' if len(rem) > 1 else 'First picture: ') + CAPTION if p.get('image2_layout') else ''
+    note = p.get('image_note', '')
+    for x in (first, e.get('note')):
+        if x and x not in note: note = (note + '<br />' + x) if note else x
+    if note != p.get('image_note', ''): text = put(text, 'image_note', note, after='image_caption')
     for k in ('play_image', 'play_image_label', 'play_image_mark'):
         if k in p: text = put(text, k, None)
     r = p.get('remastered', '')
