@@ -1,5 +1,38 @@
 '''Formats''' are the card pools and deck rules that Star Wars CCG games and tournaments are played under. What "format" and "constructed" meant to Decipher and the Players Committee over the years is told in [[History of Star Wars CCG formats]].
 
+== Which format should I play? ==
+A format says which cards a deck may have. There are two kinds of cards: the ones [[Decipher]] printed from 1995 to 2001, and [[virtual cards|Virtual cards]], which the [[Players Committee]] has made since 2002.
+
+{| class="wikitable" style="max-width:56em;"
+! You want to … !! Play
+|-
+| try the game, or use any cards you like || [[Anything Goes]]: every card there is, and nearly any deck can play
+|-
+| play what championships play today || [[Open]]: every printed card plus today's Virtual cards
+|-
+| play only the printed cards || [[Premiere - Theed Palace|Decipher Cards Only]]: all of them
+|-
+| play as in the 1990s, with fewer cards to learn || [[Premiere - Hoth]] or [[Premiere - Cloud City]]: the first sets only
+|-
+| use cards that are easy to collect || [[Scavenger Format|Scavenger]]: no rare cards
+|-
+| meet other decks than the strongest ones || [[Jawa Format|Jawa]]: Open without a few cards
+|-
+| build a deck from packs || [[Sealed]], or a draft such as [[Cube]]
+|-
+| go back to a certain year || the ''Premiere - …'' format of that time; each page says when it was played
+|}
+
+'''How to read the names:'''
+* '''Premiere - Hoth''' is every set from [[Premiere]], the first one, up to Hoth.
+* '''Premiere - Virtual Set 13''' is every printed card plus today's line of Virtual cards, which began in 2014, up to Set 13. [[Open]] always has the newest set.
+* '''Premiere - Original VS3''' is every printed card plus the first three Virtual Sets (VS). There were 17 of these, from 2002 to 2009.
+* '''Premiere - Virtual Block 9.1''' is every printed card plus the Virtual cards of 2009 to 2014, up to Block 9.1. [[Legacy Open|Legacy]] has all of them.
+* '''Premiere - Virtual Set 7''' is every printed card plus today's Virtual cards up to Set 7, as they were in 2017. [[Open]] always has all of them.
+* '''(no v-cards)''' means without Virtual cards, and '''(no shields)''' without [[Defensive Shield]]s.
+* '''(Modified)''' means the same cards with a short list of banned or extra cards. The format's page shows them.
+* ''Open'', ''Classic'', ''Jawa'' and ''Ewok'' are only names. A Jawa deck needs no Jawas.
+
 == Where format names come from ==
 
 * '''Four sources.''' A format can come from [[Decipher]] (1995–2002), from the [[Players Committee]] (PC, 2002–), from the PC's [[GEMP]] server, or only from this wiki's own GEMP at [https://play.swccg.com/ play.swccg.com].<ref name="play">[https://play.swccg.com/ play.swccg.com], GEMP. Preserved copy: [https://web.archive.org/web/20261009095947/https://play.swccg.com/ Internet Archive].</ref> Many formats belong to more than one: the 2000 World Championship pool, [[Premiere - Death Star II]], is also a GEMP format on both servers.
@@ -14,7 +47,7 @@ For almost every card, its set decides.<ref name="gemp-dec2026">[https://github.
 |-
 | Decipher sets || yes || yes || yes || from their own set onward
 |-
-| Current Virtual Sets (0–27) || yes || no || no || Premiere - Virtual Set 3, for Sets 0–3
+| Current Virtual Sets (0–27) || yes || no || no || the Premiere - Virtual Set pools, each set from its own pool onward
 |-
 | Virtual Blocks (2009–2014) || no || yes, except [[:Category:Blanked cards|blanked cards]] || no || the Virtual Block pools
 |-
@@ -88,7 +121,7 @@ Sort by any column. ''Decipher'' and ''PC'' mark who defined or ran the format; 
 |-
 | [[Premiere - Original VS10]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–10 || from 17 July 2005 ||  || ✓ ||  || Premiere - Original VS10 || <code>premiere_ovs10</code> || 5
 |-
-| [[Premiere - Original VS11]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–11 || from 24 December 2005 ||  || ✓ ||  || Premiere - Original VS11 || <code>premiere_ovs11</code> || 7
+| [[Premiere - Original VS11]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–11 || from 24 December 2005 ||  || ✓ ||  || Premiere - Original VS11 || <code>premiere_ovs11</code> || 11
 |-
 | [[Premiere - Original VS12]] || constructed || PC championship || every Decipher card plus original Virtual Sets 1–12 || from 9 January 2007 ||  || ✓ ||  || Premiere - Original VS12 || <code>premiere_ovs12</code> || 18
 |-
@@ -100,7 +133,7 @@ Sort by any column. ''Decipher'' and ''PC'' mark who defined or ran the format; 
 |-
 | [[Legacy Open]] || constructed || PC championship || Decipher cards plus the pre-2014 Virtual Block cards, fixed after the 2014 reset (2009–2014 events used the dated Premiere - Virtual Block pools) || from 2014 (fixed) ||  || ✓ || Legacy || Legacy || <code>legacy</code> || 
 |-
-| [[Open]] || constructed || PC championship || Decipher cards plus current Virtual Sets and Defensive Shields || 2014 – ||  || ✓ || Open || Open || <code>open</code> || 27
+| [[Open]] || constructed || PC championship || Decipher cards plus all current Virtual Sets and Defensive Shields; the pool of an earlier date is its Premiere - Virtual Set page || 2014 – ||  || ✓ || Open || Open || <code>open</code> || 1
 |-
 | [[Open (40 cards)]] || constructed || PC alternate || the Open pool, 40-card decks ||  ||  || ✓ || Open (40 cards) || Open, deck size 40 || <code>open40card</code> || 
 |-
@@ -126,7 +159,7 @@ Sort by any column. ''Decipher'' and ''PC'' mark who defined or ran the format; 
 |-
 | [[Decipher Cards Only (Modified)]] || constructed || PC alternate || every Decipher card with a ban list || 2025 ||  || ✓ || Decipher Cards Only (Modified) || Decipher Cards Only (Modified) || <code>open_no_virtual_m</code> || 1
 |-
-| [[Premiere - Virtual Set 3]] || constructed || PC alternate || every Decipher card plus current Virtual Sets 0–3 ||  ||  || ✓ || Premiere - Virtual Set 3 || Premiere - Virtual Set 3 || <code>premiere_set3</code> || 
+| [[Premiere to Virtual Set 3]] || constructed || PC alternate || every Decipher card plus current Virtual Sets 0–3 and 12 later Defensive Shields, with today's card texts; used by the 2025 Online Retro Event for Charity || 2025 ||  || ✓ || Premiere - Virtual Set 3 || Premiere to Virtual Set 3 || <code>premiere_set3</code> || 1
 |-
 | [[Jawa Format]] || constructed || PC alternate || a ban list that removes the top of the power curve || 2019 – ||  || ✓ || Jawa || Jawa || <code>jawa</code> || 1
 |-
@@ -171,8 +204,6 @@ Sort by any column. ''Decipher'' and ''PC'' mark who defined or ran the format; 
 | [[Watto's Cube with objective packs Cube]] || cube || GEMP || Watto's Cube with objective packs ||  ||  ||  ||  || Watto's Cube with objective packs Cube || <code>wattos_cube_with_objective</code> || 
 |-
 | [[Watto's Cube with fixed pack Cube]] || cube || GEMP || Watto's Cube with a fixed pack ||  ||  ||  ||  || Watto's Cube with fixed pack Cube || <code>wattos_cube_with_fixed</code> || 
-|-
-| [[Premiere to Virtual Set 3]] || constructed || Wiki-named || Decipher cards plus Virtual Sets through Virtual Set 3, as used by the 2025 Online Retro Event for Charity || 2025 ||  || ✓ ||  ||  ||  || 1
 |-
 | [[Sealed Deck]] || sealed || Decipher format || one unopened Premiere starter deck per player (later any starter plus named packs); 40-card decks || 1996 – 2002; 2015 (AFG) || ✓ || ✓ ||  ||  ||  || 32
 |-
@@ -251,6 +282,62 @@ Sort by any column. ''Decipher'' and ''PC'' mark who defined or ran the format; 
 | [[Premiere - Virtual Block 8.3]] || constructed || PC championship || every Decipher card plus Virtual Blocks 1–7 and Virtual Block 8.1–8.3 (from mid-2013 with the V9.1 Preview Set) || Mar 2013 – 9 Jan 2014 ||  || ✓ || Premiere - Virtual Block 8.3 || Premiere - Virtual Block 8.3 || <code>premiere_block_8_3</code> || 1
 |-
 | [[Premiere - Virtual Block 9.1]] || constructed || PC championship || every Decipher card plus Virtual Blocks 1–8 and Virtual Block 9.1 || 10 Jan – 24 Sep 2014 ||  || ✓ || Premiere - Virtual Block 9.1 || Premiere - Virtual Block 9.1 || <code>premiere_block_9_1</code> || 
+|-
+| [[Premiere - Virtual Set 0]] || constructed || PC championship || every Decipher card plus Virtual Set 0 (with 21 preview cards of Set 1) || 24 September 2014 – 26 March 2015 ||  || ✓ || Open || Premiere - Virtual Set 0 || <code>premiere_vs0</code> || 4
+|-
+| [[Premiere - Virtual Set 1]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–1 || 27 March 2015 – 16 July 2015 ||  || ✓ || Open || Premiere - Virtual Set 1 || <code>premiere_vs1</code> || 2
+|-
+| [[Premiere - Virtual Set 2]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–2 || 17 July 2015 – 3 December 2015 ||  || ✓ || Open || Premiere - Virtual Set 2 || <code>premiere_vs2</code> || 3
+|-
+| [[Premiere - Virtual Set 3]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–3 (with 5 preview cards of Set 4) || 4 December 2015 – 28 June 2016 ||  || ✓ || Open || Premiere - Virtual Set 3 || <code>premiere_vs3</code> || 3
+|-
+| [[Premiere - Virtual Set 4]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–4 || 29 June 2016 – 22 November 2016 ||  || ✓ || Open || Premiere - Virtual Set 4 || <code>premiere_vs4</code> || 3
+|-
+| [[Premiere - Virtual Set 5]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–5 || 23 November 2016 – 13 April 2017 ||  || ✓ || Open || Premiere - Virtual Set 5 || <code>premiere_vs5</code> || 1
+|-
+| [[Premiere - Virtual Set 6]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–6 || 14 April 2017 – 12 July 2017 ||  || ✓ || Open || Premiere - Virtual Set 6 || <code>premiere_vs6</code> || 2
+|-
+| [[Premiere - Virtual Set 7]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–7 || 13 July 2017 – 29 November 2017 ||  || ✓ || Open || Premiere - Virtual Set 7 || <code>premiere_vs7</code> || 5
+|-
+| [[Premiere - Virtual Set 8]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–8 || 30 November 2017 – 5 July 2018 ||  || ✓ || Open || Premiere - Virtual Set 8 || <code>premiere_vs8</code> || 7
+|-
+| [[Premiere - Virtual Set 9]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–9 || 6 July 2018 – 7 January 2019 ||  || ✓ || Open || Premiere - Virtual Set 9 || <code>premiere_vs9</code> || 4
+|-
+| [[Premiere - Virtual Set 10]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–10 (with 2 preview cards of Set 11) || 8 January 2019 – 1 August 2019 ||  || ✓ || Open || Premiere - Virtual Set 10 || <code>premiere_vs10</code> || 7
+|-
+| [[Premiere - Virtual Set 11]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–11 || 2 August 2019 – 21 March 2020 ||  || ✓ || Open || Premiere - Virtual Set 11 || <code>premiere_vs11</code> || 9
+|-
+| [[Premiere - Virtual Set 12]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–12 || 22 March 2020 – 8 November 2020 ||  || ✓ || Open || Premiere - Virtual Set 12 || <code>premiere_vs12</code> || 5
+|-
+| [[Premiere - Virtual Set 13]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–13 || 9 November 2020 – 17 March 2021 ||  || ✓ || Open || Premiere - Virtual Set 13 || <code>premiere_vs13</code> || 3
+|-
+| [[Premiere - Virtual Set 14]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–14 (with 1 preview card of Set 15) || 18 March 2021 – 22 June 2021 ||  || ✓ || Open || Premiere - Virtual Set 14 || <code>premiere_vs14</code> || 2
+|-
+| [[Premiere - Virtual Set 15]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–15 || 23 June 2021 – 2 September 2021 ||  || ✓ || Open || Premiere - Virtual Set 15 || <code>premiere_vs15</code> || 3
+|-
+| [[Premiere - Virtual Set 16]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–16 || 3 September 2021 – 19 December 2021 ||  || ✓ || Open || Premiere - Virtual Set 16 || <code>premiere_vs16</code> || 4
+|-
+| [[Premiere - Virtual Set 17]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–17 (with 5 preview cards of Set 18) || 20 December 2021 – 20 April 2022 ||  || ✓ || Open || Premiere - Virtual Set 17 || <code>premiere_vs17</code> || 5
+|-
+| [[Premiere - Virtual Set 18]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–18 || 21 April 2022 – 14 August 2022 ||  || ✓ || Open || Premiere - Virtual Set 18 || <code>premiere_vs18</code> || 5
+|-
+| [[Premiere - Virtual Set 19]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–19 || 15 August 2022 – 11 December 2022 ||  || ✓ || Open || Premiere - Virtual Set 19 || <code>premiere_vs19</code> || 3
+|-
+| [[Premiere - Virtual Set 20]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–20 (with 6 preview cards of Set 21) || 12 December 2022 – 17 June 2023 ||  || ✓ || Open || Premiere - Virtual Set 20 || <code>premiere_vs20</code> || 8
+|-
+| [[Premiere - Virtual Set 21]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–21 || 18 June 2023 – 1 October 2023 ||  || ✓ || Open || Premiere - Virtual Set 21 || <code>premiere_vs21</code> || 2
+|-
+| [[Premiere - Virtual Set 22]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–22 (with 6 preview cards of Set 23) || 2 October 2023 – 21 July 2024 ||  || ✓ || Open || Premiere - Virtual Set 22 || <code>premiere_vs22</code> || 16
+|-
+| [[Premiere - Virtual Set 23]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–23 || 22 July 2024 – 29 December 2024 ||  || ✓ || Open || Premiere - Virtual Set 23 || <code>premiere_vs23</code> || 12
+|-
+| [[Premiere - Virtual Set 24]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–24 (with 10 preview cards of Set 25) || 30 December 2024 – 7 August 2025 ||  || ✓ || Open || Premiere - Virtual Set 24 || <code>premiere_vs24</code> || 7
+|-
+| [[Premiere - Virtual Set 25]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–25 || 8 August 2025 – 7 December 2025 ||  || ✓ || Open || Premiere - Virtual Set 25 || <code>premiere_vs25</code> || 4
+|-
+| [[Premiere - Virtual Set 26]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–26 (with 6 preview cards of Set 27) || 8 December 2025 – 8 October 2026 ||  || ✓ || Open || Premiere - Virtual Set 26 || <code>premiere_vs26</code> || 8
+|-
+| [[Premiere - Virtual Set 27]] || constructed || PC championship || every Decipher card plus Virtual Sets 0–27 || from 9 October 2026 ||  || ✓ || Open || Premiere - Virtual Set 27 || <code>premiere_vs27</code> || 4
 |}
 
 == Decipher era (1995–2002) ==
@@ -326,7 +413,7 @@ Era hub: [[Decipher era]]. Decipher's sanctioned constructed play used every pri
 
 == Players Committee (2002–) ==
 
-Era hubs: [[Virtual Original]], [[Virtual Legacy]], [[Virtual Modern]].<ref name="pc-home">[https://www.starwarsccg.org/ Star Wars Players Committee], starwarsccg.org. Preserved copy: [https://web.archive.org/web/20261020234753/https://swccg.com/snapshots/pc/home.html Internet Archive].</ref> From March 2002 championship constructed added the Players Committee's Virtual Sets to the Decipher pool. Each original Virtual Set cutoff is its own format. From the 2009 reorganization each Virtual Block release is a dated pool ([[Premiere - Virtual Block 6.1]] to [[Premiere - Virtual Block 9.1]]); the 2014 Virtual Card Reset led to today's [[Open]] (the PC's ''Standard''), and the pre-reset Virtual Block pool survives fixed as [[Legacy Open]].
+Era hubs: [[Virtual Original]], [[Virtual Legacy]], [[Virtual Modern]].<ref name="pc-home">[https://www.starwarsccg.org/ Star Wars Players Committee], starwarsccg.org. Preserved copy: [https://web.archive.org/web/20261020234753/https://swccg.com/snapshots/pc/home.html Internet Archive].</ref> From March 2002 championship constructed added the Players Committee's Virtual Sets to the Decipher pool. Each original Virtual Set cutoff is its own format. From the 2009 reorganization each Virtual Block release is a dated pool ([[Premiere - Virtual Block 6.1]] to [[Premiere - Virtual Block 9.1]]); since the 2014 Virtual Card Reset each Virtual Set release is a dated pool ([[Premiere - Virtual Set 0]] to [[Premiere - Virtual Set 27]]), and [[Open]] (the PC's ''Standard'') is always the newest of them; the pre-reset Virtual Block pool survives fixed as [[Legacy Open]].
 
 === Championship constructed ===
 
@@ -358,6 +445,34 @@ Era hubs: [[Virtual Original]], [[Virtual Legacy]], [[Virtual Modern]].<ref name
 * [[Premiere - Virtual Block 8.2]] — every Decipher card plus Virtual Blocks 1–7 and Virtual Block 8.1–8.2 (from Jan 2013 with the 8.3 Preview Set) (Sep 2012 – Mar 2013)
 * [[Premiere - Virtual Block 8.3]] — every Decipher card plus Virtual Blocks 1–7 and Virtual Block 8.1–8.3 (from mid-2013 with the V9.1 Preview Set) (Mar 2013 – 9 Jan 2014)
 * [[Premiere - Virtual Block 9.1]] — every Decipher card plus Virtual Blocks 1–8 and Virtual Block 9.1 (10 Jan – 24 Sep 2014)
+* [[Premiere - Virtual Set 0]] — every Decipher card plus Virtual Set 0 (with 21 preview cards of Set 1) (24 September 2014 – 26 March 2015)
+* [[Premiere - Virtual Set 1]] — every Decipher card plus Virtual Sets 0–1 (27 March 2015 – 16 July 2015)
+* [[Premiere - Virtual Set 2]] — every Decipher card plus Virtual Sets 0–2 (17 July 2015 – 3 December 2015)
+* [[Premiere - Virtual Set 3]] — every Decipher card plus Virtual Sets 0–3 (with 5 preview cards of Set 4) (4 December 2015 – 28 June 2016)
+* [[Premiere - Virtual Set 4]] — every Decipher card plus Virtual Sets 0–4 (29 June 2016 – 22 November 2016)
+* [[Premiere - Virtual Set 5]] — every Decipher card plus Virtual Sets 0–5 (23 November 2016 – 13 April 2017)
+* [[Premiere - Virtual Set 6]] — every Decipher card plus Virtual Sets 0–6 (14 April 2017 – 12 July 2017)
+* [[Premiere - Virtual Set 7]] — every Decipher card plus Virtual Sets 0–7 (13 July 2017 – 29 November 2017)
+* [[Premiere - Virtual Set 8]] — every Decipher card plus Virtual Sets 0–8 (30 November 2017 – 5 July 2018)
+* [[Premiere - Virtual Set 9]] — every Decipher card plus Virtual Sets 0–9 (6 July 2018 – 7 January 2019)
+* [[Premiere - Virtual Set 10]] — every Decipher card plus Virtual Sets 0–10 (with 2 preview cards of Set 11) (8 January 2019 – 1 August 2019)
+* [[Premiere - Virtual Set 11]] — every Decipher card plus Virtual Sets 0–11 (2 August 2019 – 21 March 2020)
+* [[Premiere - Virtual Set 12]] — every Decipher card plus Virtual Sets 0–12 (22 March 2020 – 8 November 2020)
+* [[Premiere - Virtual Set 13]] — every Decipher card plus Virtual Sets 0–13 (9 November 2020 – 17 March 2021)
+* [[Premiere - Virtual Set 14]] — every Decipher card plus Virtual Sets 0–14 (with 1 preview card of Set 15) (18 March 2021 – 22 June 2021)
+* [[Premiere - Virtual Set 15]] — every Decipher card plus Virtual Sets 0–15 (23 June 2021 – 2 September 2021)
+* [[Premiere - Virtual Set 16]] — every Decipher card plus Virtual Sets 0–16 (3 September 2021 – 19 December 2021)
+* [[Premiere - Virtual Set 17]] — every Decipher card plus Virtual Sets 0–17 (with 5 preview cards of Set 18) (20 December 2021 – 20 April 2022)
+* [[Premiere - Virtual Set 18]] — every Decipher card plus Virtual Sets 0–18 (21 April 2022 – 14 August 2022)
+* [[Premiere - Virtual Set 19]] — every Decipher card plus Virtual Sets 0–19 (15 August 2022 – 11 December 2022)
+* [[Premiere - Virtual Set 20]] — every Decipher card plus Virtual Sets 0–20 (with 6 preview cards of Set 21) (12 December 2022 – 17 June 2023)
+* [[Premiere - Virtual Set 21]] — every Decipher card plus Virtual Sets 0–21 (18 June 2023 – 1 October 2023)
+* [[Premiere - Virtual Set 22]] — every Decipher card plus Virtual Sets 0–22 (with 6 preview cards of Set 23) (2 October 2023 – 21 July 2024)
+* [[Premiere - Virtual Set 23]] — every Decipher card plus Virtual Sets 0–23 (22 July 2024 – 29 December 2024)
+* [[Premiere - Virtual Set 24]] — every Decipher card plus Virtual Sets 0–24 (with 10 preview cards of Set 25) (30 December 2024 – 7 August 2025)
+* [[Premiere - Virtual Set 25]] — every Decipher card plus Virtual Sets 0–25 (8 August 2025 – 7 December 2025)
+* [[Premiere - Virtual Set 26]] — every Decipher card plus Virtual Sets 0–26 (with 6 preview cards of Set 27) (8 December 2025 – 8 October 2026)
+* [[Premiere - Virtual Set 27]] — every Decipher card plus Virtual Sets 0–27 (from 9 October 2026)
 
 === Alternate formats ===
 
@@ -375,7 +490,7 @@ The PC's ''Alternate Format Tournament Guide'' and its formats pages define thes
 * [[Premiere - Cloud City (Modified)]] — Premiere through Cloud City with a ban list (2024 –); also called P-Cloud City (modified), PCCM
 * [[Premiere - Reflections II (Modified)]] — Premiere through Reflections II with a ban list (2023 – 2024); also called P-Reflections II (w/ WYS and AOBS banned)
 * [[Decipher Cards Only (Modified)]] — every Decipher card with a ban list (2025)
-* [[Premiere - Virtual Set 3]] — every Decipher card plus current Virtual Sets 0–3
+* [[Premiere to Virtual Set 3]] — every Decipher card plus current Virtual Sets 0–3 and 12 later Defensive Shields, as used by the 2025 Online Retro Event for Charity (2025)
 * [[Jawa Format]] — a ban list that removes the top of the power curve (2019 –)
 * [[Scavenger Format]] — Decipher cards of common rarities only (Premiere – Death Star II)
 * [[Utinni! (Jawas Only)]] — characters restricted to Jawas
@@ -422,7 +537,7 @@ Differences in sealed league products and draft files are listed at [[GEMP seale
 
 == Formats named by this wiki ==
 
-* [[Premiere to Virtual Set 3]] — Decipher cards plus Virtual Sets through Virtual Set 3, as used by the 2025 Online Retro Event for Charity (2025)
+* [[Premiere - Virtual Set 0]] to [[Premiere - Virtual Set 27]] — what Open was at each time since September 2014; see [[Virtual Modern#Constructed pools|Virtual Modern]]
 
 == Rules documents ==
 
