@@ -72052,6 +72052,13 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/8190af8/Images-HT/starwars/Virtual17-Light/large/ouneetav.gif": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T20:00:53Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/8c9907df4d8af35399eeaa9ffc9f6ec6cb151ce4/Images-HT/starwars/Virtual19-Dark/large/noescape.gif": {
   "capture": "https://web.archive.org/web/20261228031529/https://github.com/swccgpc/holotable/blob/8c9907df4d8af35399eeaa9ffc9f6ec6cb151ce4/Images-HT/starwars/Virtual19-Dark/large/noescape.gif",
   "job_id": "spn2-36077f9eda55968ce3a3b28efb4e11622ae12fa8",
@@ -84714,6 +84721,12 @@
    "method": "sha256",
    "sha256": "131d82a3143e10b726df9deaa3447b7a519a6a5bcb2768ed926da03a31d7784f"
   }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/whereshan.png": {
+  "capture": "https://web.archive.org/web/20270101200220/https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/whereshan.png",
+  "last": "2027-01-01T20:05:13Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/18da9058492b74388cd006f73993e32a5dbdeea7/Images-HT/starwars/Virtual1-Light/large/dashinrogue12.gif": {
   "capture": "https://web.archive.org/web/20261130033153/https://raw.githubusercontent.com/swccgpc/holotable/18da9058492b74388cd006f73993e32a5dbdeea7/Images-HT/starwars/Virtual1-Light/large/dashinrogue12.gif",
@@ -136119,14 +136132,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-kyle-krueger-ds-sycfa.html": {
   "capture": "https://web.archive.org/web/20261231194902/https://swccg.com/snapshots/pc/2021-us-nationals-kyle-krueger-ds-sycfa.html",
+  "dead_capture": "https://web.archive.org/web/20261231194902/https://swccg.com/snapshots/pc/2021-us-nationals-kyle-krueger-ds-sycfa.html",
   "job_id": "spn2-b8b322c8dfd773c9c328c4931865b70aff24beac",
-  "last": "2026-12-31T20:04:54Z",
+  "last": "2027-01-01T19:35:26Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T20:04:54Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:05:26Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-kyle-krueger-ls-wys.html": {
@@ -136295,14 +136310,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-michael-field-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261231184514/https://swccg.com/snapshots/pc/2021-us-nationals-michael-field-ls-no-idea.html",
+  "dead_capture": "https://web.archive.org/web/20261231184514/https://swccg.com/snapshots/pc/2021-us-nationals-michael-field-ls-no-idea.html",
   "job_id": "spn2-2d400155e5fd736883a72b0a49588c1515d351b1",
-  "last": "2026-12-31T19:48:53Z",
+  "last": "2027-01-01T19:36:47Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T19:48:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:06:47Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ds-isb.html": {
@@ -144753,11 +144770,15 @@
   "job_id": "spn2-63722356e3461a2406aa31962283a65fc04dfea0",
   "last": "2026-12-31T19:48:55Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T19:48:55Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:06:43Z",
+   "bytes": 7120967,
+   "capture_id": "https://web.archive.org/web/20261231184423id_/https://swccg.com/snapshots/pc/2022-mpc-top-8-matt-sokol-ds-tto.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "bd9da71a11df3eec47d711a47639232472aae0620c28f2e93836faaee5446c1f"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-mike-damboise-ds-rops.html": {
@@ -315226,6 +315247,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "71d3a76977681a566c8a051e6fed29f642833382641221e0099f376070cd556b"
+  }
+ },
+ "https://www.stephenskilton.com/decktech_archives/reports/2001-03-12-the-rattler-gets-rock-bottomedd1882/": {
+  "capture": "https://web.archive.org/web/20270101200349/https://www.stephenskilton.com/decktech_archives/reports/2001-03-12-the-rattler-gets-rock-bottomedd1882/",
+  "job_id": "spn2-d692590fe51dafe3203651411800a419ea480c6b",
+  "last": "2027-01-01T20:05:23Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T20:05:23Z",
+   "bytes": 57290,
+   "capture_id": "https://web.archive.org/web/20270101200349id_/https://www.stephenskilton.com/decktech_archives/reports/2001-03-12-the-rattler-gets-rock-bottomedd1882/",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "029dc8315c2b6333e191c88ee365613e874b21c23d3e866cd191668fb95c0d56"
   }
  },
  "https://www.stephenskilton.com/decktech_archives/reports/2001-03-24-phoenix-3-24-2001d1944/": {
