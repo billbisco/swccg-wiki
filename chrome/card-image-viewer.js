@@ -177,7 +177,7 @@
       // Act only when both renditions of the pair are on the page; otherwise the
       // native article layout (single image, missing-image output) is left as is.
       if (panels.length < 2) return;
-      // work#1980: an article whose first picture is the remastered card opens on it. Its caption and the
+      // An article whose first picture is the remastered card opens on it. Its caption and the
       // buttons stand directly under the card, above the published slip, and the caption goes with the card.
       var lead = fileName(portraits[0]);
       var leadsRemastered = panels.some(function (p) {

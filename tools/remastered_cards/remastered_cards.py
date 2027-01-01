@@ -9,7 +9,7 @@ and the page gets the section "Remastered card" ({{Remastered card}}). All repea
   python3 remastered_cards.py save  [filters]              read each page again right before its save, then save
   python3 remastered_cards.py templates                    put templates/ on the wiki
 
-Filters: --page TITLE (repeatable) --set NAME --limit N --state ready|paint|hand (default: ready) --seconds N (stop in time)
+Filters: --page TITLE (repeatable) --set NAME --limit N --state ready|paint|buttons|hand (default: ready) --seconds N (stop in time)
          --wrong FILE --done FILE   lists of picture names (one per line) with wrong paint, and already corrected
 Saving needs wk.py and safe_save.py of the wiki core rules in PYTHONPATH.
 """
@@ -92,6 +92,10 @@ def without_section(v):
         j += 1
     return (v[:i].rstrip() + '\n' + v[j:].lstrip()).strip()
 
+def published_image(v):
+    """'The image is the release-sheet slip' was written when the slip was the first picture of the page"""
+    return re.sub(r'\bThe image (?=is the (?:[\w. -]{0,40}\b)?(?:slip|sheet)|\(the )', 'The published image ', v)
+
 def apply(text, e):
     """the page text with the remastered card shown as entry e says; the same text again when it already is"""
     if e.get('differs') and '<ref' not in e['differs']: raise Refuse('a difference from the published card needs its source')
@@ -125,11 +129,14 @@ def apply(text, e):
     if INFO not in r: text = put(text, 'remastered', r + '<br />' + INFO if r else INFO)
     x = p.get('extra_sections', ''); rest = without_section(x)
     text = put(text, 'extra_sections', '\n' + (rest + '\n' if rest else '') + section(e))
+    h = params(text).get('errata_history', '')
+    if published and published_image(h) != h: text = text.replace(h, published_image(h), 1)
     q = params(text); now = [name(q.get(s)) for s in SLOTS]
     gone = [f for f in have + published + rem if f not in now]
     if gone: raise Refuse('a picture would be lost: ' + ', '.join(gone))      # never hide a published slip
     keep = lambda d: {k: v for k, v in d.items() if v and k not in SLOTS and k not in
                       ('image_caption', 'image_note', 'play_image', 'play_image_label', 'play_image_mark', 'remastered', 'extra_sections')}
+    if published: p['errata_history'] = published_image(p.get('errata_history', ''))
     if keep(p) != keep(q): raise Refuse('something else on the page would change')
     return text
 
@@ -137,23 +144,25 @@ def load(path=os.path.join(HERE, 'cards.jsonl')):
     return [json.loads(l) for l in open(path, encoding='utf-8') if l.strip()]
 def names(path):
     return {name(l) for l in open(path, encoding='utf-8') if l.strip() and l[0] != '#'} if path else set()
-def state(e, wrong=(), done=()):
-    """ready: may be saved | paint: waits for its picture | hand: someone has to look at the page first"""
+def state(e, wrong=(), done=(), buttons=False):
+    """ready: may be saved | paint: waits for its picture | buttons: waits for the viewer that opens on the remaster | hand: someone has to look at the page first"""
     if e.get('hand'): return 'hand'
-    f = {name(x) for x in e['remaster']}
-    if f & set(wrong): return 'ready' if f & set(wrong) <= set(done) else 'paint'
-    return 'ready' if e.get('paint') == 'ok' else 'paint'
+    f = {name(x) for x in e['remaster']}; bad = f & set(wrong)
+    if e.get('paint') == 'wrong': bad = bad or f
+    if not bad <= set(done) or not bad and e.get('paint') != 'ok': return 'paint'
+    return 'buttons' if e.get('buttons') and not buttons else 'ready'
 
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('do', choices=('list', 'check', 'save', 'templates')); a.add_argument('--page', action='append')
     a.add_argument('--set'); a.add_argument('--limit', type=int); a.add_argument('--state', default='ready')
     a.add_argument('--seconds', type=float); a.add_argument('--wrong'); a.add_argument('--done'); a.add_argument('--log', default='saved.tsv')
+    a.add_argument('--buttons', action='store_true', help='the new chrome/card-image-viewer.js is live: pages with buttons are ready too')
     a.add_argument('--again', action='store_true', help='also the pages that the log has'); o = a.parse_args(argv)
     wrong, done = names(o.wrong), names(o.done); E = load(); t0 = time.time()
     if o.do == 'list':
         C = collections.defaultdict(collections.Counter)
-        for e in E: C[e['set']][state(e, wrong, done)] += 1; C['all'][state(e, wrong, done)] += 1
+        for e in E: C[e['set']][state(e, wrong, done, o.buttons)] += 1; C['all'][state(e, wrong, done, o.buttons)] += 1
         for s in sorted(C, key=lambda s: (s == 'all', s)): print('%-45s %5d  ' % (s, sum(C[s].values())), dict(C[s]))
         return 0
     import wk, safe_save
@@ -166,7 +175,7 @@ def main(argv=None):
             print(t, r.status, r.detail)
         return 0
     if o.page: E = [e for e in E if e['page'] in o.page]
-    else: E = [e for e in E if state(e, wrong, done) == o.state and (not o.set or e['set'] == o.set)]
+    else: E = [e for e in E if state(e, wrong, done, o.buttons) == o.state and (not o.set or e['set'] == o.set)]
     had = {l.split('\t')[0] for l in open(o.log, encoding='utf-8')} if os.path.exists(o.log) and not o.again else set()
     E = [e for e in E if e['page'] not in had or o.page]; left = len(E); E = E[:o.limit] if o.limit else E; bad = n = 0
     if o.do == 'check':

@@ -7,7 +7,10 @@ where the words come from and what we added. Layout: `SWCCG Wiki:Samples/Remaste
 - `cards.jsonl`: one line per page. `remaster` (our picture, then its back), `published` (picture and label, the slip
   first), `words`, `card` (the Decipher card under it), and only where needed `added`, `differs` (a corrected printing
   mistake, with its `<ref>`), `note` (line under the published picture), `add` (published pictures that the page lacks).
-- `paint`: `ok` when the remaster was compared with its slip and has the same paint. Without it the page waits.
+- `paint`: `ok` when the remaster was compared with its slip and has the same paint, `wrong` when it has not. Without `ok`
+  the page waits. `--done FILE` names corrected pictures that are live: their pages become ready.
+- `buttons`: the page has the Original / Remastered buttons. It waits until the new `chrome/card-image-viewer.js` is live;
+  then add `--buttons`.
 - `hand`: why a page needs a person first. The tool leaves it alone.
 - `templates/`: the repeated words. Change them there, run `remastered_cards.py templates`, and every page follows.
 
@@ -24,4 +27,5 @@ picture that is missing). Run it twice: the second run says SAME. A corrected pi
 run at all.
 
 The Original / Remastered buttons (`chrome/card-image-viewer.js`) stay. On a page that leads with the remastered card
-they open on it and stand right under it.
+they open on it and stand right under it. Known limit: a signed-in reader who saved "Original" also gets the remastered
+card first there, because the stored account value is the same as the unset one. A guest's saved choice is kept.

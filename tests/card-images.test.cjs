@@ -227,7 +227,7 @@ test('article image rails, unknown files and non-table images are never touched 
 test('a viewer page with thumbnails swaps its table thumbnails and keeps the article viewer',async()=>{
  const f=await consumerFixture({messages,body:setTable});assert.match(f.doc.getElementById('t200').getAttribute('src'),/Holotable/);f.close();
 });
-/* work#1980: pages whose first picture is the remastered card */
+/* Pages whose first picture is the remastered card */
 const leading=`<div class="card-rail">${portrait('remaster.webp')}<div class="card-image-caption">Remastered card</div>${portrait('slip.png')}${portrait('original.gif')}<div class="card-image-note"><span class="swccg-card-image-marker" data-card-image-key="example"></span></div><table class="card-infobox"><caption>Info</caption></table></div>`;
 test('a page that leads with the remaster opens on it: card, caption, buttons, slip',async()=>{
  for(const options of [{guest:null},{account:'original'},{account:'remastered'},{blockStorage:true}]){
