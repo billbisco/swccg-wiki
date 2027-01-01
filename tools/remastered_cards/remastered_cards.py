@@ -24,13 +24,16 @@ def name(v):
     v = re.sub(r'<!--.*?-->', '', v or '', flags=re.S).strip().replace('_', ' ')
     return v[:1].upper() + v[1:]
 
+# a '|' in these never separates parameters
+OPAQUE = re.compile(r'<!--.*?-->|<(ref|gallery|nowiki|pre|math|syntaxhighlight)\b[^<>]*(?<!/)>.*?</\1\s*>', re.S | re.I)
+
 def card_call(text):
     """(start, end, [(parameter, start of its '|', end of its value)]) of the first {{Card}} call of the page"""
     m = re.search(r'\{\{\s*Card\s*(?=[|\n])', text)
     if not m: raise Refuse('no {{Card}} on the page')
     i, curly, square, bars = m.start() + 2, 1, 0, []
     while i < len(text):
-        skip = re.compile(r'<!--.*?-->|<nowiki>.*?</nowiki>', re.S).match(text, i)
+        skip = OPAQUE.match(text, i)
         two = text[i:i + 2]
         if skip: i = skip.end(); continue
         if two == '{{': curly += 1; i += 2; continue
@@ -66,7 +69,7 @@ def put(text, key, value, after=None):
         tail = text[a:b][len(text[a:b].rstrip()):]
         return text[:a] + '|%s=%s' % (key, value) + (tail if '\n' in tail else '\n' + tail if text[b:b + 1] == '|' else tail) + text[b:]
     if value is None: return text
-    at = next((b for k, a, b in ps if k == after), end)
+    at = next((b for k, a, b in ps if after and k == after), end)
     return text[:at] + ('' if text[:at].endswith('\n') else '\n') + '|%s=%s\n' % (key, value) + text[at:]
 
 def section(e):
@@ -99,7 +102,7 @@ def published_image(v):
 def apply(text, e):
     """the page text with the remastered card shown as entry e says; the same text again when it already is"""
     if e.get('differs') and '<ref' not in e['differs']: raise Refuse('a difference from the published card needs its source')
-    p = params(text); rem = [name(x) for x in e['remaster']]
+    was = text; p = params(text); rem = [name(x) for x in e['remaster']]
     have = [name(p.get(s)) for s in SLOTS]; have = [x for x in have if x]
     odd = [k for k in p if p[k] and re.match(r'image\d?_(trim|crop|source|rotat)', k)]
     if odd: raise Refuse('cropped or turned picture: ' + ', '.join(odd))
@@ -137,7 +140,8 @@ def apply(text, e):
     keep = lambda d: {k: v for k, v in d.items() if v and k not in SLOTS and k not in
                       ('image_caption', 'image_note', 'play_image', 'play_image_label', 'play_image_mark', 'remastered', 'extra_sections')}
     if published: p['errata_history'] = published_image(p.get('errata_history', ''))
-    if keep(p) != keep(q): raise Refuse('something else on the page would change')
+    bare = lambda t: [t[a:b] for k, a, b in card_call(t)[2] if k is None]
+    if keep(p) != keep(q) or bare(was) != bare(text): raise Refuse('something else on the page would change')
     return text
 
 def load(path=os.path.join(HERE, 'cards.jsonl')):
