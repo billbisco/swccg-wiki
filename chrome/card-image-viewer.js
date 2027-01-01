@@ -84,6 +84,7 @@
     var words = config.messages;
     var controllers = [];
     var saved = fallback;
+    var explicit = '';          // a default this guest saved; an account's 'original' is also the unset value
     var preferenceReady;
     var loggedIn = !!win.mw.config.get('wgUserName');
     var api;
@@ -102,7 +103,10 @@
     }
     function readPreference() {
       if (!loggedIn) {
-        try { saved = preference(win.localStorage.getItem(OPTION), fallback); } catch (error) { saved = fallback; }
+        try {
+          var stored = win.localStorage.getItem(OPTION);
+          saved = preference(stored, fallback); explicit = stored === saved ? stored : '';
+        } catch (error) { saved = fallback; }
         return Promise.resolve(saved);
       }
       // Never put an account value into public HTML/config or guest localStorage.
@@ -173,11 +177,18 @@
       // Act only when both renditions of the pair are on the page; otherwise the
       // native article layout (single image, missing-image output) is left as is.
       if (panels.length < 2) return;
+      // work#1980: an article whose first picture is the remastered card opens on it. Its caption and the
+      // buttons stand directly under the card, above the published slip, and the caption goes with the card.
+      var lead = fileName(portraits[0]);
+      var leadsRemastered = panels.some(function (p) {
+        return p.rendition.kind === 'remastered' && p.rendition.file.replace(/_/g, ' ') === lead;
+      });
+      var caption = leadsRemastered ? rail.querySelector(':scope > .card-image-caption') : null;
       rail.dataset.cardImagesReady = 'true'; rail.classList.add('swccg-card-images');
       var stage = node('div', 'swccg-card-image-stage');
       var controls = node('div', 'swccg-card-image-choices');
       controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', words.group);
-      var selection = saved;
+      var selection = leadsRemastered ? explicit || 'remastered' : saved;
       var broken = new Set();
       var buttons = {};
       var listeners = [];
@@ -210,15 +221,18 @@
       // (publisher slips, later slips, errata sheets) stays visible in its order:
       // a stale or wrong manifest entry must never hide page content.
       rail.insertBefore(stage, rail.firstChild);
-      if (slip) stage.after(slip);
+      if (caption) stage.after(caption);
+      if (slip) (caption || stage).after(slip);
       // Controls follow the complete image group and precede Info.
       var note = marker.closest('.card-image-note');
       var anchor = note && note.parentNode === rail ? note : rail.querySelector(':scope > table');
-      if (anchor) rail.insertBefore(controls, anchor); else (slip || stage).after(controls);
+      if (leadsRemastered) (caption || stage).after(controls);
+      else if (anchor) rail.insertBefore(controls, anchor); else (slip || stage).after(controls);
       marker.hidden = true;
       rail.swccgImageController = { key: key, destroy: function () {
         listeners.forEach(function (remove) { remove(); });
         portraits.forEach(function (p) { p.hidden = false; stage.before(p); });
+        if (caption) { caption.hidden = false; portraits[0].after(caption); }
         stage.remove(); controls.remove(); marker.hidden = false;
         rail.classList.remove('swccg-card-images'); delete rail.dataset.cardImagesReady;
         delete rail.swccgImageController;
@@ -228,6 +242,7 @@
           return !broken.has(r.file) && panels.some(function (p) { return p.rendition.file === r.file; });
         });
         controls.hidden = !result.pair;
+        if (caption) caption.hidden = !(result.selected && result.selected.kind === 'remastered');
         panels.forEach(function (p) {
           var active = result.selected && p.rendition.file === result.selected.file;
           // If all fail, keep a native image/File link rather than an empty stage.

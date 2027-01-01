@@ -1,0 +1,27 @@
+# Remastered cards on the card pages
+
+Shows our CardMaker picture of a card on the card's own page: the remastered card is the first picture, the published
+slip stays below it, the info box gets one line, and the section "Remastered card" shows the pictures side by side,
+where the words come from and what we added. Layout: `SWCCG Wiki:Samples/Remastered card`. No list of our own versions.
+
+- `cards.jsonl`: one line per page. `remaster` (our picture, then its back), `published` (picture and label, the slip
+  first), `words`, `card` (the Decipher card under it), and only where needed `added`, `differs` (a corrected printing
+  mistake, with its `<ref>`), `note` (line under the published picture), `add` (published pictures that the page lacks).
+- `paint`: `ok` when the remaster was compared with its slip and has the same paint. Without it the page waits.
+- `hand`: why a page needs a person first. The tool leaves it alone.
+- `templates/`: the repeated words. Change them there, run `remastered_cards.py templates`, and every page follows.
+
+```
+export PYTHONPATH=<ai-team-skills>/shared/swccg-wiki-core-rules/scripts:<ai-team-skills>/shared/swccg-wiki/scripts
+python3 remastered_cards.py list  --wrong wrong-paint.txt --done wrong-paint-done.txt
+python3 remastered_cards.py check --limit 20
+python3 remastered_cards.py save  --limit 20
+```
+
+`save` reads each page right before it saves it, changes only the pictures, the caption, the Remastered line and the
+section, and stops at a page that is not what the entry was made for (another caption, a cropped picture, a published
+picture that is missing). Run it twice: the second run says SAME. A corrected picture under the same file name needs no
+run at all.
+
+The Original / Remastered buttons (`chrome/card-image-viewer.js`) stay. On a page that leads with the remastered card
+they open on it and stand right under it.

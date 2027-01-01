@@ -1,0 +1,20 @@
+<includeonly><h2>Remastered card</h2>
+{{#if:{{{file1|}}}|{{#tag:gallery|{{#if:{{{file1|}}}|{{{file1}}}{{!}}{{{label1|Slip as published}}}}}
+{{#if:{{{file2|}}}|{{{file2}}}{{!}}{{{label2|}}}}}
+{{#if:{{{file3|}}}|{{{file3}}}{{!}}{{{label3|}}}}}
+{{#if:{{{file4|}}}|{{{file4}}}{{!}}{{{label4|}}}}}
+{{{remaster}}}{{!}}Remastered card, {{{year|2026}}}
+{{#if:{{{remaster2|}}}|{{{remaster2}}}{{!}}Remastered card, back, {{{year|2026}}}}}|widths=220px|heights=308px|mode=nolines}}}}
+The remastered card is a fan-made picture of the whole card, made with [[Making Custom SWCCG Cards|CardMaker]] for reading and for play on GEMP. It is not a publication of its own.
+* '''Words:''' {{#switch:{{{words|slip}}}
+|slip=the same as on the slip.
+|card=the same as on the published card.
+|text=those of this version, which was published as text only, without a picture of the card.
+|errata=the same as in Decipher’s errata, which were published as text only.
+|#default={{{words}}}}}{{#if:{{{differs|}}}|&#32;{{{differs}}}}}
+* '''What we added:''' {{#if:{{{added|}}}|{{{added}}}|{{#switch:{{{words|slip}}}
+|errata=nothing of our own. Everything that the errata do not change is as on the printed card {{{card}}}.
+|text=the look of a card, with the picture of the Decipher card {{{card}}}.
+|#default=the picture and all other parts that the slip does not print, from the Decipher card {{{card}}}, which the slip was laid over.}}}}{{#if:{{{bold|}}}|
+* '''Bold type:''' in the lore, the words that say what the character is, such as leader or smuggler, also where the published card has them plain.}}{{#if:{{{mark|}}}|
+* '''Our mark:''' “{{{mark}}}” at the end of the copyright line.}}</includeonly><noinclude>{{Template:Remastered card/doc}}[[Category:Templates]]</noinclude>
