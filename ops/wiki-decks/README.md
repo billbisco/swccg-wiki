@@ -6,8 +6,8 @@ the button and the Download link use the upload. So they do where the upload has
 defensive shields. One thing is taken from the page there too: when the page links another text of the same card than the
 upload has, the night's file is the uploaded deck with the page's versions, and the button, the Download link and GEMP's catalogue
 use that ("Original file" leads to the upload, which stays as it is). A correction of a page so always reaches GEMP. Uploads that were made from the page are no longer used, but nothing deletes them. Nothing is uploaded to
-the wiki and no deck page is edited. The same run keeps the data pages of the card pages' Decks section, which are the only
-wiki pages it writes.
+the wiki and no deck page is edited. The same run keeps the data pages of the card pages' Decks section, and the generated infobox
+data of the card pages (`authoring/infobox_daily/refresh.py`). These are the only wiki pages it writes.
 
 | Part | Where |
 |---|---|
@@ -23,6 +23,7 @@ wiki pages it writes.
 | Where GEMP reads it | `replays/wiki-decks/decks.jsonl.gz` of Test and Play (`docs/find-a-deck.md` in swccg-gemp) |
 | GEMP's deck catalogue, filled last, Test before Play | `run.sh`, with `tools/deck-catalog-join.py` and `DeckCatalogImport` of swccg-gemp (`docs/deck-catalogue.md` there) |
 | "Decks" section of the wiki's card pages, from the same index | `authoring/decks/publish_card_decks.py`, see `authoring/decks/CARD-DECKS.md` |
+| Infobox data of the card pages: species, characteristics, capacity, groups, `Card:` addresses | `authoring/infobox_daily/refresh.py`; its last output is `infobox-refresh.log` in the data folder |
 | Its own copies, logs and `problems.tsv` | `/mnt/HC_Volume_107153504/wiki-decks/index/` |
 | Opened by GEMP | `deckBuild.html?wikideck=deck-<page id>.txt` |
 | Button and Download on the wiki page | `open-in-gemp.js`, the part of `MediaWiki:Common.js` |
@@ -32,7 +33,7 @@ By hand: `systemctl start swccg-wiki-decks`, then `journalctl -u swccg-wiki-deck
 Install: clone only what the program needs, on the data volume (the whole `authoring` folder takes 1.6 GB):
 
     git clone --filter=blob:none --sparse https://github.com/billbisco/swccg-wiki.git REPO
-    git -C REPO sparse-checkout set authoring/decks authoring/gemp-data authoring/characteristics ops/wiki-decks
+    git -C REPO sparse-checkout set authoring/decks authoring/gemp-data authoring/characteristics authoring/capacity authoring/groups authoring/card_links authoring/infobox_daily ops/wiki-decks
 
 `/opt/swccg-ops/wiki-decks/repo` is a link to that clone. Then copy the two unit files to
 `/etc/systemd/system`, `nginx-wikidecks.conf` to `/etc/nginx/snippets/swccg-wikidecks.conf` and include it in the

@@ -32,6 +32,15 @@ class Drift(unittest.TestCase):
         self.change('sso-settings.php', "'SET-ON-THE-SERVER'", "''"); self.assertEqual(self.run_tool()[0], 1)
     def test_port_opened_to_everyone_counts(self):
         self.change('docker-compose.yml', '127.0.0.1:17003', '0.0.0.0:17003'); self.assertEqual(self.run_tool()[0], 1)
+    def test_a_private_section_is_known_by_its_hash_only(self):
+        sys.path.insert(0, os.path.dirname(TOOL)); import check_drift as C
+        live = "<?php\n$a = 1;\n# >>> made-up\n$b = 2;  # a remark\n# <<< made-up\n"; h = C.section_hash(live[live.index('# >>>'):].rstrip('\n'))
+        saved = '<?php\n$a = 1;\n# private section %s\n' % h; want = C.entry(saved.encode(), 'php', [h])
+        self.assertEqual(C.entry(live.encode(), 'php', [h]), want)
+        self.assertEqual(C.entry(live.replace('a remark', 'another').encode(), 'php', [h]), want)
+        self.assertNotEqual(C.entry(live.replace('$b = 2', '$b = 3').encode(), 'php', [h]), want)      # a change in the section
+        self.assertNotEqual(C.entry(b'<?php\n$a = 1;\n', 'php', [h]), want)                             # the section is gone
+        self.assertNotEqual(C.entry(live.encode(), 'php'), want)
     def test_missing_and_unsaved(self):
         os.remove(self.root + LIVE + 'caching-settings.php'); self.text(self.root + LIVE + 'chrome/new.js', 'x'); self.text(self.root + LIVE + 'chrome/old.js.bak-1', 'x')
         rc, o = self.run_tool(); self.assertEqual(rc, 1); self.assertIn('MISSING', o); self.assertIn('NOT SAVED: /opt/swccg-wiki/chrome/new.js', o); self.assertNotIn('bak', o)

@@ -3,8 +3,9 @@
 # "Find decks" reads (#1779). Run by swccg-wiki-decks.timer.
 # Both go into GEMP's deck catalogue (docs/deck-catalogue.md in swccg-gemp).
 # After that the "Decks" section of the wiki's card pages (authoring/decks/CARD-DECKS.md).
-# Reads the wiki through its public API, writes only to DATA, the index files, the catalogue tables of Test and Play and the data pages of
-# the Decks section. Safe to run by hand at any time.
+# Last, the generated infobox data of the card pages.
+# Reads the wiki through its public API, writes only to DATA, the index files, the catalogue tables of Test and Play and generated pages:
+# the data of the Decks section, of the infobox rows and card groups, and the Card: addresses. Safe to run by hand at any time.
 set -e
 BASE=/opt/swccg-ops/wiki-decks                         # repo/ = clone of billbisco/swccg-wiki (authoring and ops only)
 DATA=/mnt/HC_Volume_107153504/wiki-decks               # work/ = page copies and report.tsv, out/ = what nginx serves, index/
@@ -42,6 +43,12 @@ if [ $index = new ]; then
     > "$DATA/card-decks.log" 2>&1 || { rc=1; tail -c 3000 "$DATA/card-decks.log" | /usr/local/sbin/swccg-ntfy-send "Wiki daily check: Decks section of the card pages" || true; }
   cat "$DATA/card-decks.log"
 fi
+# The infobox data of the card articles (authoring/infobox_daily/refresh.py): new and corrected card pages get theirs here, before the daily check of
+# 13:20 UTC looks. About 12 minutes. A failure goes to the phone.
+git -C "$BASE/repo" sparse-checkout add /authoring/infobox_daily/ /authoring/capacity/ /authoring/groups/ /authoring/card_links/ || true
+timeout 50m python3 "$BASE/repo/authoring/infobox_daily/refresh.py" --gemp /opt/gemp-swccg > "$DATA/infobox-refresh.log" 2>&1 \
+  || { rc=1; tail -c 3000 "$DATA/infobox-refresh.log" | /usr/local/sbin/swccg-ntfy-send "Wiki nightly job: infobox data" || true; }
+cat "$DATA/infobox-refresh.log"
 # Once a week: which decks are missing from the page of their player (authoring/decks/PLAYER-DECKS.md). Only a list; nothing is written to the wiki.
 MISSING="$DATA/player-decks-missing.tsv"
 if [ $index = new ] && [ -z "$(find "$MISSING" -mtime -6 2>/dev/null)" ]; then

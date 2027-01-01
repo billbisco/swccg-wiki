@@ -31,11 +31,16 @@ server addresses and the data volume's number are left out.
 - FlaggedRevs, which comes from mediawiki.org (the REL1_43 version).
 - nginx, the passwords and the database. They are in the private backup.
 
+- Two sections of `extra-settings.php`. The saved copy has only their hashes, in lines that begin with `# private section`. The
+  sections are in the private operations repository, folder `wiki-settings`.
+
 ## Change a setting
 
 1. Change the file on the server, keeping a dated `.bak` beside it. PHP picks the change up within 60 seconds.
 2. Make the same change here. Leave out names, private remarks and secret values.
 3. `python3 ops/wiki-config/check_drift.py --write`, then commit the file and `manifest.json` together.
+4. A section that must stay private: put it between `# >>> name` and `# <<< name` on the server and save it in the private
+   repository. Here add a line `# private section <hash>`; `check_drift.py --hash <live file>` prints the hash.
 
 Write into the existing file on the server instead of replacing it: a container keeps reading the old file when a mounted
 file is swapped for a new one, until it is recreated.
@@ -47,7 +52,7 @@ file is swapped for a new one, until it is recreated.
    in `sso-settings.php` (both owned by root and group www-data, mode 0640).
 3. In `extra-settings.php`, replace `<docker-gateway-ip>` with the gateway of the wiki's docker network. In
    `docker-compose.localsettings.yml`, replace `<volume>`.
-4. Check each PHP file with `php -l`, then
+4. Put the private sections at the end of `extra-settings.php`. Check each PHP file with `php -l`, then
    `docker compose -f docker-compose.yml -f docker-compose.localsettings.yml up -d`. With only the first file the wiki starts
    without its settings.
 5. Restore the database, then run `check_drift.py`. It should end with "0 differ, 0 could not be read".
