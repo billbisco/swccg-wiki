@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily look for removed files in the public backups (11:40 UTC = 7:40 Caracas, after the nightly backup)
+
+[Timer]
+OnCalendar=*-*-* 11:40:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

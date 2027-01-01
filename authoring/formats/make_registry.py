@@ -58,7 +58,7 @@ R += [
     F("Premiere - Cloud City (Modified)", "constructed", "pc-alternate", "Premiere through Cloud City with a ban list", "", pc=True, code="premiere_cc_m", gemp_pc="Premiere - Cloud City (Modified)", gemp_ours="Premiere - Cloud City (Modified)"),
     F("Premiere - Reflections II (Modified)", "constructed", "pc-alternate", "Premiere through Reflections II with a ban list", "", pc=True, code="premiere_ref2_m", gemp_pc="Premiere - Reflections II (Modified)", gemp_ours="Premiere - Reflections II (Modified)"),
     F("Decipher Cards Only (Modified)", "constructed", "pc-alternate", "every Decipher card with a ban list", "", pc=True, code="open_no_virtual_m", gemp_pc="Decipher Cards Only (Modified)", gemp_ours="Decipher Cards Only (Modified)"),
-    F("Premiere - Virtual Set 3", "constructed", "pc-alternate", "every Decipher card plus current Virtual Sets 0–3", "", pc=True, code="premiere_set3", gemp_pc="Premiere - Virtual Set 3", gemp_ours="Premiere - Virtual Set 3"),
+    F("Premiere to Virtual Set 3", "constructed", "pc-alternate", "every Decipher card plus current Virtual Sets 0–3 and 12 later Defensive Shields, with today's card texts; used by the 2025 Online Retro Event for Charity", "2025", pc=True, code="premiere_set3", gemp_pc="Premiere - Virtual Set 3", gemp_ours="Premiere to Virtual Set 3"),
     F("Jawa Format", "constructed", "pc-alternate", "a ban list that removes the top of the power curve", "2019 –", pc=True, code="jawa", gemp_pc="Jawa", gemp_ours="Jawa"),
     F("Scavenger Format", "constructed", "pc-alternate", "Decipher cards of common rarities only (Premiere – Death Star II)", "", pc=True, code="scavenger_premiere_ds2", gemp_pc="Scavenger", gemp_ours="Scavenger"),
     F("Utinni! (Jawas Only)", "constructed", "pc-alternate", "characters restricted to Jawas", "", pc=True, code="utinni", gemp_pc="Utinni! (Jawas Only)", gemp_ours="Utinni! (Jawas Only)"),
@@ -87,7 +87,6 @@ for t, ty, pool, code, gname in [
 ]:
     R.append(F(t, ty, "gemp", pool, "", code=code, gemp_ours=gname))
 # --- pools this wiki named for a single event
-R.append(F("Premiere to Virtual Set 3", "constructed", "wiki", "Decipher cards plus Virtual Sets through Virtual Set 3, as used by the 2025 Online Retro Event for Charity", "2025", pc=True))
 # drafted pages (formats/drafts/registry_final.jsonl) and field corrections (registry_suggestions.jsonl)
 D = Path(__file__).with_name("drafts")
 have = {r["title"] for r in R}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Compare the public backups with the list of removed files (read only)
+After=network-online.target
+RequiresMountsFor=/mnt/HC_Volume_107153504
+OnFailure=swccg-daily-check-alert@%n.service
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+MemoryHigh=600M
+OOMScoreAdjust=500
+TimeoutStartSec=2h
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/swccg-ops /mnt/HC_Volume_107153504/work
+ExecStart=/usr/bin/python3 -B /opt/swccg-ops/repos/swccg-wiki/ops/removed_files_guard.py

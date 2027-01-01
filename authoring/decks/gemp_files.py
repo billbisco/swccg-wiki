@@ -214,11 +214,19 @@ def printing(cid):
 
 def page_versions(log):
     """{printing: id} of the lines whose linked version GEMP has. A printing that the page has in two versions is not in it."""
+    import gemp_version as gv
     v = collections.defaultdict(set)
     for _, _, cid, _, own in log:
         if cid:
             v[printing(cid)].add(cid if own else None)
-    return {k: next(iter(c)) for k, c in v.items() if len(c) == 1 and None not in c}
+    out = {k: next(iter(c)) for k, c in v.items() if len(c) == 1 and None not in c}
+    # 601 has a withdrawn copy of some Modern cards (Force Push (V): 601_80 for 200_120). An upload that has the copy gets the card itself
+    cl = gv.classes()
+    modern = {(cl[gv.class_of(c)]["title"], cl[gv.class_of(c)]["side"]): c for c in out.values() if gv.line_of(c) == "M" and gv.class_of(c) in cl}
+    for k, x in cl.items():
+        if k.startswith("601_") and (x["title"], x["side"]) in modern:
+            out.setdefault(k, modern[(x["title"], x["side"])])
+    return out
 
 
 def with_versions(upload, versions, t):
