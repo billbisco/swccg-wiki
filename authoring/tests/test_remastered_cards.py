@@ -79,9 +79,15 @@ def test_a_gallery_or_a_reference_inside_a_parameter_stays_whole():
     t = R.apply(PAGE.replace('|power=\n', g), E); assert g in t and R.apply(t, E) == t
     assert t.index('|extra_sections=') > t.index('</gallery>') and [k for k, a, b in R.card_call(t)[2]].count(None) == 0
 
+def test_two_faces_side_by_side_are_named_below_the_pictures():
+    page = '{{Card\n|title=X\n|image=F-remaster.webp\n|image2=B-remaster.webp\n|image2_layout=responsive\n}}'
+    e = {'remaster': ['F-remaster.webp', 'B-remaster.webp'], 'published': [['F.png', 'Slip'], ['B.png', 'Slip, back']], 'add': ['F.png', 'B.png'], 'card': '[[X]]'}
+    t = R.apply(page, e); p = R.params(t); assert p['image_note'] == 'First two pictures: ' + R.CAPTION and R.apply(t, e) == t
+    assert [p[s] for s in R.SLOTS[:4]] == ['F-remaster.webp', 'B-remaster.webp', 'F.png', 'B.png']
+
 def test_state():
     f = {R.name(E['remaster'][0])}
-    assert R.state(E) == 'ready' and R.state(dict(E, paint=None)) == 'paint' and R.state(dict(E, hand='x')) == 'hand'
+    assert R.state(E) == 'ready' and R.state(dict(E, paint=None)) == 'paint' and R.state(dict(E, paint=None), (), f) == 'ready' and R.state(dict(E, hand='x')) == 'hand'
     assert R.state(E, f) == 'paint' and R.state(E, f, f) == 'ready'
     w = dict(E, paint='wrong'); assert R.state(w) == 'paint' and R.state(w, (), f) == 'ready' and R.state(w, f, f) == 'ready'
     two = dict(w, remaster=E['remaster'] + ['Back.webp']); assert R.state(two, {'Back.webp'}, f) == 'paint' and R.state(two, {'Back.webp'}, {'Back.webp'}) == 'ready'

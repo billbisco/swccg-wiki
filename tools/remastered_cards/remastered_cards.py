@@ -10,7 +10,7 @@ and the page gets the section "Remastered card" ({{Remastered card}}). All repea
   python3 remastered_cards.py templates                    put templates/ on the wiki
 
 Filters: --page TITLE (repeatable) --set NAME --limit N --state ready|paint|buttons|hand (default: ready) --seconds N (stop in time)
-         --wrong FILE --done FILE   lists of picture names (one per line) with wrong paint, and already corrected
+         --wrong FILE --done FILE   lists of picture names (one per line) with wrong paint, and compared and right (corrected ones too)
 Saving needs wk.py and safe_save.py of the wiki core rules in PYTHONPATH.
 """
 import argparse, collections, json, os, re, sys, time
@@ -124,8 +124,12 @@ def apply(text, e):
     if cap != CAPTION:
         if cap and cap not in (e.get('caption_was'), e.get('note')): raise Refuse('the first picture has another caption: ' + cap[:80])
         text = put(text, 'image_caption', CAPTION, after='image')
-    if e.get('note') and e['note'] not in p.get('image_note', ''):
-        text = put(text, 'image_note', (p.get('image_note', '') + ' ' + e['note']).strip(), after='image_caption')
+    # with two pictures side by side {{Card}} shows no caption, but the note below them
+    first = ('First two pictures: ' if len(rem) > 1 else 'First picture: ') + CAPTION if p.get('image2_layout') else ''
+    note = p.get('image_note', '')
+    for x in (first, e.get('note')):
+        if x and x not in note: note = (note + '<br />' + x) if note else x
+    if note != p.get('image_note', ''): text = put(text, 'image_note', note, after='image_caption')
     for k in ('play_image', 'play_image_label', 'play_image_mark'):
         if k in p: text = put(text, k, None)
     r = p.get('remastered', '')
@@ -153,7 +157,7 @@ def state(e, wrong=(), done=(), buttons=False):
     if e.get('hand'): return 'hand'
     f = {name(x) for x in e['remaster']}; bad = f & set(wrong)
     if e.get('paint') == 'wrong': bad = bad or f
-    if not bad <= set(done) or not bad and e.get('paint') != 'ok': return 'paint'
+    if not bad <= set(done) or not bad and e.get('paint') != 'ok' and not f <= set(done): return 'paint'
     return 'buttons' if e.get('buttons') and not buttons else 'ready'
 
 def main(argv=None):
