@@ -127745,11 +127745,15 @@
   "job_id": "spn2-ab5e74055a213e43855fe9a37db02e7cc9ff8918",
   "last": "2026-12-31T14:46:30Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T14:46:30Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:55:13Z",
+   "bytes": 7120798,
+   "capture_id": "https://web.archive.org/web/20261231144534id_/https://swccg.com/snapshots/pc/2019-nac-day-1-kendall-halman-ds-court.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "a1ff859fa75a914c00939bad003383578a40247c487352a56b875ac8ba8c5041"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-kyle-kallin-ds-coruscant-crv.html": {
@@ -133704,14 +133708,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20261231004443/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
+  "dead_capture": "https://web.archive.org/web/20261231004443/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
   "job_id": "spn2-2995e636b9fae408674659b86c8b94473646d101",
-  "last": "2026-12-31T00:51:52Z",
+  "last": "2027-01-01T14:27:11Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T00:51:52Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:57:11Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ds-hunt-down.html": {
@@ -134086,31 +134092,27 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html": {
-  "capture": "https://web.archive.org/web/20261231015127/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
-  "dead_capture": "https://web.archive.org/web/20261231015127/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
+  "capture": "https://web.archive.org/web/20270101145151/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
   "job_id": "spn2-624556c682c96b37ccec9f998534af625e977fc7",
-  "last": "2027-01-01T14:14:54Z",
+  "last": "2027-01-01T14:54:36Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:44:54Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:54:36Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html": {
-  "capture": "https://web.archive.org/web/20261231014953/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
-  "dead_capture": "https://web.archive.org/web/20261231014953/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
+  "capture": "https://web.archive.org/web/20270101145149/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
   "job_id": "spn2-44d776052b6491925a973a392fcb2daea348173e",
-  "last": "2027-01-01T14:14:59Z",
+  "last": "2027-01-01T14:54:32Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:44:59Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:54:32Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-steve-harpster-ls-ltww-mains.html": {
@@ -134152,14 +134154,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-ben-butterworth-ds-bhbm.html": {
   "capture": "https://web.archive.org/web/20261231144315/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-ben-butterworth-ds-bhbm.html",
+  "dead_capture": "https://web.archive.org/web/20261231144315/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-ben-butterworth-ds-bhbm.html",
   "job_id": "spn2-2fc45687666b9a7661008675334271f8143fa4fb",
-  "last": "2026-12-31T14:46:18Z",
+  "last": "2027-01-01T14:25:31Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T14:46:18Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:55:31Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-brian-fred-ds-asm.html": {
@@ -134510,11 +134514,15 @@
   "job_id": "spn2-8afa618eeb00d0df3d8c3118fc9c551a8e52ae91",
   "last": "2026-12-31T00:51:57Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T00:51:57Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:57:06Z",
+   "bytes": 7120963,
+   "capture_id": "https://web.archive.org/web/20261231004738id_/https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-bastian-winkelhaus-ls-qmc.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "321aaa06459d24a7cb5ab57a07db2b2f8f88ec445245405121344b4bfef14bc1"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-joe-olson-ds-cct.html": {
@@ -135260,11 +135268,15 @@
   "job_id": "spn2-e964beff9b0c85c06722cd277aa69bd38f3ef9e9",
   "last": "2026-12-31T01:23:46Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2026-12-31T01:23:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:56:28Z",
+   "bytes": 7120755,
+   "capture_id": "https://web.archive.org/web/20261231011836id_/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ls-diplo.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "2c0bcb169f6ba215fb960432d762ef779b0184251cf4884c0a8826593f89268b"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ds-map.html": {
@@ -135285,14 +135297,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html": {
   "capture": "https://web.archive.org/web/20261231004827/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
+  "dead_capture": "https://web.archive.org/web/20261231004827/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
   "job_id": "spn2-b7a2ca1e00f999b6731adaef517f1af0c5c50204",
-  "last": "2026-12-31T00:52:03Z",
+  "last": "2027-01-01T14:26:33Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T00:52:03Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:56:33Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ds-tdigwatt.html": {
@@ -135819,11 +135833,15 @@
   "job_id": "spn2-92fea41a403fc9e6b3bdfdf724dfc1a8d8f5adc0",
   "last": "2026-12-31T14:46:22Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T14:46:22Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:55:26Z",
+   "bytes": 7120923,
+   "capture_id": "https://web.archive.org/web/20261231144402id_/https://swccg.com/snapshots/pc/2021-us-nationals-justin-miyashiro-ls-old-allies.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "9ffb4c4094ecd7d17e950b4d86e80e3ec1c414a3ad989eb5ec82be1907bb887c"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ds-eops.html": {
@@ -136262,17 +136280,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html": {
-  "capture": "https://web.archive.org/web/20261231012232/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html",
-  "dead_capture": "https://web.archive.org/web/20261231012232/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html",
+  "capture": "https://web.archive.org/web/20270101145351/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html",
   "job_id": "spn2-cfd094d5147bb31248b7475952cf04ee3f88cd03",
-  "last": "2027-01-01T14:15:59Z",
+  "last": "2027-01-01T14:54:39Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:45:59Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:54:39Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals.html": {
@@ -144428,14 +144444,16 @@
  },
  "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html": {
   "capture": "https://web.archive.org/web/20261231012103/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
+  "dead_capture": "https://web.archive.org/web/20261231012103/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html",
   "job_id": "spn2-43ba71c63df6ec843516c20852eed4c06c2684fb",
-  "last": "2026-12-31T01:23:52Z",
+  "last": "2027-01-01T14:25:36Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T01:23:52Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:55:36Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-top-8-charlie-arlandson-ds-shadow-collective.html": {
@@ -163175,14 +163193,16 @@
  },
  "https://swccg.com/snapshots/pc/2024-north-american-continental-championship-benji-chu-ds-sycfa.html": {
   "capture": "https://web.archive.org/web/20261231144601/https://swccg.com/snapshots/pc/2024-north-american-continental-championship-benji-chu-ds-sycfa.html",
+  "dead_capture": "https://web.archive.org/web/20261231144601/https://swccg.com/snapshots/pc/2024-north-american-continental-championship-benji-chu-ds-sycfa.html",
   "job_id": "spn2-3650ac61441f8634ba7c48ce06456d179f219d9c",
-  "last": "2026-12-31T14:46:26Z",
+  "last": "2027-01-01T14:25:18Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T14:46:26Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:55:18Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2024-north-american-continental-championship-benji-chu-ls-home-one-war-room-ltwwv.html": {
