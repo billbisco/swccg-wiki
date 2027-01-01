@@ -73662,6 +73662,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/commit/934fb059221a75497db7d1bb505f5cbfc24098cf": {
+  "capture": "https://web.archive.org/web/20270101205539/https://github.com/swccgpc/holotable/commit/934fb059221a75497db7d1bb505f5cbfc24098cf",
+  "job_id": "spn2-8037844f8bebce2f00f1262c443104f929e545b0",
+  "last": "2027-01-01T20:59:32Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T20:59:32Z",
+   "capture_id": "https://web.archive.org/web/20270101205539id_/https://github.com/swccgpc/holotable/commit/934fb059221a75497db7d1bb505f5cbfc24098cf",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/commit/93e59a42098f52c6d3403ca2f31dc1f76d273f59": {
   "capture": "https://web.archive.org/web/20261202030044/https://github.com/swccgpc/holotable/commit/93e59a42098f52c6d3403ca2f31dc1f76d273f59",
   "job_id": "spn2-7dd9ca75d0a72306c340c473acd9d81429e28243",
@@ -85051,6 +85065,12 @@
   "capture": "https://web.archive.org/web/20270101185755/https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/jabbaslastchance.gif",
   "last": "2027-01-01T19:21:27Z",
   "status": "retry",
+  "tries": 1
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/68ad3bacad81fda51e9730e4dd5e1c0e7b04be54/Images-HT/starwars/Virtual23-Light/large/lifeday.gif": {
+  "capture": "https://web.archive.org/web/20270101205645/https://raw.githubusercontent.com/swccgpc/holotable/68ad3bacad81fda51e9730e4dd5e1c0e7b04be54/Images-HT/starwars/Virtual23-Light/large/lifeday.gif",
+  "last": "2027-01-01T20:59:36Z",
+  "status": "pending",
   "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/68f360e2267b93314bec3b27e3797d5b355171d8/Images-HT/starwars/Dagobah-Dark/hires/captainneeda.png": {
@@ -135498,13 +135518,18 @@
  "https://swccg.com/snapshots/pc/2021-us-nationals-clayton-atkin-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20270101052614/https://swccg.com/snapshots/pc/2021-us-nationals-clayton-atkin-ls-ltww-mains.html",
   "job_id": "spn2-5bf488ca184bff465d6d10f51e85dacd85407d0e",
-  "last": "2027-01-01T05:29:37Z",
+  "last": "2027-01-01T20:50:45Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T05:29:37Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:47:34Z",
+   "bytes": 7120875,
+   "capture_id": "https://web.archive.org/web/20270101052614id_/https://swccg.com/snapshots/pc/2021-us-nationals-clayton-atkin-ls-ltww-mains.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "e4ed69e0b1fb000e154093c0645c56a0ff0f529cf4b9f7d5c9de0e87e91c6beb"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ds-emperors-orders-exe-ctrl-station-v-ssa.html": {
@@ -136266,17 +136291,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ds-bhbm.html": {
-  "capture": "https://web.archive.org/web/20261231204021/https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ds-bhbm.html",
-  "dead_capture": "https://web.archive.org/web/20261231204021/https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ds-bhbm.html",
+  "capture": "https://web.archive.org/web/20270101205133/https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ds-bhbm.html",
   "job_id": "spn2-7cd9bf44e72ce64a7b8a9c73672c200986d699ea",
-  "last": "2027-01-01T20:18:10Z",
+  "last": "2027-01-01T20:59:22Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T20:48:10Z",
-   "method": "strict",
-   "reason": "redirects to another capture 20261227043156 (no capture at 20261231204021)"
+   "at": "2027-01-01T20:59:22Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mark-walseth-ls-y4o.html": {
@@ -138923,11 +138946,15 @@
   "job_id": "spn2-f700ca384c76a61b02b40eb9412869be2919a286",
   "last": "2026-12-31T20:57:53Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T20:57:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T20:59:57Z",
+   "bytes": 7120893,
+   "capture_id": "https://web.archive.org/web/20261231205729id_/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ls-wys.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "c74170ecd998596a957d3ca38f09c331891c47b461430d12c91a3f5bce4a18cb"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ds-shadow-collective.html": {
