@@ -127504,14 +127504,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-danny-lamar-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261231135628/https://swccg.com/snapshots/pc/2019-nac-day-1-danny-lamar-ls-qmc.html",
+  "dead_capture": "https://web.archive.org/web/20261231135628/https://swccg.com/snapshots/pc/2019-nac-day-1-danny-lamar-ls-qmc.html",
   "job_id": "spn2-3d7c1b0aad50b95112792dabd533e87489ce93d9",
-  "last": "2026-12-31T14:10:50Z",
+  "last": "2027-01-01T13:42:45Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T14:10:50Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:12:45Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-dennis-reinhardt-ds-map.html": {
@@ -128136,17 +128138,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html": {
-  "capture": "https://web.archive.org/web/20261231035834/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
-  "dead_capture": "https://web.archive.org/web/20261231035834/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
+  "capture": "https://web.archive.org/web/20270101140859/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
   "job_id": "spn2-a4366f0b2953d5594c010f94413c91cdce06d53c",
-  "last": "2027-01-01T13:32:28Z",
+  "last": "2027-01-01T14:11:45Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:02:28Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:11:45Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-joe-olson-ds-aobs.html": {
@@ -128485,17 +128485,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html": {
-  "capture": "https://web.archive.org/web/20261231040209/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
-  "dead_capture": "https://web.archive.org/web/20261231040209/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
+  "capture": "https://web.archive.org/web/20270101141022/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
   "job_id": "spn2-855357a6ee64ad355ff3a877bf6be2e816858a4e",
-  "last": "2027-01-01T13:32:10Z",
+  "last": "2027-01-01T14:11:49Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:02:10Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:11:49Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-kyle-krueger-ls-trm.html": {
@@ -133278,11 +133276,15 @@
   "job_id": "spn2-a10c02a61320b301d8dd8e493bd509ad4231317a",
   "last": "2026-12-31T14:10:48Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T14:10:48Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:13:34Z",
+   "bytes": 7120970,
+   "capture_id": "https://web.archive.org/web/20261231135815id_/https://swccg.com/snapshots/pc/2021-bespin-regional-aj-hatoum-ds-shadow-collective.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "99c80b7495c5edfa41643052c690e3566453215801223fa1c3539ac4ade73241"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-aj-hatoum-ls-rtpv.html": {
@@ -133386,11 +133388,15 @@
   "job_id": "spn2-9b3524466f9054287de73c4f9c5f6fa3525739eb",
   "last": "2026-12-31T03:47:52Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T03:47:52Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:14:06Z",
+   "bytes": 7120944,
+   "capture_id": "https://web.archive.org/web/20261231034418id_/https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ls-ltww-mains.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "626aa66bbbeaadb3243519f44ae024bc38322bb3ccebcf5908a9903202c8a8b1"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ds-shadow-collective.html": {
@@ -133515,11 +133521,15 @@
   "job_id": "spn2-6f611ee19bb2b07e872b67a20cfd816d121fab72",
   "last": "2026-12-31T03:47:46Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T03:47:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:14:44Z",
+   "bytes": 7120931,
+   "capture_id": "https://web.archive.org/web/20261231034352id_/https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ls-ltww-space.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "615b35db7b82b5b4f087a5268be190347884d6d0aaf9fa800b9a8a5507479315"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-chris-gogolen-ls-wys.html": {
@@ -134005,11 +134015,15 @@
   "job_id": "spn2-bdb1e7d28bfa70069e65127869be778ff1484739",
   "last": "2026-12-31T14:10:52Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T14:10:52Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:12:40Z",
+   "bytes": 7120918,
+   "capture_id": "https://web.archive.org/web/20261231135602id_/https://swccg.com/snapshots/pc/2021-endor-regionals-mike-turner-ds-map.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "988c16b9afffcdcfa1fcffabc9de8d79f7621e90624c4c3bf36737cce8caa75f"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-mike-turner-ls-no-idea.html": {
@@ -135546,17 +135560,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html": {
-  "capture": "https://web.archive.org/web/20261231044620/https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html",
-  "dead_capture": "https://web.archive.org/web/20261231044620/https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html",
+  "capture": "https://web.archive.org/web/20270101140736/https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html",
   "job_id": "spn2-9f8b3a0254bb9fbe28a31f56ae4383be7c582647",
-  "last": "2027-01-01T13:30:53Z",
+  "last": "2027-01-01T14:11:42Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:00:53Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:11:42Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jason-riendeau-ds-cct.html": {
