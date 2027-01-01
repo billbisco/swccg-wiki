@@ -72494,6 +72494,13 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/cyborgconstruct.gif": {
+  "capture": "",
+  "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
+  "last": "2027-01-01T22:41:58Z",
+  "status": "retry",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/rendezvouspointontatooine.gif": {
   "capture": "https://web.archive.org/web/20261228050753/https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/rendezvouspointontatooine.gif",
   "job_id": "spn2-114c46296874af25a782c2299dbd93d948c1098a",
@@ -84589,6 +84596,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "c6bcdc788696b8e467d0a7d0df50cd751204c4be93b9992fbfeefeb5a09f73a7"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Light/large/padmenaberrie.gif": {
+  "capture": "https://web.archive.org/web/20270101224336/https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Light/large/padmenaberrie.gif",
+  "job_id": "spn2-b17d5b39d68d124b9c5ebec235e6dc6785d284ed",
+  "last": "2027-01-01T22:45:21Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-01T22:45:21Z",
+   "bytes": 85488,
+   "capture_id": "https://web.archive.org/web/20270101224336id_/https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Light/large/padmenaberrie.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "02465b03acd62b34403f691bf5028e2cfa23d7666c5f467b650628a99fcd4899"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Light/large/r2d2c3po.gif": {
@@ -136403,11 +136425,15 @@
   "job_id": "spn2-d5d8a88646062d5c3e3e08a0a04f9c64249dfe3b",
   "last": "2026-12-31T22:33:59Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T22:33:59Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:46:00Z",
+   "bytes": 7120914,
+   "capture_id": "https://web.archive.org/web/20261231223123id_/https://swccg.com/snapshots/pc/2021-us-nationals-lenny-rubin-ds-cct.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "1014d1e0d560e56d4e57926f1c3d313f380ddd678c5881f2e75822541027e4ea"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-lenny-rubin-ls-diplo.html": {
@@ -139115,14 +139141,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-chris-westergard-ds-shadow-collective.html": {
   "capture": "https://web.archive.org/web/20261231223211/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-chris-westergard-ds-shadow-collective.html",
+  "dead_capture": "https://web.archive.org/web/20261231223211/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-chris-westergard-ds-shadow-collective.html",
   "job_id": "spn2-647de364f9d255e3741c84abd31d40183ca86fcf",
-  "last": "2026-12-31T22:34:08Z",
+  "last": "2027-01-01T22:15:25Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T22:34:08Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T22:45:25Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-chris-westergard-ls-wys.html": {
@@ -169659,17 +169687,15 @@
   "verify_tries": 3
  },
  "https://swccg.com/snapshots/pc/2025-retro-gempc-finals-timo-dusel-ds-ralltiir-operations.html": {
-  "capture": "https://web.archive.org/web/20261231221704/https://swccg.com/snapshots/pc/2025-retro-gempc-finals-timo-dusel-ds-ralltiir-operations.html",
-  "dead_capture": "https://web.archive.org/web/20261231221704/https://swccg.com/snapshots/pc/2025-retro-gempc-finals-timo-dusel-ds-ralltiir-operations.html",
+  "capture": "https://web.archive.org/web/20270101224024/https://swccg.com/snapshots/pc/2025-retro-gempc-finals-timo-dusel-ds-ralltiir-operations.html",
   "job_id": "spn2-dcfb9a9dcd3c46524ef461918f54d4fa8a575536",
-  "last": "2027-01-01T21:54:34Z",
+  "last": "2027-01-01T22:45:12Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T22:24:34Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T22:45:12Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2025-tatooine-regionals-adam-bott-ds-watto.html": {
