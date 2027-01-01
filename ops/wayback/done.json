@@ -123042,17 +123042,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2017-endor-michael-erisman-day-2-ds-combat-racing.html": {
-  "capture": "https://web.archive.org/web/20261231162111/https://swccg.com/snapshots/pc/2017-endor-michael-erisman-day-2-ds-combat-racing.html",
-  "dead_capture": "https://web.archive.org/web/20261231162111/https://swccg.com/snapshots/pc/2017-endor-michael-erisman-day-2-ds-combat-racing.html",
+  "capture": "https://web.archive.org/web/20270101181739/https://swccg.com/snapshots/pc/2017-endor-michael-erisman-day-2-ds-combat-racing.html",
   "job_id": "spn2-9a662c7c2a6fa610b4b6fb56d2a44d25bc30e67c",
-  "last": "2027-01-01T16:06:04Z",
+  "last": "2027-01-01T18:20:08Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:36:04Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T18:20:08Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2017-european-championships.html": {
@@ -128037,17 +128035,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-phil-aasen-ds-map.html": {
-  "capture": "https://web.archive.org/web/20261231162205/https://swccg.com/snapshots/pc/2019-nac-day-1-phil-aasen-ds-map.html",
-  "dead_capture": "https://web.archive.org/web/20261231162205/https://swccg.com/snapshots/pc/2019-nac-day-1-phil-aasen-ds-map.html",
+  "capture": "https://web.archive.org/web/20270101181832/https://swccg.com/snapshots/pc/2019-nac-day-1-phil-aasen-ds-map.html",
   "job_id": "spn2-87bc5d3c7b0900077c88f8f3bde785254b527eea",
-  "last": "2027-01-01T16:05:59Z",
+  "last": "2027-01-01T18:20:11Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:35:59Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T18:20:11Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-ryan-jellison-ds-coruscant-crv-tanks.html": {
@@ -128814,14 +128810,16 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-brian-fred-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261231181410/https://swccg.com/snapshots/pc/2020-mpc-day-1-brian-fred-ds-aobs.html",
+  "dead_capture": "https://web.archive.org/web/20261231181410/https://swccg.com/snapshots/pc/2020-mpc-day-1-brian-fred-ds-aobs.html",
   "job_id": "spn2-f86690247d07d0e11fa29b78223318194db7df96",
-  "last": "2026-12-31T18:19:16Z",
+  "last": "2027-01-01T17:50:16Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T18:19:16Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T18:20:16Z",
+   "method": "strict",
+   "reason": "redirects to another capture 20261227031557 (no capture at 20261231181410)"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-cal-aldred-ds-tdigwatt.html": {
@@ -129115,11 +129113,15 @@
   "job_id": "spn2-00c5cac460291818b2d88a71517f20283ed1596f",
   "last": "2026-12-31T18:02:58Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T18:02:58Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T18:07:27Z",
+   "bytes": 7120839,
+   "capture_id": "https://web.archive.org/web/20261231180101id_/https://swccg.com/snapshots/pc/2020-mpc-day-1-ryan-sersen-ls-trm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "bae127cf0d049d1ea18b2dd1ce4c126b62e3d3fd2e047aeed9cf651bf60e4077"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-scott-lingrell-ds-bespin-crv.html": {
@@ -133480,11 +133482,15 @@
   "job_id": "spn2-b463de8a1cc5b43f3066d9e2d16efc737d843738",
   "last": "2026-12-31T18:02:46Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T18:02:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T18:21:20Z",
+   "bytes": 7121055,
+   "capture_id": "https://web.archive.org/web/20261231175608id_/https://swccg.com/snapshots/pc/2021-bespin-regional-sam-tashima-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b8eaa0553a2c4eff5d7b4c24f9b5133951590ae4092e1e9bbf8c9b36144bf3ec"
   }
  },
  "https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ds-map.html": {
@@ -134299,17 +134305,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html": {
-  "capture": "https://web.archive.org/web/20261231160833/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html",
-  "dead_capture": "https://web.archive.org/web/20261231160833/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html",
+  "capture": "https://web.archive.org/web/20270101180413/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ds-sycfa.html",
   "job_id": "spn2-823e25c0e1f3f7f348b1e7ddecba6ee52b07b691",
-  "last": "2027-01-01T15:44:28Z",
+  "last": "2027-01-01T18:07:01Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:14:28Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T18:07:01Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-nick-gorski-ls-endor-chief-chirpas-hut-ltww.html": {
@@ -134793,11 +134797,15 @@
   "job_id": "spn2-c3b2945649fc76b8f3ac780ddb7958460ce68bd3",
   "last": "2026-12-31T18:02:54Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T18:02:54Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T18:20:55Z",
+   "bytes": 7120870,
+   "capture_id": "https://web.archive.org/web/20261231175911id_/https://swccg.com/snapshots/pc/2021-tatooine-regionals-adam-bott-ds-bhbm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "baaf3b09a9e5234e75ad4b31dac66b55d011f4ad2932cea4b22e6c3eec2e5a2f"
   }
  },
  "https://swccg.com/snapshots/pc/2021-tatooine-regionals-danny-lamar-ds-combat.html": {
@@ -135941,17 +135949,12 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261231160704/https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20261231160704/https://swccg.com/snapshots/pc/2021-us-nationals-keegan-heilman-ls-qmc.html",
+  "error": "error:job-failed",
   "job_id": "spn2-e14488c57a65c66622f274eca3945e9dddab85f1",
-  "last": "2027-01-01T15:44:33Z",
+  "last": "2027-01-01T18:06:58Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T16:14:33Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-kevin-shannon-ds-isb.html": {
   "capture": "https://web.archive.org/web/20261230132404/https://swccg.com/snapshots/pc/2021-us-nationals-kevin-shannon-ds-isb.html",
@@ -136289,17 +136292,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html": {
-  "capture": "https://web.archive.org/web/20261231160526/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
-  "dead_capture": "https://web.archive.org/web/20261231160526/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
+  "capture": "https://web.archive.org/web/20270101175859/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
   "job_id": "spn2-2242244f60298372e6bc29faa90742cca14ce999",
-  "last": "2027-01-01T15:44:38Z",
+  "last": "2027-01-01T18:06:53Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T16:14:38Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T18:06:53Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-steve-harpster-ls-ltww-mains.html": {
@@ -136307,11 +136308,15 @@
   "job_id": "spn2-4faa2fb34011cb9a51053e005d5f0a8ebad1bb2a",
   "last": "2026-12-31T18:02:51Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T18:02:51Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T18:21:09Z",
+   "bytes": 7121000,
+   "capture_id": "https://web.archive.org/web/20261231175702id_/https://swccg.com/snapshots/pc/2021-us-nationals-steve-harpster-ls-ltww-mains.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "b9c0585ffffdf87ff96b58bedab1dc01d3b8d681e870aef0d2a1aa6cd8c7d783"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-vikram-bali-ds-eops.html": {
@@ -144478,17 +144483,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ds-bhbm.html": {
-  "capture": "https://web.archive.org/web/20261231170642/https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ds-bhbm.html",
-  "dead_capture": "https://web.archive.org/web/20261231170642/https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ds-bhbm.html",
+  "capture": "https://web.archive.org/web/20270101181518/https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ds-bhbm.html",
   "job_id": "spn2-147add58e2b21790f00635afcb3aeb486160c80b",
-  "last": "2027-01-01T16:53:25Z",
+  "last": "2027-01-01T18:20:04Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T17:23:25Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T18:20:04Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-justin-miyashiro-ls-legend.html": {
