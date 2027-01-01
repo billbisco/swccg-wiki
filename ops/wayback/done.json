@@ -127579,11 +127579,15 @@
   "job_id": "spn2-6e9e9eb257e09863d19b589de3da4555f4b7282f",
   "last": "2026-12-31T04:03:59Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T04:03:59Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:02:23Z",
+   "bytes": 7120724,
+   "capture_id": "https://web.archive.org/web/20261231040019id_/https://swccg.com/snapshots/pc/2019-nac-day-1-greg-shaw-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "64421c54dd0d46994ab434fdb0e79d0ab01eed162ef17e8335af273025ec999f"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-jan-berueda-ds-court.html": {
@@ -128133,14 +128137,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20261231035834/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
+  "dead_capture": "https://web.archive.org/web/20261231035834/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
   "job_id": "spn2-a4366f0b2953d5594c010f94413c91cdce06d53c",
-  "last": "2026-12-31T04:03:54Z",
+  "last": "2027-01-01T13:32:28Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T04:03:54Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:02:28Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-joe-olson-ds-aobs.html": {
@@ -128480,14 +128486,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html": {
   "capture": "https://web.archive.org/web/20261231040209/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
+  "dead_capture": "https://web.archive.org/web/20261231040209/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
   "job_id": "spn2-855357a6ee64ad355ff3a877bf6be2e816858a4e",
-  "last": "2026-12-31T04:04:02Z",
+  "last": "2027-01-01T13:32:10Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T04:04:02Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:02:10Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-kyle-krueger-ls-trm.html": {
@@ -128620,12 +128628,15 @@
   "job_id": "spn2-db582f668fa3c5aa2f7a0bda50c9631065999a6f",
   "last": "2026-12-31T04:19:55Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2027-01-01T04:44:43Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2019-worlds-day-2-tom-kelly-ls-oa.html"
+   "at": "2027-01-01T14:02:05Z",
+   "bytes": 7120754,
+   "capture_id": "https://web.archive.org/web/20261231041349id_/https://swccg.com/snapshots/pc/2019-worlds-day-2-tom-kelly-ls-oa.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "5f83417e2db18d8a6e6292c34802ecff6db8dbe88ffb83cd40d7f207827c6783"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-3-bryan-mischke-ds-map.html": {
@@ -133221,17 +133232,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html": {
-  "capture": "https://web.archive.org/web/20261231103020/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
-  "dead_capture": "https://web.archive.org/web/20261231103020/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
+  "capture": "https://web.archive.org/web/20270101135722/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
   "job_id": "spn2-9968ff748af9ece25721954a9078d32b24332032",
-  "last": "2027-01-01T13:08:57Z",
+  "last": "2027-01-01T14:00:46Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:38:57Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:00:46Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ls-hitco.html": {
@@ -135007,17 +135016,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html": {
-  "capture": "https://web.archive.org/web/20261231050107/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
-  "dead_capture": "https://web.archive.org/web/20261231050107/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
+  "capture": "https://web.archive.org/web/20270101135539/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
   "job_id": "spn2-aa716d7b48aa419eccdbde4ce7fbb8b89d204193",
-  "last": "2027-01-01T13:21:17Z",
+  "last": "2027-01-01T14:00:42Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:51:17Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:00:42Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html": {
@@ -135184,12 +135191,15 @@
   "job_id": "spn2-f3ac9dc3988b6deb4dcda0a63ffc06dd1048a39e",
   "last": "2026-12-31T04:20:06Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T04:29:11Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ds-map.html"
+   "at": "2027-01-01T14:01:07Z",
+   "bytes": 7120718,
+   "capture_id": "https://web.archive.org/web/20261231041653id_/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ds-map.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "65abc15a295a844a39911a48c15b84744512e1b4b60cd32d195ee567be93e62e"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html": {
@@ -135537,14 +135547,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20261231044620/https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html",
+  "dead_capture": "https://web.archive.org/web/20261231044620/https://swccg.com/snapshots/pc/2021-us-nationals-jan-westergard-ls-ltww-mains.html",
   "job_id": "spn2-9f8b3a0254bb9fbe28a31f56ae4383be7c582647",
-  "last": "2026-12-31T04:52:05Z",
+  "last": "2027-01-01T13:30:53Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 3,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T04:52:05Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:00:53Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jason-riendeau-ds-cct.html": {
@@ -135826,12 +135838,15 @@
   "job_id": "spn2-f4c8aa6d0b7d298849fbfc273d143a59838d596e",
   "last": "2026-12-31T03:47:58Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T03:57:29Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ls-old-allies.html"
+   "at": "2027-01-01T14:03:41Z",
+   "bytes": 7120859,
+   "capture_id": "https://web.archive.org/web/20261231034605id_/https://swccg.com/snapshots/pc/2021-us-nationals-lee-edwards-ls-old-allies.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "636d5c08844d7cd05f672b3366bb9123817c35c82d5cdde2a468815a606a9b0b"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-lenny-rubin-ds-cct.html": {
@@ -136136,11 +136151,15 @@
   "job_id": "spn2-f891feb89c0b5753a1181ef534e85111c44c6695",
   "last": "2026-12-31T04:03:49Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T04:03:49Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T14:03:15Z",
+   "bytes": 7120968,
+   "capture_id": "https://web.archive.org/web/20261231035650id_/https://swccg.com/snapshots/pc/2021-us-nationals-vikram-bali-ls-trm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "63e8d7b66747bbffaf5be5cacd65424dac87cb8820e2d664b2d17c53055446e0"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ds-ds2-throne-room-ssa.html": {
@@ -176780,17 +176799,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html": {
-  "capture": "https://web.archive.org/web/20261231103054/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
-  "dead_capture": "https://web.archive.org/web/20261231103054/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
+  "capture": "https://web.archive.org/web/20270101135904/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
   "job_id": "spn2-12f0298a722ba2b532f294af7c334bed3ed8a155",
-  "last": "2027-01-01T13:08:53Z",
+  "last": "2027-01-01T14:00:50Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:38:53Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T14:00:50Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html": {
