@@ -9,8 +9,8 @@ const card={label:'Example',state:'1101_1:PC-E2',language:'en',slip:'slip.png',r
 const messages={original:'Original',remastered:'Remastered',group:'Card image',setting:'Card images',save:'Save default',saved:'Saved',failed:'Save failed'};
 function portrait(file){return `<div class="card-portrait"><a href="/wiki/File:${file}"><img src="/images/${file}"></a></div>`;}
 function markup(key='example'){return `<div class="card-rail">${portrait('original.gif')}${portrait('remaster.webp')}${portrait('slip.png')}<div class="card-image-note"><span class="swccg-card-image-marker" data-card-image-key="${key}"></span></div><table class="card-infobox"><caption>Info</caption></table></div><p class="game-text">Exact selected publication text</p>`;}
-async function fixture({guest='original',account,invalidAccount,failRead,failWrite,failLoad,legacyThenables,blockStorage,screenWidth,settingsPage=false,cardPanel=true,words=messages,definition=card}={}){
- const dom=new JSDOM(`<meta name="viewport" content="width=1120"><div class="mw-parser-output">${cardPanel?markup():''}${settingsPage?'<div class="swccg-card-image-preferences-target"></div>':''}</div>`,{url:'https://wiki.swccg.com/wiki/Example'});const w=dom.window;
+async function fixture({guest='original',account,invalidAccount,failRead,failWrite,failLoad,legacyThenables,blockStorage,screenWidth,settingsPage=false,cardPanel=true,panel=markup(),words=messages,definition=card}={}){
+ const dom=new JSDOM(`<meta name="viewport" content="width=1120"><div class="mw-parser-output">${cardPanel?panel:''}${settingsPage?'<div class="swccg-card-image-preferences-target"></div>':''}</div>`,{url:'https://wiki.swccg.com/wiki/Example'});const w=dom.window;
  if(screenWidth)Object.defineProperty(w.screen,'width',{value:screenWidth});
  const cfg={wgUserName:account?'TestBot':null,swccgCardImagePilot:{cards:{example:structuredClone(definition)},messages:words,settingsPage}};
  const calls=[];let value=invalidAccount||account;let guestValue=guest;
@@ -226,4 +226,20 @@ test('article image rails, unknown files and non-table images are never touched 
 });
 test('a viewer page with thumbnails swaps its table thumbnails and keeps the article viewer',async()=>{
  const f=await consumerFixture({messages,body:setTable});assert.match(f.doc.getElementById('t200').getAttribute('src'),/Holotable/);f.close();
+});
+/* Pages whose first picture is the remastered card */
+const leading=`<div class="card-rail">${portrait('remaster.webp')}<div class="card-image-caption">Remastered card</div>${portrait('slip.png')}${portrait('original.gif')}<div class="card-image-note"><span class="swccg-card-image-marker" data-card-image-key="example"></span></div><table class="card-infobox"><caption>Info</caption></table></div>`;
+test('a page that leads with the remaster opens on it: card, caption, buttons, slip',async()=>{
+ for(const options of [{guest:null},{account:'original'},{account:'remastered'},{blockStorage:true}]){
+  const f=await fixture({...options,panel:leading});assert.equal(selected(f),'/images/remaster.webp');
+  const order=[...f.doc.querySelector('.card-rail').children].map(e=>e.className.split(' ')[0]||e.tagName);
+  assert.deepEqual(order,['swccg-card-image-stage','card-image-caption','swccg-card-image-choices','card-portrait','card-image-note','card-infobox']);
+  const slip=f.doc.querySelector('.card-rail > .card-portrait');assert.equal(slip.hidden,false);assert.ok(slip.querySelector('img[src="/images/slip.png"]'));
+  const caption=f.doc.querySelector('.card-image-caption');assert.equal(caption.hidden,false);
+  button(f,'Original').click();assert.equal(selected(f),'/images/original.gif');assert.equal(caption.hidden,true);assert.equal(slip.hidden,false);
+  button(f,'Remastered').click();assert.equal(caption.hidden,false);f.close();
+ }
+});
+test('a guest who saved Original keeps it on a page that leads with the remaster',async()=>{
+ const f=await fixture({guest:'original',panel:leading});assert.equal(selected(f),'/images/original.gif');assert.equal(f.doc.querySelector('.card-image-caption').hidden,true);f.close();
 });
