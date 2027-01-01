@@ -123004,11 +123004,15 @@
   "job_id": "spn2-3b045eb5c42765b2820b4f5392b3b9b079c25b40",
   "last": "2026-12-31T10:32:19Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T10:32:19Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:39:11Z",
+   "bytes": 7120532,
+   "capture_id": "https://web.archive.org/web/20261231102743id_/https://swccg.com/snapshots/pc/2017-endor-day-1-phil-aasen-ds.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "77e164aac7564dbedae35151398793cc02b1c513e7cbab874922e05e8d958549"
   }
  },
  "https://swccg.com/snapshots/pc/2017-endor-day-2-mike-french-ds-tto.html": {
@@ -127846,12 +127850,15 @@
   "job_id": "spn2-41b46e7b853696ff4e2b3d0ae7f7f8592737f6bf",
   "last": "2026-12-31T05:24:38Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T09:19:11Z",
-   "defer": "manpc",
-   "error": "no complete answer in 105 s: https://swccg.com/snapshots/pc/2019-nac-day-1-michael-pistone-ls-trm.html"
+   "at": "2027-01-01T13:41:51Z",
+   "bytes": 7120723,
+   "capture_id": "https://web.archive.org/web/20261231051700id_/https://swccg.com/snapshots/pc/2019-nac-day-1-michael-pistone-ls-trm.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6c6550a0b01818cc6c4b32881ecb26e53c21acfb3a88f6662c59d46c8f73937a"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-michael-richards-ds-tdigwatt.html": {
@@ -127869,17 +127876,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html": {
-  "capture": "https://web.archive.org/web/20261231105854/https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html",
-  "dead_capture": "https://web.archive.org/web/20261231105854/https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html",
+  "capture": "https://web.archive.org/web/20270101133520/https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html",
   "job_id": "spn2-fb2078c6814f0b353ebaf22794010dc90cdf7942",
-  "last": "2027-01-01T12:58:30Z",
+  "last": "2027-01-01T13:38:45Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:28:30Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:38:45Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-mitch-nieland-ds-hunt-down-racing.html": {
@@ -128553,14 +128558,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html": {
   "capture": "https://web.archive.org/web/20261231101503/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
+  "dead_capture": "https://web.archive.org/web/20261231101503/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
   "job_id": "spn2-e1e46a55e6c19624a142a1bca2e30da50a3ad3bc",
-  "last": "2026-12-31T10:16:39Z",
+  "last": "2027-01-01T13:09:16Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T10:16:39Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:39:16Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html": {
@@ -133213,14 +133220,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html": {
   "capture": "https://web.archive.org/web/20261231103020/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
+  "dead_capture": "https://web.archive.org/web/20261231103020/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
   "job_id": "spn2-9968ff748af9ece25721954a9078d32b24332032",
-  "last": "2026-12-31T10:32:28Z",
+  "last": "2027-01-01T13:08:57Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T10:32:28Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:38:57Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ls-hitco.html": {
@@ -133338,17 +133347,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html": {
-  "capture": "https://web.archive.org/web/20261231104523/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20261231104523/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
+  "capture": "https://web.archive.org/web/20270101133425/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
   "job_id": "spn2-f5678cac3d985b49061c5bda917cd1984f1d4764",
-  "last": "2027-01-01T12:59:20Z",
+  "last": "2027-01-01T13:38:42Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:29:20Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:38:42Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html": {
@@ -133466,11 +133473,15 @@
   "job_id": "spn2-908f7347388b4573a570bd051d73bd0fc52e7f66",
   "last": "2026-12-31T10:16:33Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T10:16:33Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:39:44Z",
+   "bytes": 7121106,
+   "capture_id": "https://web.archive.org/web/20261231101346id_/https://swccg.com/snapshots/pc/2021-corellia-regionals-matt-carulli-ls-communing-qui-gon.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "768295d8c97e164e2ea5b94224a051f97b7252a9786e77a643b3358396e51aa8"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-amar-banger-ds-invasion.html": {
@@ -134900,17 +134911,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html": {
-  "capture": "https://web.archive.org/web/20261231110235/https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html",
-  "dead_capture": "https://web.archive.org/web/20261231110235/https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html",
+  "capture": "https://web.archive.org/web/20270101133703/https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html",
   "job_id": "spn2-8c38b445da01c96aee21652bf2256c6fa9c79262",
-  "last": "2027-01-01T12:57:50Z",
+  "last": "2027-01-01T13:38:49Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:27:50Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:38:49Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ds-hunt-down.html": {
@@ -135130,14 +135139,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261231102752/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
+  "dead_capture": "https://web.archive.org/web/20261231102752/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
   "job_id": "spn2-d68f15a16997bcfe539c9777aedd71c0074780bb",
-  "last": "2026-12-31T10:32:23Z",
+  "last": "2027-01-01T13:09:02Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T10:32:23Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:39:02Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html": {
@@ -135292,12 +135303,15 @@
   "job_id": "spn2-81de0066c0930508d7d5bec1c00423b924b9bb65",
   "last": "2026-12-31T05:40:08Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T09:03:56Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-us-nationals-day-2-hayes-hunter-ls-no-idea.h"
+   "at": "2027-01-01T13:40:53Z",
+   "bytes": 7121013,
+   "capture_id": "https://web.archive.org/web/20261231053756id_/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-hayes-hunter-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6e8e359122f79db42154c5cf8f7de190bb774d3c04840f5e024edef7e0db2a4c"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-joe-olson-ls-no-idea.html": {
@@ -135420,14 +135434,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html": {
   "capture": "https://web.archive.org/web/20261231101115/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html",
+  "dead_capture": "https://web.archive.org/web/20261231101115/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html",
   "job_id": "spn2-924cee5d14b2c7daf907efbbd3828f012c4d395d",
-  "last": "2026-12-31T10:16:19Z",
+  "last": "2027-01-01T13:10:34Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 3,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T10:16:19Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:40:34Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ls-ltww-mains.html": {
@@ -158920,11 +158936,15 @@
   "job_id": "spn2-e4bba3db3d993f88ba601982824401ba8ba149dd",
   "last": "2026-12-31T10:16:27Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 2,
   "verify": {
-   "at": "2026-12-31T10:16:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:40:29Z",
+   "bytes": 7120754,
+   "capture_id": "https://web.archive.org/web/20261231101231id_/https://swccg.com/snapshots/pc/2023-worlds-day-2-casey-anis-ds-hunt-down.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "709f1ee905f95b34478a81df6752ba02ce75e6e00188e136a5a631e7c1928b30"
   }
  },
  "https://swccg.com/snapshots/pc/2023-yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html": {
@@ -176748,14 +176768,16 @@
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html": {
   "capture": "https://web.archive.org/web/20261231103054/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
+  "dead_capture": "https://web.archive.org/web/20261231103054/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
   "job_id": "spn2-12f0298a722ba2b532f294af7c334bed3ed8a155",
-  "last": "2026-12-31T10:32:32Z",
+  "last": "2027-01-01T13:08:53Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T10:32:32Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:38:53Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html": {
