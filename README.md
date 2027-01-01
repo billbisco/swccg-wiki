@@ -18,6 +18,7 @@ See `LICENSE` and `NOTICE`.
 | --- | --- |
 | `pages/` | Encyclopedia wikitext (the backup) |
 | `tools/dump_live.py` | Pulls current article text from wiki.swccg.com |
+| `tools/word_copies.py` | Compares the card words on set pages and in errata tables with the card pages; read only |
 | `.github/workflows/sync-from-live.yml` | Nightly at 08:17 UTC / 04:17 America/Caracas (and on-demand) dump → commit |
 | `chrome/` | Shared site header/footer |
 | `encyclopedia/` | Championship 60 transcribes (sheet emails redacted) |
