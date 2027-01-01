@@ -82,6 +82,8 @@ class SwccgChrome {
 		}
 		$pageTitle = $title->getPrefixedText() . ' - SWCCG Wiki';
 		$canonical = $title->getFullURL();
+		// The revision on the screen: a visitor sees the reviewed one, and its text may not come from a pending edit.
+		$rev = (int)$out->getRevisionId();
 		self::prop( $out, 'og:type', 'website' );
 		self::prop( $out, 'og:site_name', 'SWCCG Wiki' );
 		self::prop( $out, 'og:title', $pageTitle );
@@ -91,16 +93,17 @@ class SwccgChrome {
 			'<meta name="twitter:card" content="summary_large_image" />'
 		);
 
-		$desc = self::pageDescription( $title );
+		$desc = self::pageDescription( $title, $rev );
 		if ( $desc !== '' ) {
 			self::prop( $out, 'og:description', $desc );
+			$out->addMeta( 'description', $desc );
 			$out->addHeadItem(
 				'twitter:description',
 				'<meta name="twitter:description" content="' . htmlspecialchars( $desc, ENT_QUOTES ) . '" />'
 			);
 		}
 
-		$img = self::cardImage( $title );
+		$img = self::cardImage( $title, $rev );
 		if ( $img ) {
 			self::prop( $out, 'og:image', $img['url'] );
 			if ( !empty( $img['width'] ) ) {
@@ -123,26 +126,98 @@ class SwccgChrome {
 		);
 	}
 
-	private static function pageDescription( $title ): string {
-		$text = self::wikitext( $title );
-		if ( $text !== '' && preg_match( '/\|lore=([^\n]+)/', $text, $m ) ) {
-			$lore = trim( $m[1] );
-			$lore = preg_replace( '/\[\[([^|\]]+)\|([^\]]+)\]\]/', '$2', $lore );
-			$lore = preg_replace( '/\[\[([^\]]+)\]\]/', '$1', $lore );
-			$lore = preg_replace( "/''+/", '', $lore );
-			$lore = trim( $lore );
-			if ( $lore !== '' ) {
-				if ( strlen( $lore ) > 240 ) {
-					$lore = substr( $lore, 0, 237 ) . '...';
-				}
-				return $lore;
-			}
-		}
-		return $title->getText() . ' â€” Star Wars CCG card on SWCCG Wiki.';
+	private static function pageDescription( $title, int $rev ): string {
+		return self::describe( self::wikitext( $title, $rev ), $title->inNamespace( NS_MAIN ) ? $title->getText() : $title->getPrefixedText() );
 	}
 
-	private static function cardImage( $title ): ?array {
-		$text = self::wikitext( $title );
+	/**
+	 * One or two sentences about a page for link previews and search engines: what a card does,
+	 * who played a deck, or the first paragraph of an article.
+	 */
+	public static function describe( string $text, string $name ): string {
+		if ( $name === 'Main Page' ) {
+			return 'The encyclopedia of the Star Wars Customizable Card Game, from 1995 to today: every card and set, how to play, decklists and tournaments.';
+		}
+		$d = '';
+		if ( preg_match( '/^\{\{Card\s*$/m', $text ) ) {
+			$f = [];
+			foreach ( [ 'side', 'type', 'set', 'game_text', 'lore' ] as $k ) {
+				$f[$k] = preg_match( '/^\|' . $k . '=([^\n]*(?:\n(?![|}])[^\n]*)*)/m', $text, $m ) ? self::plain( $m[1] ) : '';
+			}
+			$kind = trim( $f['side'] . ' ' . $f['type'] );
+			$d = $kind === '' ? '' : $kind . ( $f['set'] === '' ? '' : ' from ' . $f['set'] ) . '. ';
+			$d .= $f['game_text'] !== '' ? $f['game_text'] : $f['lore'];
+		} else {
+			$body = preg_split( '/^==/m', self::unbox( $text ), 2 )[0];
+			foreach ( preg_split( '/\n\s*\n|\n(?=[*#:;])/', $body ) as $part ) {
+				if ( preg_match( '/^\s*[*#:;|{!=]/', $part ) ) {
+					continue;
+				}
+				$d = self::plain( $part );
+				if ( mb_strlen( $d ) >= 25 ) {
+					break;
+				}
+			}
+			if ( mb_strlen( $d ) < 25 ) {
+				$d = self::describeDeck( $text );
+			}
+		}
+		$d = trim( $d );
+		if ( mb_strlen( $d ) < 25 ) {
+			$d = $name . ' on the SWCCG Wiki, the encyclopedia of the Star Wars Customizable Card Game.';
+		}
+		if ( mb_strlen( $d ) > 240 ) {
+			$d = preg_replace( '/[\s,;:(–—-]+\S*$/u', '', mb_substr( $d, 0, 239 ) ) . '…';
+		}
+		return $d;
+	}
+
+	/** "Dark Side deck played by ... at ..." from the Deck info list of a page without an introduction. */
+	private static function describeDeck( string $text ): string {
+		$f = [];
+		foreach ( [ 'Player', 'Event', 'Stage', 'Side', 'Starting Card' ] as $k ) {
+			$f[$k] = preg_match( "/^\*\s*'''" . $k . ":'''([^\n]*)/m", $text, $m ) ? self::plain( $m[1] ) : '';
+		}
+		if ( $f['Player'] === '' && $f['Event'] === '' ) {
+			return '';
+		}
+		return ( $f['Side'] === '' ? 'Star Wars CCG' : $f['Side'] . ' Side' ) . ' deck'
+			. ( $f['Player'] === '' ? '' : ' played by ' . $f['Player'] )
+			. ( $f['Event'] === '' ? '' : ' at the ' . $f['Event'] )
+			. ( $f['Stage'] === '' ? '' : ' (' . $f['Stage'] . ')' )
+			. ( !preg_match( '/\w/', $f['Starting Card'] ) ? '' : ', starting with ' . $f['Starting Card'] ) . '. Full decklist.';
+	}
+
+	/** Wikitext without comments, references, files, templates and tables (nested ones too). */
+	private static function unbox( string $t ): string {
+		$t = preg_replace( [ '/<!--.*?-->/s', '/<ref[^>]*\/>/', '/<ref[^>]*>.*?<\/ref>/s', '/<gallery.*?<\/gallery>/s' ], '', $t ) ?? '';
+		$t = str_replace( '{{!}}', '|', $t );
+		$t = preg_replace( '/\{\{CardLink\|[^{}]*\|label=([^{}|]*)\}\}/', '$1', $t ) ?? $t;
+		$t = preg_replace( '/\{\{CardLink\|([^{}|]*)[^{}]*\}\}/', '$1', $t ) ?? $t;
+		for ( $i = 0; $i < 12; $i++ ) {
+			$n = preg_replace( [ '/\{\{[^{}]*\}\}/', '/^\{\|(?:(?!^\{\|).)*?^\|\}/ms',
+				'/\[\[(?:File|Image|Category):(?:[^\[\]]|\[\[[^\[\]]*\]\]|\[[^\[\]]*\])*\]\]/i' ], '', $t );
+			if ( $n === null || $n === $t ) {
+				break;
+			}
+			$t = $n;
+		}
+		return $t;
+	}
+
+	/** The words a reader sees: links show their label, no markup. */
+	private static function plain( string $t ): string {
+		$t = self::unbox( $t );
+		$t = preg_replace( [ '/\[\[[^\[\]|]*\|([^\[\]]*)\]\]/', '/\[\[([^\[\]]*)\]\]/', '/\[(?:https?:)?\/\/\S+ ([^\[\]]*)\]/', '/\[(?:https?:)?\/\/\S+\]/' ],
+			[ '$1', '$1', '$1', '' ], $t ) ?? '';
+		$t = preg_replace( "/'{2,}/", '', $t );
+		$t = preg_replace( [ '/<br\s*\/?>/i', '/<[^>]*>/', '/__[A-Z]+__/' ], [ ' ', '', '' ], $t ) ?? '';
+		$t = html_entity_decode( $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		return trim( preg_replace( [ '/\s+/u', '/\(\s+/u', '/\s+([.,;:)])/u' ], [ ' ', '(', '$1' ], $t ) ?? '' );
+	}
+
+	private static function cardImage( $title, int $rev ): ?array {
+		$text = self::wikitext( $title, $rev );
 		if ( $text === '' || !preg_match( '/\|image=([^\n|]+)/', $text, $m ) ) {
 			return null;
 		}
@@ -166,11 +241,15 @@ class SwccgChrome {
 		];
 	}
 
-	private static function wikitext( $title ): string {
+	private static function wikitext( $title, int $rev ): string {
 		try {
 			$services = MediaWiki\MediaWikiServices::getInstance();
-			$page = $services->getWikiPageFactory()->newFromTitle( $title );
-			$content = $page->getContent();
+			$shown = $rev ? $services->getRevisionLookup()->getRevisionById( $rev ) : null;
+			if ( $shown && $shown->getPageId() === $title->getArticleID() ) {
+				$content = $shown->getContent( MediaWiki\Revision\SlotRecord::MAIN );
+			} else {
+				$content = $services->getWikiPageFactory()->newFromTitle( $title )->getContent();
+			}
 			if ( !$content || !method_exists( $content, 'getText' ) ) {
 				return '';
 			}
