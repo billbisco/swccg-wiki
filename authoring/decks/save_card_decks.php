@@ -1,8 +1,9 @@
 <?php
-// Saves generated pages of the "Decks" section, run by publish_card_decks.py inside the wiki's container (CARD-DECKS.md).
+// Saves generated pages: the "Decks" section (publish_card_decks.py, CARD-DECKS.md) and the infobox data of the card articles
+// (../infobox_daily/refresh.py). Runs inside the wiki's container.
 // stdin: one JSON object a line, {"title", "text", "base": the revision the text replaces, 0 for a new page}. A page that has another
 // revision by now is left alone. stdout: one JSON object a line, {"title", "result": "saved" | "same" | "changed meanwhile" | an error, "revid"}.
-// Kept out of Recent Changes; reviewed at once, so that signed-out readers get the new text too.
+// Reviewed at once, so that signed-out readers get the new text too. Data pages are kept out of Recent Changes; an edit of an article is shown.
 use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Revision\SlotRecord;
@@ -12,6 +13,11 @@ use Wikimedia\Rdbms\IDBAccessObject;
 require_once "/var/www/html/maintenance/Maintenance.php";
 
 class SaveCardDecks extends Maintenance {
+	// Data pages, and the addresses that GEMP uses for cards.
+	private const DATA = '#^(Template:Card (decks(/data/\d+)?|(characteristic|capacity|group)/data/[A-Z0])|Card:\d+_\d+[a-z0-9]*)$#';
+	// In an article: only the generated table of a card group.
+	private const TABLE = '#\{\| class="wikitable sortable card-group(-permanent)?"\n.*?\n\|\}#s';
+
 	public function __construct() {
 		parent::__construct();
 		$this->addOption( 'user', 'account that saves', true, true );
@@ -20,9 +26,10 @@ class SaveCardDecks extends Maintenance {
 
 	private function save( array $row, $user ): array {
 		$title = Title::newFromText( $row['title'] );
-		if ( !$title || !preg_match( '#^Template:Card decks(/data/\d+)?$#', $title->getPrefixedText() ) ) {
-			return [ 'not a page of the Decks section', 0 ];
+		if ( !$title ) {
+			return [ 'not a title', 0 ];
 		}
+		$data = (bool)preg_match( self::DATA, $title->getPrefixedText() );
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
 		$page->loadPageData( IDBAccessObject::READ_LATEST );
 		$updater = $page->newPageUpdater( $user );
@@ -30,8 +37,16 @@ class SaveCardDecks extends Maintenance {
 		if ( ( $parent ? $parent->getId() : 0 ) !== (int)$row['base'] ) {
 			return [ 'changed meanwhile', $parent ? $parent->getId() : 0 ];
 		}
+		if ( !$data ) {
+			$old = $parent ? $parent->getContent( SlotRecord::MAIN ) : null;
+			$rest = static fn ( $text ) => rtrim( preg_replace( self::TABLE, '', $text, -1, $n ) ) . "\n$n";
+			if ( !$title->inNamespace( NS_MAIN ) || !$old instanceof TextContent || !preg_match( self::TABLE, $old->getText() )
+				|| $rest( $old->getText() ) !== $rest( $row['text'] ) ) {
+				return [ 'not a generated page or table', 0 ];
+			}
+		}
 		$updater->setContent( SlotRecord::MAIN, ContentHandler::makeContent( rtrim( $row['text'] ), $title ) );
-		$updater->saveRevision( CommentStoreComment::newUnsavedComment( $this->getOption( 'summary' ) ), EDIT_FORCE_BOT | EDIT_SUPPRESS_RC );
+		$updater->saveRevision( CommentStoreComment::newUnsavedComment( $this->getOption( 'summary' ) ), EDIT_FORCE_BOT | ( $data ? EDIT_SUPPRESS_RC : 0 ) );
 		if ( !$updater->wasSuccessful() ) {
 			return [ 'not saved: ' . $updater->getStatus()->getMessage()->inLanguage( 'en' )->text(), 0 ];
 		}

@@ -34,7 +34,15 @@ def gemp_ids(root):
     ids |= set(alias)
     js = open(os.path.join(root, 'src/gemp-swccg-async/src/main/web/js/gemp-016/cards/CardImages.js'), encoding='utf-8').read()
     ids |= set(re.findall(r'["\'](\d+_\d+ai)["\']\s*:', js))
-    return ids, alias
+    return ids - closed_ids(root, ids), alias
+def closed_ids(root, ids):
+    '''ids of GEMP's own sets (5xx) that belong to a part of GEMP which is not open to players yet. Its file says "ready": false.
+    These cards have no article; once the file says true, the check asks for their addresses.'''
+    folder, sets = os.path.join(root, 'src/gemp-swccg-server/src/main/resources/story'), set()
+    for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        t = open(os.path.join(folder, f), encoding='utf-8').read()
+        if f.endswith('.json') and json.loads(t).get('ready') is False: sets |= set(re.findall(r'"(5\d\d)_\d+"', t))
+    return {i for i in ids if i.split('_')[0] in sets}
 BASE = {}      # id -> revision of its address page as read; sent with the save, so a newer edit is never overwritten
 def addresses(wk):
     '''{id: article or None when dead}, by reading the whole Card: namespace'''

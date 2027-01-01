@@ -72,7 +72,7 @@ def docker(container, args, **k):
     return r.stdout
 
 
-def save(container, pages, now, pause=1.0):
+def save(container, pages, now, pause=1.0, summary=SUMMARY):
     """Saves {title: text} and reads it back. The API purge is needed: the web server keeps its own memory of a template's newest version,
     which a save from the command line does not reach."""
     script = "/tmp/save_card_decks.php"
@@ -81,7 +81,7 @@ def save(container, pages, now, pause=1.0):
     for k in range(0, len(titles), BATCH):
         part = titles[k:k + BATCH]
         rows = "".join(json.dumps({"title": t, "text": pages[t], "base": now[t][1] if t in now else 0}) + "\n" for t in part)
-        out = docker(container, ["php", "maintenance/run.php", script, "--user", USER, "--summary", SUMMARY], input=rows)
+        out = docker(container, ["php", "maintenance/run.php", script, "--user", USER, "--summary", summary], input=rows)
         got = {d["title"]: d["result"] for d in (json.loads(l) for l in out.splitlines() if l.startswith("{"))}
         F.api(action="purge", titles="|".join(part))
         there = read_pages(part)

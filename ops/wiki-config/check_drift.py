@@ -9,6 +9,10 @@ Files are compared in a normal form: comments, blank lines and spacing do not co
 and the data volume's number are replaced by a fixed word on both sides. So a saved copy may shorten a comment and blank
 a password and still match, while a changed setting is always caught.
 
+A section of a live PHP file between "# >>> name" and "# <<< name" can be left out of the saved copy: a comment line
+"# private section <hash>" stands in its place. --hash FILE prints the hashes of a live file's sections. A change in such a
+section is caught like any other.
+
 Options for tests: --root DIR reads /opt/swccg-wiki and /var/www/swccg.com under DIR; --no-container skips the files that
 live inside the wiki container.'''
 import sys, os, re, json, hashlib, argparse, subprocess
@@ -43,11 +47,17 @@ def php_code(t):
             j = t.find('\n', i); i = n if j < 0 else j
         else: o.append(c); i += 1
     return ''.join(o)
-def normal(b, form):
-    '''list of lines that count'''
+SECTION = re.compile(r'(?ms)^# >>> ([\w-]+).*?^# <<< \1[^\n]*$')
+PRIVATE = re.compile(r'(?m)^# private section ([0-9a-f]{64})\b.*$')
+def section_hash(t): return hashlib.sha256('\n'.join(normal(t.encode(), 'php', ())).encode()).hexdigest()
+def normal(b, form, private=()):
+    '''list of lines that count. private: hashes of sections that the saved copy only names; the same section of a live file counts as its hash'''
     if form == 'exact': return None
     t = b.decode('utf-8', 'replace').replace('\r\n', '\n')
     if form == 'php':
+        if private:
+            t = SECTION.sub(lambda m: '<private %s>' % section_hash(m.group(0)) if section_hash(m.group(0)) in private else m.group(0), t)
+            t = PRIVATE.sub(r'<private \1>', t)
         t = SECRET.sub(lambda m: m.group(1) + ('<empty>' if len(m.group(2)) == 2 else '<secret>' if len(m.group(2)) > 9 else m.group(2)), php_code(t))
     else:
         t = re.sub(r'(?m)(^|\s)%s.*$' % (';' if form == 'ini' else '#'), r'\1', t)
@@ -57,8 +67,8 @@ def normal(b, form):
     lead = form == 'hash'                            # indentation matters in YAML
     ls = [(re.match(r'\s*', l).group() if lead else '') + ' '.join(l.split()) for l in t.split('\n')]
     return [l for l in ls if l.strip()]
-def entry(b, form):
-    ls = normal(b, form)
+def entry(b, form, private=()):
+    ls = normal(b, form, private)
     if ls is None: return {'sha256': hashlib.sha256(b).hexdigest(), 'lines': b.count(b'\n')}
     return {'sha256': hashlib.sha256('\n'.join(ls).encode()).hexdigest(), 'lines': len(ls)}
 def build():
@@ -69,7 +79,9 @@ def build():
                 r = os.path.relpath(os.path.join(d, f), REPO).replace(os.sep, '/')
                 if r not in NOT_LIVE and not LEFTOVER.search(r): todo.append((live + r[len(saved):], r, 'exact'))
     out = []
-    for live, saved, form in sorted(todo): out.append(dict(live=live, saved=saved, form=form, **entry(open(os.path.join(REPO, saved), 'rb').read(), form)))
+    for live, saved, form in sorted(todo):
+        b = open(os.path.join(REPO, saved), 'rb').read(); private = PRIVATE.findall(b.decode('utf-8', 'replace')) if form == 'php' else []
+        out.append(dict(live=live, saved=saved, form=form, **entry(b, form, private), **(dict(private=private) if private else {})))
     return dict(about='Made by check_drift.py --write. Do not edit by hand.', folders=[l for l, s in FOLDERS], files=out)
 def read(live, root):
     if live.startswith('container:'):
@@ -85,7 +97,7 @@ def compare(man, root, container):
         try: b = read(f['live'], root)
         except FileNotFoundError: print('MISSING on the server: %s' % f['live']); bad += 1; continue
         except (OSError, subprocess.SubprocessError): print('COULD NOT READ: %s' % f['live']); unread += 1; continue
-        e = entry(b, f['form'])
+        e = entry(b, f['form'], f.get('private', ()))
         if e['sha256'] == f['sha256']: same += 1
         else: bad += 1; print('DIFFERS: %s (saved copy %s: %d lines, live %d lines)' % (f['live'], f['saved'], f['lines'], e['lines']))
     for d in man['folders']:
@@ -97,7 +109,10 @@ def compare(man, root, container):
     return 2 if unread else 1 if bad else 0
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--write', action='store_true'); a.add_argument('--saved', action='store_true')
-    a.add_argument('--root', default=''); a.add_argument('--no-container', action='store_true'); a.add_argument('--manifest', default=MANIFEST); a = a.parse_args()
+    a.add_argument('--hash', metavar='FILE'); a.add_argument('--root', default=''); a.add_argument('--no-container', action='store_true'); a.add_argument('--manifest', default=MANIFEST); a = a.parse_args()
+    if a.hash:
+        for m in SECTION.finditer(open(a.hash, encoding='utf-8').read()): print(section_hash(m.group(0)), m.group(1))
+        return 0
     if a.write:
         m = build(); open(a.manifest, 'w').write(json.dumps(m, indent=1) + '\n'); print('%d files written to manifest.json' % len(m['files'])); return 0
     man = json.load(open(a.manifest))

@@ -7,7 +7,8 @@ from wkq import q
 
 SHOW = 12
 CATS = ['Pages with reference errors', 'Pages using duplicate arguments in template calls', 'Pages with script errors',
-        'Pages with template loops', 'Card pages with unknown parameters', 'Pages with ignored display titles']
+        'Pages with template loops', 'Card pages with unknown parameters', 'Pages with ignored display titles',
+        'Pages with broken file links']
 LISTS = [('Wantedtemplates', 'Templates that are used but do not exist'), ('Wantedcategories', 'Categories without a page'),
          ('Uncategorizedpages', 'Pages without a category'), ('DoubleRedirects', 'Redirects to a redirect'), ('BrokenRedirects', 'Redirects to a missing page')]
 FINE = {'Uncategorizedpages': {'Main Page'},                                                     # it has no category on purpose
