@@ -1,5 +1,5 @@
 import os, sys, pytest
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'remastered_cards'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'remastered_cards'))
 import remastered_cards as R
 
 E = {'page': 'Elegant Lightsaber (V)', 'set': 'S', 'remaster': ['OVS17-05-Elegant Lightsaber-remaster.webp'],
