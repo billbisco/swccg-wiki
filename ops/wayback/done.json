@@ -127623,11 +127623,15 @@
   "job_id": "spn2-3f2667f79855c54e9b7647db89a12fe6a1c2a122",
   "last": "2026-12-31T13:43:21Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T13:43:21Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:50:33Z",
+   "bytes": 7120775,
+   "capture_id": "https://web.archive.org/web/20261231132427id_/https://swccg.com/snapshots/pc/2019-nac-day-1-jerry-hsaio-ls-hitco.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "978f318dc76945b2cf5d6233e9aca011336e90f15023a28fde8801beaec672cb"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html": {
@@ -128557,17 +128561,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html": {
-  "capture": "https://web.archive.org/web/20261231101503/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
-  "dead_capture": "https://web.archive.org/web/20261231101503/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
+  "capture": "https://web.archive.org/web/20270101134650/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
   "job_id": "spn2-e1e46a55e6c19624a142a1bca2e30da50a3ad3bc",
-  "last": "2027-01-01T13:09:16Z",
+  "last": "2027-01-01T13:49:45Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:39:16Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:49:45Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html": {
@@ -133600,12 +133602,15 @@
   "job_id": "spn2-bc295f89ba06d8b550d18c0591570fc914b757a1",
   "last": "2026-12-31T04:52:23Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T05:02:28Z",
-   "defer": "manpc",
-   "error": "no complete answer in 150 s: https://swccg.com/snapshots/pc/2021-coruscant-regionals-ryan-sersen-ls-communing"
+   "at": "2027-01-01T13:52:17Z",
+   "bytes": 7121218,
+   "capture_id": "https://web.archive.org/web/20261231045016id_/https://swccg.com/snapshots/pc/2021-coruscant-regionals-ryan-sersen-ls-communing-qui-gon.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6a786cad02fdb09dd013e54a658e75ee69582ea5bea9897f8ef0320ef16d7b80"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html": {
@@ -134537,14 +134542,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html": {
   "capture": "https://web.archive.org/web/20261231132520/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html",
+  "dead_capture": "https://web.archive.org/web/20261231132520/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-justin-desai-ls-legend.html",
   "job_id": "spn2-ecd2531eafb6ed085afd2d73706177745430dd98",
-  "last": "2026-12-31T13:43:23Z",
+  "last": "2027-01-01T13:19:52Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T13:43:23Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:49:52Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-matthew-harrison-trainor-ds-cct.html": {
@@ -135001,14 +135008,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html": {
   "capture": "https://web.archive.org/web/20261231050107/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
+  "dead_capture": "https://web.archive.org/web/20261231050107/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
   "job_id": "spn2-aa716d7b48aa419eccdbde4ce7fbb8b89d204193",
-  "last": "2026-12-31T05:16:53Z",
+  "last": "2027-01-01T13:21:17Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-31T05:16:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:51:17Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html": {
@@ -135139,17 +135148,12 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20261231102752/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20261231102752/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
+  "error": "error:job-failed",
   "job_id": "spn2-d68f15a16997bcfe539c9777aedd71c0074780bb",
-  "last": "2027-01-01T13:09:02Z",
+  "last": "2027-01-01T13:49:48Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-01T13:39:02Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html": {
   "capture": "https://web.archive.org/web/20261231030924/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
@@ -135433,17 +135437,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html": {
-  "capture": "https://web.archive.org/web/20261231101115/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html",
-  "dead_capture": "https://web.archive.org/web/20261231101115/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html",
+  "capture": "https://web.archive.org/web/20270101134521/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html",
   "job_id": "spn2-924cee5d14b2c7daf907efbbd3828f012c4d395d",
-  "last": "2027-01-01T13:10:34Z",
+  "last": "2027-01-01T13:49:41Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:40:34Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-01T13:49:41Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ls-ltww-mains.html": {
@@ -136011,11 +136013,15 @@
   "job_id": "spn2-b3b47229c835a5f9f1501ea58e2f602fa4c1cb7a",
   "last": "2026-12-31T05:16:51Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T05:16:51Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:51:26Z",
+   "bytes": 7120851,
+   "capture_id": "https://web.archive.org/web/20261231050514id_/https://swccg.com/snapshots/pc/2021-us-nationals-mike-turner-ls-wys.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "6ae7e45619c25dd7d64c1148691fb28a42fd351a9d6598db2d0ddf0743108a61"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-nate-louderback-ds-bhbm.html": {
@@ -138479,12 +138485,15 @@
   "job_id": "spn2-b65fd7a4a1cf68fbee033e1fb1156ccb940fe9c4",
   "last": "2026-12-31T04:52:12Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T05:18:47Z",
-   "defer": "manpc",
-   "error": "no complete answer in 148 s: https://swccg.com/snapshots/pc/2021-yavin-4-regional-jon-mcfarland-ds-map.html"
+   "at": "2027-01-01T13:52:36Z",
+   "bytes": 7120917,
+   "capture_id": "https://web.archive.org/web/20261231044753id_/https://swccg.com/snapshots/pc/2021-yavin-4-regional-jon-mcfarland-ds-map.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "67a76731f6b93c4f7311694da98eac7dc0c5ad7cfa43b2d3d6360a31b90cbfa6"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html": {
@@ -144297,11 +144306,15 @@
   "job_id": "spn2-c961ee669f8d7aebfee7f69fca29c740d5da5e33",
   "last": "2026-12-31T13:43:20Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2026-12-31T13:43:20Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-01T13:51:12Z",
+   "bytes": 7120708,
+   "capture_id": "https://web.archive.org/web/20261231132453id_/https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ds-rops.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "9881e1239fb84b162752dbb6a56e11f2e76ae91f88c007ca4a2f52768cb13aa1"
   }
  },
  "https://swccg.com/snapshots/pc/2022-mpc-mike-damboise-ls-ebo.html": {
