@@ -103,6 +103,9 @@ def apply(text, e):
     """the page text with the remastered card shown as entry e says; the same text again when it already is"""
     if e.get('differs') and '<ref' not in e['differs']: raise Refuse('a difference from the published card needs its source')
     was = text; p = params(text); rem = [name(x) for x in e['remaster']]
+    if e.get('lead') == 'published':                          # a published picture of the whole card stays first: only the section
+        x = p.get('extra_sections', ''); rest = without_section(x)
+        return put(text, 'extra_sections', '\n' + (rest + '\n' if rest else '') + section(e))
     have = [name(p.get(s)) for s in SLOTS]; have = [x for x in have if x]
     odd = [k for k in p if p[k] and re.match(r'image\d?_(trim|crop|source|rotat)', k)]
     if odd: raise Refuse('cropped or turned picture: ' + ', '.join(odd))
