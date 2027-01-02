@@ -72911,6 +72911,12 @@
   "status": "retry",
   "tries": 1
  },
+ "https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/mazkanata.gif": {
+  "capture": "https://web.archive.org/web/20270102080205/https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/mazkanata.gif",
+  "last": "2027-01-02T08:04:28Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/rendezvouspointontatooine.gif": {
   "capture": "https://web.archive.org/web/20261228050753/https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/rendezvouspointontatooine.gif",
   "job_id": "spn2-114c46296874af25a782c2299dbd93d948c1098a",
@@ -123372,22 +123378,28 @@
   }
  },
  "https://swccg.com/snapshots/melee/jademasters.html": {
-  "capture": "https://web.archive.org/web/20261226071409/https://swccg.com/snapshots/melee/jademasters.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102075953/https://swccg.com/snapshots/melee/jademasters.html",
   "job_id": "spn2-bf22c4c3a8a8da7faf7f4b4255e588743432aab9",
-  "last": "2027-01-02T07:27:43Z",
+  "last": "2027-01-02T08:04:22Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T08:04:22Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/melee/redv.html": {
-  "capture": "https://web.archive.org/web/20261226070129/https://swccg.com/snapshots/melee/redv.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102075738/https://swccg.com/snapshots/melee/redv.html",
   "job_id": "spn2-66945de649c7216ce375305c464cf676d9b89b90",
-  "last": "2027-01-02T07:19:26Z",
+  "last": "2027-01-02T08:04:18Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T08:04:18Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/native/55effdbb1c9ba3669aec88efcd3de8a4f16fea50859a92f2b17d0ec44ec1d2c6.txt": {
   "capture": "https://web.archive.org/web/20261119145829/https://swccg.com/snapshots/native/55effdbb1c9ba3669aec88efcd3de8a4f16fea50859a92f2b17d0ec44ec1d2c6.txt",
@@ -137662,13 +137674,18 @@
  "https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20270101175859/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
   "job_id": "spn2-2242244f60298372e6bc29faa90742cca14ce999",
-  "last": "2027-01-01T18:06:53Z",
+  "last": "2027-01-02T07:55:43Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T18:06:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T07:47:11Z",
+   "bytes": 7121115,
+   "capture_id": "https://web.archive.org/web/20270101175859id_/https://swccg.com/snapshots/pc/2021-us-nationals-ryan-sersen-ls-ltww-mains.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "aa2cb78ca82894636f283764a6fc83f72edecc28c46b36600107ceabe94bc4ac"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-steve-harpster-ls-ltww-mains.html": {
