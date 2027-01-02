@@ -420,3 +420,6 @@ $wgHooks['UploadVerifyUpload'][] = static function ( $upload, $user, $props, $co
 # Two sections of the live file are kept in the private operations repository, folder wiki-settings (ops/wiki-config/README.md).
 # private section 1848d548eb2030268577e0010c2868b208dbea11ccbd529fcff9b05f360eaba1
 # private section 21c8118539fe1603180bb6147a6c7bbc6041bef0e38f63f574281a7caa72d21a
+
+# swccg-guild/work#1890 (E): pictures load when the reader scrolls to them. Errata has 1,155.
+$wgNativeImageLazyLoading = true;
