@@ -64683,9 +64683,9 @@
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
   "capture": "https://web.archive.org/web/20270102032019/https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
-  "last": "2027-01-02T10:50:05Z",
-  "status": "retry",
-  "tries": 2
+  "last": "2027-01-02T13:55:38Z",
+  "status": "pending",
+  "tries": 3
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9": {
   "capture": "https://web.archive.org/web/20270101202427/https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9",
@@ -73776,12 +73776,18 @@
   }
  },
  "https://github.com/swccgpc/holotable/commit/2f0f28b5b6fa47e28f68524abf93bcb326a93280": {
-  "capture": "",
-  "error": "error:bad-gateway",
+  "capture": "https://web.archive.org/web/20270102135301/https://github.com/swccgpc/holotable/commit/2f0f28b5b6fa47e28f68524abf93bcb326a93280",
   "job_id": "spn2-8e5c7236d3efffe3c9b16e7355392254fffd873f",
-  "last": "2026-12-27T04:49:47Z",
-  "status": "retry",
-  "tries": 1
+  "last": "2027-01-02T13:55:47Z",
+  "status": "verified",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T13:55:47Z",
+   "capture_id": "https://web.archive.org/web/20270102135301id_/https://github.com/swccgpc/holotable/commit/2f0f28b5b6fa47e28f68524abf93bcb326a93280",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
  },
  "https://github.com/swccgpc/holotable/commit/30816d1eceffdd0a07a5af277fcbcbc9fc96f665": {
   "capture": "",
@@ -130045,14 +130051,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html": {
   "capture": "https://web.archive.org/web/20270101134650/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
+  "dead_capture": "https://web.archive.org/web/20270101134650/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
   "job_id": "spn2-e1e46a55e6c19624a142a1bca2e30da50a3ad3bc",
-  "last": "2027-01-01T13:49:45Z",
+  "last": "2027-01-02T13:25:51Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T13:49:45Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:55:51Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html": {
@@ -134875,17 +134883,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html": {
-  "capture": "https://web.archive.org/web/20270101133425/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20270101133425/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
+  "capture": "https://web.archive.org/web/20270102134838/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
   "job_id": "spn2-f5678cac3d985b49061c5bda917cd1984f1d4764",
-  "last": "2027-01-02T13:14:12Z",
+  "last": "2027-01-02T13:55:31Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T13:44:12Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T13:55:31Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html": {
