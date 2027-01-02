@@ -64644,9 +64644,8 @@
   }
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622": {
-  "capture": "",
-  "job_id": "spn2-5aad798e083170c9f4d36d4f2281ca5f4541fe3b",
-  "last": "2027-01-02T02:40:37Z",
+  "capture": "https://web.archive.org/web/20270102024144/https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622",
+  "last": "2027-01-02T03:00:47Z",
   "status": "pending",
   "tries": 1
  },
@@ -71736,11 +71735,17 @@
   }
  },
  "https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Wakeelmui.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20270102024211/https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Wakeelmui.gif",
   "job_id": "spn2-91930cd95da27a6bf7a6526a4687e324921f2f3b",
-  "last": "2027-01-02T02:42:10Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2027-01-02T03:00:39Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T03:00:39Z",
+   "capture_id": "https://web.archive.org/web/20270102024211id_/https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Wakeelmui.gif",
+   "method": "strict",
+   "reason": "capture HTTP 404"
+  }
  },
  "https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Light/Large/Anakin%20Skywalker.gif": {
   "capture": "https://web.archive.org/web/20270101091317/https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Light/Large/Anakin%20Skywalker.gif",
@@ -85617,8 +85622,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/88182de5459f1ffeeb3856f4ece24e2f4c6a7437/Images-HT/starwars/Virtual22-Dark/large/palpatinegalacticemperor.gif": {
   "capture": "https://web.archive.org/web/20270102023151/https://raw.githubusercontent.com/swccgpc/holotable/88182de5459f1ffeeb3856f4ece24e2f4c6a7437/Images-HT/starwars/Virtual22-Dark/large/palpatinegalacticemperor.gif",
-  "last": "2027-01-02T02:34:49Z",
-  "status": "pending",
+  "last": "2027-01-02T03:00:48Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/88182de5459f1ffeeb3856f4ece24e2f4c6a7437/Images-HT/starwars/Virtual22-Light/large/reflection.gif": {
@@ -177045,9 +177050,10 @@
  },
  "https://swccg.com/snapshots/pc/premium1-12849beaecc8159f.html": {
   "capture": "",
+  "error": "error:job-failed",
   "job_id": "spn2-f1af7d13c207707c226834629d01d285a8ff6aed",
-  "last": "2027-01-02T02:41:40Z",
-  "status": "pending",
+  "last": "2027-01-02T03:00:40Z",
+  "status": "retry",
   "tries": 1
  },
  "https://swccg.com/snapshots/pc/remembering-devon-hubner-1978-2024-bf.html": {
@@ -293561,11 +293567,16 @@
   }
  },
  "https://www.stephenskilton.com/decktech_archives/11618/": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20270102024110/https://www.stephenskilton.com/decktech_archives/11618/",
   "job_id": "spn2-6b0264a7ee72c032d40da5090fd6b7e3b667e054",
-  "last": "2027-01-02T02:41:08Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2027-01-02T03:00:44Z",
+  "status": "ok",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T03:00:44Z",
+   "error": "capture HTTP 404"
+  },
+  "verify_tries": 1
  },
  "https://www.stephenskilton.com/decktech_archives/11639/": {
   "capture": "https://web.archive.org/web/20261214074802/https://www.stephenskilton.com/decktech_archives/11639/",
