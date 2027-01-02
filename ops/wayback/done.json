@@ -73700,6 +73700,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/commit/83cacbafbf6096e6be059d69fda34cf93fe24c68": {
+  "capture": "https://web.archive.org/web/20270102011514/https://github.com/swccgpc/holotable/commit/83cacbafbf6096e6be059d69fda34cf93fe24c68",
+  "job_id": "spn2-fa4538ac65bffa6e1c458f62a9536c04711f2bd7",
+  "last": "2027-01-02T01:20:24Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T01:20:24Z",
+   "capture_id": "https://web.archive.org/web/20270102011514id_/https://github.com/swccgpc/holotable/commit/83cacbafbf6096e6be059d69fda34cf93fe24c68",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/commit/8b233aa85d63a71da7199f011eec3b5b0b153b17": {
   "capture": "https://web.archive.org/web/20261227095112/https://github.com/swccgpc/holotable/commit/8b233aa85d63a71da7199f011eec3b5b0b153b17",
   "job_id": "spn2-27df9d44f72760e6d198144a1cd6d5a04a8aeabd",
@@ -85821,6 +85835,12 @@
    "method": "sha256",
    "sha256": "9ae94421e8e8e3afc13c656ec91b686012e2779fdfe6bbc848353eb7afcc6e5a"
   }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/b4a011ace2799d9e188578c4043193ff94a7a06c/Images-HT/starwars/Virtual16-Light/large/tarfful.gif": {
+  "capture": "https://web.archive.org/web/20270102011738/https://raw.githubusercontent.com/swccgpc/holotable/b4a011ace2799d9e188578c4043193ff94a7a06c/Images-HT/starwars/Virtual16-Light/large/tarfful.gif",
+  "last": "2027-01-02T01:20:29Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/c4b6e017fb55d6119cec8ac43512d79b4893595d/Images-HT/starwars/Virtual25-Dark/large/atm6cannon.gif": {
   "capture": "https://web.archive.org/web/20270102010445/https://raw.githubusercontent.com/swccgpc/holotable/c4b6e017fb55d6119cec8ac43512d79b4893595d/Images-HT/starwars/Virtual25-Dark/large/atm6cannon.gif",
@@ -129454,13 +129474,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html": {
-  "capture": "https://web.archive.org/web/20270101000718/https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102011242/https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html",
   "job_id": "spn2-1d23c720af34d3787489ad55af2c0bbc749150b2",
-  "last": "2027-01-02T00:38:15Z",
+  "last": "2027-01-02T01:20:07Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T01:20:07Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-chris-kelly-ls-hitco.html": {
   "capture": "https://web.archive.org/web/20261021035825/https://swccg.com/snapshots/pc/2020-mpc-day-1-chris-kelly-ls-hitco.html",
@@ -159747,14 +159770,16 @@
  },
  "https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html": {
   "capture": "https://web.archive.org/web/20270101011206/https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html",
+  "dead_capture": "https://web.archive.org/web/20270101011206/https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html",
   "job_id": "spn2-0988e73511ef454b25328261dd70f52cb774eb98",
-  "last": "2027-01-01T01:13:09Z",
+  "last": "2027-01-02T00:50:34Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T01:13:09Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T01:20:34Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2023-us-nationals-wrap-hayes-hunter-brings-home-the-trophy-bf.html": {
