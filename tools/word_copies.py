@@ -29,7 +29,7 @@ def plain(t):
     old = None
     while old != t:
         old = t
-        t = re.sub(r"\{\{\s*(?:Errata hl|Mystery)\s*\|(?:1=)?([^{}]*)\}\}", r"\1", t)
+        t = re.sub(r"\{\{\s*(?:Errata hl|Mystery)\s*\|(?:1=)?((?:[^{}]|(?<!\{)\{[^{}]*\})*)\}\}", r"\1", t)
         t = re.sub(r"\[\[(?:File|Image):[^\[\]]*\]\]", "", t)
         t = re.sub(r"\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]", r"\1", t)
     t = html.unescape(re.sub(r"<br\s*/?>|</?p>", " ", t))
@@ -43,7 +43,9 @@ def words(t):
     text after it is left out."""
     t = plain(" ".join(sides(t or "")))
     t = re.sub(r"(?<![\w'])(Light|Dark|LIGHT|DARK)(?: [Ss]ide)?(?: \(printed\))?:", lambda m: m[1].title() + " Side:", t)
-    return re.sub(r"(?:Light|Dark) Side:\s*(?=(?:Light|Dark) Side:|$)", "", t).strip()
+    t = re.sub(r"(?:Light|Dark) Side:[\s-]*(?=(?:Light|Dark) Side:|$)", "", t).strip()
+    m = re.fullmatch(r"(Dark Side:.*?)\s*(Light Side:.*)", t)
+    return m[2] + " " + m[1] if m else t                         # the order of the two sides says nothing
 
 
 def sides(t):

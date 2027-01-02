@@ -55,6 +55,16 @@ def test_highlight_next_to_italics():
     assert w.plain("''Reveal one alien ''{{Errata hl|1=''from your deck.''}}'' Then stop.''") == "Reveal one alien from your deck. Then stop."
 
 
+def test_order_of_the_two_sides():
+    a, b = "'''Light Side:''' Draw.<br />'''Dark Side:''' Lose 1.", "'''Dark Side:''' Lose 1.\n\n'''Light Side:''' Draw."
+    assert w.kind(a, b) is None and w.kind(a, b.replace("1", "2")) == "WORDS"
+    assert w.kind("Dark Side: -", "") is None
+
+
+def test_braces_in_a_highlight():
+    assert w.plain("Gains {{Errata hl|1={leader}}} skill.") == "Gains {leader} skill."
+
+
 def test_changes():
     assert w.changes("Draw 2 cards.", "Draw 3 cards, now.") == "2 cards. => 3 cards, now."
 
