@@ -1,0 +1,24 @@
+The section "Remastered card" on the page of a card that we have remade as a whole card with [[Making Custom SWCCG Cards|CardMaker]]. The published slip or card always stays on the page; the remastered card is named as ours and never as a publication.
+
+Use it in '''extra_sections''' of [[Template:Card]], with '''image''' = the remastered card, '''image2''' and on = the published pictures, '''image_caption''' = <code><nowiki>{{Remastered card/caption}}</nowiki></code> and '''remastered''' = <code><nowiki>{{Remastered card/info}}</nowiki></code>.
+
+<pre>
+{{Remastered card
+|remaster=OVS17-05-Elegant_Lightsaber-remaster.webp
+|file1=VS17O-05-Elegant_Lightsaber.png
+|label1=Slip as published, 2009
+|file2=Holotable-OVS17-Elegant-Lightsaber-v17.gif
+|label2=Card image of its time
+|card=[[Inconsequential Barriers]]
+}}
+</pre>
+* '''remaster''', '''remaster2''': our picture, and its back for a card with two faces.
+* '''file1''' to '''file4''' with '''label1''' to '''label4''': the published pictures, the slip first.
+* '''words''': <code>slip</code> (when left out), <code>card</code>, <code>errata</code>, <code>text</code>, or a sentence of your own: where the words of the remastered card come from.
+* '''card''': the Decipher card under it, as a link.
+* '''added''': only when the usual line about the Decipher card is not right for this card.
+* '''differs''': only when the remastered card corrects a printing mistake; always with its source in a reference.
+* '''bold''': <code>yes</code> when the remastered card sets such a word of the lore bold.
+* '''mark''': our mark at the end of the copyright line, when the picture carries one.
+
+The wording is here and in [[Template:Remastered card/caption]] and [[Template:Remastered card/info]]: one change there changes every page.
