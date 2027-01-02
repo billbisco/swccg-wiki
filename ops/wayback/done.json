@@ -71853,6 +71853,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Seventh%20Sister.gif": {
+  "capture": "https://web.archive.org/web/20270102075027/https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Seventh%20Sister.gif",
+  "job_id": "spn2-3d74ddd2c5bba2c1f09f4f72703a5b498dddae6c",
+  "last": "2027-01-02T07:53:13Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T07:53:13Z",
+   "capture_id": "https://web.archive.org/web/20270102075027id_/https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Seventh%20Sister.gif",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Wakeelmui.gif": {
   "capture": "https://web.archive.org/web/20270102024211/https://github.com/swccgpc/holotable/blob/1fa635b/Images-HT/starwars/Virtual13-Dark/Large/Wakeelmui.gif",
   "job_id": "spn2-91930cd95da27a6bf7a6526a4687e324921f2f3b",
@@ -205983,13 +205997,16 @@
   }
  },
  "https://swccg.com/snapshots/scomp/search-haven.html": {
-  "capture": "https://web.archive.org/web/20261226065956/https://swccg.com/snapshots/scomp/search-haven.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102074527/https://swccg.com/snapshots/scomp/search-haven.html",
   "job_id": "spn2-01cc71d79b663104a89758093dc825c6089f07ff",
-  "last": "2027-01-02T07:08:10Z",
+  "last": "2027-01-02T07:53:02Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T07:53:02Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/scomp/spaceport-city.html": {
   "capture": "https://web.archive.org/web/20261020213549/https://swccg.com/snapshots/scomp/spaceport-city.html",
@@ -206143,17 +206160,12 @@
  },
  "https://swccg.com/snapshots/x/1352496974591889409.html": {
   "capture": "https://web.archive.org/web/20261226072527/https://swccg.com/snapshots/x/1352496974591889409.html",
-  "dead_capture": "https://web.archive.org/web/20261226072527/https://swccg.com/snapshots/x/1352496974591889409.html",
+  "error": "error:job-failed",
   "job_id": "spn2-a0fa2025595dab5498e74f33a20cc83e31c00802",
-  "last": "2027-01-02T06:59:13Z",
+  "last": "2027-01-02T07:53:06Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-02T07:29:13Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/x/1478070880676818950.html": {
   "capture": "https://web.archive.org/web/20261123011900/https://swccg.com/snapshots/x/1478070880676818950.html",
