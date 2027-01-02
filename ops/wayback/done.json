@@ -130429,14 +130429,16 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20270101151422/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
+  "dead_capture": "https://web.archive.org/web/20270101151422/https://swccg.com/snapshots/pc/2020-mpc-day-1-jeff-johns-ls-diplo.html",
   "job_id": "spn2-e2d4658c264aec6386b6f95e3ebafb78f02c5d46",
-  "last": "2027-01-01T15:15:47Z",
+  "last": "2027-01-02T14:49:31Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T15:15:47Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T15:19:31Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-joe-olson-ls-profit.html": {
@@ -135233,17 +135235,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html": {
-  "capture": "https://web.archive.org/web/20270101150007/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
-  "dead_capture": "https://web.archive.org/web/20270101150007/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
+  "capture": "https://web.archive.org/web/20270102151202/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html",
   "job_id": "spn2-2995e636b9fae408674659b86c8b94473646d101",
-  "last": "2027-01-02T14:37:58Z",
+  "last": "2027-01-02T15:19:13Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T15:07:58Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T15:19:13Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-reinhold-ds-hunt-down.html": {
@@ -135637,32 +135637,25 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html": {
-  "capture": "https://web.archive.org/web/20270101145151/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
-  "dead_capture": "https://web.archive.org/web/20270101145151/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
+  "capture": "https://web.archive.org/web/20270102151646/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ds-map.html",
   "job_id": "spn2-624556c682c96b37ccec9f998534af625e977fc7",
-  "last": "2027-01-02T14:38:02Z",
+  "last": "2027-01-02T15:19:24Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T15:08:02Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T15:19:24Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html": {
   "capture": "https://web.archive.org/web/20270101145149/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
-  "dead_capture": "https://web.archive.org/web/20270101145149/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
+  "error": "error:job-failed",
   "job_id": "spn2-44d776052b6491925a973a392fcb2daea348173e",
-  "last": "2027-01-02T14:38:07Z",
+  "last": "2027-01-02T15:19:20Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-02T15:08:07Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-steve-harpster-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20261226205121/https://swccg.com/snapshots/pc/2021-endor-regionals-steve-harpster-ls-ltww-mains.html",
@@ -136831,13 +136824,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html": {
-  "capture": "https://web.archive.org/web/20270101143132/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102151829/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
   "job_id": "spn2-d68f15a16997bcfe539c9777aedd71c0074780bb",
-  "last": "2027-01-02T14:47:16Z",
+  "last": "2027-01-02T15:19:28Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T15:19:28Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html": {
   "capture": "https://web.archive.org/web/20270102143956/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
@@ -136884,17 +136880,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html": {
-  "capture": "https://web.archive.org/web/20270101150258/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
-  "dead_capture": "https://web.archive.org/web/20270101150258/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
+  "capture": "https://web.archive.org/web/20270102151255/https://swccg.com/snapshots/pc/2021-us-nationals-danny-lamar-ls-tigih.html",
   "job_id": "spn2-b7a2ca1e00f999b6731adaef517f1af0c5c50204",
-  "last": "2027-01-02T14:37:53Z",
+  "last": "2027-01-02T15:19:17Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T15:07:53Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T15:19:17Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-david-woods-ds-tdigwatt.html": {
