@@ -71091,8 +71091,8 @@
  },
  "https://github.com/swccgpc/holotable/blob/01510164a92d5f5f539a11fe4f25ea59efde4149/Images-HT/starwars/Virtual23-Dark/large/zuckusswithsnarerifle.gif": {
   "capture": "https://web.archive.org/web/20270102052852/https://github.com/swccgpc/holotable/blob/01510164a92d5f5f539a11fe4f25ea59efde4149/Images-HT/starwars/Virtual23-Dark/large/zuckusswithsnarerifle.gif",
-  "last": "2027-01-02T05:31:40Z",
-  "status": "pending",
+  "last": "2027-01-02T05:42:20Z",
+  "status": "retry",
   "tries": 1
  },
  "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ANewHope-Dark/large/tentacle.gif": {
@@ -71164,6 +71164,12 @@
    "method": "text",
    "text_match": 1.0
   }
+ },
+ "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/DemoDeck-Dark/large/welltrainedinthejediarts.gif": {
+  "capture": "https://web.archive.org/web/20270102054507/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/DemoDeck-Dark/large/welltrainedinthejediarts.gif",
+  "last": "2027-01-02T05:50:35Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/Hoth-Light/large/fallback.gif": {
   "capture": "https://web.archive.org/web/20261227081942/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/Hoth-Light/large/fallback.gif",
@@ -85288,6 +85294,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "6230a61eb40f8f1d1f860045dd9368712749eba11a0cf65e7e571c315d94ce78"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Dark/hires/quietlyobserving.png": {
+  "capture": "https://web.archive.org/web/20270102054749/https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Dark/hires/quietlyobserving.png",
+  "job_id": "spn2-79aa319a26279f478ca088c9f73024dcd74aa366",
+  "last": "2027-01-02T05:50:49Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T05:50:49Z",
+   "bytes": 294072,
+   "capture_id": "https://web.archive.org/web/20270102054749id_/https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Dark/hires/quietlyobserving.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "058e3691af7845eabc71964ea0f011e0a20f2f6043a7c4fcb68cc3421e48aad4"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/maketenmenfeellikeahundred.png": {
@@ -137270,17 +137291,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-sperling-ls-old-allies.html": {
-  "capture": "https://web.archive.org/web/20270101052806/https://swccg.com/snapshots/pc/2021-us-nationals-matt-sperling-ls-old-allies.html",
-  "dead_capture": "https://web.archive.org/web/20270101052806/https://swccg.com/snapshots/pc/2021-us-nationals-matt-sperling-ls-old-allies.html",
+  "capture": "https://web.archive.org/web/20270102054225/https://swccg.com/snapshots/pc/2021-us-nationals-matt-sperling-ls-old-allies.html",
   "job_id": "spn2-66c35d384470534e965e0e5e1736efa4af2b7fbe",
-  "last": "2027-01-02T05:09:55Z",
+  "last": "2027-01-02T05:50:31Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T05:39:55Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T05:50:31Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-matt-wadden-ds-map.html": {
