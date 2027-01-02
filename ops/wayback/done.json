@@ -124237,14 +124237,16 @@
  },
  "https://swccg.com/snapshots/pc/2017-ec-day-2-mike-rosenberger-ds-mains.html": {
   "capture": "https://web.archive.org/web/20270101124131/https://swccg.com/snapshots/pc/2017-ec-day-2-mike-rosenberger-ds-mains.html",
+  "dead_capture": "https://web.archive.org/web/20270101124131/https://swccg.com/snapshots/pc/2017-ec-day-2-mike-rosenberger-ds-mains.html",
   "job_id": "spn2-47544f64733a36f3b82b6aff98e96df9c1033e14",
-  "last": "2027-01-01T12:44:45Z",
+  "last": "2027-01-02T12:52:01Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T12:44:45Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:22:01Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2017-ec-day-2-nelson-hd.html": {
@@ -130141,14 +130143,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-3-joe-olson-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20270101123954/https://swccg.com/snapshots/pc/2019-worlds-day-3-joe-olson-ls-diplo.html",
+  "dead_capture": "https://web.archive.org/web/20270101123954/https://swccg.com/snapshots/pc/2019-worlds-day-3-joe-olson-ls-diplo.html",
   "job_id": "spn2-29f64f5a8ca84853f068c1ca42551eb5d93c716c",
-  "last": "2027-01-01T12:44:42Z",
+  "last": "2027-01-02T12:52:05Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T12:44:42Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:22:05Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-3-steve-baroni-ls-trm.html": {
@@ -176211,14 +176215,16 @@
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html": {
   "capture": "https://web.archive.org/web/20270101125532/https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html",
+  "dead_capture": "https://web.archive.org/web/20270101125532/https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html",
   "job_id": "spn2-5b669b710a6db69b06fb7be767ef6fee82a2217d",
-  "last": "2027-01-01T12:57:10Z",
+  "last": "2027-01-02T12:51:54Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T12:57:10Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:21:54Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-tom-marlin-ds-a-stunning-move.html": {
@@ -276652,6 +276658,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "6ca34e04f4843aa05cb3afff80792655051c1aaeb91322fd10e18f3e92f86078"
+  }
+ },
+ "https://swccg.com/wiki/index.php?oldid=326730&action=raw": {
+  "capture": "https://web.archive.org/web/20270102132016/https://swccg.com/wiki/index.php?oldid=326730&action=raw",
+  "job_id": "spn2-e756c20b420451f3937b44d97e2f75f138f9ab81",
+  "last": "2027-01-02T13:21:50Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T13:21:50Z",
+   "bytes": 3599,
+   "capture_id": "https://web.archive.org/web/20270102132016id_/https://swccg.com/wiki/index.php?oldid=326730&action=raw",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "cfce78aed52c1f66190202cfb91b9b8870848d2d99f862d82e97bd2faa34bc0a"
   }
  },
  "https://swccg.com/wiki/index.php?oldid=326731&action=raw": {
