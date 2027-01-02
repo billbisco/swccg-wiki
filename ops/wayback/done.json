@@ -64665,6 +64665,22 @@
    "sha256": "6bebeb6e305cd7d9983ba6a1543b3d6ddbfd95c3a1017de98d3230869a0c52ab"
   }
  },
+ "https://api.github.com/repos/swccgpc/holotable/git/commits/4e02a97c1fba579100b28aa03ff6dd9c334708d2": {
+  "capture": "https://web.archive.org/web/20270102055909/https://api.github.com/repos/swccgpc/holotable/git/commits/4e02a97c1fba579100b28aa03ff6dd9c334708d2",
+  "job_id": "spn2-6dc71c669de448366a4f796594c013e0ab755dbd",
+  "last": "2027-01-02T06:01:53Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T06:01:53Z",
+   "capture_id": "https://web.archive.org/web/20270102055909id_/https://api.github.com/repos/swccgpc/holotable/git/commits/4e02a97c1fba579100b28aa03ff6dd9c334708d2",
+   "capture_sha256": "dc258f1ee44c92b57d48c6b55618e2e5e8710ce171d8f35bd3823f034572504d",
+   "index": "cdx",
+   "method": "sha256",
+   "reason": "file differs from the source",
+   "sha256": "07130982b39e7f97079845f17c08bd4f3192d27b6e6c3f8484c7a31cda7b2951"
+  }
+ },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
   "capture": "https://web.archive.org/web/20270102032019/https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
   "last": "2027-01-02T03:37:01Z",
@@ -73492,6 +73508,20 @@
   "verify": {
    "at": "2026-12-27T03:09:47Z",
    "capture_id": "https://web.archive.org/web/20261227030528id_/https://github.com/swccgpc/holotable/commit/1fa635b",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
+ "https://github.com/swccgpc/holotable/commit/212764ae96d81cc777c715508bde1c6984638051": {
+  "capture": "https://web.archive.org/web/20270102055415/https://github.com/swccgpc/holotable/commit/212764ae96d81cc777c715508bde1c6984638051",
+  "job_id": "spn2-49cfdbd90f97b483c397a534faaaa2185d98f353",
+  "last": "2027-01-02T06:01:41Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T06:01:41Z",
+   "capture_id": "https://web.archive.org/web/20270102055415id_/https://github.com/swccgpc/holotable/commit/212764ae96d81cc777c715508bde1c6984638051",
    "index": "cdx",
    "method": "text",
    "text_match": 1.0
@@ -85751,6 +85781,19 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "03013fce3a8ed06f7398bbd3a6ef448c1755293e92741c37046d9a715f5a67fc"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/781a0de1bab57c271fca72a4887b826bb1a30838/Images-HT/starwars/Virtual21-Light/large/assemblyarea.gif": {
+  "capture": "https://web.archive.org/web/20270102055641/https://raw.githubusercontent.com/swccgpc/holotable/781a0de1bab57c271fca72a4887b826bb1a30838/Images-HT/starwars/Virtual21-Light/large/assemblyarea.gif",
+  "job_id": "spn2-8fefadb0f16fc4c749b2579a2d3afccef2326048",
+  "last": "2027-01-02T06:01:46Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T06:01:46Z",
+   "capture_id": "https://web.archive.org/web/20270102055641id_/https://raw.githubusercontent.com/swccgpc/holotable/781a0de1bab57c271fca72a4887b826bb1a30838/Images-HT/starwars/Virtual21-Light/large/assemblyarea.gif",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/782182256b44863b5363404bf248c0502ee71360/Images-HT/starwars/Virtual25-Dark/large/crait.gif": {
@@ -135585,14 +135628,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html": {
   "capture": "https://web.archive.org/web/20270101054222/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html",
+  "dead_capture": "https://web.archive.org/web/20270101054222/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html",
   "job_id": "spn2-938082728c0637ffee8aad6af0f6a105b3006f44",
-  "last": "2027-01-01T05:57:30Z",
+  "last": "2027-01-02T05:31:56Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T05:57:30Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T06:01:56Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ls-hitco.html": {
@@ -136263,13 +136308,18 @@
  "https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ds-hunt-down.html": {
   "capture": "https://web.archive.org/web/20270101154222/https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ds-hunt-down.html",
   "job_id": "spn2-f732ee70be88f624308a4abc407dedb8384755c4",
-  "last": "2027-01-01T15:45:46Z",
+  "last": "2027-01-02T05:53:02Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T15:45:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T05:47:20Z",
+   "bytes": 7120836,
+   "capture_id": "https://web.archive.org/web/20270101154222id_/https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ds-hunt-down.html",
+   "index": "cdx",
+   "lane": "manpc",
+   "method": "sha256",
+   "sha256": "089ed48b028c7701138c00cb9d1a03cc706b719e8772b2975ec9ce0db950a80e"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ls-ebo.html": {
@@ -139887,14 +139937,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html": {
   "capture": "https://web.archive.org/web/20270101054306/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html",
+  "dead_capture": "https://web.archive.org/web/20270101054306/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html",
   "job_id": "spn2-e8a6c5f55bcf65a65d12f491826a8cda283210ee",
-  "last": "2027-01-01T05:57:29Z",
+  "last": "2027-01-02T05:32:01Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T05:57:29Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T06:02:01Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ls-wys.html": {
