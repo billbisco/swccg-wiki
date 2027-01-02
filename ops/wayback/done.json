@@ -71183,8 +71183,8 @@
  },
  "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/DemoDeck-Dark/large/welltrainedinthejediarts.gif": {
   "capture": "https://web.archive.org/web/20270102054507/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/DemoDeck-Dark/large/welltrainedinthejediarts.gif",
-  "last": "2027-01-02T05:50:35Z",
-  "status": "pending",
+  "last": "2027-01-02T06:04:30Z",
+  "status": "retry",
   "tries": 1
  },
  "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/Hoth-Light/large/fallback.gif": {
@@ -72102,6 +72102,12 @@
    "method": "text",
    "text_match": 1.0
   }
+ },
+ "https://github.com/swccgpc/holotable/blob/5794ee2/Images-HT/starwars/Virtual13-Dark/large/dathomirmaulschambers.gif": {
+  "capture": "https://web.archive.org/web/20270102060758/https://github.com/swccgpc/holotable/blob/5794ee2/Images-HT/starwars/Virtual13-Dark/large/dathomirmaulschambers.gif",
+  "last": "2027-01-02T06:09:47Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://github.com/swccgpc/holotable/blob/60afbbd/Images-HT/starwars/Virtual11-Dark/large/carbonitechamberconsole.gif": {
   "capture": "https://web.archive.org/web/20261227144024/https://github.com/swccgpc/holotable/blob/60afbbd/Images-HT/starwars/Virtual11-Dark/large/carbonitechamberconsole.gif",
@@ -129967,14 +129973,16 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-brad-reinhold-ls-trm.html": {
   "capture": "https://web.archive.org/web/20270101060044/https://swccg.com/snapshots/pc/2020-mpc-day-1-brad-reinhold-ls-trm.html",
+  "dead_capture": "https://web.archive.org/web/20270101060044/https://swccg.com/snapshots/pc/2020-mpc-day-1-brad-reinhold-ls-trm.html",
   "job_id": "spn2-a23de562ed2d219da4843036b885f7bd2972c3c5",
-  "last": "2027-01-01T06:02:44Z",
+  "last": "2027-01-02T05:39:51Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T06:02:44Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T06:09:51Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-brian-fred-ds-aobs.html": {
@@ -134936,14 +134944,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ds-map.html": {
   "capture": "https://web.archive.org/web/20270101054356/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ds-map.html",
+  "dead_capture": "https://web.archive.org/web/20270101054356/https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ds-map.html",
   "job_id": "spn2-c5d0b0a8c11d5b245b8e7a245be38117625ba476",
-  "last": "2027-01-01T05:57:27Z",
+  "last": "2027-01-02T05:40:02Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T05:57:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T06:10:02Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-brad-kippel-ls-diplo.html": {
@@ -135627,17 +135637,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html": {
-  "capture": "https://web.archive.org/web/20270101054222/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html",
-  "dead_capture": "https://web.archive.org/web/20270101054222/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html",
+  "capture": "https://web.archive.org/web/20270102060504/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ds-isb.html",
   "job_id": "spn2-938082728c0637ffee8aad6af0f6a105b3006f44",
-  "last": "2027-01-02T05:31:56Z",
+  "last": "2027-01-02T06:09:39Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T06:01:56Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T06:09:39Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-justin-branch-ls-hitco.html": {
@@ -136991,14 +136999,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jeff-lavigne-ds-isb.html": {
   "capture": "https://web.archive.org/web/20270101055935/https://swccg.com/snapshots/pc/2021-us-nationals-jeff-lavigne-ds-isb.html",
+  "dead_capture": "https://web.archive.org/web/20270101055935/https://swccg.com/snapshots/pc/2021-us-nationals-jeff-lavigne-ds-isb.html",
   "job_id": "spn2-f36a2fbf1f6ed3246925192bb4fc73cfdef95e4b",
-  "last": "2027-01-01T06:02:36Z",
+  "last": "2027-01-02T05:39:57Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T06:02:36Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T06:09:57Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jeff-lavigne-ls-diplo.html": {
@@ -139936,17 +139946,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html": {
-  "capture": "https://web.archive.org/web/20270101054306/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html",
-  "dead_capture": "https://web.archive.org/web/20270101054306/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html",
+  "capture": "https://web.archive.org/web/20270102060728/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ds-bhbm.html",
   "job_id": "spn2-e8a6c5f55bcf65a65d12f491826a8cda283210ee",
-  "last": "2027-01-02T05:32:01Z",
+  "last": "2027-01-02T06:09:43Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T06:02:01Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T06:09:43Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-barry-alperstein-ls-wys.html": {
