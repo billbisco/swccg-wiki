@@ -73410,6 +73410,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/commit/18da9058492b74388cd006f73993e32a5dbdeea7": {
+  "capture": "https://web.archive.org/web/20270102044821/https://github.com/swccgpc/holotable/commit/18da9058492b74388cd006f73993e32a5dbdeea7",
+  "job_id": "spn2-9d9a012fc15a4a19348782fe3e57e9d8cf3a50d7",
+  "last": "2027-01-02T04:51:04Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T04:51:04Z",
+   "capture_id": "https://web.archive.org/web/20270102044821id_/https://github.com/swccgpc/holotable/commit/18da9058492b74388cd006f73993e32a5dbdeea7",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/commit/1d114e11aef35680bc775029d4203d1eae714fad": {
   "capture": "https://web.archive.org/web/20270102041613/https://github.com/swccgpc/holotable/commit/1d114e11aef35680bc775029d4203d1eae714fad",
   "last": "2027-01-02T04:35:33Z",
@@ -84968,8 +84982,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Dark/large/ortugg.gif": {
   "capture": "https://web.archive.org/web/20270102043008/https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Dark/large/ortugg.gif",
-  "last": "2027-01-02T04:32:01Z",
-  "status": "pending",
+  "last": "2027-01-02T04:45:40Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual3-Light/large/captainraymusantilles.gif": {
@@ -86096,6 +86110,21 @@
   "last": "2027-01-02T01:32:20Z",
   "status": "retry",
   "tries": 1
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/c241f88/Images-HT/starwars/Virtual14-Dark/hires/bestoonlegacy.png": {
+  "capture": "https://web.archive.org/web/20270102044919/https://raw.githubusercontent.com/swccgpc/holotable/c241f88/Images-HT/starwars/Virtual14-Dark/hires/bestoonlegacy.png",
+  "job_id": "spn2-7c23a891e22398d4951c9e2ad83cb553787a9be4",
+  "last": "2027-01-02T04:51:12Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T04:51:12Z",
+   "bytes": 723501,
+   "capture_id": "https://web.archive.org/web/20270102044919id_/https://raw.githubusercontent.com/swccgpc/holotable/c241f88/Images-HT/starwars/Virtual14-Dark/hires/bestoonlegacy.png",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "054fe731883793de63c6535c3c08939876209382b85929bdd17d4e56e540f0ce"
+  }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/c4b6e017fb55d6119cec8ac43512d79b4893595d/Images-HT/starwars/Virtual25-Dark/large/atm6cannon.gif": {
   "capture": "https://web.archive.org/web/20270102010445/https://raw.githubusercontent.com/swccgpc/holotable/c4b6e017fb55d6119cec8ac43512d79b4893595d/Images-HT/starwars/Virtual25-Dark/large/atm6cannon.gif",
@@ -136271,17 +136300,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-casey-johnson-ds-hunt-down.html": {
-  "capture": "https://web.archive.org/web/20270101043951/https://swccg.com/snapshots/pc/2021-us-nationals-casey-johnson-ds-hunt-down.html",
-  "dead_capture": "https://web.archive.org/web/20270101043951/https://swccg.com/snapshots/pc/2021-us-nationals-casey-johnson-ds-hunt-down.html",
+  "capture": "https://web.archive.org/web/20270102044642/https://swccg.com/snapshots/pc/2021-us-nationals-casey-johnson-ds-hunt-down.html",
   "job_id": "spn2-bccef4382c263b13c95414a480eddb4467e33e32",
-  "last": "2027-01-02T04:13:27Z",
+  "last": "2027-01-02T04:50:56Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T04:43:27Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T04:50:56Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-casey-johnson-ls-hitco.html": {
@@ -137400,14 +137427,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ds-ds2-throne-room-ssa.html": {
   "capture": "https://web.archive.org/web/20270101043832/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ds-ds2-throne-room-ssa.html",
+  "dead_capture": "https://web.archive.org/web/20270101043832/https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ds-ds2-throne-room-ssa.html",
   "job_id": "spn2-2703753fc57e373ac7d969db547b13865a024647",
-  "last": "2027-01-01T04:41:29Z",
+  "last": "2027-01-02T04:21:16Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T04:41:29Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T04:51:16Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-vinny-rossi-ls-ebo.html": {
