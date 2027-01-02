@@ -128710,13 +128710,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html": {
-  "capture": "https://web.archive.org/web/20261231233607/https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102003435/https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html",
   "job_id": "spn2-955ee439b46862993dcc2de83032fd5f2b722cbb",
-  "last": "2027-01-01T23:55:41Z",
+  "last": "2027-01-02T00:38:11Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T00:38:11Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20270101140859/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
@@ -129390,17 +129393,12 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20270101000718/https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html",
-  "dead_capture": "https://web.archive.org/web/20270101000718/https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html",
+  "error": "error:job-failed",
   "job_id": "spn2-1d23c720af34d3787489ad55af2c0bbc749150b2",
-  "last": "2027-01-01T23:45:42Z",
+  "last": "2027-01-02T00:38:15Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-02T00:15:42Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-chris-kelly-ls-hitco.html": {
   "capture": "https://web.archive.org/web/20261021035825/https://swccg.com/snapshots/pc/2020-mpc-day-1-chris-kelly-ls-hitco.html",
@@ -135700,17 +135698,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brad-reinhold-ds-hunt-down-v.html": {
-  "capture": "https://web.archive.org/web/20270101002154/https://swccg.com/snapshots/pc/2021-us-nationals-brad-reinhold-ds-hunt-down-v.html",
-  "dead_capture": "https://web.archive.org/web/20270101002154/https://swccg.com/snapshots/pc/2021-us-nationals-brad-reinhold-ds-hunt-down-v.html",
+  "capture": "https://web.archive.org/web/20270102003103/https://swccg.com/snapshots/pc/2021-us-nationals-brad-reinhold-ds-hunt-down-v.html",
   "job_id": "spn2-b5083d53128da3506f2161c420675b2547b56e12",
-  "last": "2027-01-01T23:57:06Z",
+  "last": "2027-01-02T00:38:07Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T00:27:06Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T00:38:07Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brad-reinhold-ls-ltww-mains.html": {
