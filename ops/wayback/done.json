@@ -64645,8 +64645,8 @@
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622": {
   "capture": "https://web.archive.org/web/20270102024144/https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622",
-  "last": "2027-01-02T03:00:47Z",
-  "status": "pending",
+  "last": "2027-01-02T03:17:33Z",
+  "status": "retry",
   "tries": 1
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/422d2ae00c7d5e8b247435ea650a8685714bc358": {
@@ -64664,6 +64664,12 @@
    "reason": "file differs from the source",
    "sha256": "6bebeb6e305cd7d9983ba6a1543b3d6ddbfd95c3a1017de98d3230869a0c52ab"
   }
+ },
+ "https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
+  "capture": "https://web.archive.org/web/20270102032019/https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
+  "last": "2027-01-02T03:21:51Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9": {
   "capture": "https://web.archive.org/web/20270101202427/https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9",
@@ -71286,6 +71292,20 @@
   "verify": {
    "at": "2026-12-27T18:37:40Z",
    "capture_id": "https://web.archive.org/web/20261227174930id_/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/ifindyourlackoffaithdisturbing.gif",
+   "index": "cdx",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
+ "https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/imperialdetention.gif": {
+  "capture": "https://web.archive.org/web/20270102031736/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/imperialdetention.gif",
+  "job_id": "spn2-0131cbedfe830b50bc428d887fe8093a94b713f5",
+  "last": "2027-01-02T03:21:42Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T03:21:42Z",
+   "capture_id": "https://web.archive.org/web/20270102031736id_/https://github.com/swccgpc/holotable/blob/022435b/Images-HT/starwars/ResetDS-Dark/large/imperialdetention.gif",
    "index": "cdx",
    "method": "text",
    "text_match": 1.0
@@ -86343,6 +86363,12 @@
    "sha256": "028690136b76d35866867cb8115d01523bda747c405618789858e80a6d361a46"
   }
  },
+ "https://raw.githubusercontent.com/swccgpc/holotable/efc26cd8f4f02c4acb5707cb0d67361cc69322ba/Images-HT/starwars/Virtual22-Light/hires/twilightisuponme.png": {
+  "capture": "https://web.archive.org/web/20270102031958/https://raw.githubusercontent.com/swccgpc/holotable/efc26cd8f4f02c4acb5707cb0d67361cc69322ba/Images-HT/starwars/Virtual22-Light/hires/twilightisuponme.png",
+  "last": "2027-01-02T03:21:46Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://raw.githubusercontent.com/swccgpc/holotable/fba281da7873c693aa3b08139e44ccee3e2042b6/Images-HT/starwars/Virtual13-Dark/hires/visageoftheemperor.png": {
   "capture": "https://web.archive.org/web/20261224114623/https://raw.githubusercontent.com/swccgpc/holotable/fba281da7873c693aa3b08139e44ccee3e2042b6/Images-HT/starwars/Virtual13-Dark/hires/visageoftheemperor.png",
   "job_id": "spn2-85ec806aca32d830cb3c2be8fb0b5b4c9ace79bd",
@@ -88186,7 +88212,7 @@
   "status": "ok",
   "tries": 1,
   "verify": {
-   "at": "2027-01-02T02:43:10Z",
+   "at": "2027-01-02T03:23:53Z",
    "defer": "manpc",
    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
   }
@@ -128609,14 +128635,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-kyle-kallin-ds-coruscant-crv.html": {
   "capture": "https://web.archive.org/web/20270101023106/https://swccg.com/snapshots/pc/2019-nac-day-1-kyle-kallin-ds-coruscant-crv.html",
+  "dead_capture": "https://web.archive.org/web/20270101023106/https://swccg.com/snapshots/pc/2019-nac-day-1-kyle-kallin-ds-coruscant-crv.html",
   "job_id": "spn2-efb57dfdf370c7b5cbf01c317f7c1d656064280e",
-  "last": "2027-01-01T02:33:08Z",
+  "last": "2027-01-02T02:53:34Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T02:33:08Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:23:34Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-kyle-kallin-ls-wys.html": {
@@ -129319,11 +129347,15 @@
   "job_id": "spn2-1aa3cd6adadb385224b21182bcb09028561d6475",
   "last": "2027-01-01T02:33:43Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T02:33:40Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:23:29Z",
+   "bytes": 7120747,
+   "capture_id": "https://web.archive.org/web/20270101023305id_/https://swccg.com/snapshots/pc/2019-worlds-day-2-gyorgy-pora-ls-ebo.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d43185c46e37913d8fa38853e0fc4fb16d92956959608d3ee2d863e8dd2d5eb8"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-jan-berueda-ls-whap.html": {
@@ -134399,14 +134431,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-corellia-regionals-justin-carulli-ls-communing-qui-gon.html": {
   "capture": "https://web.archive.org/web/20270101032009/https://swccg.com/snapshots/pc/2021-corellia-regionals-justin-carulli-ls-communing-qui-gon.html",
+  "dead_capture": "https://web.archive.org/web/20270101032009/https://swccg.com/snapshots/pc/2021-corellia-regionals-justin-carulli-ls-communing-qui-gon.html",
   "job_id": "spn2-c6ba33191907e4fd8a22e45ab6fe509ffe378d79",
-  "last": "2027-01-01T03:21:32Z",
+  "last": "2027-01-02T02:51:54Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:21:32Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:21:54Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-corellia-regionals-matt-carulli-ds-a-stunning-move.html": {
@@ -134586,14 +134620,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html": {
   "capture": "https://web.archive.org/web/20270101022912/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html",
+  "dead_capture": "https://web.archive.org/web/20270101022912/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html",
   "job_id": "spn2-565616370cbbaef39a34eba5a87931694a33a3f8",
-  "last": "2027-01-01T02:32:56Z",
+  "last": "2027-01-02T02:53:39Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T02:32:56Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:23:39Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ls-communing-yoda.html": {
@@ -134663,14 +134699,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html": {
   "capture": "https://web.archive.org/web/20270101030434/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html",
+  "dead_capture": "https://web.archive.org/web/20270101030434/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html",
   "job_id": "spn2-4126eed878566916fb03f1352b6841756d147018",
-  "last": "2027-01-01T03:17:06Z",
+  "last": "2027-01-02T02:52:50Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:17:06Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:22:50Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ls-rescue-the-princess-v.html": {
@@ -135154,14 +135192,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html": {
   "capture": "https://web.archive.org/web/20270101030459/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html",
+  "dead_capture": "https://web.archive.org/web/20270101030459/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html",
   "job_id": "spn2-69bc89aab43b0c966ff74e1a3e8d3ec7da5f1d24",
-  "last": "2027-01-01T03:17:04Z",
+  "last": "2027-01-02T02:52:55Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:17:04Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:22:55Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ls-trm.html": {
@@ -135398,11 +135438,15 @@
   "job_id": "spn2-b39dd3c3843daaec4e6539042ad1e48b1e22b5c6",
   "last": "2027-01-01T02:50:27Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T02:50:27Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:23:14Z",
+   "bytes": 7120968,
+   "capture_id": "https://web.archive.org/web/20270101024608id_/https://swccg.com/snapshots/pc/2021-outrider-cup-eur-timo-dusel-ds-tto.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "d464b7460373ea34f502818ea996a1a4f0eb2492c63fb948b76b8211769790d0"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-eur-timo-dusel-ls-oa.html": {
@@ -135470,11 +135514,15 @@
   "job_id": "spn2-80420796b0570c5e013b84770963765102af7d44",
   "last": "2027-01-01T03:21:21Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T03:21:19Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:22:39Z",
+   "bytes": 7121048,
+   "capture_id": "https://web.archive.org/web/20270101031810id_/https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-joe-olson-ds-cct.html",
+   "index": "pending",
+   "method": "sha256",
+   "sha256": "d850493f07b3b4850093d71608fc46f2fa98f38e741fce5f4bb8c30aaf7e4509"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-tiebreaker-joe-olson-ls-ltwwv-dwell.html": {
@@ -136639,14 +136687,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jason-riendeau-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20270101024514/https://swccg.com/snapshots/pc/2021-us-nationals-jason-riendeau-ls-diplo.html",
+  "dead_capture": "https://web.archive.org/web/20270101024514/https://swccg.com/snapshots/pc/2021-us-nationals-jason-riendeau-ls-diplo.html",
   "job_id": "spn2-a448d2e9e8dc1678f0854f5c718afe923ddea6fa",
-  "last": "2027-01-01T02:49:46Z",
+  "last": "2027-01-02T02:53:19Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T02:49:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:23:19Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-jeff-lavigne-ds-isb.html": {
@@ -137137,14 +137187,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-paul-coggins-ds-mauls-chambers-ssa.html": {
   "capture": "https://web.archive.org/web/20270101030520/https://swccg.com/snapshots/pc/2021-us-nationals-paul-coggins-ds-mauls-chambers-ssa.html",
+  "dead_capture": "https://web.archive.org/web/20270101030520/https://swccg.com/snapshots/pc/2021-us-nationals-paul-coggins-ds-mauls-chambers-ssa.html",
   "job_id": "spn2-3469f04e93bf213348c12b782e7df1a4c4aa89b0",
-  "last": "2027-01-01T03:17:02Z",
+  "last": "2027-01-02T02:53:00Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:17:02Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:23:00Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-paul-coggins-ls-ltww-mains.html": {
@@ -139680,14 +139732,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-david-woods-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20270101031827/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-david-woods-ls-no-idea.html",
+  "dead_capture": "https://web.archive.org/web/20270101031827/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-david-woods-ls-no-idea.html",
   "job_id": "spn2-0876d99103140e3a25543fb30e4553a90449dd9c",
-  "last": "2027-01-01T03:21:06Z",
+  "last": "2027-01-02T02:52:44Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:21:06Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:22:44Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-jan-westergard-ds-cct-flip.html": {
@@ -170346,15 +170400,16 @@
  },
  "https://swccg.com/snapshots/pc/2025-us-nationals-hayes-hunter-ls-trm.html": {
   "capture": "https://web.archive.org/web/20270101014335/https://swccg.com/snapshots/pc/2025-us-nationals-hayes-hunter-ls-trm.html",
+  "dead_capture": "https://web.archive.org/web/20270101014335/https://swccg.com/snapshots/pc/2025-us-nationals-hayes-hunter-ls-trm.html",
   "job_id": "spn2-c81743d29f05bdf54a601564371c7f29f077cd5e",
-  "last": "2027-01-01T01:45:35Z",
+  "last": "2027-01-02T02:53:43Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-02T02:15:24Z",
-   "defer": "manpc",
-   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+   "at": "2027-01-02T03:23:43Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2025-us-nationals-top-8-hayes-hunter-ls-rescue-the-princess-v.html": {
@@ -175500,18 +175555,16 @@
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html": {
   "capture": "https://web.archive.org/web/20261226032029/https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html",
+  "dead_capture": "https://web.archive.org/web/20261226032029/https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html",
   "job_id": "spn2-d454a6540dd611e5e78a51aafd7f4918f2335759",
-  "last": "2026-12-26T05:14:56Z",
+  "last": "2027-01-02T02:54:30Z",
   "recapture": true,
-  "status": "verified",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-26T04:56:45Z",
-   "capture_id": "https://web.archive.org/web/20261226032029id_/https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ds-more-systems-will-rally-to-our-cause.html",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "PDE4HRXCM5LSGIMK4S7JVDBIY5HFQR3G"
+   "at": "2027-01-02T03:24:30Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-sam-olson-ls-obi-wan-communing.html": {
@@ -175576,18 +175629,16 @@
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html": {
   "capture": "https://web.archive.org/web/20261226031913/https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html",
+  "dead_capture": "https://web.archive.org/web/20261226031913/https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html",
   "job_id": "spn2-6eb10f3eaee155841fdbc313419dee93a1a6aad3",
-  "last": "2026-12-26T05:14:56Z",
+  "last": "2027-01-02T02:54:35Z",
   "recapture": true,
-  "status": "verified",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2026-12-26T04:56:45Z",
-   "capture_id": "https://web.archive.org/web/20261226031913id_/https://swccg.com/snapshots/pc/2026-world-championship-sean-miller-ls-qui-gon-communing.html",
-   "index": "cdx",
-   "lane": "cdx-sha1",
-   "method": "cdx-sha1",
-   "sha1_b32": "PCEECEEWOVEMSYEN6DCNQ2VO4P6P7LAV"
+   "at": "2027-01-02T03:24:35Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html": {
@@ -177053,7 +177104,13 @@
   "error": "error:job-failed",
   "job_id": "spn2-f1af7d13c207707c226834629d01d285a8ff6aed",
   "last": "2027-01-02T03:00:40Z",
-  "status": "retry",
+  "settled": {
+   "at": "2027-01-02T03:17:32Z",
+   "reason": "verified archive.org item copy (SHA-1 checked) is the archive.org backup (#1375 D2)",
+   "ticket": 1515,
+   "was": "retry"
+  },
+  "status": "settled",
   "tries": 1
  },
  "https://swccg.com/snapshots/pc/remembering-devon-hubner-1978-2024-bf.html": {
