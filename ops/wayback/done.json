@@ -85933,8 +85933,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/jabbaslastchance.gif": {
   "capture": "https://web.archive.org/web/20270102142258/https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/jabbaslastchance.gif",
-  "last": "2027-01-02T14:24:27Z",
-  "status": "pending",
+  "last": "2027-01-02T14:39:50Z",
+  "status": "retry",
   "tries": 2
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/68ad3bacad81fda51e9730e4dd5e1c0e7b04be54/Images-HT/starwars/Virtual23-Light/large/lifeday.gif": {
@@ -129087,14 +129087,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html": {
   "capture": "https://web.archive.org/web/20270101144157/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
+  "dead_capture": "https://web.archive.org/web/20270101144157/https://swccg.com/snapshots/pc/2019-nac-day-1-jim-li-ls-trm.html",
   "job_id": "spn2-a31ab447247fc79d3c84376a04a0e1f73a971f4a",
-  "last": "2027-01-01T14:43:36Z",
+  "last": "2027-01-02T14:17:20Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:43:36Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:47:20Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-joe-olson-ds-map.html": {
@@ -135835,17 +135837,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html": {
-  "capture": "https://web.archive.org/web/20270101143010/https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html",
-  "dead_capture": "https://web.archive.org/web/20270101143010/https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html",
+  "capture": "https://web.archive.org/web/20270102144256/https://swccg.com/snapshots/pc/2021-nal-hutta-regionals-ben-butterworth-ls-profit.html",
   "job_id": "spn2-637fc06b661b322348131cc1a23f98de3d3d3125",
-  "last": "2027-01-02T14:06:04Z",
+  "last": "2027-01-02T14:47:12Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T14:36:04Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T14:47:12Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-online-championship-series-wrap-mht-victorious-bf.html": {
@@ -136819,30 +136819,23 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20270101143132/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20270101143132/https://swccg.com/snapshots/pc/2021-us-nationals-cory-lauer-ls-qmc.html",
+  "error": "error:job-failed",
   "job_id": "spn2-d68f15a16997bcfe539c9777aedd71c0074780bb",
-  "last": "2027-01-02T14:05:59Z",
+  "last": "2027-01-02T14:47:16Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-02T14:35:59Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html": {
-  "capture": "https://web.archive.org/web/20270101142920/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
-  "dead_capture": "https://web.archive.org/web/20270101142920/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
+  "capture": "https://web.archive.org/web/20270102143956/https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ds-watto.html",
   "job_id": "spn2-c06fdc65c03b96e736ece42f306aaff1eb31ee62",
-  "last": "2027-01-02T14:06:09Z",
+  "last": "2027-01-02T14:47:08Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T14:36:09Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T14:47:08Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-daniel-amor-ls-diplo.html": {
@@ -137323,14 +137316,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html": {
   "capture": "https://web.archive.org/web/20270101144012/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
+  "dead_capture": "https://web.archive.org/web/20270101144012/https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ds-hoth-crv.html",
   "job_id": "spn2-d31e464000b1610e0afdea8490bea5091b329e71",
-  "last": "2027-01-01T14:43:32Z",
+  "last": "2027-01-02T14:17:25Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:43:32Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:47:25Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-john-veasey-ls-ebo.html": {
@@ -169238,14 +169233,16 @@
  },
  "https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html": {
   "capture": "https://web.archive.org/web/20270101143933/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
+  "dead_capture": "https://web.archive.org/web/20270101143933/https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ds-eops.html",
   "job_id": "spn2-8a33e5e542d4b6f51de6353c77980b7733210173",
-  "last": "2027-01-01T14:43:29Z",
+  "last": "2027-01-02T14:17:30Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:43:29Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:47:30Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2025-las-vegas-grand-prix-chris-wirfs-ls-skywalker-saga-luke.html": {
