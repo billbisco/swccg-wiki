@@ -6348,10 +6348,11 @@
  },
  "http://res.starwarsccg.org/Resources/tournaments/Decklists/2011/Worlds/2011+World_team.pdf": {
   "capture": "",
-  "error": "archive.org pushback (503): HTTP 503",
-  "last": "2026-12-25T10:45:25Z",
-  "status": "failed",
-  "tries": 6
+  "error": "error:no-request",
+  "job_id": "spn2-bcc760c9c6a60928d924262de8b322e8c8883070",
+  "last": "2027-01-02T14:04:00Z",
+  "status": "retry",
+  "tries": 1
  },
  "http://res.starwarsccg.org/Resources/tournaments/Decklists/2012/2012+World_d2.pdf": {
   "capture": "https://web.archive.org/web/20261008202947/http://res.starwarsccg.org/Resources/tournaments/Decklists/2012/2012+World_d2.pdf",
@@ -64645,8 +64646,8 @@
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622": {
   "capture": "https://web.archive.org/web/20270102024144/https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622",
-  "last": "2027-01-02T13:43:22Z",
-  "status": "pending",
+  "last": "2027-01-02T13:59:33Z",
+  "status": "retry",
   "tries": 3
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/422d2ae00c7d5e8b247435ea650a8685714bc358": {
@@ -90106,9 +90107,10 @@
  },
  "https://res.starwarsccg.org/vkit/cards/standard/Lukes%20Blaster%20Pistol%20(Errata)/image.png": {
   "capture": "https://web.archive.org/web/20270102062923/https://res.starwarsccg.org/vkit/cards/standard/Lukes%20Blaster%20Pistol%20(Errata)/image.png",
-  "last": "2027-01-02T06:46:16Z",
+  "error": "per-url limit (url_daily_limit)",
+  "last": "2027-01-02T14:01:06Z",
   "status": "retry",
-  "tries": 1
+  "tries": 2
  },
  "https://res.starwarsccg.org/wp/wp-content/Cube/Watto%27s+Chance+Cube+Guide+-+V7.pdf": {
   "capture": "https://web.archive.org/web/20211005192408/https://res.starwarsccg.org/wp/wp-content/Cube/Watto's+Chance+Cube+Guide+-+V7.pdf",
@@ -130050,17 +130052,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html": {
-  "capture": "https://web.archive.org/web/20270101134650/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
-  "dead_capture": "https://web.archive.org/web/20270101134650/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
+  "capture": "https://web.archive.org/web/20270102140024/https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-jarnot-ds-endor-ops.html",
   "job_id": "spn2-e1e46a55e6c19624a142a1bca2e30da50a3ad3bc",
-  "last": "2027-01-02T13:25:51Z",
+  "last": "2027-01-02T14:03:57Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T13:55:51Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T14:03:57Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-piotr-ptak-ds-asm.html": {
@@ -134753,14 +134753,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html": {
   "capture": "https://web.archive.org/web/20270101135722/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
+  "dead_capture": "https://web.archive.org/web/20270101135722/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
   "job_id": "spn2-9968ff748af9ece25721954a9078d32b24332032",
-  "last": "2027-01-01T14:00:46Z",
+  "last": "2027-01-02T13:34:09Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:00:46Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:04:09Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ls-hitco.html": {
@@ -136673,14 +136675,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html": {
   "capture": "https://web.archive.org/web/20270101135539/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
+  "dead_capture": "https://web.archive.org/web/20270101135539/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
   "job_id": "spn2-aa716d7b48aa419eccdbde4ce7fbb8b89d204193",
-  "last": "2027-01-01T14:00:42Z",
+  "last": "2027-01-02T13:34:15Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:00:42Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:04:15Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html": {
@@ -137133,11 +137137,15 @@
   "job_id": "spn2-924cee5d14b2c7daf907efbbd3828f012c4d395d",
   "last": "2027-01-01T13:49:41Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:49:41Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:04:38Z",
+   "bytes": 7120887,
+   "capture_id": "https://web.archive.org/web/20270101134521id_/https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ds-map.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "69f0b7629a2ce390beb554504299f74cd68117b98eae08b7f6a112957752c27b"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-dennis-reinhardt-ls-ltww-mains.html": {
@@ -178544,14 +178552,16 @@
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html": {
   "capture": "https://web.archive.org/web/20270101135904/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
+  "dead_capture": "https://web.archive.org/web/20270101135904/https://swccg.com/snapshots/pc/yavin-4-regionals-andrew-moss-ds-imperial-entanglements.html",
   "job_id": "spn2-12f0298a722ba2b532f294af7c334bed3ed8a155",
-  "last": "2027-01-01T14:00:50Z",
+  "last": "2027-01-02T13:34:04Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:00:50Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:04:04Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html": {
