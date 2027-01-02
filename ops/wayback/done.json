@@ -71809,6 +71809,12 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/2640d50/Images-HT/starwars/Virtual15-Light/hires/slightweaponsmalfunction.png": {
+  "capture": "https://web.archive.org/web/20270102004236/https://github.com/swccgpc/holotable/blob/2640d50/Images-HT/starwars/Virtual15-Light/hires/slightweaponsmalfunction.png",
+  "last": "2027-01-02T00:46:03Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/2f0f28b/Images-HT/starwars/Virtual13-Light/hires/anakinskywalker.png": {
   "capture": "https://web.archive.org/web/20261227075022/https://github.com/swccgpc/holotable/blob/2f0f28b/Images-HT/starwars/Virtual13-Light/hires/anakinskywalker.png",
   "job_id": "spn2-38586c279aa239794a7deea312ca88f3896c5ae6",
@@ -85505,6 +85511,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "63f880a57a325a94f1cdcad4050c2d09abe5828897f7e40855423239da530161"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/9d2c01ed1603f793dc8a0569c99d4b544378da9b/Images-HT/starwars/Virtual6-Light/large/bodhirook.gif": {
+  "capture": "https://web.archive.org/web/20270102004547/https://raw.githubusercontent.com/swccgpc/holotable/9d2c01ed1603f793dc8a0569c99d4b544378da9b/Images-HT/starwars/Virtual6-Light/large/bodhirook.gif",
+  "job_id": "spn2-9e936b252c482fa33206f208e62ceb4c3bd8e174",
+  "last": "2027-01-02T00:46:13Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T00:46:13Z",
+   "bytes": 415983,
+   "capture_id": "https://web.archive.org/web/20270102004547id_/https://raw.githubusercontent.com/swccgpc/holotable/9d2c01ed1603f793dc8a0569c99d4b544378da9b/Images-HT/starwars/Virtual6-Light/large/bodhirook.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "033193bd4fae3d7876d999e81b2831ed75bc1ebe6f57dad692340512dd1f8eab"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/a20089e/Images-HT/starwars/Virtual10-Light/hires/dutch.png": {
@@ -128699,14 +128720,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-vikram-bali-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20270101003748/https://swccg.com/snapshots/pc/2019-nac-day-1-vikram-bali-ls-qmc.html",
+  "dead_capture": "https://web.archive.org/web/20270101003748/https://swccg.com/snapshots/pc/2019-nac-day-1-vikram-bali-ls-qmc.html",
   "job_id": "spn2-f5af4b494e74c5379c1b86c5ddda2d97f94d7735",
-  "last": "2027-01-01T00:40:35Z",
+  "last": "2027-01-02T00:17:20Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:40:35Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:47:20Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-zach-stenerson-ls-ebo.html": {
@@ -128899,17 +128922,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html": {
-  "capture": "https://web.archive.org/web/20270101000826/https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html",
-  "dead_capture": "https://web.archive.org/web/20270101000826/https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html",
+  "capture": "https://web.archive.org/web/20270102004057/https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html",
   "job_id": "spn2-12506c26cc10530835253dfdbdd5c6a197d8aaf1",
-  "last": "2027-01-01T23:45:37Z",
+  "last": "2027-01-02T00:45:58Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T00:15:37Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T00:45:58Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-david-destefanis-ds-invasion.html": {
@@ -134521,11 +134542,15 @@
   "job_id": "spn2-04ff7d169ac11a619e3a7e51a8221cd9b0d0798e",
   "last": "2027-01-01T00:40:47Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T00:40:47Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:47:11Z",
+   "bytes": 7121070,
+   "capture_id": "https://web.archive.org/web/20270101003843id_/https://swccg.com/snapshots/pc/2021-endor-regional-joe-phillips-ds-cct-flip.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "29a4e7cd0415d596732fd3766b2dedd9e8056b92ec6fb78a095c6ea168cd3c2d"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regional-joe-phillips-ls-hidden-base.html": {
@@ -135723,14 +135748,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-chong-ds-cct.html": {
   "capture": "https://web.archive.org/web/20270101003744/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-chong-ds-cct.html",
+  "dead_capture": "https://web.archive.org/web/20270101003744/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-chong-ds-cct.html",
   "job_id": "spn2-7fc62d7de448610bdc3fd2d969e84497c11b864c",
-  "last": "2027-01-01T00:40:41Z",
+  "last": "2027-01-02T00:17:16Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:40:41Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:47:16Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-chong-ls-ebo.html": {
@@ -139308,14 +139335,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ds-shadow-collective.html": {
   "capture": "https://web.archive.org/web/20270101003943/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ds-shadow-collective.html",
+  "dead_capture": "https://web.archive.org/web/20270101003943/https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ds-shadow-collective.html",
   "job_id": "spn2-bf32cc3b558548cbb95d7a8b09edba4ee2386489",
-  "last": "2027-01-01T00:40:52Z",
+  "last": "2027-01-02T00:16:16Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:40:52Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:46:16Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-yavin-4-regionals-bill-kafer-ls-ltww-mains.html": {
