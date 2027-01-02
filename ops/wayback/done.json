@@ -64684,8 +64684,8 @@
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
   "capture": "https://web.archive.org/web/20270102032019/https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
-  "last": "2027-01-02T13:55:38Z",
-  "status": "pending",
+  "last": "2027-01-02T14:08:04Z",
+  "status": "retry",
   "tries": 3
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9": {
@@ -129618,11 +129618,15 @@
   "job_id": "spn2-a4366f0b2953d5594c010f94413c91cdce06d53c",
   "last": "2027-01-01T14:11:45Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T14:11:45Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:16:28Z",
+   "bytes": 7120764,
+   "capture_id": "https://web.archive.org/web/20270101140859id_/https://swccg.com/snapshots/pc/2019-nac-day-2-adam-trunzo-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "63f0a785d9be13f9509c3678fc43eb4fba1549d10d44cee5a25a23d368c1fda6"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-joe-olson-ds-aobs.html": {
@@ -129964,14 +129968,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html": {
   "capture": "https://web.archive.org/web/20270101141022/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
+  "dead_capture": "https://web.archive.org/web/20270101141022/https://swccg.com/snapshots/pc/2019-worlds-day-2-kevin-jaap-ls-legend.html",
   "job_id": "spn2-855357a6ee64ad355ff3a877bf6be2e816858a4e",
-  "last": "2027-01-01T14:11:49Z",
+  "last": "2027-01-02T13:46:10Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T14:11:49Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T14:16:10Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-kyle-krueger-ls-trm.html": {
@@ -134753,17 +134759,12 @@
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html": {
   "capture": "https://web.archive.org/web/20270101135722/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
-  "dead_capture": "https://web.archive.org/web/20270101135722/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ds-eops.html",
+  "error": "error:job-failed",
   "job_id": "spn2-9968ff748af9ece25721954a9078d32b24332032",
-  "last": "2027-01-02T13:34:09Z",
+  "last": "2027-01-02T14:16:06Z",
   "recapture": true,
   "status": "retry",
-  "tries": 0,
-  "verify": {
-   "at": "2027-01-02T14:04:09Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
-  }
+  "tries": 1
  },
  "https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ls-hitco.html": {
   "capture": "https://web.archive.org/web/20261230123427/https://swccg.com/snapshots/pc/2021-alderaan-regionals-ryan-jellison-ls-hitco.html",
@@ -136674,17 +136675,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html": {
-  "capture": "https://web.archive.org/web/20270101135539/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
-  "dead_capture": "https://web.archive.org/web/20270101135539/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
+  "capture": "https://web.archive.org/web/20270102141048/https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ds-court-fo.html",
   "job_id": "spn2-aa716d7b48aa419eccdbde4ce7fbb8b89d204193",
-  "last": "2027-01-02T13:34:15Z",
+  "last": "2027-01-02T14:16:02Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T14:04:15Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T14:16:02Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-brandon-romano-ls-hitco.html": {
@@ -176234,13 +176233,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html": {
-  "capture": "https://web.archive.org/web/20270101125532/https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html",
-  "error": "error:job-failed",
+  "capture": "https://web.archive.org/web/20270102140812/https://swccg.com/snapshots/pc/2026-world-championship-tom-kelly-mind-what-you-have-learned-v.html",
   "job_id": "spn2-5b669b710a6db69b06fb7be767ef6fee82a2217d",
-  "last": "2027-01-02T13:33:51Z",
+  "last": "2027-01-02T14:15:59Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 1
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T14:15:59Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2026-world-championship-tom-marlin-ds-a-stunning-move.html": {
   "capture": "https://web.archive.org/web/20261224131929/https://swccg.com/snapshots/pc/2026-world-championship-tom-marlin-ds-a-stunning-move.html",
