@@ -64645,9 +64645,9 @@
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622": {
   "capture": "https://web.archive.org/web/20270102024144/https://api.github.com/repos/swccgpc/holotable/git/commits/3f533fb998049f07503e71ef72b1853837190622",
-  "last": "2027-01-02T10:50:07Z",
-  "status": "retry",
-  "tries": 2
+  "last": "2027-01-02T13:43:22Z",
+  "status": "pending",
+  "tries": 3
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/422d2ae00c7d5e8b247435ea650a8685714bc358": {
   "capture": "https://web.archive.org/web/20261127153701/https://api.github.com/repos/swccgpc/holotable/git/commits/422d2ae00c7d5e8b247435ea650a8685714bc358",
@@ -123341,17 +123341,15 @@
   }
  },
  "https://swccg.com/snapshots/forum/t87042.html": {
-  "capture": "https://web.archive.org/web/20270101132435/https://swccg.com/snapshots/forum/t87042.html",
-  "dead_capture": "https://web.archive.org/web/20270101132435/https://swccg.com/snapshots/forum/t87042.html",
+  "capture": "https://web.archive.org/web/20270102133939/https://swccg.com/snapshots/forum/t87042.html",
   "job_id": "spn2-c1943230362e5a9249fdcc122127a9a121a3ca74",
-  "last": "2027-01-02T13:04:07Z",
+  "last": "2027-01-02T13:43:14Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T13:34:07Z",
-   "method": "strict",
-   "reason": "redirects to another capture 20261105015210 (no capture at 20270101132435)"
+   "at": "2027-01-02T13:43:14Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/forum/t87076.html": {
@@ -129339,11 +129337,15 @@
   "job_id": "spn2-fb2078c6814f0b353ebaf22794010dc90cdf7942",
   "last": "2027-01-01T13:38:45Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:38:45Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:44:07Z",
+   "bytes": 7120978,
+   "capture_id": "https://web.archive.org/web/20270101133520id_/https://swccg.com/snapshots/pc/2019-nac-day-1-mike-turner-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "86ace30ef79637273682902c8378f1c3b4e79968b54120f0c5e13b2afe182abe"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-mitch-nieland-ds-hunt-down-racing.html": {
@@ -134874,14 +134876,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html": {
   "capture": "https://web.archive.org/web/20270101133425/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
+  "dead_capture": "https://web.archive.org/web/20270101133425/https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html",
   "job_id": "spn2-f5678cac3d985b49061c5bda917cd1984f1d4764",
-  "last": "2027-01-01T13:38:42Z",
+  "last": "2027-01-02T13:14:12Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T13:38:42Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:44:12Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-logan-pietig-ds-bhbm.html": {
@@ -135579,17 +135583,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html": {
-  "capture": "https://web.archive.org/web/20270101132605/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
-  "dead_capture": "https://web.archive.org/web/20270101132605/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
+  "capture": "https://web.archive.org/web/20270102134034/https://swccg.com/snapshots/pc/2021-endor-regionals-kyle-krueger-ls-wys.html",
   "job_id": "spn2-098005f24b7f6a5fc7f13ca2b368af87a62c70b4",
-  "last": "2027-01-02T13:04:02Z",
+  "last": "2027-01-02T13:43:17Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T13:34:02Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T13:43:17Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-mike-turner-ds-map.html": {
@@ -136572,11 +136574,15 @@
   "job_id": "spn2-8c38b445da01c96aee21652bf2256c6fa9c79262",
   "last": "2027-01-01T13:38:49Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T13:38:49Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T13:43:56Z",
+   "bytes": 7121021,
+   "capture_id": "https://web.archive.org/web/20270101133703id_/https://swccg.com/snapshots/pc/2021-us-nationals-bill-kafer-ls-ltww-mains.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "892a9edefe62cda294178b763e08dbb6da7aaca9f69809217b616608a652ebf6"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-bob-birrer-ds-hunt-down.html": {
