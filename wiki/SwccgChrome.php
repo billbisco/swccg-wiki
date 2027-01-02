@@ -9,6 +9,9 @@ require_once '/swccg-chrome/photograph-presentation.php';
 if ( is_readable( '/swccg-chrome/phone.php' ) ) {
 	require_once '/swccg-chrome/phone.php'; // the page as wide as the phone
 }
+if ( is_readable( '/swccg-chrome/search.php' ) ) {
+	require_once '/swccg-chrome/search.php'; // cards first, readable results, help for new players
+}
 
 class SwccgChrome {
 
@@ -131,6 +134,11 @@ class SwccgChrome {
 
 	private static function pageDescription( $title, int $rev ): string {
 		return self::describe( self::wikitext( $title, $rev ), $title->inNamespace( NS_MAIN ) ? $title->getText() : $title->getPrefixedText() );
+	}
+
+	/** The same sentences for a search result. */
+	public static function summary( $title ): string {
+		return self::describe( self::wikitext( $title, 0 ), $title->getText() );
 	}
 
 	/**
