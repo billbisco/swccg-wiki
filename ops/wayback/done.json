@@ -72137,6 +72137,12 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/78c6cd9/Images-HT/starwars/Virtual13-Light/hires/kessel.png": {
+  "capture": "https://web.archive.org/web/20270102012503/https://github.com/swccgpc/holotable/blob/78c6cd9/Images-HT/starwars/Virtual13-Light/hires/kessel.png",
+  "last": "2027-01-02T01:28:27Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/8190af8/Images-HT/starwars/Virtual17-Light/large/ouneeta.gif": {
   "capture": "https://web.archive.org/web/20270101185614/https://github.com/swccgpc/holotable/blob/8190af8/Images-HT/starwars/Virtual17-Light/large/ouneeta.gif",
   "job_id": "spn2-4e265e414eaa738ba8839132b0ceb3c160a949c8",
@@ -86042,6 +86048,23 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "02342cc85859c792ac52d4319e2153576e332f8a2a4d8f70fbaca4503d36ee80"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/scariflandingpadfivedockingbay.gif": {
+  "capture": "https://web.archive.org/web/20261114015744/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/scariflandingpadfivedockingbay.gif",
+  "job_id": "spn2-fd769d0ab12ac125bee98f43fbcf8f51de0ef804",
+  "last": "2027-01-02T01:28:40Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "adopted_from": "https://web.archive.org/web/20270102012642/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/scariflandingpadfivedockingbay.gif",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2027-01-02T01:28:40Z",
+   "bytes": 237966,
+   "capture_id": "https://web.archive.org/web/20261114015744id_/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/scariflandingpadfivedockingbay.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "037da96f0730c2d69ad1962d1292433d45b16ccdd5df5bceb30921b1dd37a422"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual4-Dark/large/f11dblasterrifle.gif": {
@@ -129763,14 +129786,16 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-scott-lingrell-ds-bespin-crv.html": {
   "capture": "https://web.archive.org/web/20270101010908/https://swccg.com/snapshots/pc/2020-mpc-day-1-scott-lingrell-ds-bespin-crv.html",
+  "dead_capture": "https://web.archive.org/web/20270101010908/https://swccg.com/snapshots/pc/2020-mpc-day-1-scott-lingrell-ds-bespin-crv.html",
   "job_id": "spn2-1ff6addd9e76e81cc00e951705b4eed44f8ffd05",
-  "last": "2027-01-01T01:12:55Z",
+  "last": "2027-01-02T00:58:53Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T01:12:55Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T01:28:53Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-scott-lingrell-ls-mwyhl.html": {
@@ -135896,14 +135921,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-cal-aldred-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20270101011211/https://swccg.com/snapshots/pc/2021-us-nationals-cal-aldred-ls-ltww-mains.html",
+  "dead_capture": "https://web.archive.org/web/20270101011211/https://swccg.com/snapshots/pc/2021-us-nationals-cal-aldred-ls-ltww-mains.html",
   "job_id": "spn2-3f67e39283a6bb8624e486332543620fb1c1e49d",
-  "last": "2027-01-01T01:13:04Z",
+  "last": "2027-01-02T00:58:43Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T01:13:04Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T01:28:43Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-casey-johnson-ds-hunt-down.html": {
@@ -136838,14 +136865,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ds-isb.html": {
   "capture": "https://web.archive.org/web/20270101011008/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ds-isb.html",
+  "dead_capture": "https://web.archive.org/web/20270101011008/https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ds-isb.html",
   "job_id": "spn2-a354566111e8b14c5cf91a0fd202a2d52d4aa327",
-  "last": "2027-01-01T01:13:00Z",
+  "last": "2027-01-02T00:58:48Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 2,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T01:13:00Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T01:28:48Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-mike-kessling-ls-old-allies.html": {
@@ -159769,17 +159798,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html": {
-  "capture": "https://web.archive.org/web/20270101011206/https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html",
-  "dead_capture": "https://web.archive.org/web/20270101011206/https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html",
+  "capture": "https://web.archive.org/web/20270102012326/https://swccg.com/snapshots/pc/2023-us-nationals-bill-kafer-ds-tto.html",
   "job_id": "spn2-0988e73511ef454b25328261dd70f52cb774eb98",
-  "last": "2027-01-02T00:50:34Z",
+  "last": "2027-01-02T01:28:22Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T01:20:34Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T01:28:22Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2023-us-nationals-wrap-hayes-hunter-brings-home-the-trophy-bf.html": {
