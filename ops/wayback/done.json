@@ -64667,8 +64667,8 @@
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee": {
   "capture": "https://web.archive.org/web/20270102032019/https://api.github.com/repos/swccgpc/holotable/git/commits/74a6bd4970fefd8f67cc9f58497e2d5a2545f6ee",
-  "last": "2027-01-02T03:21:51Z",
-  "status": "pending",
+  "last": "2027-01-02T03:37:01Z",
+  "status": "retry",
   "tries": 1
  },
  "https://api.github.com/repos/swccgpc/holotable/git/commits/767f55717af5bfe2dc1b021734f5815660811ca9": {
@@ -86368,8 +86368,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/efc26cd8f4f02c4acb5707cb0d67361cc69322ba/Images-HT/starwars/Virtual22-Light/hires/twilightisuponme.png": {
   "capture": "https://web.archive.org/web/20270102031958/https://raw.githubusercontent.com/swccgpc/holotable/efc26cd8f4f02c4acb5707cb0d67361cc69322ba/Images-HT/starwars/Virtual22-Light/hires/twilightisuponme.png",
-  "last": "2027-01-02T03:21:46Z",
-  "status": "pending",
+  "last": "2027-01-02T03:37:03Z",
+  "status": "retry",
   "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/fba281da7873c693aa3b08139e44ccee3e2042b6/Images-HT/starwars/Virtual13-Dark/hires/visageoftheemperor.png": {
@@ -128291,11 +128291,15 @@
   "job_id": "spn2-a0a020cf9166540732debeee0a3856de391670bf",
   "last": "2027-01-01T03:37:24Z",
   "recapture": true,
-  "status": "ok",
+  "status": "verified",
   "tries": 1,
   "verify": {
-   "at": "2027-01-01T03:37:24Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:41:27Z",
+   "bytes": 7120727,
+   "capture_id": "https://web.archive.org/web/20270101033606id_/https://swccg.com/snapshots/pc/2019-nac-day-1-brian-fred-ls-no-idea.html",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "ddad8c0d17036066997c61aa4fbb6da79be36bc284e2c6e74a0a82693b44d0e2"
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-1-brian-herold-ls-hoth-cpv.html": {
@@ -134306,14 +134310,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-eric-garchow-ls-hidden-base.html": {
   "capture": "https://web.archive.org/web/20270101033408/https://swccg.com/snapshots/pc/2021-bespin-regional-eric-garchow-ls-hidden-base.html",
+  "dead_capture": "https://web.archive.org/web/20270101033408/https://swccg.com/snapshots/pc/2021-bespin-regional-eric-garchow-ls-hidden-base.html",
   "job_id": "spn2-ea37e09e72d0eddb904141521e3914c7169f6665",
-  "last": "2027-01-01T03:37:10Z",
+  "last": "2027-01-02T03:11:36Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:37:09Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:41:36Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-bespin-regional-garrett-larson-ls-qmc.html": {
@@ -134406,14 +134412,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ls-communing-qui-gon.html": {
   "capture": "https://web.archive.org/web/20270101033420/https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ls-communing-qui-gon.html",
+  "dead_capture": "https://web.archive.org/web/20270101033420/https://swccg.com/snapshots/pc/2021-corellia-regionals-brad-eier-ls-communing-qui-gon.html",
   "job_id": "spn2-b2a3380320ed3ae056283ec12744efadd9854865",
-  "last": "2027-01-01T03:37:02Z",
+  "last": "2027-01-02T03:11:41Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:37:02Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:41:41Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-corellia-regionals-justin-carulli-ds-aobs.html": {
@@ -134622,17 +134630,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html": {
-  "capture": "https://web.archive.org/web/20270101022912/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html",
-  "dead_capture": "https://web.archive.org/web/20270101022912/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html",
+  "capture": "https://web.archive.org/web/20270102033708/https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ds-cct-musicians.html",
   "job_id": "spn2-565616370cbbaef39a34eba5a87931694a33a3f8",
-  "last": "2027-01-02T02:53:39Z",
+  "last": "2027-01-02T03:41:09Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T03:23:39Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T03:41:09Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-coruscant-regionals-scott-lingrell-ls-communing-yoda.html": {
@@ -134701,17 +134707,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html": {
-  "capture": "https://web.archive.org/web/20270101030434/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html",
-  "dead_capture": "https://web.archive.org/web/20270101030434/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html",
+  "capture": "https://web.archive.org/web/20270102033922/https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ds-map.html",
   "job_id": "spn2-4126eed878566916fb03f1352b6841756d147018",
-  "last": "2027-01-02T02:52:50Z",
+  "last": "2027-01-02T03:41:13Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T03:22:50Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T03:41:13Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-dagobah-regionals-drew-lichtenstein-ls-rescue-the-princess-v.html": {
@@ -135155,14 +135159,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-brian-fred-ls-legend.html": {
   "capture": "https://web.archive.org/web/20270101033504/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-brian-fred-ls-legend.html",
+  "dead_capture": "https://web.archive.org/web/20270101033504/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-brian-fred-ls-legend.html",
   "job_id": "spn2-768abf9116d45b8900d0cd22ad36867900059b2a",
-  "last": "2027-01-01T03:37:19Z",
+  "last": "2027-01-02T03:11:32Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T03:37:18Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T03:41:32Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-brian-west-ds-map.html": {
@@ -135194,17 +135200,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html": {
-  "capture": "https://web.archive.org/web/20270101030459/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html",
-  "dead_capture": "https://web.archive.org/web/20270101030459/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html",
+  "capture": "https://web.archive.org/web/20270102034045/https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ds-court.html",
   "job_id": "spn2-69bc89aab43b0c966ff74e1a3e8d3ec7da5f1d24",
-  "last": "2027-01-02T02:52:55Z",
+  "last": "2027-01-02T03:41:16Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T03:22:55Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T03:41:16Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2021-nal-hutta-regional-kendall-halman-ls-trm.html": {
