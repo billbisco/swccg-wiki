@@ -71496,6 +71496,20 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual4-Light/large/rey.gif": {
+  "capture": "https://web.archive.org/web/20270102001226/https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual4-Light/large/rey.gif",
+  "job_id": "spn2-ec581a1532ada657732f805aa03fe2960477e247",
+  "last": "2027-01-02T00:15:19Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T00:15:19Z",
+   "capture_id": "https://web.archive.org/web/20270102001226id_/https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual4-Light/large/rey.gif",
+   "index": "pending",
+   "method": "text",
+   "text_match": 1.0
+  }
+ },
  "https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual5-Dark/large/dengar.gif": {
   "capture": "https://web.archive.org/web/20261227113012/https://github.com/swccgpc/holotable/blob/022435b7929e4de26dafbcb1de2ec1d6d04d2153/Images-HT/starwars/Virtual5-Dark/large/dengar.gif",
   "job_id": "spn2-349ff2f698cf8b3eae3ff602e8fd1cc39551511e",
@@ -85241,6 +85255,21 @@
    "index": "cdx",
    "method": "sha256",
    "sha256": "f67cce4b5cce7aecc44b6121b131da194e5e83c0b456068e87670caa3526d45e"
+  }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/hothdefensiveperimeter.gif": {
+  "capture": "https://web.archive.org/web/20270102001348/https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/hothdefensiveperimeter.gif",
+  "job_id": "spn2-7f5fb52a1ec0da4db2897dbf3d0b7b8934091f7f",
+  "last": "2027-01-02T00:15:34Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T00:15:34Z",
+   "bytes": 366281,
+   "capture_id": "https://web.archive.org/web/20270102001348id_/https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/hothdefensiveperimeter.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "032160617ef85b32cf6a20488c5a7c3e7bc50ed1884abde8456a9f977b1162ba"
   }
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/63a0ee1a7d7c0170dd5d75d69fefd6d973cd8f47/Images-HT/starwars/Virtual23-Light/large/jabbaslastchance.gif": {
@@ -128746,17 +128775,15 @@
   }
  },
  "https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html": {
-  "capture": "https://web.archive.org/web/20261231235126/https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html",
-  "dead_capture": "https://web.archive.org/web/20261231235126/https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html",
+  "capture": "https://web.archive.org/web/20270102001106/https://swccg.com/snapshots/pc/2019-nac-day-2-tom-haid-ls-qmc.html",
   "job_id": "spn2-e6f9d7657cdfeda313302d72ffa8869bc9f24b82",
-  "last": "2027-01-01T23:37:19Z",
+  "last": "2027-01-02T00:15:10Z",
   "recapture": true,
-  "status": "retry",
-  "tries": 0,
+  "status": "ok",
+  "tries": 1,
   "verify": {
-   "at": "2027-01-02T00:07:19Z",
-   "method": "strict",
-   "reason": "capture HTTP 404"
+   "at": "2027-01-02T00:15:10Z",
+   "defer": "cdx-batch"
   }
  },
  "https://swccg.com/snapshots/pc/2019-north-american-continentals.html": {
@@ -128870,14 +128897,16 @@
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html": {
   "capture": "https://web.archive.org/web/20270101000826/https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html",
+  "dead_capture": "https://web.archive.org/web/20270101000826/https://swccg.com/snapshots/pc/2019-worlds-day-2-cedrik-vanderhaegen-ls-legend.html",
   "job_id": "spn2-12506c26cc10530835253dfdbdd5c6a197d8aaf1",
-  "last": "2027-01-01T00:09:06Z",
+  "last": "2027-01-01T23:45:37Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:09:06Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:15:37Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2019-worlds-day-2-david-destefanis-ds-invasion.html": {
@@ -129361,14 +129390,16 @@
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html": {
   "capture": "https://web.archive.org/web/20270101000718/https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html",
+  "dead_capture": "https://web.archive.org/web/20270101000718/https://swccg.com/snapshots/pc/2020-mpc-day-1-charlie-arlandson-ls-diplo.html",
   "job_id": "spn2-1d23c720af34d3787489ad55af2c0bbc749150b2",
-  "last": "2027-01-01T00:08:59Z",
+  "last": "2027-01-01T23:45:42Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:08:59Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:15:42Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2020-mpc-day-1-chris-kelly-ls-hitco.html": {
@@ -135190,14 +135221,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ds-aobs.html": {
   "capture": "https://web.archive.org/web/20261231235220/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ds-aobs.html",
+  "dead_capture": "https://web.archive.org/web/20261231235220/https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ds-aobs.html",
   "job_id": "spn2-f157ea11e75add014d889984306acdcff7345dd0",
-  "last": "2027-01-01T00:04:22Z",
+  "last": "2027-01-01T23:45:57Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:04:22Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:15:57Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-outrider-cup-usa-jared-napolitano-ls-profit.html": {
@@ -136049,14 +136082,16 @@
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-joe-olson-ls-no-idea.html": {
   "capture": "https://web.archive.org/web/20270101000602/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-joe-olson-ls-no-idea.html",
+  "dead_capture": "https://web.archive.org/web/20270101000602/https://swccg.com/snapshots/pc/2021-us-nationals-day-2-joe-olson-ls-no-idea.html",
   "job_id": "spn2-732ac513f176699d2f74ee6119d9f0a4eaf34429",
-  "last": "2027-01-01T00:08:53Z",
+  "last": "2027-01-01T23:45:47Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:08:53Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:15:47Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/2021-us-nationals-day-2-kevin-shannon-ds-sycfa.html": {
@@ -177571,14 +177606,16 @@
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html": {
   "capture": "https://web.archive.org/web/20261231235055/https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html",
+  "dead_capture": "https://web.archive.org/web/20261231235055/https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ds-court.html",
   "job_id": "spn2-306962ded44a2538a9fc69a963ca80960d5d7a49",
-  "last": "2027-01-01T00:04:24Z",
+  "last": "2027-01-01T23:45:52Z",
   "recapture": true,
-  "status": "ok",
-  "tries": 1,
+  "status": "retry",
+  "tries": 0,
   "verify": {
-   "at": "2027-01-01T00:04:24Z",
-   "defer": "cdx-batch"
+   "at": "2027-01-02T00:15:52Z",
+   "method": "strict",
+   "reason": "capture HTTP 404"
   }
  },
  "https://swccg.com/snapshots/pc/yavin-4-regionals-pat-johnson-ls-old-allies.html": {
