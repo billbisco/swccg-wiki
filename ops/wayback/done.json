@@ -72974,6 +72974,13 @@
    "text_match": 1.0
   }
  },
+ "https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/ahsokatano.gif": {
+  "capture": "",
+  "job_id": "spn2-55750d2258a10acebd5e175e981701bdfb7d1159",
+  "last": "2027-01-02T15:55:21Z",
+  "status": "pending",
+  "tries": 1
+ },
  "https://github.com/swccgpc/holotable/blob/d24ffc3/Images-HT/starwars/Virtual11-Light/large/cyborgconstruct.gif": {
   "capture": "",
   "error": "archive.org pushback (unknown_limit): unknown_limit [error:too-many-daily-captures-host]",
@@ -73030,11 +73037,17 @@
   }
  },
  "https://github.com/swccgpc/holotable/blob/d7881b2/Images-HT/starwars/Virtual26-Light/large/gatheralliesandtrain.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20270102155138/https://github.com/swccgpc/holotable/blob/d7881b2/Images-HT/starwars/Virtual26-Light/large/gatheralliesandtrain.gif",
   "job_id": "spn2-8de910b4ea153e3abd5dc4a373d6b21b676dad2b",
-  "last": "2027-01-02T15:50:46Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2027-01-02T15:55:01Z",
+  "status": "unverified",
+  "tries": 1,
+  "verify": {
+   "at": "2027-01-02T15:55:01Z",
+   "capture_id": "https://web.archive.org/web/20270102155138id_/https://github.com/swccgpc/holotable/blob/d7881b2/Images-HT/starwars/Virtual26-Light/large/gatheralliesandtrain.gif",
+   "method": "strict",
+   "reason": "capture HTTP 404"
+  }
  },
  "https://github.com/swccgpc/holotable/blob/dc382c8/Images-HT/starwars/Virtual10-Dark/large/inthehandsoftheempire.gif": {
   "capture": "https://web.archive.org/web/20261227130408/https://github.com/swccgpc/holotable/blob/dc382c8/Images-HT/starwars/Virtual10-Dark/large/inthehandsoftheempire.gif",
@@ -85597,8 +85610,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/whereshan.png": {
   "capture": "https://web.archive.org/web/20270102153715/https://raw.githubusercontent.com/swccgpc/holotable/168657ac16eea2f516349595d99cda7cd8f849f3/Images-HT/starwars/Virtual11-Light/hires/whereshan.png",
-  "last": "2027-01-02T15:39:52Z",
-  "status": "pending",
+  "last": "2027-01-02T15:55:19Z",
+  "status": "retry",
   "tries": 2
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/18da9058492b74388cd006f73993e32a5dbdeea7/Images-HT/starwars/Virtual1-Light/large/dashinrogue12.gif": {
@@ -85974,8 +85987,8 @@
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/68ad3bacad81fda51e9730e4dd5e1c0e7b04be54/Images-HT/starwars/Virtual23-Light/large/lifeday.gif": {
   "capture": "https://web.archive.org/web/20270102153825/https://raw.githubusercontent.com/swccgpc/holotable/68ad3bacad81fda51e9730e4dd5e1c0e7b04be54/Images-HT/starwars/Virtual23-Light/large/lifeday.gif",
-  "last": "2027-01-02T15:39:57Z",
-  "status": "pending",
+  "last": "2027-01-02T15:55:17Z",
+  "status": "retry",
   "tries": 2
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/68f360e2267b93314bec3b27e3797d5b355171d8/Images-HT/starwars/Dagobah-Dark/hires/captainneeda.png": {
@@ -86751,6 +86764,13 @@
    "method": "sha256",
    "sha256": "d30aab4c9850f2773170bbd35936e9bd2878f8e4b29dbd18b8f04477155c5f7d"
   }
+ },
+ "https://raw.githubusercontent.com/swccgpc/holotable/e6f69d52659159101b647b96a00a4cd5939e189e/Images-HT/starwars/Virtual25-Dark/large/comehereyoubigcoward.gif": {
+  "capture": "",
+  "job_id": "spn2-09274225aeac6f19e2bc1fad997ffecd8eaedd44",
+  "last": "2027-01-02T15:55:50Z",
+  "status": "pending",
+  "tries": 1
  },
  "https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/crossfire.gif": {
   "capture": "https://web.archive.org/web/20261114015743/https://raw.githubusercontent.com/swccgpc/holotable/e8445f08fa931119eec2c3f95d5cea095145da26/Images-HT/starwars/Virtual16-Dark/large/crossfire.gif",
@@ -88701,11 +88721,21 @@
   }
  },
  "https://res.starwarsccg.org/cards/Virtual9-Light/large/ct5385tup.gif": {
-  "capture": "",
+  "capture": "https://web.archive.org/web/20261009022103/https://res.starwarsccg.org/cards/Virtual9-Light/large/ct5385tup.gif",
   "job_id": "spn2-1cbcd00aaa4ed597b6ec74ead1f9e5da1b10c310",
-  "last": "2027-01-02T15:50:18Z",
-  "status": "pending",
-  "tries": 1
+  "last": "2027-01-02T15:55:12Z",
+  "status": "verified",
+  "tries": 1,
+  "verify": {
+   "adopted_from": "https://web.archive.org/web/20270102155020/https://res.starwarsccg.org/cards/Virtual9-Light/large/ct5385tup.gif",
+   "adopted_reason": "the newer save never reached the Wayback index; this capture matches the live source",
+   "at": "2027-01-02T15:55:12Z",
+   "bytes": 433789,
+   "capture_id": "https://web.archive.org/web/20261009022103id_/https://res.starwarsccg.org/cards/Virtual9-Light/large/ct5385tup.gif",
+   "index": "cdx",
+   "method": "sha256",
+   "sha256": "085ba4535ef6307445bfd02c8e61dd8f70a428417f15dbe36845db204b244e67"
+  }
  },
  "https://res.starwarsccg.org/cards/Virtual9-Light/large/taidusefla.gif": {
   "capture": "https://web.archive.org/web/20261009022102/https://res.starwarsccg.org/cards/Virtual9-Light/large/taidusefla.gif",
@@ -135699,12 +135729,16 @@
   }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html": {
-  "capture": "https://web.archive.org/web/20270101145149/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
+  "capture": "https://web.archive.org/web/20270102155047/https://swccg.com/snapshots/pc/2021-endor-regionals-phil-aasen-ls-hitco.html",
   "job_id": "spn2-44d776052b6491925a973a392fcb2daea348173e",
-  "last": "2027-01-02T15:49:49Z",
+  "last": "2027-01-02T15:55:14Z",
   "recapture": true,
-  "status": "pending",
-  "tries": 2
+  "status": "ok",
+  "tries": 2,
+  "verify": {
+   "at": "2027-01-02T15:55:14Z",
+   "defer": "cdx-batch"
+  }
  },
  "https://swccg.com/snapshots/pc/2021-endor-regionals-steve-harpster-ls-ltww-mains.html": {
   "capture": "https://web.archive.org/web/20261226205121/https://swccg.com/snapshots/pc/2021-endor-regionals-steve-harpster-ls-ltww-mains.html",
@@ -177759,6 +177793,13 @@
    "was": "retry"
   },
   "status": "settled",
+  "tries": 1
+ },
+ "https://swccg.com/snapshots/pc/premium1-668de7b82d0049bb.html": {
+  "capture": "",
+  "job_id": "spn2-3d6e36eba2f7fdc36a0589db6d4d0c613475bf49",
+  "last": "2027-01-02T15:56:19Z",
+  "status": "pending",
   "tries": 1
  },
  "https://swccg.com/snapshots/pc/remembering-devon-hubner-1978-2024-bf.html": {
