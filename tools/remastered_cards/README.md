@@ -12,6 +12,8 @@ where the words come from and what we added. Layout: `SWCCG Wiki:Samples/Remaste
   per line, corrected ones too: their pages become ready.
 - `buttons`: the page has the Original / Remastered buttons. Add `--buttons` to save these too: the
   `chrome/card-image-viewer.js` that opens on the remastered card is live since 1 January 2027.
+- `lead`: `published` when the page already shows a whole card published by the Players Committee: it stays the first picture,
+  and the page only gets the section.
 - `hand`: why a page needs a person first. The tool leaves it alone.
 - `templates/`: the repeated words. Change them there, run `remastered_cards.py templates`, and every page follows.
 
